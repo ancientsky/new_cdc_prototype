@@ -38,13 +38,13 @@
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "htmlparser2": "^12.0.0",
-    "marked": "^18.2.1",
+    "marked": "^18.3.0",
     "sanitize-html": "2.18.2"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "d3-geo": "^3.1.2",
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
