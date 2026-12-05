@@ -9,8 +9,8 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 The Apache License applies to the source code in this repository only. It does
 not grant permission to use the names, emblems, logos or other marks of the
 Taiwan Centers for Disease Control or the Ministry of Health and Welfare, and it
-does not cover the content, documentation, images or third-party materials
-described in the README section "授權範圍".
+does not cover the website content, documentation, images or third-party
+materials in this repository; their licensing is decided separately.
 
 This product includes third-party software that remains under its own license,
 including PDF.js (src/public/vendor/pdfjs/), Copyright Mozilla Foundation,
