@@ -1,0 +1,17 @@
+疾管署全球資訊網 AI 與資料治理原型
+Taiwan CDC Website AI and Data Governance Prototype
+
+Copyright 2026 衛生福利部疾病管制署
+Copyright 2026 Taiwan Centers for Disease Control, Ministry of Health and Welfare
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Apache License applies to the source code in this repository only. It does
+not grant permission to use the names, emblems, logos or other marks of the
+Taiwan Centers for Disease Control or the Ministry of Health and Welfare, and it
+does not cover the content, documentation, images or third-party materials
+described in the README section "授權範圍".
+
+This product includes third-party software that remains under its own license,
+including PDF.js (src/public/vendor/pdfjs/), Copyright Mozilla Foundation,
+licensed under the Apache License, Version 2.0.
