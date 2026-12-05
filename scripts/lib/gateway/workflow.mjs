@@ -148,11 +148,17 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
    * 這筆內容走哪條車道、要幾位核准、誰審（與 CI 的 laneForFiles 同一份設定）。
    * master（第五十二輪）：同時改了分類主檔 ⇒ 一律一般車道（CI 的 classifyFile 也是「主檔變更需審核」）。
    * 第五十三輪：master 也可以是主檔的名稱（單獨送審的主檔，例：疫苗接種時程表），理由寫那個名稱。
-   * @param {any} item @param {any} p @param {{ master?: boolean|string }} [o]
+   * @param {any} item @param {any} p @param {{ master?: boolean|string, agent?: string|null }} [o]
    */
-  function laneFor(item, p, { master = false } = {}) {
+  function laneFor(item, p, { master = false, agent = null } = {}) {
     const reasons = [];
     let id = laneOfItem(item, lanesCfg);
+    // 第七十七輪：AI 代理人（MCP）起草或修改的內容一律走一般車道——快速／緊急車道的前提是「授權名單上的人親手寫的」，AI 擬稿不符合
+    if (agent) {
+      const from = lanesCfg.lanes[id];
+      if (from?.autoMerge || id !== 'standard') { reasons.push(`AI 協助起草（${agent}）：一律走${lanesCfg.lanes.standard.label}，需另一位同事核准`); id = 'standard'; }
+      else reasons.push(`AI 協助起草（${agent}）：需另一位同事核准`);
+    }
     const want = lanesCfg.lanes[id];
     if (typeof master === 'string') { if (want?.autoMerge) id = 'standard'; reasons.push(`更新${master}：主檔變更需審核，走${lanesCfg.lanes.standard.label}`); }
     else if (want?.autoMerge && master) { reasons.push(`同時更新疫情報導分類主檔：主檔變更需審核，改走${lanesCfg.lanes.standard.label}`); id = 'standard'; }
@@ -207,6 +213,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
       files: sub.files ?? [], companions: (sub.companions ?? []).map(({ id, title }) => ({ id, title })), categories: !!sub.categories, master: sub.master ?? null,
       ownerChange: sub.ownerChange ? { from: sub.ownerChange.from, fromName: unitName(sub.ownerChange.from), to: sub.ownerChange.to, toName: unitName(sub.ownerChange.to) } : null,
       kind: sub.kind ?? 'edit', kindLabel: KIND_LABEL[sub.kind ?? 'edit'], reReviewNote: sub.reReviewNote ?? null, reviewedAt: sub.reviewedAt ?? null,
+      aiAssisted: sub.aiAssisted ? { agent: sub.aiAssisted.agent, label: 'AI 協助起草' } : null,
       ...(p ? {
         can: {
           edit: !eb && ['draft', 'returned'].includes(st), submit: !eb && ['draft', 'returned'].includes(st),
@@ -401,7 +408,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
    * internal：閘道自己讀出來再寫回的（送審不改內容、重新審閱），不需要版本碼。
    * categories（第五十二輪）：{ items, start }＝表單上的疫情報導分類與同事開始改時的分類；以代號為單位合併到網站上的主檔再寫入。
    */
-  async function writeVersion(p, item, sid, status, action, { files = null, companions = [], baseHash = undefined, internal = false, categories = null } = {}) {
+  async function writeVersion(p, item, sid, status, action, { files = null, companions = [], baseHash = undefined, internal = false, categories = null, agent = null } = {}) {
     // 第七十三輪：授權看「現在的權責單位」——main 上已有 ⇒ main 上的 owner；否則進行中送審件原本的權責單位；都沒有（全新內容）才看送來的 owner
     const where0 = contentPathOf(item && typeof item === 'object' ? item : {});
     const mainOwner = where0.ok !== false ? ownerOfText(await git.readFile(git.targetBranch, where0.path)) : null;
@@ -489,7 +496,9 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
       sub.history.push({ at: iso(), action: 'owner-change', label: ownerEvent.revert ? `權責單位改回「${unitName(clean.owner)}」` : `權責單位從「${unitName(ownerEvent.from)}」改為「${unitName(ownerEvent.to)}」（需原單位或指定審核單位核准）`, account: p.account, name: p.name, from: ownerEvent.from, to: ownerEvent.to });
       audit.write('owner-change', { actor: p, detail: { submission: sub.id, contentId: clean.id, from: ownerEvent.from, to: ownerEvent.to, ...(ownerEvent.revert ? { revert: true } : {}) } });
     }
-    Object.assign(sub, { title: clean.title, owner: clean.owner, type: clean.type, publishAt: clean.publishAt ?? null, lane: laneFor(clean, p, { master: !!sub.categories }), updatedAt: iso() });
+    // 第七十七輪：這個送審件只要有一次是 AI 代理人寫的，就一直標「AI 協助」（之後本人再改也不會消失）
+    if (agent) sub.aiAssisted = { agent, account: p.account, at: iso() };
+    Object.assign(sub, { title: clean.title, owner: clean.owner, type: clean.type, publishAt: clean.publishAt ?? null, lane: laneFor(clean, p, { master: !!sub.categories, agent: sub.aiAssisted?.agent ?? null }), updatedAt: iso() });
     // 新分支（rebase）上沒有之前的附件：全部重寫；否則只寫這次送來的
     const fileEntries = Object.entries(rebase ? allFiles ?? {} : files ?? {});
     const commitFiles = [{ path, content: stableJson(clean) }, ...comps.map((c) => ({ path: c.path, content: stableJson(c.item) })), ...catFiles, ...fileEntries.map(([name, buf]) => ({ path: `content/assets/${clean.id}/${name}`, content: buf }))];
@@ -583,28 +592,28 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
    *  第五十四輪：同事從頁面送來的寫入記 fromPage（閘道自己組的「不用修改，再送出」不算），npm run gateway:basehash 用它算「有多少次寫入、幾次漏帶」 */
   const versionAudit = (w) => ({ ...(w.internal ? {} : { fromPage: true }), ...(w.legacy ? { baseHash: 'missing' } : {}), ...(w.rebased ? { rebased: true } : {}) });
 
-  async function saveDraft(p, { item, submissionId, files = null, companions = [], baseHash = undefined, categories = null, master = null }) {
+  async function saveDraft(p, { item, submissionId, files = null, companions = [], baseHash = undefined, categories = null, master = null, agent = null }) {
     await ensureReady();
     return queue(async () => {
       try {
-        const w = master ? await writeMaster(p, master, submissionId, 'draft', '儲存草稿', { baseHash }) : await writeVersion(p, item, submissionId, 'draft', '儲存草稿', { files, companions, baseHash, categories });
+        const w = master ? await writeMaster(p, master, submissionId, 'draft', '儲存草稿', { baseHash }) : await writeVersion(p, item, submissionId, 'draft', '儲存草稿', { files, companions, baseHash, categories, agent });
         const { sub, commit, unchanged } = w;
         sub.status = 'draft';
         sub.history.push({ at: iso(), action: 'save', label: '儲存草稿', account: p.account, name: p.name });
         store.put(sub);
-        audit.write('save-draft', { actor: p, detail: { submission: sub.id, contentId: sub.contentId, path: sub.path, branch: sub.branch, commit, unchanged, ...versionAudit(w) } });
+        audit.write('save-draft', { actor: p, detail: { submission: sub.id, contentId: sub.contentId, path: sub.path, branch: sub.branch, commit, unchanged, ...versionAudit(w), ...(agent ? { agent } : {}) } });
         return { ...view(sub, p), contentHash: w.contentHash, ...(w.rows ? { rows: w.rows } : {}) };
       } catch (e) { auditFail('save-draft', p, e, { contentId: item?.id ?? (master ? MASTER_FILES[master.name]?.contentId : undefined) }); throw e; }
     });
   }
 
-  async function submit(p, { item, submissionId, files = null, companions = [], reReview = false, baseHash = undefined, categories = null, master = null }, ctx = {}) {
+  async function submit(p, { item, submissionId, files = null, companions = [], reReview = false, baseHash = undefined, categories = null, master = null, agent = null }, ctx = {}) {
     await ensureReady();
     return queue(async () => {
       try {
         let w;
         if (master) w = await writeMaster(p, master, submissionId, 'review', '送審', { baseHash });
-        else if (item) w = await writeVersion(p, item, submissionId, 'review', '送審', { files, companions, baseHash, categories });
+        else if (item) w = await writeVersion(p, item, submissionId, 'review', '送審', { files, companions, baseHash, categories, agent });
         else {
           // 不改內容直接送審（例：「審閱到期」頁的「不用修改，再送出」）：閘道讀分支上的版本原樣送
           const s0 = store.get(submissionId);
@@ -628,7 +637,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
         }
         // 第五十輪：承辦人在上架頁修改到期內容時可勾「這也是重新審閱」；之後退回再送審，種類沿用
         if (reReview === true && !sub.isNew) sub.kind = 'rereview';
-        const out = await enterReview(p, sub, commit, ctx, sub.kind === 'rereview' ? 'rereview' : 'submit', versionAudit(w));
+        const out = await enterReview(p, sub, commit, ctx, sub.kind === 'rereview' ? 'rereview' : 'submit', { ...versionAudit(w), ...(agent ? { agent } : {}) });
         return { ...out, contentHash: w.contentHash, ...(w.rows ? { rows: w.rows } : {}) };
       } catch (e) { auditFail('submit', p, e, { submission: submissionId, contentId: item?.id ?? (master ? MASTER_FILES[master.name]?.contentId : undefined) }); throw e; }
     });

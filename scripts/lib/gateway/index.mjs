@@ -36,9 +36,16 @@
 //   POST /api/gateway/items/:id/return       { comment }              退回修改（意見必填）
 //   POST /api/gateway/items/:id/approve      { comment? }             核准上線（送審期間網站版本變了 ⇒ 409 outdated，不記核准）
 //   POST /api/gateway/items/:id/handover     { note? }                接手（第六十七輪）：同單位的編輯把自己設為承辦人；原承辦人不再收通知、仍不能核准
+//   第七十七輪（AI 代理人／MCP，docs/mcp.md）：請求帶 X-CDC-Agent（例：mcp:cdc-site）＝由 AI 代理人代本人操作
+//        ⇒ 存檔／送審一律走一般車道並標「AI 協助」；審核、退回、交接、重新審閱一律拒絕（只有本人能在後台按）；
+//        國際疫情匯入要先 dry-run 拿 confirmToken，正式匯入必須帶回同一份資料的 confirmToken（30 分鐘內）
 //   GET  /api/gateway/intl-epidemic/status   → { lastRun, history }   國際疫情匯入紀錄（第四十三輪；docs/intl-epidemic.md）
 //   POST /api/gateway/intl-epidemic/import   { feed, mode?, dry? }    後台手動匯入（feed：v1 物件、舊官網匯出列或 CSV 字串；本體 ≤ 2 MB）
 //        只有疫情中心的編輯／審核或跨單位角色可用；與推送端點同一段上架流程（scripts/lib/intl-epidemic-publish.mjs），held → 202
+//   GET  /api/gateway/travel-levels/status   → { lastRun, history }   旅遊疫情建議等級調整紀錄（第七十七輪）
+//   POST /api/gateway/travel-levels          { changes: [{ iso2, disease, level: 0|1|2, startDate?, summary?, reason? }], dry?, confirmToken? }
+//        調升／調降／解除／重發某國某疾病的等級（scripts/lib/travel-level-publish.mjs）；權限同國際疫情匯入；第三級逐筆退回（走正式程序）；
+//        held → 202；AI 代理人同樣要先 dry-run 拿 confirmToken（摘要只算 changes 陣列）
 //
 // 安全：POST 一律要 (1) Content-Type: application/json、(2) Origin 與 Host 同源（Sec-Fetch-Site 若有須為 same-origin）、
 // (3) X-CSRF-Token（GET /session 取得，HMAC 綁帳號）；本體 ≤ 512 KB；回應 no-store＋nosniff＋CSP default-src 'none'。
@@ -62,6 +69,10 @@ import { createNotifier } from './notify.mjs';
 import { createWorkflow, GatewayError } from './workflow.mjs';
 import { loadLanes, validateLanes } from '../lanes.mjs';
 import { publishFeed, readImportRecord, canImportIntl, PublishError } from '../intl-epidemic-publish.mjs';
+import { publishLevelChanges, readLevelRecord, LevelPublishError } from '../travel-level-publish.mjs';
+/** 第七十七輪：AI 代理人標頭（X-CDC-Agent）只收簡短識別字，例：mcp:cdc-site */
+const AGENT_RE = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,59}$/;
+const CONFIRM_TTL_MIN = 30;
 import { createRateLimiter, clientIp, rateKey, tooMany, ipMatcher, linkOrigin } from '../rate-limit.mjs';
 
 export const SERVICE_NAME = 'cdc-web-gateway';
@@ -73,6 +84,7 @@ export const MAX_FILES_BYTES = 16 * 1024 * 1024;
 const FILE_NAME_RE = /^[a-z0-9][a-z0-9._-]{0,99}$/i;
 /** 國際疫情手動匯入：一整批 feed 可能比一筆內容大，與推送端點同上限 */
 export const INTL_MAX_BODY = 2 * 1024 * 1024;
+const LEVELS_DENIED = '旅遊疫情建議等級的調整只開放給疫情中心的承辦人與複核者，或總編輯、治理幕僚、平台管理；如需權限請洽資訊室';
 const INTL_DENIED = '國際疫情匯入只開放給疫情中心的承辦人與複核者，或總編輯、治理幕僚、平台管理；如需權限請洽資訊室';
 const split = (s) => String(s ?? '').split(/[,\s]+/).map((x) => x.trim()).filter(Boolean);
 
@@ -197,6 +209,18 @@ export function createGatewayApi(opts = {}) {
   }
   const secret = cfg.csrfSecret ? Buffer.from(cfg.csrfSecret) : crypto.randomBytes(32);
   const csrfFor = (p) => crypto.createHmac('sha256', secret).update(`${p.authMode}|${p.account}`).digest('base64url');
+  // 第七十七輪：國際疫情 AI 匯入的確認碼＝HMAC(帳號｜簽發時間｜資料摘要)；同一個人、同一份資料、30 分鐘內才有效
+  const intlDigest = (feed, mode) => crypto.createHash('sha256').update(`${mode ?? ''}|${typeof feed === 'string' ? feed : JSON.stringify(feed)}`).digest('base64url');
+  const confirmSig = (p, ts, digest) => crypto.createHmac('sha256', secret).update(`intl-confirm|${p.authMode}|${p.account}|${ts}|${digest}`).digest('base64url');
+  const issueConfirm = (p, digest) => { const ts = Date.now(); return `${ts}.${confirmSig(p, ts, digest)}`; };
+  const checkConfirm = (p, digest, token) => {
+    const m = /^(\d{10,16})\.([A-Za-z0-9_-]{20,})$/.exec(String(token ?? ''));
+    if (!m) return false;
+    const ts = Number(m[1]);
+    if (!(Date.now() - ts >= 0 && Date.now() - ts <= CONFIRM_TTL_MIN * 60_000)) return false;
+    const want = confirmSig(p, ts, digest);
+    return want.length === m[2].length && crypto.timingSafeEqual(Buffer.from(want), Buffer.from(m[2]));
+  };
 
   const send = (res, status, body, headers = {}) => {
     res.statusCode = status;
@@ -340,11 +364,23 @@ export function createGatewayApi(opts = {}) {
         if (t.length !== want.length || !crypto.timingSafeEqual(Buffer.from(t), Buffer.from(want))) { audit.write('csrf-token', { actor: p, result: 'denied', detail: { path: sub } }); return err(res, 403, 'csrf', '頁面已過期，請重新整理後再試'); }
       }
       const ctx = { origin: originOf(req), basePath: config.basePath };
+      // 第七十七輪：AI 代理人（MCP server）代本人操作時帶 X-CDC-Agent。身分仍是本人（同一個 SSO），這個標頭只會「加限制」、不會給權限
+      const agentRaw = req.headers['x-cdc-agent'];
+      const agent = agentRaw == null ? null : AGENT_RE.test(String(agentRaw)) ? String(agentRaw) : undefined;
+      if (agent === undefined) return err(res, 400, 'bad_agent', 'AI 代理人標頭格式不對');
+      if (agent && method === 'POST' && (/^\/items\/[^/]+\/(approve|return|handover)$/.test(sub) || sub === '/rereview')) {
+        audit.write('agent-denied', { actor: p, result: 'denied', detail: { path: sub, agent } });
+        return err(res, 403, 'agent_forbidden', 'AI 代理人不能審核、退回、交接或送出重新審閱；這些動作請本人在後台操作');
+      }
 
       if (method === 'GET') {
         if (sub === '/intl-epidemic/status') {
           if (!canImportIntl(p)) return err(res, 403, 'forbidden', INTL_DENIED);
           return send(res, 200, readImportRecord(opts.intl?.snapshotsDir));
+        }
+        if (sub === '/travel-levels/status') {
+          if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
+          return send(res, 200, readLevelRecord(opts.intl?.snapshotsDir));
         }
         if (sub === '/current') {
           const cid = String(searchParams.get('contentId') ?? ''), type = String(searchParams.get('type') ?? '');
@@ -381,16 +417,48 @@ export function createGatewayApi(opts = {}) {
         const b = await readBody(req, INTL_MAX_BODY);
         if (b.feed == null || (typeof b.feed !== 'string' && typeof b.feed !== 'object')) return err(res, 400, 'bad_feed', '沒有收到要匯入的資料（feed）');
         if (b.mode != null && b.mode !== 'full' && b.mode !== 'delta') return err(res, 400, 'bad_mode', '匯入方式只能是「只更新這幾則」（delta）或「這就是現行全部」（full）');
+        // 第七十七輪：AI 代理人正式匯入前，必須先 dry-run 同一份資料、拿到 confirmToken（本人看過摘要、同意後才帶回來）
+        const dry = b.dry === true;
+        const digest = intlDigest(b.feed, b.mode);
+        if (agent && !dry && !checkConfirm(p, digest, b.confirmToken)) {
+          audit.write('intl-epidemic-import', { actor: p, result: 'denied', detail: { agent, reason: 'confirm_required' } });
+          return err(res, 428, 'confirm_required', 'AI 代理人要先試算（dry-run）同一份資料，請本人確認摘要後再帶 confirmToken 正式匯入（30 分鐘內有效；資料改過就要重新試算）');
+        }
+        const baseProducer = typeof b.feed === 'object' && typeof b.feed.producer === 'string' ? b.feed.producer.slice(0, 120) : `後台手動匯入（${p.account}）`;
         try {
           const out = await publishFeed({
-            feed: b.feed, source: 'manual', ...(b.mode ? { mode: b.mode } : {}), dry: b.dry === true,
-            by: p.account, actor: p, producer: typeof b.feed === 'object' && typeof b.feed.producer === 'string' ? b.feed.producer.slice(0, 120) : `後台手動匯入（${p.account}）`,
+            feed: b.feed, source: 'manual', ...(b.mode ? { mode: b.mode } : {}), dry,
+            by: p.account, actor: p, producer: agent ? `${baseProducer}（AI 協助：${agent}）`.slice(0, 160) : baseProducer,
             git, audit, ...(opts.intl?.snapshotsDir ? { snapshotsDir: opts.intl.snapshotsDir } : {}), ...(opts.intl?.today ? { today: opts.intl.today } : {}),
           });
           const { wrote, version, ...rest } = out; // 回應不帶檔案路徑與版本細節（同事看不到 Git）
-          return send(res, out.held ? 202 : 200, { ...rest, saved: !out.dry && wrote.length > 0 });
+          if (agent) audit.write('intl-epidemic-agent', { actor: p, detail: { agent, dry, held: !!out.held, changes: out.changes } });
+          return send(res, out.held ? 202 : 200, { ...rest, saved: !out.dry && wrote.length > 0, ...(dry && agent && !out.held ? { confirmToken: issueConfirm(p, digest), confirmExpiresInMinutes: CONFIRM_TTL_MIN } : {}) });
         } catch (e) {
           if (e instanceof PublishError) throw new GatewayError(e.status, e.code, e.message);
+          throw e;
+        }
+      }
+      if (sub === '/travel-levels') {
+        if (!canImportIntl(p)) { audit.write('travel-level-change', { actor: p, result: 'denied' }); return err(res, 403, 'forbidden', LEVELS_DENIED); }
+        const b = await readBody(req);
+        if (!Array.isArray(b.changes) || !b.changes.length) return err(res, 400, 'bad_changes', '沒有收到要調整的項目（changes 要是一個陣列，至少一筆）');
+        const dry = b.dry === true;
+        // 確認碼與國際疫情匯入共用簽章，但摘要加上 travel-levels 前綴：兩條路的確認碼不能互換
+        const digest = intlDigest(b.changes, 'travel-levels');
+        if (agent && !dry && !checkConfirm(p, digest, b.confirmToken)) {
+          audit.write('travel-level-change', { actor: p, result: 'denied', detail: { agent, reason: 'confirm_required' } });
+          return err(res, 428, 'confirm_required', 'AI 代理人要先試算（dry-run）同一批調整，請本人確認摘要後再帶 confirmToken 正式送出（30 分鐘內有效；內容改過就要重新試算）');
+        }
+        try {
+          const out = await publishLevelChanges({
+            changes: b.changes, dry, by: p.account, actor: p, agent, git, audit,
+            ...(opts.intl?.snapshotsDir ? { snapshotsDir: opts.intl.snapshotsDir } : {}), ...(opts.intl?.today ? { today: opts.intl.today } : {}),
+          });
+          const { wrote, version, ...rest } = out; // 回應不帶檔案路徑與版本細節
+          return send(res, out.held ? 202 : 200, { ...rest, saved: !out.dry && wrote.length > 0, ...(dry && agent && !out.held && out.changes.length ? { confirmToken: issueConfirm(p, digest), confirmExpiresInMinutes: CONFIRM_TTL_MIN } : {}) });
+        } catch (e) {
+          if (e instanceof LevelPublishError) throw new GatewayError(e.status, e.code, e.message);
           throw e;
         }
       }
@@ -403,7 +471,7 @@ export function createGatewayApi(opts = {}) {
         const companions = decodeCompanions(body.companions);
         const master = decodeMaster(body.master);
         if (master && body.item != null) throw new GatewayError(400, 'bad_master', '主檔要單獨送，不能跟內容一起送');
-        const args = { item: body.item, submissionId: typeof body.submissionId === 'string' ? body.submissionId : undefined, files: decoded, companions, reReview: body.reReview === true, baseHash: baseOf(body.baseHash), categories: decodeCategories(body.categories), master };
+        const args = { item: body.item, submissionId: typeof body.submissionId === 'string' ? body.submissionId : undefined, files: decoded, companions, reReview: body.reReview === true, baseHash: baseOf(body.baseHash), categories: decodeCategories(body.categories), master, agent };
         if (sub === '/drafts') return send(res, 200, await workflow.saveDraft(p, args));
         return send(res, 200, await workflow.submit(p, args, ctx));
       }

@@ -2930,3 +2930,20 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 測試 | `tests/a11y-aaa.test.mjs`（焦點框兩色對背景 token、減少動態規則、手機 44 px 規則、縮寫、麵包屑）；`tests/a11y-tw-codes.test.mjs` 加 `markFallbackLang` 與 HM2310200C 等級 |
 
 教訓：單色焦點框「看起來很醒目」不等於對比夠——琥珀色在白底只有 2.16:1，量了才知道連 AA 都不夠。另一個：「退回中文」散在幾十個模板，靠逐一改模板永遠追不完；模板層處理知道語意的大宗、整頁安全網兜住其餘，再把檢查升為擋合併，新模板漏標也上不了線。
+
+## 78. 第七十七輪：AI 助理（MCP）操作後台（2026-12-05）
+
+同事從自己的 AI 助理查詢、修改、送審網站內容；疫情中心試算並發布國際疫情與旅遊疫情建議等級；同事上架疫情報導 PDF。設計與實測在 `docs/mcp.md`；取捨在 architecture-decisions §62。
+
+| 項目 | 契約 |
+| --- | --- |
+| MCP server | `scripts/mcp/server.mjs`（stdio）：`buildServer({ env, gw, validator })`；env `CDC_SITE_URL`（含 basePath）、`CDC_MCP_AUTH`（`dev:<示範帳號>`／`bearer`）、`CDC_MCP_TOKEN`、`CDC_MCP_AGENT`（預設 `mcp:cdc-site`）、`CDC_MCP_TOOLS`（`site,intl,bulletin`）、`CDC_MCP_PDF_ROOTS`。依賴 `@modelcontextprotocol/sdk`（精確版本） |
+| 閘道客戶端 | `scripts/mcp/gateway-client.mjs` `createGatewayClient({ siteUrl, auth, token, agent })` → `whoami/get/post/publicJson`；POST 自動帶 Origin＋CSRF；非 2xx（202 除外）丟 `GatewayCallError(status, code, message, body)` |
+| 工具 | `tools-site.mjs`：whoami、search_content、get_content、check_content、edit_content（`set`／`replace` 剛好一處；不能改 id／type；路徑擋原型鏈）、create_draft、submit_for_review、list_submissions、get_submission。`tools-intl.mjs`：travel_levels、intl_recent_alerts、intl_import_status、intl_dry_run、intl_publish、travel_levels_dry_run、travel_levels_apply（試算內容存在 server 記憶體，發布只收確認碼）。`tools-bulletin.mjs`＋`pdf-node.mjs`：bulletin_read_pdf、bulletin_save_draft、bulletin_submit（重用 `bulletin-edit-core.js` 與 `pdf-read.js` 的函式；PNG 以 `node:zlib` 編碼） |
+| `X-CDC-Agent` | 格式 `/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,59}$/`，不合 400 `bad_agent`。有標頭：`laneFor(item, p, { agent })` 一律 standard；送審件 `aiAssisted { agent, account, at }`（`view()` 回 `{ agent, label }`）；POST approve／return／handover／rereview → 403 `agent_forbidden`（稽核 `agent-denied`） |
+| 確認碼 | `issueConfirm(p, digest)` → `${ts}.${HMAC(account|ts|digest)}`，30 分鐘；digest＝`sha256(mode|JSON)`，國際疫情 mode 為 delta／full，等級為 `travel-levels`（互不通用）。帶 agent 的正式寫入沒有或不符 ⇒ 428 `confirm_required` |
+| 旅遊等級寫入 | `scripts/lib/travel-level-publish.mjs`：`planLevelChanges`（純）、`applyLevelChanges`、`publishLevelChanges`；閘道 `POST /api/gateway/travel-levels { changes[], dry?, confirmToken? }`、`GET /travel-levels/status`，權限同 `canImportIntl`。逐筆退回（主檔、日期、第三級進出、重複、個資），退回 > 20% 或 > 30 國整批保留 202。寫 `country-epid-level.json`、`country-epid-events.json`（provenance manual）、紀錄 `travel-level-changes.json`，重算沿用 `reaggregateSnapshots` |
+| 審核頁 | `review-gateway.js`：`aiAssisted` 時多一列「AI 協助」 |
+| 測試 | `round77-mcp-gateway`（標頭、車道、403、確認碼）、`round77-mcp-server`（工具清單、applyEdits、記憶體 MCP 用戶端打真閘道）、`round77-travel-levels`、`round77-mcp-bulletin`（真實 42(19) PDF） |
+
+教訓：工具回空結果時，模型不會懷疑工具壞了，會改用猜的（第一次實測搜尋全部落空，模型猜 ID 才完成）；工具要有對真實資料形狀的測試。另一個：「人確認」若只發生在模型對話裡就無法驗證，要做成伺服器簽發、綁內容的確認碼。

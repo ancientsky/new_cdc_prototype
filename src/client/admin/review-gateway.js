@@ -103,6 +103,8 @@ const TYPE = { article: '疫情報導文章', disease: '疾病頁', faq: 'Q&A', 
     row('承辦', current.editors.map((e) => e.name).join('、'));
     row('送審時間', current.submittedAt ? fmtTime(current.submittedAt) : '—');
     row('需要審核', `${current.requiredApprovals} 位（已核准 ${current.approvals.length} 位${current.approvals.length ? `：${current.approvals.map((a) => a.name).join('、')}` : ''}）`);
+    // 第七十七輪：同事透過 AI 助理（MCP）起草或修改的送審件——提醒審核人逐字看過（docs/mcp.md）
+    if (current.aiAssisted) row('AI 協助', `這份送審件由承辦人透過 AI 助理（${current.aiAssisted.agent}）起草或修改，請逐字確認內容與出處`);
     if (current.laneLabel) row('發布方式', [current.laneLabel, ...current.laneNotes].join('；'));
     if (current.scheduledFor) row('排程上線', current.scheduledFor);
     const along = [...(current.companions ?? []).map((c) => c.title), ...(current.categories ? ['疫情報導分類主檔'] : [])];

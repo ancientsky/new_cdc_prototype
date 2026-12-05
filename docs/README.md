@@ -62,6 +62,7 @@
 | [ask-search-llm.md](ask-search-llm.md) | 智慧問答與全文搜尋的技術比較、LLM 怎麼接、各輪弱項的補法 |
 | [pageindex-evaluation.md](pageindex-evaluation.md) | PageIndex（樹索引＋模型翻目錄）對本站有沒有幫助的評估 |
 | [intl-epidemic.md](intl-epidemic.md) | 國際重要疫情資訊自動上架：交換格式、三條路一個匯入器、機器把關；API 與 MCP 的選擇 |
+| [mcp.md](mcp.md) | AI 助理（MCP）操作後台：只包閘道、AI 起草一律另一人核准、試算確認碼、正式環境與驗收標準、實測紀錄（第七十七輪） |
 | [line-chatbot.md](line-chatbot.md) | LINE「疾管家」能不能用新網站當知識庫：三種接法與要先問的問題 |
 
 ### 1.6 決策與回顧（主管、接手的同事或廠商）
