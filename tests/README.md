@@ -187,6 +187,10 @@
 | `travel-alert-ui.test.mjs` | 每則國際重要疫情資訊頁、列表連結、feed（第四十三輪） |
 | `intl-epidemic.test.mjs` | 國際重要疫情資訊自動上架：交換格式、CSV 轉換、單則與整批把關（第四十三輪） |
 | `intl-epidemic-api.test.mjs` | 國際疫情推送端點與閘道手動匯入（第四十三輪） |
+| `round77-mcp-gateway.test.mjs` | AI 助理（X-CDC-Agent）在閘道的限制：一般車道、不能核准、國際疫情確認碼（第七十七輪） |
+| `round77-mcp-server.test.mjs` | MCP server 工具清單、修改工具純邏輯、記憶體 MCP 用戶端打真閘道（第七十七輪） |
+| `round77-travel-levels.test.mjs` | 旅遊疫情建議等級寫入路徑：規劃、退回、整批保留、寫檔、閘道（第七十七輪） |
+| `round77-mcp-bulletin.test.mjs` | 疫情報導 MCP 工具：真實 PDF 解析、路徑限制、草稿酬載、送審（第七十七輪） |
 
 ### 人才招募與採購公告
 

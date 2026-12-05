@@ -145,3 +145,16 @@ eval/**/*.mjs
 !scripts/lib/a11y-text.mjs
 !scripts/a11y-tw.mjs
 !tests/a11y-tw-codes.test.mjs
+# 第七十七輪：AI 助理（MCP）
+!scripts/mcp/server.mjs
+!scripts/mcp/gateway-client.mjs
+!scripts/mcp/util.mjs
+!scripts/mcp/tools-site.mjs
+!scripts/mcp/tools-intl.mjs
+!scripts/mcp/tools-bulletin.mjs
+!scripts/mcp/pdf-node.mjs
+!scripts/lib/travel-level-publish.mjs
+!tests/round77-mcp-gateway.test.mjs
+!tests/round77-mcp-server.test.mjs
+!tests/round77-travel-levels.test.mjs
+!tests/round77-mcp-bulletin.test.mjs
