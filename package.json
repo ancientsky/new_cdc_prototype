@@ -39,7 +39,7 @@
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "htmlparser2": "^12.0.0",
-    "marked": "^18.3.0",
+    "marked": "^18.4.0",
     "sanitize-html": "2.18.2"
   },
   "devDependencies": {
@@ -48,14 +48,14 @@
     "@types/node": "^26.6.11",
     "d3-geo": "^3.1.2",
     "esbuild": "^0.28.2",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "i18n-iso-countries": "^7.14.0",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.7.0",
     "pagefind": "^1.6.0",
     "pdfjs-dist": "^6.5.438",
-    "playwright": "^1.65.1",
-    "prettier": "^3.10.1",
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.2",
     "topojson-client": "^3.1.0",
     "typescript": "^7.0.2",
     "world-atlas": "^2.0.2"
