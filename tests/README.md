@@ -74,6 +74,7 @@
 | `round53-holdout2.test.mjs` | 第五十三輪：封存盲測題組 holdout v2 |
 | `round65-ask-weakspots.test.mjs` | 第六十五輪：四個弱項（錯字、長輩說法、情境題、外語）的補法 |
 | `round66-ask-when.test.mjs` | 第六十六輪：「什麼時候」是疑問詞 |
+| `webmcp.test.mjs` | 第七十九輪：WebMCP 唯讀工具——各頁登錄的工具、唯讀標記、`cdc_answer_question` 與 /ask/ 引擎引用來源一致、拒答、沒有 WebMCP 時零請求、JS 預算（polyfill＋Playwright，需要 `BASE_PATH=''` 的 dist） |
 
 另見：`round48-ask-i18n.test.mjs`（答案頁多語）。
 

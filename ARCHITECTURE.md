@@ -35,6 +35,7 @@
 | 國際疫情 | §12（出國與入境）；§47（國際重要疫情資訊） | `scripts/lib/intl-epidemic.mjs`、`intl-feed-api.mjs`、`travel-alerts.mjs`、`src/templates/public/travel.mjs`、`travel-alert.mjs` | `travel.test.mjs`、`travel-data.test.mjs`、`travel-ui.test.mjs`、`travel-alert-ui.test.mjs`、`intl-epidemic.test.mjs`、`intl-epidemic-api.test.mjs` | intl-epidemic.md（§9 為第六十九輪 API／MCP 評估，只有文件） | 第四十三輪（§47） |
 | 疫情報導 | §34；§41、§49（含 §49.4 第四十六輪）、§55 | `src/templates/public/bulletin.mjs`、`_bulletin.mjs`、`src/client/admin/bulletin-edit.js`、`pdf-manuscript.js`、`src/client/bulletin-rules.js` | `round29-bulletin.test.mjs`、`round35-bulletin.test.mjs`、`round45-pdf-gateway.test.mjs`、`round46-pdf-parse.test.mjs`、`round52-bulletin-gateway.test.mjs` | bulletin.md | 第五十二輪（§55） |
 | 互動與主題 | §63（節慶主題）、§66（互動模組，含 §66.1 第六十四輪） | `scripts/lib/theme.mjs`、`scripts/lib/interactives.mjs`、`src/templates/public/play.mjs`、`src/client/play.js` | `round60-theme.test.mjs`、`round62-interactives.test.mjs` | interactives.md | 第六十四輪（§66.1） |
+| WebMCP 唯讀工具 | §80 | `src/client/webmcp.js`（偵測後才由 `ui.js` 以 `import()` 載入；工具登錄與頁面對應）、`src/client/webmcp-tools.js`（執行，第一次呼叫才載入）、`site.config.mjs` 的 `webmcp.originTrialTokens` | `webmcp.test.mjs` | webmcp.md、mcp.md（後端 MCP 的差別） | 第七十九輪（§80） |
 | 導覽與版面 | §7、§8；§20（頁尾分組）、§27（無障礙）、§50（主選單面板）、§65（研究與媒體入口）、§73 | `src/templates/layout.mjs`、`src/templates/public/_nav-panels.mjs`、`_partials.mjs`、`src/styles/{tokens,base,components}.css`、`src/client/ui.js` | `round24-a11y.test.mjs`、`round47-nav-panels.test.mjs`、`round48-ui.test.mjs`、`round61-research-media.test.mjs` | navigation.md、a11y.md | 第六十一輪（§65）；第七十一輪（§72）再調 skip link、頁尾服務欄與字級 token |
 
 - **§11 起的輪次章節是變更脈絡**：記的是「為什麼當時這樣做」、當時的數字與教訓，不會回頭改寫；同一件事後來又改過，以較晚的章節為準。
@@ -2947,3 +2948,23 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 測試 | `round77-mcp-gateway`（標頭、車道、403、確認碼）、`round77-mcp-server`（工具清單、applyEdits、記憶體 MCP 用戶端打真閘道）、`round77-travel-levels`、`round77-mcp-bulletin`（真實 42(19) PDF） |
 
 教訓：工具回空結果時，模型不會懷疑工具壞了，會改用猜的（第一次實測搜尋全部落空，模型猜 ID 才完成）；工具要有對真實資料形狀的測試。另一個：「人確認」若只發生在模型對話裡就無法驗證，要做成伺服器簽發、綁內容的確認碼。
+
+---
+
+## 80. 第七十九輪：WebMCP 唯讀工具試行（2026-12-14）
+
+讓使用者自己瀏覽器裡的 AI 助理呼叫本站工具，是 `/ask/` 之外的「第二個出口」；全部唯讀、功能偵測、不影響沒有 WebMCP 的瀏覽器。AI推動辦公室（OASIS）評估後，Yulun 選擇試做唯讀工具。設計、風險與怎麼移除在 `docs/webmcp.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 偵測 | `ui.js` 最後一行：`document.modelContext \|\| navigator.modelContext` 為真才 `import('./webmcp.js')`；每頁 +85 B，沒有 WebMCP 時零請求、零副作用 |
+| 登錄 | `webmcp.js`：`TOOLS`（六個工具的 title、description〔繁中＋英文〕、`inputSchema`〔`additionalProperties: false`、字串有長度上下限〕）、`sitePath()`、`pageInfo()`、`toolsFor()`；`registerTool(tool, { signal })`，annotations 一律 `{ readOnlyHint: true, untrustedContentHint: false, consequentialHint: false }`；`pagehide` 取消登錄、bfcache 回來重新登錄；`/admin/` 不登錄 |
+| 頁面對應 | 全站：`cdc_answer_question`、`cdc_search_content`；`/diseases/<slug>/`：`cdc_get_disease`（預設當頁疾病）；`/vaccines/…`、`/tasks/vaccines/`：`cdc_vaccine_schedule`；`/travel/…`、`/tasks/travel/`：`cdc_travel_advice`（國家頁預設當頁國家）；`/`、`/situation/`、`/tasks/situation/`：`cdc_current_situation` |
+| 執行 | `webmcp-tools.js` `run(name, input, { info, schema, signal })`：`checkInput()` 依 schema 驗證（錯誤回 `error.code = 'invalid-input'`，只寫欄位名）；問答與搜尋用 `answer/data.js` 的 `loadEngine('public')`（`answerAsync`、`traditionalList`）；疫苗用 `vaxschedule.js` 的 `groupResults`／`monthsFromBirthday`；其他只讀 `v1/diseases/<slug>`、`immunization-schedule`、`country-levels`、`situation` |
+| 輸出 | `{ publisher, tool, lang, answer?, items?, sources[{ n, title, url（絕對）, owner, reviewedAt, version }], refusal（kind 與引擎相同、actions 含 1922）, error?, disclaimer, retrievedAt }`；不回顯使用者輸入（另有保險絲：含整段問句 ≥ 8 字的句子不輸出）；不回傳承辦人、治理細節、舊站網址 |
+| origin trial | `config.webmcp.originTrialTokens`（環境變數 `WEBMCP_OT_TOKENS`，逗號分隔）；空陣列不輸出，有值時 `layout.mjs` 每頁輸出 `<meta http-equiv="origin-trial">`；token 由 repo 擁有者註冊，repo 不放 |
+| 預算 | JS 預算不變（公開 120 KB、引擎頁 240 KB）；`webmcp.js` ≤ 8 KB、`webmcp-tools.js` ≤ 16 KB、不得被靜態 import、不得引入新 i18n key（測試擋） |
+| 依賴 | devDependencies：`@w3c/webmcp-polyfill`（只在測試用）、`webmcp-types`（`webmcp.js` 列入 typecheck） |
+| 測試 | `webmcp.test.mjs`：Playwright＋polyfill 的 `getTools()`／`executeTool()`，`cdc_answer_question` 對評估集 26 題與 `/ask/` 引擎引用句、來源一致，拒答種類相同；沒有 modelContext 時零錯誤、零 webmcp 請求 |
+
+教訓：`scripts/lib/i18n-split.mjs` 依 client 原始碼出現的字串決定每頁語言檔要放哪些 key，第一版在 `webmcp-tools.js` 寫了一個時程頁的 i18n key，七個語言檔各多約 230 B——一個「只在有 WebMCP 時才載入」的檔，讓每一頁都變大。延後載入的檔也會透過建置規則影響每一頁，要量整包產物，不能只量自己的檔。另一個：引擎頁提問後合計已到 239.7／240 KB，之後任何人往 `ui.js` 加程式都會撞預算。

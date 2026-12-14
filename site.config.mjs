@@ -106,6 +106,13 @@ export const config = {
     endpoint: (process.env.ASK_LOG_ENDPOINT ?? '').trim(),
     retentionDays: process.env.ASK_LOG_RETENTION_DAYS ? Number(process.env.ASK_LOG_RETENTION_DAYS) : 90,
   },
+  // 第七十九輪：WebMCP 唯讀工具試行（docs/webmcp.md §7）。Chrome／Edge 目前以 origin trial 試行，正式或示範站要讓一般使用者的瀏覽器啟用，
+  // 頁面要帶 <meta http-equiv="origin-trial" content="token">。token 由 repo 擁有者到各瀏覽器的 origin trial 網站以「網域」註冊取得（每個瀏覽器、每個網域各一個，有到期日）。
+  // token 不是秘密（本來就寫在公開的 HTML 裡），可以直接寫在這裡，或在建置環境設 WEBMCP_OT_TOKENS（多個用逗號分隔）。
+  // 空陣列（預設）＝不輸出 meta；本機測試改用 chrome://flags/#enable-webmcp-testing，不需要 token。
+  webmcp: {
+    originTrialTokens: (process.env.WEBMCP_OT_TOKENS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+  },
   licenses: {
     allowed: ['OGDL-1.0', 'CC0-1.0', 'CC-BY-4.0'],
     labels: {

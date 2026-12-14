@@ -112,6 +112,15 @@
 
 > 限制：(1) 後台的「送出」是**展示**，原型不能代承辦人開 PR，交件仍是下載 ZIP；(2) GitHub 工作流程**無法在本機驗證**，是否如預期運作以開一個真實測試 PR 的結果為準（見 [docs/publishing-lanes.md](docs/publishing-lanes.md) 附錄 B）；(3) 排程發布受每 2 小時重建限制，延遲最多 2 小時；(4) 開發環境連不到舊站，結核病首批用的是**依既有內容反推的模擬匯出**，真實匯出的版型與品質可能不同，規則要用真實樣本校準。
 
+## 第七十九輪：WebMCP 唯讀工具試行——讓民眾瀏覽器裡的 AI 助理呼叫本站工具
+
+AI推動辦公室（OASIS）評估 WebMCP（W3C 社群小組草案）能不能當下一代智慧問答，結論是「不是更準的問答引擎，而是 /ask/ 之外的第二個出口」；Yulun 選擇試做唯讀工具（2026-12-14）。
+
+- **做法**：瀏覽器有 `document.modelContext`（或舊寫法 `navigator.modelContext`）時，`ui.js` 才載入 `webmcp.js` 登錄 6 個唯讀工具：`cdc_answer_question`（就是 /ask/ 的引擎，拒答與 1922 轉介相同）、`cdc_search_content`、`cdc_get_disease`（疾病頁）、`cdc_vaccine_schedule`（與時程地圖同一份主檔）、`cdc_travel_advice`（旅遊頁）、`cdc_current_situation`（首頁、疫情頁）。工具第一次被呼叫才載入執行程式與答案引擎；輸出固定附來源網址、權責單位、審閱日與「有症狀請就醫或撥 1922」。沒有任何寫入工具。
+- **成本**：每頁多 85 位元組，JS 預算不變；沒有 WebMCP 的瀏覽器（含所有 iPhone）零請求。Chrome／Edge 目前是 origin trial，示範站要由 repo 擁有者註冊 token 後放進 `site.config.mjs`（[docs/webmcp.md](docs/webmcp.md) §7）。
+- **測試**：用 `@w3c/webmcp-polyfill` 在 Playwright 呼叫 `getTools()`／`executeTool()`，評估集 26 題與 /ask/ 引擎的引用來源逐題相同（`tests/webmcp.test.mjs`）。
+- **限制**：最後的措辭由使用者的 AI 寫，不在署方控制內；瀏覽器覆蓋率低、規格仍在變，所以只是第二個出口。
+
 ## 第七十七輪：同事從自己的 AI 助理（MCP）查詢、修改、送審，疫情中心發布國際疫情與旅遊等級，上架疫情報導
 
 Yulun 問（2026-12-05）：改版討論中有人建議 AI 的操作（查詢、起草、修改、送審）以 MCP 提供，原型做得到嗎？也請實測；疫情中心更新旅遊疫情建議等級、上架國際疫情能不能用 MCP？疫情報導能不能讓同事從自己的 Claude、ChatGPT 上架？
@@ -1112,6 +1121,7 @@ docs/                使用說明與治理文件
 | [docs/i18n.md](docs/i18n.md) | **多語工程筆記**：詞彙退回規則（`id_` 欄位、永不顯示 `term.*` 鍵值）、外語頁中文比例檢查（`I18N_CJK_CHECK`）、「這頁沒有你的語言」提示、機器翻譯初稿怎麼審核後上線、來臺專區（第四十輪） |
 | [docs/ask-log.md](docs/ask-log.md) | **智慧問答查詢紀錄**：記什麼、不記什麼（遮兩次、無 IP、時間到分鐘、不要追蹤就不送）、為什麼用 fetch keepalive 不用 sendBeacon、k-匿名報表與疑似同義詞候選、正式收件端契約與資訊室確認清單、離線 LLM 掛點（第四十一輪） |
 | [docs/mcp.md](docs/mcp.md) | **AI 助理（MCP）操作後台**（第七十七輪）：架構（只包閘道）、`X-CDC-Agent` 限制、工具清單、試算確認碼、正式環境（遠端 MCP、OAuth）、採購驗收標準、實測紀錄與教訓 |
+| [docs/webmcp.md](docs/webmcp.md) | **WebMCP 唯讀工具試行**（第七十九輪）：定位（/ask/ 之外的第二個出口）、和後端 MCP 的差別、六個工具與輸出格式、載入方式與 JS 預算、提示注入與個資、origin trial token、規格改版要改哪個檔、怎麼移除 |
 | [docs/intl-epidemic.md](docs/intl-epidemic.md) | **國際重要疫情資訊自動上架**：四種做法比較（表單／拉取／推送／標準 feed）、交換格式 v1（JSON、CSV、舊官網匯出）、三條路一個匯入器、機器把關規則、實作位置、要請疫情中心與資訊室回答的問題、本輪教訓（第四十三輪） |
 | [docs/ci-cd-overview.md](docs/ci-cd-overview.md) | **CI／CD 流程總覽（拿去談的版本）**：原型與正式環境的流程圖、11 道關卡各擋什麼錯、可重跑的基準數字表、與傳統上架的比較、常見質疑與回答、反問 CMS 廠商的題目 |
 | [docs/ci-scaling.md](docs/ci-scaling.md) | **內容越來越多，Git＋CI 會不會慢到爆炸**：Actions 334 次執行的逐步實測（變慢的是測試與無障礙掃描，checkout 一直 2–3 秒）、本機把內容加到 4 倍與 10 倍的建置時間、舊站規模的推估、Anthropic Scion 文章哪些能借用、分三層的對策（內容 PR 與程式 PR 分開、一個 PR 建一次站、增量索引、自架 runner、分倉） |

@@ -22,6 +22,7 @@
     "src/client/answer/inline.js",
     "src/client/answer/llm-key.js",
     "src/client/answer/stats.js",
-    "src/client/answer/factcheck.js"
+    "src/client/answer/factcheck.js",
+    "src/client/webmcp.js"
   ]
 }

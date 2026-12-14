@@ -584,3 +584,7 @@ try { staffEditFab(); } catch { /* 任何情況都不能影響公開頁 */ }
 /* ───────── 倒數（剩 N 天）：以瀏覽器現在的台灣日期重算（Issue #97，見 countdown.js） ───────── */
 // 只有真的有倒數標記的頁面才下載 countdown.js（動態 import，不計入沒有倒數的頁面，包含答案引擎頁的 JS 預算）
 if (CDC.t && document.querySelector('[data-deadline]')) import('./countdown.js').then((m) => m.applyCountdowns(document, T)).catch(() => { /* 失敗時保留建置時的後備文字 */ });
+
+/* ───────── WebMCP（第七十九輪，docs/webmcp.md）：瀏覽器有 modelContext 才載入工具登錄程式 ───────── */
+// 沒有 WebMCP 的瀏覽器到這裡就結束：不下載、不執行、不發請求。動態 import 不計入任何頁面的 JS 預算（webmcp.js 的大小由 tests/webmcp.test.mjs 另外擋）
+if (document.modelContext || navigator.modelContext) import('./webmcp.js').catch(() => {});
