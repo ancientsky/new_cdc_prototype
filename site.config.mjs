@@ -114,10 +114,12 @@ export const config = {
   // 頁面要帶 <meta http-equiv="origin-trial" content="token">。token 由 repo 擁有者到各瀏覽器的 origin trial 網站以「網域」註冊取得（每個瀏覽器、每個網域各一個，有到期日）。
   // token 不是秘密（本來就寫在公開的 HTML 裡），可以直接寫在這裡，或在建置環境設 WEBMCP_OT_TOKENS（多個用逗號分隔）。
   // 空陣列（預設）＝不輸出 meta；本機測試改用 chrome://flags/#enable-webmcp-testing，不需要 token。
-  // 示範站 token（2026-12-14 由 repo 擁有者註冊）：Chrome，origin https://ancientsky.github.io，到期 2027-03-30（UTC）。只對這個網域有效，自架或正式網域要另行註冊。
+  // 示範站 token（2026-12-14 由 repo 擁有者註冊，origin https://ancientsky.github.io）：Chrome 到期 2027-03-30、Edge 到期 2027-01-28（UTC）。只對這個網域有效，自架或正式網域要另行註冊。
   webmcp: {
     originTrialTokens: [
       'Asa9JWb4+q0lXMKGJlyI2FLIcRn4EoUGsBpeihkQ2Cs9DZo2rPEMwYNo25jig7AemtBxXRQNTfwVZBX6v3dvdAIAAABUeyJvcmlnaW4iOiJodHRwczovL2FuY2llbnRza3kuZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9',
+      // Edge
+      'A/hLYCx+5Zr/zDsPykdRS71rt0grI43rYEh7W8zchpQHGs8gwhpTV/6szJcUAZCzBiam8o5jaZ8iGDvGiItwKvUAAABUeyJvcmlnaW4iOiJodHRwczovL2FuY2llbnRza3kuZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDExMjk5MzN9',
       ...(process.env.WEBMCP_OT_TOKENS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
     ],
   },
