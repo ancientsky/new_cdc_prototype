@@ -27,8 +27,9 @@ export const KIND_LABEL = {
   'migration-pending': '舊頁待移轉',
   'job-result-overdue': '招募結果逾期', 'job-waitlist-expiring': '備取將到期', 'job-apply-url-dead': '報名網址失效', 'job-result-unpublish': '甄選結果下架', 'tender-award-overdue': '決標逾期',
   'intl-feed-held': '國際疫情匯入整批保留', 'intl-feed-unmapped': '國際疫情對不上主檔',
+  'shortlink-broken': '短網址目標失效', 'shortlink-unmapped': '舊短網址對不到新頁',
 };
-export const KIND_ORDER = ['based-on-revised', 'reverse-audit', 'overdue', 'translation-stale', 'dataset-overdue', 'license-missing', 'superseded-still-linked', 'situation-overdue', 'media-outdated', 'media-no-transcript', 'link-broken', 'labtest-inconsistent', 'migration-pending', 'job-result-overdue', 'job-waitlist-expiring', 'job-apply-url-dead', 'job-result-unpublish', 'tender-award-overdue', 'post-publish-review', 'attachment-no-accessible-version', 'image-license-missing', 'asset-orphan', 'pdf-unreviewed', 'content-unverified', 'intl-feed-held', 'intl-feed-unmapped'];
+export const KIND_ORDER = ['based-on-revised', 'reverse-audit', 'overdue', 'translation-stale', 'dataset-overdue', 'license-missing', 'superseded-still-linked', 'situation-overdue', 'media-outdated', 'media-no-transcript', 'link-broken', 'labtest-inconsistent', 'migration-pending', 'job-result-overdue', 'job-waitlist-expiring', 'job-apply-url-dead', 'job-result-unpublish', 'tender-award-overdue', 'post-publish-review', 'attachment-no-accessible-version', 'image-license-missing', 'asset-orphan', 'pdf-unreviewed', 'content-unverified', 'intl-feed-held', 'intl-feed-unmapped', 'shortlink-broken', 'shortlink-unmapped'];
 export const WL_REASON_LABEL = {
   'not-published': '尚未發布', overdue: '逾期未審閱', superseded: '已被新版取代', sensitivity: '敏感等級非公開',
   'based-on-revised': '依據正本已修訂', 'not-requested': '未申請進白名單', 'type-not-allowed': '型別不在白名單政策', 'reverse-audit': '反向稽核命中', 'pdf-unreviewed': 'PDF 機讀版未校對',
@@ -58,6 +59,7 @@ export const NAV = [
   { key: 'vaxschedule', href: '/admin/vaccines/schedule/', label: '疫苗時程' },
   { key: 'bulletin', href: '/admin/bulletin/edit/', label: '疫情報導' },
   { key: 'interactives', href: '/admin/interactives/', label: '互動與彩蛋' }, // 第六十二輪（docs/interactives.md）
+  { key: 'shortlinks', href: '/admin/shortlinks/', label: '短網址' }, // 第七十八輪（docs/shortlinks.md）
   { key: 'todos', href: '/admin/todos/', label: '連動待辦', count: 'todos' },
   { key: 'ai-status', href: '/admin/ai-status/', label: 'AI 開關' },
   { key: 'reports', href: '/admin/reports/', label: '回報' },

@@ -1,0 +1,14 @@
+{
+  "id": "shortlink.dg7kpw-09",
+  "type": "shortlink",
+  "token": "Dg7Kpw",
+  "title": "登革熱疾病頁（防蚊宣導展板 QR code）",
+  "owner": "unit.acute-infectious",
+  "steward": "急性傳染病組 承辦人",
+  "status": "published",
+  "purpose": "qr",
+  "target": { "contentId": "disease.dengue" },
+  "createdAt": "2026-12-14",
+  "publishedAt": "2026-12-14",
+  "note": "示範資料（第七十八輪）：碼為自編，非現行官網的碼。"
+}

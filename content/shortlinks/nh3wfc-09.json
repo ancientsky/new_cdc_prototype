@@ -1,0 +1,14 @@
+{
+  "id": "shortlink.nh3wfc-09",
+  "type": "shortlink",
+  "token": "Nh3Wfc",
+  "title": "衛生福利部首頁（跨部會簡報）",
+  "owner": "unit.pr",
+  "status": "published",
+  "purpose": "slides",
+  "target": { "url": "https://www.mohw.gov.tw/" },
+  "createdAt": "2026-12-14",
+  "publishedAt": "2026-12-14",
+  "expiresAt": "2027-12-31",
+  "note": "示範資料（第七十八輪）：站外網址只允許白名單網域（預設 cdc.gov.tw、*.gov.tw）。簡報用、有期限，所以設 expiresAt。"
+}

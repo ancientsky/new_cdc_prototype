@@ -1,0 +1,7 @@
+{
+  "note": "退役短網址清單（第七十八輪，docs/shortlinks.md 第 4 節）：這些碼永不重用，at.cdc.gov.tw 對它們回 410 並導到「這個短網址已失效」頁。示範資料為自編的碼。",
+  "tokens": [
+    { "token": "Zx9Lo0", "retiredAt": "2026-12-14", "reason": "legacy-deleted", "note": "舊站已刪除的碼（假資料）" },
+    { "token": "Pw5Rtq", "retiredAt": "2026-12-14", "reason": "misprint", "note": "示範：單張印錯目標後停用，避免日後被重用到別的內容" }
+  ]
+}

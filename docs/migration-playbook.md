@@ -533,5 +533,23 @@ KPI（後台 `/admin/migration/`）：整體已移轉＋已併入比例、`pendi
 | 404 log 分析 | `scripts/analyze-404-log.mjs`（範例 log：`tests/fixtures/access-404.log`） |
 | 全站連結檢查 | `BUILD_TODAY=<日期> LINK_CHECK=error npm run build` |
 | 到期設定 | 清單內 `showLegacyUntil` |
+| 短網址 at.cdc.gov.tw（第七十八輪） | `content/shortlinks/`、`dist/redirects/at/`、`scripts/import-shortlinks.mjs`；見第 12 節 |
 
 相關文件：[guide-staff.md](guide-staff.md) 第 15 節（同事的操作 SOP）、[plan-supplement.md](plan-supplement.md)（這套做法對規劃文件的補充）、[deploy.md](deploy.md) 第 7 節（部署到正式環境與 301 設定）、[architecture-decisions.md](architecture-decisions.md) 第 7 項（為何不用 robots.txt）。
+
+## 12. 短網址 at.cdc.gov.tw（第七十八輪）
+
+現行官網有 `at.cdc.gov.tw/{6 碼}` 短網址服務，已印在衛教單張、海報、QR code 上。它是移轉的一部分，但規則和舊網址轉址不同，完整說明在 [shortlinks.md](shortlinks.md)。這裡只寫移轉時要知道的事：
+
+| | 舊網址（本手冊第 2、3 節） | 短網址 |
+| --- | --- | --- |
+| 網域 | `www.cdc.gov.tw` | `at.cdc.gov.tw`（另一個網域，Front Door 路由到只讀對照表的轉址原站） |
+| 狀態碼 | 301（新位置不會再變） | 302（目標會改：內容搬家、出新版） |
+| 對照從哪來 | 移轉清單 → `dist/redirects/nginx.map` | `content/shortlinks/` → `dist/redirects/at/nginx.map` |
+| 找不到 | 404 頁＋舊網址查詢 | 410「這個短網址已失效」（搜尋框、首頁連結） |
+
+1. **舊碼一跳到位**：舊碼的舊目標若在本手冊的對照（`/v1/legacy-map.json`）找得到，建置時直接轉到新站頁面，不經過舊站再 301 一次。所以**先把移轉清單做好，舊碼就自動對到**；匯入工具（`node scripts/import-shortlinks.mjs --csv <檔案>`）會列出對不到的碼，依權責單位分組。
+2. **對不到的舊碼**先轉回舊站網址並開待辦（`shortlink-unmapped`）。舊站唯讀保留期（第 5 節）結束前要清完；切換日 checklist（第 6 節）請加一項「`shortlink-unmapped` 待辦為 0」。
+3. **舊站刪除的碼要進退役清單**（`content/shortlinks/_retired.json`），不能只是不匯入：否則系統可能把同一個碼再發給新用途，舊印刷品就會掃到不相干的頁面。
+4. 移轉清單把某個舊網址標為不移轉（410）時，指向它的短網址也會失效並開待辦（`shortlink-broken`），請權責單位改指向新內容或把碼退役。
+5. 上線前資訊室要匯出全部舊碼（含已刪除），並依過去一年的存取次數排序，見 [shortlinks.md](shortlinks.md) 第 10 節。

@@ -204,6 +204,8 @@ const ROWS = {
   'pagedata.editfab': ['編輯這頁', 'Edit this page', 'このページを編集', 'I-edit ang pahinang ito', 'Sửa trang này', 'Ubah halaman ini', 'แก้ไขหน้านี้'],
   'pagedata.editfab.aria': ['同事：到後台修改這頁（需登入）', 'Staff: edit this page in the admin (login required)', '職員用：管理画面でこのページを編集（ログインが必要）', 'Staff: i-edit ang pahinang ito sa admin (kailangang mag-login)', 'Nhân viên: sửa trang này trong quản trị (cần đăng nhập)', 'Staf: ubah halaman ini di admin (perlu masuk)', 'เจ้าหน้าที่: แก้ไขหน้านี้ในระบบหลังบ้าน (ต้องเข้าสู่ระบบ)'],
   'pagedata.edit': ['同事修改這頁（後台，需登入）', 'Staff: edit this page (admin)', '職員用：このページを編集（管理画面）', 'Para sa staff: i-edit ang pahinang ito (admin)', 'Nhân viên: sửa trang này (quản trị)', 'Staf: ubah halaman ini (admin)', 'เจ้าหน้าที่: แก้ไขหน้านี้ (ผู้ดูแล)'],
+  'pagedata.shortlink': ['短網址', 'Short link', '短縮URL', 'Maikling link', 'Liên kết rút gọn', 'Tautan pendek', 'ลิงก์แบบสั้น'],
+  'pagedata.qr': ['下載 QR code', 'Download QR code', 'QRコードをダウンロード', 'I-download ang QR code', 'Tải mã QR', 'Unduh kode QR', 'ดาวน์โหลด QR code'],
   'pagedata.report': ['回報錯誤或建議', 'Report an error or suggestion', '誤りや提案を報告', 'Mag-ulat ng mali o mungkahi', 'Báo lỗi hoặc góp ý', 'Laporkan kesalahan atau saran', 'แจ้งข้อผิดพลาดหรือข้อเสนอแนะ'],
   'verdict.false': ['不實訊息', 'False', '虚偽', 'Mali', 'Sai sự thật', 'Palsu', 'เท็จ'],
   'verdict.partly-true': ['部分正確', 'Partly true', '一部正しい', 'Bahagyang totoo', 'Đúng một phần', 'Sebagian benar', 'จริงบางส่วน'],

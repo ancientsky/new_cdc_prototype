@@ -259,6 +259,7 @@ export const DIR_TYPE = {
   research: 'research', jobs: 'job', tenders: 'tender', migration: 'migration', situation: 'situation', articles: 'article',
   themes: 'theme', // 第六十輪（Issue #127）：節慶主題，公關室快車道
   interactives: 'interactive', // 第六十二輪：互動模組（彩蛋等），快車道、各權責單位
+  shortlinks: 'shortlink', // 第七十八輪：短網址（只是指向已上線內容），快車道；退役清單 _retired.json 例外走一般車道（classifyFile）
 };
 
 const readJSONSafe = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
@@ -310,6 +311,8 @@ export function classifyFile(file, { root = ROOT, cfg = loadLanes(), index } = {
   const dirType = DIR_TYPE[dir];
   if (!dirType) return std(`content/${dir}/ 不是內容型別目錄`);
   if (dir === 'migration') return { file: f, type: 'migration', lane: laneOfItem({ type: 'migration' }, cfg), reason: '移轉清單' };
+  // 第七十八輪：從退役清單拿掉一個碼＝允許重用（可能被拿去指向別的內容），要有人審；新增短網址本身走快車道
+  if (dir === 'shortlinks' && rest === '_retired.json') return std('退役短網址清單變更需審核', 'shortlink');
   const j = f.endsWith('.json') ? readJSONSafe(path.join(root, f)) : null;
   const type = j?.type ?? dirType;
   const lane = laneOfItem({ type, urgent: j?.urgent === true }, cfg);

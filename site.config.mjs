@@ -33,6 +33,10 @@ export const config = {
   denguemapRawDataUrl: 'https://raw.githubusercontent.com/ancientsky/denguemap/main/public/data/',
   // 小卡的新鮮度門檻（小時）：manifest.generatedAt 距建置時間超過此值 ⇒ 不顯示數字（與資料目錄 daily 容許 2 天對齊）
   denguemapMaxAgeHours: 48,
+  // 第七十八輪：短網址（docs/shortlinks.md）。host＝印在單張與 QR code 上的網域；轉址目標一律是 siteOrigin()＋新站路徑
+  // （正式站 SITE_URL=https://www.cdc.gov.tw、BASE_PATH='' ⇒ https://www.cdc.gov.tw/diseases/dengue/）。
+  // allowedHosts：站外網址（target.url）只准轉到這些網域，防開放轉址；'*.gov.tw'＝任何 gov.tw 子網域。
+  shortlinks: { host: 'at.cdc.gov.tw', allowedHosts: ['cdc.gov.tw', '*.gov.tw'] },
   hotline: '1922',
   hotlineIntl: '+886-800-001922',
   defaultLang: 'zh-TW',
