@@ -167,3 +167,7 @@ eval/**/*.mjs
 !src/templates/admin/shortlinks.mjs
 !src/templates/public/shortlink-gone.mjs
 !tests/shortlinks.test.mjs
+# 第七十九輪：WebMCP 唯讀工具試行（docs/webmcp.md）
+!src/client/webmcp.js
+!src/client/webmcp-tools.js
+!tests/webmcp.test.mjs

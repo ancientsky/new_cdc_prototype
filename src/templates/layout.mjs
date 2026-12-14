@@ -164,7 +164,7 @@ ${alternates}
 <link rel="alternate" hreflang="x-default" href="${origin}${path}">
 ${config.isPrototype ? raw('<meta name="robots" content="noindex, nofollow">') : noindex ? raw('<meta name="robots" content="noindex">') : ''}
 <meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${description ?? ''}"><meta property="og:type" content="website"><meta property="og:site_name" content="${t('site.name')}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${lang.replace('-', '_')}">
-<script>${raw(EARLY_JS)}</script>
+${(config.webmcp?.originTrialTokens ?? []).map((tk) => html`<meta http-equiv="origin-trial" content="${tk}">`)}<script>${raw(EARLY_JS)}</script>
 <link rel="stylesheet" href="${url('/assets/styles/tokens.css', { noLang: true })}">
 <link rel="stylesheet" href="${url('/assets/styles/base.css', { noLang: true })}">
 <link rel="stylesheet" href="${url('/assets/styles/components.css', { noLang: true })}">

@@ -64,6 +64,7 @@
 | [pageindex-evaluation.md](pageindex-evaluation.md) | PageIndex（樹索引＋模型翻目錄）對本站有沒有幫助的評估 |
 | [intl-epidemic.md](intl-epidemic.md) | 國際重要疫情資訊自動上架：交換格式、三條路一個匯入器、機器把關；API 與 MCP 的選擇 |
 | [mcp.md](mcp.md) | AI 助理（MCP）操作後台：只包閘道、AI 起草一律另一人核准、試算確認碼、正式環境與驗收標準、實測紀錄（第七十七輪） |
+| [webmcp.md](webmcp.md) | WebMCP 唯讀工具試行：讓民眾瀏覽器裡的 AI 助理呼叫本站工具（/ask/ 之外的第二個出口）、六個工具與輸出格式、JS 預算、origin trial token、規格改版要改哪裡、怎麼移除（第七十九輪） |
 | [line-chatbot.md](line-chatbot.md) | LINE「疾管家」能不能用新網站當知識庫：三種接法與要先問的問題 |
 
 ### 1.6 決策與回顧（主管、接手的同事或廠商）
@@ -84,7 +85,7 @@
 | --- | --- |
 | 治理與內容模型 | governance-model.md、assets-policy.md、architecture-decisions.md、plan-supplement.md |
 | 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、bulletin.md、pdf-ingest.md、shortlinks.md |
-| 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md |
+| 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md、webmcp.md |
 | 多語 | i18n.md、guide-public.md |
 | 介面、導覽與無障礙 | architecture-ux-review.md、navigation.md、a11y.md、interactives.md |
 | 部署與 CI | deploy.md、ci-cd-overview.md、ci-scaling.md、performance-lighthouse.md、git-platform-choice.md |
