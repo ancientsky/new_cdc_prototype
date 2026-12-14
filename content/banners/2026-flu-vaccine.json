@@ -6,7 +6,7 @@
   "imageWide": "/img/banners/2026-flu-vaccine-wide.svg",
   "imageAlt": "診所裡的長者捲起袖子接種流感疫苗，護理師手持針筒，孫子站在一旁；窗外是秋天的樹與黃葉",
   "headline": "公費流感疫苗接種中",
-  "subline": "11 月 1 日起 50–64 歲成人也可公費接種",
+  "subline": "11 月 2 日起 50–64 歲成人也可公費接種",
   "cta": {
     "label": "查詢接種點",
     "url": "https://ancientsky.github.io/vaxmap-next/#g=flu"
@@ -39,11 +39,11 @@
       "reviewedAt": "2026-12-14"
     }
   },
-  "summary": "公費流感疫苗 10 月 1 日開打；11 月 1 日起第二階段，50–64 歲無高風險慢性病成人也可公費接種。",
+  "summary": "公費流感疫苗 10 月 1 日開打；11 月 2 日起第二階段，50–64 歲無高風險慢性病成人也可公費接種。",
   "i18n": {
     "en": {
       "headline": "Government-funded flu vaccination under way",
-      "subline": "Adults aged 50–64 eligible from 1 November (phase 2)",
+      "subline": "Adults aged 50–64 eligible from 2 November (phase 2)",
       "cta": {
         "label": "Find a clinic",
         "url": "https://ancientsky.github.io/vaxmap-next/#g=flu&lang=en"

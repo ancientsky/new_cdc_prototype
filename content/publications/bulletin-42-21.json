@@ -109,5 +109,11 @@
       ]
     }
   ],
-  "pdfUrl": "/pending/?ref=publication.bulletin-42-21&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2021%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89"
+  "pdfUrl": "/pending/?ref=publication.bulletin-42-21&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2021%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89",
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-11",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
 }
