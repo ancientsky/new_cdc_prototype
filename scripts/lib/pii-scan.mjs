@@ -106,10 +106,10 @@ const digitsOf = (s) => { const d = String(s).replace(/\D/g, ''); return d.start
 
 /**
  * 載入白名單；格式錯（沒寫 reason）直接回 errors。
- * @returns {{ numbers: Set<string>, domains: string[], entries: {kind?:string,value:string,files?:string[],reason:string}[], errors: string[] }}
+ * @returns {{ numbers: Set<string>, domains: string[], entries: {kind?:string,value:string,files?:string[],reason:string}[], fields: {file:string,kinds:string[],re:RegExp}[], errors: string[] }}
  */
 export function loadAllowlist(root, rel = ALLOWLIST_PATH) {
-  const out = { numbers: new Set(), domains: [], entries: [], errors: [] };
+  const out = { numbers: new Set(), domains: [], entries: [], fields: [], errors: [] };
   const p = path.join(root, rel);
   if (!fs.existsSync(p)) return out;
   let j;
@@ -119,6 +119,11 @@ export function loadAllowlist(root, rel = ALLOWLIST_PATH) {
     if (!x || typeof x.reason !== 'string' || x.reason.trim().length < 4) out.errors.push(`${rel} ${name}[${i}]：每一筆都要寫 reason（為什麼這不是個資／為什麼可以公開）`);
   });
   need(j.numbers, 'numbers', 'value'); need(j.domains, 'domains', 'domain'); need(j.entries, 'entries', 'value');
+  // 第八十輪：fields＝「某個檔的某個 JSON 欄位整欄不是個資」（例：疫苗地圖快照的醫事機構代碼 0936050029 形似手機號碼）。
+  // 必須同時寫 file、path（$.sites[*].code，[*] 代表任一索引）、kinds 與 reason；只放行列出的類別，同一欄出現別種個資照樣擋。
+  need(j.fields, 'fields', 'path');
+  out.fields = (j.fields ?? []).filter((f) => f?.file && f?.path && Array.isArray(f.kinds) && f.kinds.length).map((f) => ({ file: f.file, kinds: f.kinds, re: new RegExp(`^${String(f.path).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\[\\\*\\\]/g, '\\[\\d+\\]')}$`) }));
+  for (const [i, f] of (j.fields ?? []).entries()) if (f && (!f.file || !Array.isArray(f.kinds) || !f.kinds.length)) out.errors.push(`${rel} fields[${i}]：要寫 file 與 kinds（只放行哪幾類）`);
   for (const n of j.numbers ?? []) if (n?.value) out.numbers.add(digitsOf(n.value));
   out.domains = (j.domains ?? []).map((d) => String(d?.domain ?? '').toLowerCase().replace(/^\.+/, '')).filter(Boolean);
   out.entries = (j.entries ?? []).filter((e) => e?.value);
@@ -217,6 +222,7 @@ export function scanFile(abs, rel, allow) {
     for (const h of hits) {
       if (h.kind === 'person-name' && profileNames?.has(h.value)) continue;
       if (h.kind !== 'profile-private' && allowed(allow, h.kind, h.value, rel)) continue;
+      if ((allow.fields ?? []).some((f) => f.file === rel && f.kinds.includes(h.kind) && f.re.test(where))) continue;
       out.push({ file: rel, where, kind: h.kind, label: KIND_LABEL[h.kind], masked: maskOf(h.kind, h.value), excerpt: excerptOf(s, h, hits) });
     }
   };

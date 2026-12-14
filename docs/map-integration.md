@@ -35,6 +35,18 @@
 
 為什麼用滑出面板而不是在頁面裡直接嵌地圖：地圖在頁面中段會吃掉捲動手勢（手機尤其明顯），且每頁載入地圖圖磚太重。面板只在使用者要看地圖時才載入，關掉即釋放。
 
+### 2.1 接種點快照與 `v1/vaccine-sites/` 的資料契約
+
+| 檔案 | 內容 |
+| --- | --- |
+| `data/snapshots/vaccine-sites.json` | `node scripts/fetch-data.mjs --vaxmap` 寫入（`pages.yml` 每次建置前跑、不 commit；02 UTC 完整 fetch 一起回寫）。`{ schema, mode: live\|missing, fetchedAt, sourceUrl, generatedAt（vaxmap meta.generatedAt）, count, dropped, droppedSample[], lastLiveAttempt?, sites[] }`，sites 一列一行、依 id 排序（git diff 看得懂） |
+| `v1/vaccine-sites/summary.json` | `data`：`{ mode: live\|kept\|missing, state: ok\|stale\|missing, generatedAt, fetchedAt, maxAgeHours: 36, source, sourceUrl, count, groups{群組→品項}, offer{flu,covid,pcv,antiviral}, inStock{…}, byCounty{5 碼: { name, nameEn, count, offer, inStock, center[lat,lng], path\|null }} }` |
+| `v1/vaccine-sites/{5 碼縣市碼}.json` | `data`：`{ code, name, nameEn, generatedAt, count, sites[{ id, code, name, nameEn?, dist, distEn?, addr, tel, lat, lng, hours[7], stock{品項:0\|1}, apptTel?, apptUrl? }] }`；精簡 JSON；沒有院所的縣市不出檔（`path: null`） |
+
+驗證（`scripts/lib/vaxmap.mjs`）：串流大小上限 4 MB；欄位型別與長度、座標在臺澎金馬外框內、縣市必須是 22 縣市主檔的名稱、品項 id 白名單、`apptUrl` 只收 https；不合格的列丟掉（計數＋前 10 個原因），有效列少於 4,000 整份拒收、沿用前次。醫事機構代碼是 10 碼，分院區另加 1 個英文字母（`0101090517a`、`0433050018B`）。
+
+時效：元件以**瀏覽器的真實時間**比對 `generatedAt`，超過 36 小時收起清單、只留地圖按鈕（建置時的 `state` 只供參考——靜態檔可能被 CDN 快取很久）。資料目錄 `twice-daily`＝1.5 天，`lastUpdated` 只到日，所以治理待辦是「落後 2 個日曆日」。
+
 ## 3. 兩個地圖 repo 要做的事（已開 issue）
 
 詳見各 repo 的 issue；摘要：

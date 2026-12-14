@@ -350,7 +350,7 @@ test('疫情小卡：ok 顯示今年／去年同期／近 14 天／最新發病�
   assert.match(html, /近 14 天有本土病例的鄉鎮市區<\/b> 1</, '只數本土 > 0 的鄉鎮');
   assert.match(html, /<dt>Owner<\/dt><dd>疫情中心<\/dd>/);
   assert.match(html, /登革熱地圖（概念原型、非官方站）/);
-  assert.match(html, /href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?type=local" target="_blank"/);
+  assert.match(html, /href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?type=local"[^>]* target="_blank"/);
   assert.match(html, /href="[^"]*\/topics\/denguemap\/">登革熱地圖專區 →/);
   for (const [why, m] of [
     ['too-old', MANIFEST],
@@ -551,7 +551,7 @@ test('小卡列前 3 個本土鄉鎮（中文「屏東縣屏東市 2 例」、�
   const zh = H(denguemapCard(ctxWith('zh-TW', snap(MANIFEST, s2))));
   assert.match(
     zh,
-    /<b>近 14 天本土病例所在鄉鎮市區<\/b><a class="c-dmcard__town" href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?county=10013&amp;type=local" target="_blank" rel="noopener" title="開新視窗">屏東縣屏東市 2 例 ↗/,
+    /<b>近 14 天本土病例所在鄉鎮市區<\/b><a class="c-dmcard__town" href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?county=10013&amp;type=local"[^>]* target="_blank" rel="noopener" title="開新視窗">屏東縣屏東市 2 例 ↗/,
   );
   assert.ok(!zh.includes('苓雅區'), '只列本土 > 0 的鄉鎮');
   assert.ok(!zh.includes('近 14 天有本土病例的鄉鎮市區'), '有名稱時不另列數量');
@@ -589,7 +589,7 @@ test('首頁態勢卡（sitCard）：登革熱卡有「登革熱地圖 ↗」、
     const h = H(sitCard(ctx, it));
     assert.match(
       h,
-      /<p class="c-sit-card__dm"><a class="c-sit-card__dmlink" href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?type=local[^"]*" target="_blank" rel="noopener"/,
+      /<p class="c-sit-card__dm"><a class="c-sit-card__dmlink" href="https:\/\/ancientsky\.github\.io\/denguemap\/#\/map\?type=local[^"]*"[^>]* target="_blank" rel="noopener"/,
       l,
     );
     assert.ok(h.includes(STRINGS[l]['denguemap.short']), l);

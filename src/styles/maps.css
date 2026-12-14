@@ -1,0 +1,53 @@
+/* 第八十輪（docs/map-integration.md §2）：附近接種點（.c-vaxsites）、縣市選單（.c-county-picker）、地圖滑出面板（.c-mapsheet）。
+   為什麼不放 components.css：它已貼近 120 KB 預算上限（tests/css-budget.test.mjs）。本檔只在疫苗頁（vaccines.mjs meta.styles）載入，
+   其他頁第一次用到地圖面板時由 map-sheet.js 動態加上 <link>。 */
+
+/* ── 縣市選單 ── */
+.c-county-picker{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.c-county-picker label{font-weight:700}
+.c-county-picker select{min-height:44px;max-width:100%;padding:6px 10px;border:1px solid var(--ink-3);border-radius:var(--radius-sm);background:#fff;color:var(--ink);font:inherit}
+.c-county-picker__hint{flex-basis:100%;margin:0;font-size:var(--fs-sm)}
+
+/* ── 附近接種點 ── */
+.c-vaxsites{margin:var(--sp-4) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.c-vaxsites h3{margin:0 0 var(--sp-2);font-size:var(--fs-lg)}
+.c-vaxsites__lead{margin:0 0 var(--sp-3)}
+.c-vaxsites__groups{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin:0 0 var(--sp-3);padding:0;border:0}
+.c-vaxsites__groups legend{padding:0;margin-bottom:var(--sp-1);font-weight:700}
+.c-vaxsites__group{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.c-vaxsites__group input{width:20px;height:20px;margin:0;accent-color:var(--green-700)}
+.c-vaxsites__controls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-3)}
+.c-vaxsites__controls .c-county-picker{flex:1 1 16rem}
+.c-vaxsites__geo{min-height:44px}
+.c-vaxsites__geo[aria-busy="true"]{opacity:.75;cursor:progress}
+.c-vaxsites__geomsg:empty,.c-vaxsites__status:empty{display:none}
+.c-vaxsites__geomsg{margin:var(--sp-2) 0 0;font-size:var(--fs-sm)}
+.c-vaxsites__status{margin:var(--sp-3) 0 var(--sp-2);font-weight:700}
+.c-vaxsites__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+.c-vaxsites__item{padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--radius-sm);background:var(--paper);overflow-wrap:anywhere}
+.c-vaxsites__name{margin:0;display:flex;flex-direction:column}
+.c-vaxsites__sub{font-size:var(--fs-sm);color:var(--ink-2)}
+.c-vaxsites__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--sp-2);margin:var(--sp-1) 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
+.c-vaxsites__badge{display:inline-block;padding:1px 8px;border-radius:var(--radius-pill);font-weight:700}
+.c-vaxsites__badge--ok{color:var(--ok);background:var(--ok-bg)}
+.c-vaxsites__badge--warn{color:var(--warn);background:var(--warn-bg)}
+.c-vaxsites__badge--off{color:var(--ink-2);background:var(--neutral-bg)}
+.c-vaxsites__acts{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin:var(--sp-2) 0 0}
+.c-vaxsites__acts a{display:inline-flex;align-items:center;min-height:24px;font-weight:700}
+.c-vaxsites__more{margin:var(--sp-3) 0 0}
+.c-vaxsites__note{margin:var(--sp-3) 0 0;font-size:var(--fs-sm)}
+.c-vaxsites__src{display:block;margin-top:var(--sp-1)}
+
+/* ── 地圖滑出面板（<dialog>，全螢幕） ── */
+html.is-mapsheet-open{overflow:hidden}
+.c-mapsheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink)}
+.c-mapsheet[open]{display:flex;flex-direction:column}
+.c-mapsheet::backdrop{background:rgba(0,0,0,.5)}
+.c-mapsheet__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);background:var(--green-50)}
+.c-mapsheet__title{flex:1 1 10rem;margin:0;font-size:var(--fs-lg)}
+.c-mapsheet__new{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.c-mapsheet__close{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:6px 14px;border:1px solid var(--green-700);border-radius:var(--radius-pill);background:#fff;color:var(--green-700);font:inherit;font-weight:700;cursor:pointer}
+.c-mapsheet__body{flex:1 1 auto;min-height:0}
+.c-mapsheet__frame{display:block;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:no-preference){.c-mapsheet[open]{animation:c-mapsheet-in .18s ease-out}}
+@keyframes c-mapsheet-in{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}

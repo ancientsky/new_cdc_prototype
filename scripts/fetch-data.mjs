@@ -20,6 +20,11 @@
 //        第五十七輪：只抓登革熱地圖的 summary.json＋manifest.json（先 Pages 版、再 raw 版）→ data/snapshots/denguemap-summary.json，
 //        並同步 content/datasets/denguemap-summary.json 的 lastUpdated。pages.yml 每次建置前都跑這一步（地圖每 3 小時更新，
 //        官方資料的全量重抓一天只有一次）。抓不到或驗證不過 ⇒ 保留既有快照，exit 0。不帶旗標的完整 fetch 也會做這一步。
+//   node scripts/fetch-data.mjs --vaxmap [--dry]
+//        第八十輪：只抓疫苗地圖的 hospitals.json（先 Pages 版、再 data 分支 raw 版）→ 白名單驗證 → data/snapshots/vaccine-sites.json，
+//        並同步 content/datasets/vaccine-sites.json 的 lastUpdated（vaxmap meta.generatedAt 的臺北日期）與 provenance.fetchedAt。
+//        pages.yml 每次建置前與 --denguemap 一起跑（vaxmap 每日兩次快照）。抓不到或驗證不過 ⇒ 保留既有快照，exit 0。完整 fetch 也會做。
+//        兩個旗標可同時給：node scripts/fetch-data.mjs --denguemap --vaxmap
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +32,7 @@ import { EXTERNAL_LINK_FIELDS } from './lib/governance.mjs';
 import { parseFeed, planImport, applyImport, describePlan, OFFICIAL_EXPORT_URL } from './lib/intl-epidemic.mjs';
 import { LEVEL_TEXT, LEVEL_NONE, pick, normalizeLevel, toISODate, normalizeTravelRow } from './lib/travel-normalize.mjs';
 import { importDenguemap, taipeiMinute } from './lib/denguemap.mjs';
+import { importVaxmap } from './lib/vaxmap.mjs';
 import { config as siteConfig } from '../site.config.mjs';
 
 // 欄位正規化移到 scripts/lib/travel-normalize.mjs（第四十三輪：國際疫情匯入器也要用，避免循環匯入）；這裡轉出維持既有 API
@@ -42,6 +48,7 @@ const SYNC_ONLY = args.has('--sync-only');
 const CHECK_LINKS = args.has('--check-links');
 const REAGGREGATE = args.has('--reaggregate');
 const DENGUEMAP_ONLY = args.has('--denguemap');
+const VAXMAP_ONLY = args.has('--vaxmap');
 const UA = 'cdc-ai-ready-prototype/0.2 (+github pages build)';
 const TIMEOUT_MS = 20000;
 const log = (...m) => console.log('[fetch]', ...m);
@@ -754,15 +761,41 @@ async function refreshDenguemap() {
   if (r.ok && !NO_SYNC) { const d = syncDenguemapDataset(r.snapshot, { dry: DRY }); if (d.length) log(`  資料目錄 ${DENGUEMAP_DATASET_FILE}：${d.join('、')}${DRY ? '（dry，未寫入）' : ''}`); }
 }
 
+// ── 疫苗地圖院所快照（第八十輪，docs/map-integration.md §2）────────
+export const VAXMAP_DATASET_FILE = 'vaccine-sites.json';
+/**
+ * 快照成功後同步資料目錄 dataset.vaccine-sites：lastUpdated＝vaxmap meta.generatedAt 的臺北日期、provenance.fetchedAt＝抓取日。
+ * 只動這兩個欄位；沒變就不寫檔。回傳變更欄位清單。
+ */
+export function syncVaxmapDataset(snapshot, { dry = false, datasetsDir = DATASETS_DIR } = {}) {
+  const file = path.join(datasetsDir, VAXMAP_DATASET_FILE);
+  if (!snapshot?.generatedAt || !fs.existsSync(file)) return [];
+  const ds = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const next = { ...ds, lastUpdated: taipeiMinute(snapshot.generatedAt).slice(0, 10) || ds.lastUpdated, provenance: { ...(ds.provenance ?? {}), fetchedAt: String(snapshot.fetchedAt).slice(0, 10) } };
+  const diff = ['lastUpdated', 'provenance'].filter((k) => JSON.stringify(ds[k]) !== JSON.stringify(next[k]));
+  if (diff.length && !dry) fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+  return diff;
+}
+async function refreshVaxmap() {
+  const counties = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'master', 'counties.json'), 'utf8')).counties;
+  const r = await importVaxmap({ config: siteConfig, counties, snapshotsDir: SNAPSHOTS, dry: DRY, logger: log });
+  if (r.ok && !NO_SYNC) { const d = syncVaxmapDataset(r.snapshot, { dry: DRY }); if (d.length) log(`  資料目錄 ${VAXMAP_DATASET_FILE}：${d.join('、')}${DRY ? '（dry，未寫入）' : ''}`); }
+}
+
 // ── 主流程 ────────────────────────────────────────────
 async function main() {
   if (CHECK_LINKS) { await checkLinks({ dry: DRY }); return; }
   if (REAGGREGATE) { reaggregate(); return; }
-  if (DENGUEMAP_ONLY) { await refreshDenguemap(); return; }
+  if (DENGUEMAP_ONLY || VAXMAP_ONLY) {
+    if (DENGUEMAP_ONLY) await refreshDenguemap();
+    if (VAXMAP_ONLY) await refreshVaxmap();
+    return;
+  }
   if (DRY) log('dry-run：只抓取與比對，不寫入檔案');
   let packages = null;
   if (!SYNC_ONLY) {
     await refreshDenguemap();
+    await refreshVaxmap();
     for (const s of SOURCES) {
       if (s.importer) { try { await importTravelEpidemic(); } catch (e) { keepSnapshot(s.file, s, e); } continue; }
       try { const data = s.pick(await getJSON(s.url)); writeSnapshot(s.file, { sourceUrl: s.url, label: s.label, ...(s.meta?.(data) ?? {}) }, data); s.after?.(data); } catch (e) { keepSnapshot(s.file, s, e); }

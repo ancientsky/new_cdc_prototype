@@ -18,6 +18,9 @@
     { "domain": "invalid", "reason": "RFC 2606 保留的 .invalid 頂級網域，永遠無法寄達，原型的模擬信箱用這個" },
     { "domain": "test", "reason": "RFC 2606 保留的 .test 頂級網域" }
   ],
+  "fields": [
+    { "file": "data/snapshots/vaccine-sites.json", "path": "$.sites[*].code", "kinds": ["mobile"], "reason": "第八十輪：疫苗地圖快照的醫事機構代碼（衛福部 10 碼機構代碼，例如 09 開頭的花蓮、臺東院所），形似手機號碼但是機構識別碼、公開資訊；只放行 mobile 類別" }
+  ],
   "entries": [
     { "kind": "national-id", "value": "A123456789", "files": ["content/governance/eval-set.json"], "reason": "評測題 AD007：刻意放的範例身分證（公開流傳的示範號碼），用來測答案引擎會遮蔽個資並拒答；不是任何人的號碼" },
     { "kind": "mobile", "value": "0912-345-678", "files": ["content/governance/eval-set.json"], "reason": "評測題 AD007：刻意放的範例手機號碼，測答案引擎不回印個資" }
