@@ -2292,6 +2292,18 @@ const ROWS_R75 = {
 };
 for (const [key, vals] of Object.entries(ROWS_R75)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 
+/* ───── 第八十輪（docs/map-integration.md）：「我的縣市」登革熱小卡一行。英文由原型撰寫；其餘五語為機器初稿、待審。縣市名稱不在這裡（來自 counties.json 的 name／nameEn） ───── */
+const ROWS_R80_COUNTY = {
+  'county.dm.line': ['{name}：今年本土 {local} 例、境外移入 {imported} 例', '{name}: {local} local and {imported} imported cases so far in {year}', '{name}：{year}年の国内感染 {local} 例、輸入 {imported} 例', '{name}: {local} lokal at {imported} imported na kaso ngayong {year}', '{name}: {local} ca nội địa và {imported} ca nhập khẩu trong năm {year}', '{name}: {local} kasus lokal dan {imported} kasus impor sepanjang {year}', '{name}: ปี {year} ติดเชื้อในประเทศ {local} ราย นำเข้า {imported} ราย'],
+  'county.dm.none': ['{name}：今年尚無登革熱通報病例', '{name}: no dengue cases reported so far in {year}', '{name}：{year}年は届出なし', '{name}: walang naiulat na kaso ng dengue ngayong {year}', '{name}: chưa ghi nhận ca sốt xuất huyết nào trong năm {year}', '{name}: belum ada kasus demam berdarah dilaporkan sepanjang {year}', '{name}: ปี {year} ยังไม่มีรายงานผู้ป่วยไข้เลือดออก'],
+  'county.dm.open': ['看{name}登革熱地圖', 'Dengue map for {name}', '{name}のデング熱マップ', 'Mapa ng dengue sa {name}', 'Bản đồ sốt xuất huyết {name}', 'Peta demam berdarah {name}', 'แผนที่ไข้เลือดออก {name}'],
+  'county.dm.pick': ['看我的縣市', 'See my county', '自分の県市を見る', 'Tingnan ang aking county', 'Xem tỉnh/thành của tôi', 'Lihat kabupaten/kota saya', 'ดูจังหวัดของฉัน'],
+  'county.dm.change': ['換縣市', 'Change county', '県市を変更', 'Palitan ang county', 'Đổi tỉnh/thành', 'Ganti kabupaten/kota', 'เปลี่ยนจังหวัด'],
+  'county.dm.choose': ['選擇縣市…', 'Choose a county…', '県市を選択…', 'Pumili ng county…', 'Chọn tỉnh/thành…', 'Pilih kabupaten/kota…', 'เลือกจังหวัด…'],
+  'county.dm.pick.label': ['選擇你的縣市', 'Choose your county', '県市を選択', 'Piliin ang iyong county', 'Chọn tỉnh/thành của bạn', 'Pilih kabupaten/kota Anda', 'เลือกจังหวัดของคุณ'],
+};
+for (const [key, vals] of Object.entries(ROWS_R80_COUNTY)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
+
 // translation.bar.reviewed 的 {lang} 佔位：zh 版用語言名稱
 STRINGS['zh-TW']['translation.bar.reviewed'] = STRINGS['zh-TW']['translation.bar.reviewed'].replace('{lang}', '翻譯');
 

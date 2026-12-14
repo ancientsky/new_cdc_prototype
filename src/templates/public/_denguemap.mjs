@@ -91,6 +91,26 @@ export function denguemapCard(ctx, { heading = 'h3', topicLink = true, now } = {
         )}${towns > 3 ? html` <span class="muted">${ctx.lang === 'zh-TW' ? '（' : '('}${t('denguemap.towns.more', { n: towns })}${ctx.lang === 'zh-TW' ? '）' : ')'}</span>` : ''}
       </p>`
     : '';
+  // 第八十輪：每縣市今年累計的資料島（只有 state ok 才走到這裡；過期／缺失時整段不產生，client 就不會顯示任何縣市數字）。
+  // 沒有 JS：整段 hidden，只看得到全國數字；有 JS：county-card.js 依「我的縣市」顯示一行並連到該縣市的地圖
+  const byCounty = s.byCounty ?? {};
+  // 介面字串由伺服器端依頁面語言寫進資料島（{name}／{year}／{local}／{imported} 由 client 代入）：
+  // 不放進 client 的 i18n.<lang>.js，因為那份每頁都載入，而縣市小卡只有登革熱頁才用得到（答案引擎頁的 JS 預算很緊）
+  const countyStrings = Object.fromEntries(
+    ['line', 'none', 'open', 'pick', 'change', 'choose', 'label'].map((k) => [
+      k,
+      t(k === 'label' ? 'county.dm.pick.label' : `county.dm.${k}`, { name: '{name}', year: '{year}', local: '{local}', imported: '{imported}' }),
+    ]),
+  );
+  const countyIsland = Object.keys(byCounty).length
+    ? html`<div class="c-dmcard__meta" data-dm-county data-href="${denguemapLink(ctx, { view: 'map', type: 'local' })}" hidden>
+        <script type="application/json" data-dm-county-data>
+          ${raw(JSON.stringify({ y: s.year, c: Object.fromEntries(Object.entries(byCounty).map(([k, v]) => [k, [v.local, v.imported]])), s: countyStrings }).replace(/</g, '\\u003c'))}
+        </script>
+        <p data-dm-county-line aria-live="polite" hidden></p>
+        <p class="c-linkrow" data-dm-county-act></p>
+      </div>`
+    : '';
   const prev = (type) =>
     d.prevIncomplete?.[type] ? t('denguemap.prev.incomplete') : t('denguemap.prev', { year: s.year - 1, n: s.prevYtd[type].toLocaleString('en-US') });
   const owner = unitName(ctx, DENGUEMAP_OWNER);
@@ -115,7 +135,8 @@ export function denguemapCard(ctx, { heading = 'h3', topicLink = true, now } = {
       ${named ? '' : html`<span><b>${t('denguemap.towns14')}</b> ${towns}</span>`}
       <span><b>${t('denguemap.datatime')}</b> <time datetime="${d.dataTime}">${lastTime}</time>${t('denguemap.tpe')}</span>
     </p>
-    ${townLinks} ${d.casesStale ? html`<p class="c-dmcard__kept" role="note">${t('denguemap.kept', { time: lastTime })}${t('denguemap.tpe')}</p>` : ''}
+    ${townLinks} ${countyIsland}
+    ${d.casesStale ? html`<p class="c-dmcard__kept" role="note">${t('denguemap.kept', { time: lastTime })}${t('denguemap.tpe')}</p>` : ''}
     <p class="c-dmcard__note muted">${t('denguemap.note')}</p>
     <p class="c-linkrow c-dmcard__links">
       ${denguemapButton(ctx, { view: 'map', type: 'local', label: t('denguemap.view.map') })}

@@ -121,5 +121,5 @@ export function loadSite(config) {
   const byId = new Map(all.map((i) => [i.id, i]));
   const unitById = new Map(master.units.map((u) => [u.id, u]));
   const diseaseMasterById = new Map(master.diseases.map((d) => [d.id, d]));
-  return { config, master, collections, migrationLists, migrationTemplates, shortlinks, situation, governance, snapshots, all, byId, unitById, diseaseMasterById };
+  return { counties: readJSON(path.join(CONTENT, 'master/counties.json'), { counties: [] }).counties, config, master, collections, migrationLists, migrationTemplates, shortlinks, situation, governance, snapshots, all, byId, unitById, diseaseMasterById };
 }
