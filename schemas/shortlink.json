@@ -1,0 +1,43 @@
+{
+  "$id": "https://cdc-prototype/schemas/shortlink.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "短網址（第七十八輪，docs/shortlinks.md）：at.cdc.gov.tw/{6 碼} → 新站內容或白名單內的政府網站",
+  "description": "content/shortlinks/<id 去掉 shortlink. 前綴>.json，一個碼一個檔。不是頁面：不進 collections／索引／sitemap／白名單／KPI（與移轉清單同一個理由）。不套 _common.json：短網址本身沒有內文、不會被 AI 引用，審閱週期、授權、多語、摘要都不適用；它指向的內容有自己的權責單位與審閱週期。保留的治理欄位只有 owner（誰負責、待辦給誰）、steward、status（閘道寫入用）、publishedAt／reviewedAt（閘道上線時寫入）。底線開頭的 _retired.json 是退役清單（schemas/shortlink-retired.json）。",
+  "type": "object",
+  "required": ["id", "type", "token", "title", "owner", "status", "purpose", "createdAt"],
+  "additionalProperties": false,
+  "anyOf": [{ "required": ["target"] }, { "required": ["legacy"] }],
+  "properties": {
+    "id": { "type": "string", "pattern": "^shortlink\\.[a-z0-9]{6}-[0-9a-f]{2}$", "description": "由 token 推出（src/client/shortlink-rules.js 的 shortlinkIdOf）：小寫的碼＋大寫位置遮罩，例 Ab3xYz → shortlink.ab3xyz-11" },
+    "type": { "const": "shortlink" },
+    "token": { "type": "string", "pattern": "^[A-Za-z0-9]{6}$", "description": "6 碼，大小寫敏感。新碼只用 56 個安全字元（排除 0 O o 1 l I）；舊站匯入（有 legacy）的碼照原樣收" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "給同事看的名稱（例：登革熱防治海報 2027 年版）；後台列表與待辦用" },
+    "owner": { "type": "string", "pattern": "^unit\\.", "description": "權責單位：目標失效時的待辦給誰" },
+    "steward": { "type": "string" },
+    "status": { "enum": ["draft", "review", "published", "archived"], "description": "只有 published 會進轉址對照；其他狀態（含 archived）回 410。要讓碼永不再用，請放進 _retired.json" },
+    "purpose": { "enum": ["print", "qr", "slides", "social", "legacy", "other"], "description": "用途：print 印刷品、qr QR code、slides 簡報、social 社群、legacy 舊站匯入、other 其他" },
+    "target": {
+      "oneOf": [
+        { "type": "object", "required": ["contentId"], "additionalProperties": false, "properties": { "contentId": { "type": "string", "pattern": "^[a-z]+\\.[a-z0-9][a-z0-9.-]*$", "description": "新站內容 id（優先）：建置時換成該內容的現行網址；改網址、版本更替（superseded）時自動跟著走" } } },
+        { "type": "object", "required": ["url"], "additionalProperties": false, "properties": { "url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "站外網址（只有新站沒有的內容才用）：網域必須在白名單（預設 cdc.gov.tw、*.gov.tw），否則不轉並開待辦" } } }
+      ]
+    },
+    "legacy": {
+      "type": "object",
+      "required": ["oldTarget", "importedAt"],
+      "additionalProperties": false,
+      "description": "舊站匯入的碼才有（scripts/import-shortlinks.mjs 產生）。沒有 target 時，建置用 legacy-map 把 oldTarget 直接換成新路徑（不經過舊網址再轉一手）",
+      "properties": {
+        "oldTarget": { "type": "string", "pattern": "^https?://", "description": "舊站短網址原本指向的網址（照匯出原樣）" },
+        "importedAt": { "type": "string", "format": "date" },
+        "startAt": { "type": "string", "description": "舊站紀錄的啟用日（照匯出原樣，只供查考）" },
+        "endAt": { "type": "string", "description": "舊站紀錄的結束日（照匯出原樣，只供查考；要讓新站也到期請填 expiresAt）" }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date" },
+    "expiresAt": { "type": "string", "format": "date", "description": "選填：有效到這天（含），隔天起回 410。印刷品原則上不設——單張發出去就收不回來" },
+    "publishedAt": { "type": "string", "format": "date" },
+    "reviewedAt": { "type": "string", "format": "date" },
+    "note": { "type": "string", "maxLength": 2000, "description": "內部備註（不輸出到 v1/shortlinks.json）" }
+  }
+}

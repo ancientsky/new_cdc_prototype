@@ -1,0 +1,17 @@
+{
+  "id": "shortlink.av0sn8-09",
+  "type": "shortlink",
+  "token": "Av0Sn8",
+  "title": "舊站短網址：旅遊醫學列表",
+  "owner": "unit.quarantine",
+  "status": "published",
+  "purpose": "legacy",
+  "legacy": {
+    "oldTarget": "https://www.cdc.gov.tw/Category/List/3GJWZ0ETfmdGzIS7H0Jucg",
+    "importedAt": "2026-12-14",
+    "startAt": "2019-03-01"
+  },
+  "createdAt": "2026-12-14",
+  "publishedAt": "2026-12-14",
+  "note": "示範資料（第七十八輪，假資料）：舊站匯入、沒有對應的內容 id，建置時用 legacy-map 把舊目標直接換成新路徑 /travel/。碼含 0，只有舊站匯入的碼可以。"
+}

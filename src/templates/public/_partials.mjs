@@ -288,11 +288,22 @@ export function pageData(ctx, item, { schema = 'WebPage', api = null, mdPath = n
     <li>${t('pagedata.license')}：${licenseLabel(ctx, item.license)}（<code>${item.license}</code>）</li>
     <li>${g.whitelist?.effective ? t('pagedata.whitelist') : `${t('pagedata.notwhitelist')}${g.whitelist?.reasons?.length ? `（${g.whitelist.reasons.join('、')}）` : ''}`}</li>
     <li>ID：<code>${item.id}</code></li>
+    ${shortlinkLines(ctx, item)}
     ${extra}
     <li><a href="${url('/policy/ai/')}">${t('pagedata.report')}</a></li>
     <li class="c-page-data__staff"><a href="${url(`${editPath}?edit=${encodeURIComponent(item.id)}`, { noLang: true })}" rel="nofollow">${t('pagedata.edit')}</a></li>
   </ul>
 </details>`;
+}
+
+/**
+ * 第七十八輪：這一頁的短網址（docs/shortlinks.md 第 5 節）。只顯示「已經有」的短網址＋QR 下載，純 HTML、不加 JS；
+ * 不做「取得短網址」按鈕與第三方分享按鈕（短網址由權責單位在後台產生、有人負責，見 docs）。短網址顯示為文字，不做成連結：
+ * 它是給人抄寫、印刷用的，在本站上點它只會繞一圈回到同一頁。
+ */
+export function shortlinkLines(ctx, item) {
+  const list = ctx.site.shortlinkState?.byTarget?.get(item.id) ?? [];
+  return list.map((r) => html`<li class="c-page-data__shortlink">${ctx.t('pagedata.shortlink')}：<code translate="no">${r.shortLabel}</code>（<a href="${ctx.url(r.qrPath, { noLang: true })}" download="qr-${r.token}.svg" type="image/svg+xml" title="${ctx.t('pagedata.qr')}：${r.shortLabel}">${ctx.t('pagedata.qr')}</a>）</li>`);
 }
 
 /* ───────── 元件 7：翻譯狀態標記 ───────── */

@@ -1,0 +1,14 @@
+{
+  "id": "shortlink.tb4hrx-11",
+  "type": "shortlink",
+  "token": "Tb4hRx",
+  "title": "結核病疾病頁（結核病衛教單張 2027 年版）",
+  "owner": "unit.chronic-infectious",
+  "steward": "慢性傳染病組 承辦人",
+  "status": "published",
+  "purpose": "print",
+  "target": { "contentId": "disease.tuberculosis" },
+  "createdAt": "2026-12-14",
+  "publishedAt": "2026-12-14",
+  "note": "示範資料（第七十八輪）：印刷品原則上不設 expiresAt，單張發出去就收不回來。"
+}

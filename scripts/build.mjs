@@ -17,7 +17,7 @@ import { validateSite, contentWarnings, pendingReviewWarnings } from './lib/vali
 import { applyGovernance, overdueAsOf } from './lib/governance.mjs';
 import { buildSearchIndex } from './lib/index-builder.mjs';
 import { applyConsistency } from './lib/consistency.mjs';
-import { emitApi } from './lib/emit-api.mjs';
+import { emitApi, applyShortlinks } from './lib/emit-api.mjs';
 import { emitSeo } from './lib/emit-seo.mjs';
 import { emitHeaders } from './lib/emit-headers.mjs';
 import { renderAllPages } from './lib/pages.mjs';
@@ -86,6 +86,9 @@ async function main() {
 
   applyGovernance(site);
   log(`治理：白名單 ${site.gov.whitelistCount}/${site.gov.totalPublished}、待辦 ${site.gov.todos.length}、AI ${site.gov.pausedAI ? '暫停' : '運作'}`);
+  // 第七十八輪：短網址（docs/shortlinks.md）——contentId 換成現行網址、legacy 碼用 legacy-map 換成新路徑；目標失效只開待辦、不擋建置
+  const sl = applyShortlinks(site);
+  log(`短網址 ${sl.host}：轉址 ${sl.active.length}、目標失效 ${sl.counts.broken}、排程中 ${sl.counts.scheduled}、過期 ${sl.counts.expired}、退役 ${sl.retired.length}${sl.problems.length ? `；待辦 ${sl.problems.length}（${sl.problems.map((r) => r.token).join('、')}）` : ''}`);
   // 第五十輪：BUILD_TODAY 比真實日期早（CI、GitHub Pages 凍結在 2026-10-01）時，列出「以今天算已逾審閱期限」但這次建置仍當作未逾期的內容。
   // 只警告、不擋建置：凍結日期是刻意的（示範案例要穩定），但不能讓「真的逾期了」被藏起來沒人知道（docs/deploy.md §21）。
   const realToday = taipeiDate(Date.now());

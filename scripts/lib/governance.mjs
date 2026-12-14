@@ -135,6 +135,9 @@ export const TODO_KIND_LABELS = {
   'content-unverified': '內容待權責單位確認',
   'intl-feed-held': '國際疫情匯入整批保留',
   'intl-feed-unmapped': '國際疫情對不上主檔',
+  // 第七十八輪：短網址（docs/shortlinks.md；scripts/lib/shortlinks.mjs 在治理之後以 addLateTodos 加入）
+  'shortlink-broken': '短網址目標失效',
+  'shortlink-unmapped': '舊短網址對不到新頁',
 };
 /** 第四十三輪：國際疫情匯入待辦連到的頁、對不上主檔的處理期限（日）。
  *  後台 /admin/intl-epidemic/：匯入狀態、退回與對不上清單、手動匯入。 */

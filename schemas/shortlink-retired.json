@@ -1,0 +1,26 @@
+{
+  "$id": "https://cdc-prototype/schemas/shortlink-retired.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "退役短網址清單（第七十八輪，docs/shortlinks.md 第 4 節）：content/shortlinks/_retired.json",
+  "description": "列出永不重用的碼（舊站已刪除的碼、新站停用的碼）。這些碼回 410 並導到「這個短網址已失效」頁；產生新碼、匯入舊碼時都會避開。改這個檔走一般車道（從清單拿掉一個碼＝允許重用，要有人審）。",
+  "type": "object",
+  "required": ["tokens"],
+  "additionalProperties": false,
+  "properties": {
+    "note": { "type": "string" },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["token", "retiredAt", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "token": { "type": "string", "pattern": "^[A-Za-z0-9]{6}$" },
+          "retiredAt": { "type": "string", "format": "date" },
+          "reason": { "enum": ["legacy-deleted", "withdrawn", "expired", "misprint"], "description": "legacy-deleted 舊站已刪除、withdrawn 新站停用、expired 到期後退役、misprint 印錯或誤發" },
+          "note": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  }
+}

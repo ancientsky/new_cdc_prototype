@@ -1,0 +1,18 @@
+{
+  "id": "shortlink.re7uk1-09",
+  "type": "shortlink",
+  "token": "Re7Uk1",
+  "title": "舊站短網址：登革熱何時要就醫（Q&A）",
+  "owner": "unit.acute-infectious",
+  "status": "published",
+  "purpose": "legacy",
+  "target": { "contentId": "faq.dengue-fever-when-to-see-doctor" },
+  "legacy": {
+    "oldTarget": "https://www.cdc.gov.tw/Category/QAPage/9WWkS28Y2GGBPTpSSxmkZg",
+    "importedAt": "2026-12-14",
+    "startAt": "2021-06-15"
+  },
+  "createdAt": "2026-12-14",
+  "publishedAt": "2026-12-14",
+  "note": "示範資料（第七十八輪，假資料）：舊站匯入時 legacy-map 對得到內容 id，匯入工具直接存 contentId，之後 Q&A 改網址也會跟著走。"
+}
