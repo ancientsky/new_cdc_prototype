@@ -1,0 +1,77 @@
+{
+  "id": "news.2026-10-06-flu-covid-vaccine-w39",
+  "type": "news",
+  "newsType": "press",
+  "title": "公費流感及新冠疫苗接種踴躍 請符合資格民眾儘速接種 及早獲得保護力",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-10-06",
+  "reviewedAt": "2026-10-06",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-10-06"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "公費流感及新冠疫苗 10 月 1 日開打，截至 10 月 5 日流感疫苗約接種 106.2 萬人次、新冠疫苗約 39.5 萬人次。第 39 週（9/27–10/3）類流感門急診 139,060 人次，較前一週略降 1.4%，流感仍處流行期。",
+  "keywords": [
+    "流感",
+    "新冠",
+    "公費疫苗",
+    "第 39 週",
+    "類流感門急診"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/tC7VIc05_kkg8wOlIPpQIw?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，115 年度公費流感及新冠疫苗自 10 月 1 日起開打，截至 10 月 5 日，流感疫苗接種約 106.2 萬人次、新冠疫苗約 39.5 萬人次，均較 2025 年同期高。疫苗接種約需 2 週才能產生足夠保護力，雙十連假將至，請民眾儘早至合約院所接種。\n\n監測資料顯示，國內流感疫情持平、仍處流行期：第 39 週（9/27–10/3）類流感門急診就診 139,060 人次，較前一週略降 1.4%；9/29–10/5 新增 219 例流感併發重症及 44 例死亡，社區流感病毒以 A 型 H1N1（90.7%）為主。新冠疫情下降但仍處流行期，第 39 週新冠門急診 7,836 人次，較前 7 日下降 26.7%。\n\n疾管署呼籲長者、幼兒及慢性病患等高風險族群儘速接種，並落實勤洗手、咳嗽禮節、有症狀戴口罩及生病在家休息；出現呼吸急促、呼吸困難、發紺、血痰、胸痛、意識改變、低血壓等危險徵兆應儘速就醫。\n\n（本文摘述自疾管署 2026 年 10 月 6 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Strong uptake of government-funded flu and COVID-19 vaccines; eligible people urged to get vaccinated early",
+      "summary": "Government-funded flu and COVID-19 vaccination began on 1 October; by 5 October about 1.062 million flu and 395,000 COVID-19 doses had been given. In week 39 (27 Sep–3 Oct) there were 139,060 outpatient/emergency visits for influenza-like illness, down 1.4% on the previous week; influenza remains in the epidemic period.",
+      "bodyMarkdown": "Taiwan CDC said government-funded influenza and COVID-19 vaccination for 2026–27 began on 1 October. By 5 October, about 1.062 million influenza and about 395,000 COVID-19 vaccinations had been given, both higher than the same period of 2025. Protection takes about two weeks to develop, so people are urged to get vaccinated at contracted clinics before the Double Tenth holiday.\n\nSurveillance shows influenza activity is flat and still in the epidemic period: in week 39 (27 Sep–3 Oct) there were 139,060 outpatient and emergency visits for influenza-like illness, down 1.4% on the previous week; from 29 Sep to 5 Oct there were 219 new severe influenza cases and 44 deaths, with influenza A(H1N1) (90.7%) predominant. COVID-19 activity is declining but still in the epidemic period, with 7,836 outpatient and emergency visits in week 39, down 26.7% on the previous seven days.\n\nTaiwan CDC urges high-risk groups such as older adults, young children and people with chronic conditions to get vaccinated promptly, wash hands, follow cough etiquette, wear a mask when symptomatic and stay home when sick, and to seek care promptly if danger signs appear (shortness of breath, difficulty breathing, cyanosis, bloody sputum, chest pain, altered consciousness or low blood pressure).\n\n(This text summarises the Taiwan CDC press release of 6 October 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

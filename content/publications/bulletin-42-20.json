@@ -1,0 +1,136 @@
+{
+  "id": "publication.bulletin-42-20",
+  "type": "publication",
+  "title": "疫情報導 第 42 卷第 20 期",
+  "owner": "unit.epidemic-intelligence",
+  "publishedAt": "2026-10-20",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "data"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.botulism"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-14"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "疫情報導第 42 卷第 20 期（2026-10-20 出刊）收錄：疫情調查「2025年非法醫學美容施打之疑似肉毒桿菌中毒個案疫情報告」；焦點特寫「2026年世界防疫一體日：深化跨域合作」。",
+  "keywords": [
+    "疫情報導",
+    "第 42 卷",
+    "疫情調查",
+    "焦點特寫"
+  ],
+  "sources": [
+    {
+      "title": "疾管署全球資訊網 疫情報導 疫情調查：2025年非法醫學美容施打之疑似肉毒桿菌中毒個案疫情報告",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/wRe2wQO2JCW83hbs2HNztA?archiveId=RzqqIn8w4ZLeuD37vKMS9g",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疾管署全球資訊網 疫情報導 焦點特寫：2026年世界防疫一體日：深化跨域合作",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=rcLy8ERTyLwrw6cpMQ5M4A",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疫情報導卷期清單（各期 PDF 下載）",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/List/RUqPpi3fECzMjWFhcl-u_Q",
+      "accessedAt": "2026-12-14"
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "卷期、出刊日與篇目、作者、DOI、摘要取自疾管署全球資訊網各篇文章頁（2026-12-14 擷取）；全文未匯入，本期其他欄目篇目可能未列。",
+    "pendingItems": [
+      "本期其他欄目篇目",
+      "頁碼",
+      "整期 PDF 網址",
+      "ISSN"
+    ],
+    "sources": [
+      {
+        "label": "2025年非法醫學美容施打之疑似肉毒桿菌中毒個案疫情報告（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/wRe2wQO2JCW83hbs2HNztA?archiveId=RzqqIn8w4ZLeuD37vKMS9g",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "2026年世界防疫一體日：深化跨域合作（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=rcLy8ERTyLwrw6cpMQ5M4A",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "note": "2026-12 資料更新：依官網欄目列表與文章頁建立卷期與篇目；只有篇名、作者、DOI 與摘要，未匯入全文（docs/data-refresh-2026-12.md）。",
+  "pubType": "bulletin",
+  "series": "疫情報導",
+  "seriesEn": "Taiwan Epidemiology Bulletin",
+  "volume": 42,
+  "issue": 20,
+  "authors": [
+    "疾病管制署"
+  ],
+  "articles": [
+    {
+      "title": "2025年非法醫學美容施打之疑似肉毒桿菌中毒個案疫情報告",
+      "authors": [
+        "徐小喬",
+        "陳珮甄",
+        "許椀琳",
+        "李彥儀",
+        "董曉萍",
+        "劉士豪"
+      ],
+      "doi": "10.6524/EB.202610_42(20).0001",
+      "abstract": "2025年3月衛生福利部疾病管制署接獲某醫院通報一例40餘歲非本國籍女性疑似肉毒桿菌中毒案。個案係經由網路平台購買來源不明的肉毒桿菌針劑，並由賣方人員至其住家施打該針劑。數日後，個案出現吞嚥困難、口乾、眼瞼下垂、肌肉無力等症狀，因病況不佳入住某醫學中心加護病房，並使用呼吸器輔助治療，經臨床醫師評估後予以通報，經自費使用肉毒桿菌抗毒素後於住院治療3週病況穩定出院。\n建議民眾接受醫學美容療程前，應選擇合格醫療機構，執行人員具合法醫事資格，並檢視注射製劑是否為合法核准產品，以保障自身健康安全。如施打後出現疑似肉毒桿菌中毒之臨床症狀，應儘速就醫，並主動告知醫療人員相關注射史，以利通報與治療。",
+      "diseases": [
+        "disease.botulism"
+      ]
+    },
+    {
+      "title": "2026年世界防疫一體日：深化跨域合作",
+      "authors": [
+        "黃頌恩"
+      ],
+      "doi": "10.6524/EB.202610_42(20).0002",
+      "diseases": []
+    }
+  ],
+  "pdfUrl": "/pending/?ref=publication.bulletin-42-20&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2020%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89"
+}

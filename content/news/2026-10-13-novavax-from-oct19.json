@@ -1,0 +1,76 @@
+{
+  "id": "news.2026-10-13-novavax-from-oct19",
+  "type": "news",
+  "newsType": "press",
+  "title": "115年度公費流感及新冠疫苗接種踴躍 提醒符合資格民眾儘早接種 還可獲得健康幣 另10月19日起新增提供不同製程之Novavax公費新冠疫苗",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-10-13",
+  "reviewedAt": "2026-10-13",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-10-13"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "10 月 19 日起新增提供 Novavax XFG 公費新冠疫苗給滿 12 歲以上公費對象，可擇 Moderna 或 Novavax 接種；6 個月至 11 歲僅可接種 Moderna XFG。年滿 18 歲接種新冠、流感、肺炎鏈球菌疫苗分別可得 900、450、600 健康幣。",
+  "keywords": [
+    "Novavax",
+    "Moderna",
+    "新冠疫苗",
+    "健康幣",
+    "10 月 19 日"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/qCnfUYmbvj-LcuzLkB2GZg?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，截至 10 月 12 日，流感疫苗累計接種約 226.7 萬人次、新冠疫苗逾 78.1 萬人次，分別為 2025 年同期的 1.16 倍及 1.5 倍。自 10 月 1 日起，年滿 18 歲民眾接種新冠、流感及肺炎鏈球菌疫苗，分別可獲得 900、450、600 健康幣。\n\n為儲備不同製程之新冠疫苗供不適合接種 mRNA 疫苗者使用，2026 年已採購 20 萬劑 Novavax XFG 疫苗，首批 15 萬劑已完成封緘，**自 10 月 19 日起新增提供滿 12 歲以上公費對象接種**；另將再增購 17.4 萬劑，最快 11 月中旬提供接種。滿 12 歲以上且尚未接種本季新冠疫苗的公費對象可擇 Moderna 或 Novavax 任一廠牌，**滿 6 個月至 11 歲僅可接種 Moderna XFG 疫苗**。流感疫苗方面，將額外下訂 20 萬劑公費流感疫苗。\n\n監測資料顯示，第 40 週（10/4–10/10）類流感門急診 128,847 人次，較前一週下降 8.9%，流感緩降惟仍處流行期；新冠門急診 5,261 人次，較前一週下降 35.2%。\n\n（本文摘述自疾管署 2026 年 10 月 13 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Strong uptake of 2026–27 government-funded flu and COVID-19 vaccines; health coins available, and Novavax COVID-19 vaccine added from 19 October",
+      "summary": "From 19 October, government-funded Novavax XFG COVID-19 vaccine is added for eligible people aged 12 and over, who may choose Moderna or Novavax; children aged 6 months to 11 years can receive only Moderna XFG. Adults aged 18+ earn 900, 450 and 600 health coins for COVID-19, flu and pneumococcal vaccines respectively.",
+      "bodyMarkdown": "Taiwan CDC said that by 12 October about 2.267 million influenza and more than 781,000 COVID-19 vaccinations had been given, 1.16 and 1.5 times the same period last year. Since 1 October, people aged 18 and over earn 900, 450 and 600 health coins for COVID-19, influenza and pneumococcal vaccination respectively.\n\nTo stock a COVID-19 vaccine made with a different platform for people unsuitable for mRNA vaccines, 200,000 doses of Novavax XFG vaccine were purchased this year. The first 150,000 doses have completed lot release, and **from 19 October the vaccine is offered to eligible people aged 12 and over**; a further 174,000 doses will be purchased and could be available from mid-November at the earliest. Eligible people aged 12 and over who have not had this season's COVID-19 vaccine may choose either Moderna or Novavax; **children aged 6 months to 11 years can receive only Moderna XFG**. An additional 200,000 doses of government-funded influenza vaccine will also be ordered.\n\nIn week 40 (4–10 Oct) there were 128,847 outpatient and emergency visits for influenza-like illness, down 8.9% on the previous week; influenza is declining slowly but remains in the epidemic period. COVID-19 outpatient and emergency visits were 5,261, down 35.2%.\n\n(This text summarises the Taiwan CDC press release of 13 October 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

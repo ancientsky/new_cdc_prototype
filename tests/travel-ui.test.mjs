@@ -83,8 +83,9 @@ test('changeData／travelStats：事件快照決定數字；缺快照退回', ()
   assert.ok(cd2 === null || cd2.summaryOnly);
 });
 
-test('KR 目的地頁：無針對性建議、平靜（綠勾，無等級標籤），結構與有建議頁相同', () => {
-  const h = page('zh-TW', 'KR');
+// 資料更新輪（2026-12-14）：真實資料中韓國有 M痘第一級，「無針對性建議」改用日本（日本麻疹 2026-12-04 解除，只剩背景提醒）
+test('JP 目的地頁：無針對性建議、平靜（綠勾，無等級標籤），結構與有建議頁相同', () => {
+  const h = page('zh-TW', 'JP');
   assert.match(h, /目前無針對性旅遊疫情建議/);
   assert.match(h, /tv-card--none/);
   assert.match(h, /勤洗手/);

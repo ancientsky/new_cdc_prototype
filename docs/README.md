@@ -1,6 +1,6 @@
 # docs/ 文件索引
 
-> 第七十一輪（2026-11-12）新增。`docs/` 有 45 份文件，這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
+> 第七十一輪（2026-11-12）新增。`docs/` 有 47 份文件，這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
 > 系統現在長什麼樣、哪個子系統的規則在哪一節，先看 [ARCHITECTURE.md](../ARCHITECTURE.md) §0.5「現況地圖」；測試檔在哪，看 [tests/README.md](../tests/README.md)。
 > 新增一份文件時，請在第 1 節與第 2 節各加一行。
 
@@ -51,6 +51,7 @@
 | [ask-log.md](ask-log.md) | 智慧問答查詢紀錄：記什麼不記什麼、k-匿名報表、正式收件端契約 |
 | [denguemap-integration.md](denguemap-integration.md) | 與登革熱地圖整合：深連結、疫情小卡、專區嵌入、CSP 與排程 |
 | [vaxmap-integration.md](vaxmap-integration.md) | 與疫苗及流感藥劑地圖（vaxmap-next）整合的四層做法與時程 |
+| [data-refresh-2026-12.md](data-refresh-2026-12.md) | 示範資料更新到 2026-12-14：官方來源與端點（列表頁、ExportJSON、RSS 只有 10 則）、真實與示意對照、缺口、為什麼不用搜尋摘要 |
 
 ### 1.5 OASIS（AI推動辦公室）：治理與評估
 
@@ -92,6 +93,7 @@
 | 資安與個資 | attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、deploy.md（§9、§10、§30–§32） |
 | 舊站移轉 | migration-playbook.md、legacy-import.md、transition-faq.md、shortlinks.md |
 | 各專區與外部系統 | bulletin.md（疫情報導）、immunization-ia.md（預防接種）、intl-epidemic.md（國際疫情）、denguemap-integration.md、vaxmap-integration.md |
+| 示範資料與官方來源 | data-refresh-2026-12.md、intl-epidemic.md（§10 真實端點） |
 | 規劃與路線 | roadmap-mapping.md、plan-supplement.md、transition-faq.md、architecture-ux-review.md |
 | 使用說明 | guide-public.md、guide-professional.md、guide-staff.md |
 

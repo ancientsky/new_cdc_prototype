@@ -1,0 +1,72 @@
+{
+  "id": "news.2026-11-24-letter-619-dengue-kaohsiung-ns1",
+  "type": "letter",
+  "newsType": "letter",
+  "title": "致醫界通函第 619 號：高雄市出現本土登革熱群聚疫情，籲請提高警覺，加強疑似病例通報，適時使用登革熱 NS1 快速診斷試劑輔助診斷",
+  "effectiveAt": "2026-11-24",
+  "letterNo": 619,
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-24",
+  "reviewedAt": "2026-11-24",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "tasks": [],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.dengue"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-24"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "高雄市小港區及鼓山區出現本土登革熱群聚，11 月起至 11 月 24 日累計 7 例（小港區 4 例第二型、鼓山區 3 例第一型），部分個案隱藏期超過 3 日。請醫師詳問 TOCC、特別留意本土疫情地區活動史，及早通報並適時使用 NS1 快篩輔助診斷。",
+  "keywords": [
+    "致醫界通函",
+    "第 619 號",
+    "登革熱",
+    "高雄市",
+    "群聚",
+    "NS1"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/3iF5fOupdEfApSJpC18Msg?typeid=48"
+  ],
+  "bodyMarkdown": "一、高雄市小港區及鼓山區近期分別出現本土登革熱群聚疫情，自 2026 年 11 月起截至 11 月 24 日已累計 **7 例**，其中小港區 4 例感染登革病毒第二型、鼓山區 3 例感染第一型。疫情調查發現部分個案隱藏期超過 3 日，且病毒血症期間有社區活動史，傳播風險上升。\n二、登革熱個案於發病前 1 天至發病後 5 天為具傳染性之病毒血症期。診療發燒、頭痛、後眼窩痛、肌肉痛、關節痛、骨頭痛、出疹（部分有腹瀉）等疑似個案時，請詳細詢問 TOCC（旅遊史、職業別、接觸史、是否群聚），特別留意具本土疫情發生地區活動史之民眾，**及早通報並適時使用「登革熱 NS1 快速診斷試劑」輔助診斷**。\n三、依中央氣象署資料，2026 年聖嬰現象將於冬季達最高峰，且極可能持續至 2027 年春季，臺灣冬季通常較溫暖、隔年春季降雨可能增加，較有利病媒蚊孳生；加上鄰近東南亞國家疫情嚴峻，境外及本土傳播風險持續。\n\n（本文摘述自疾管署 2026 年 11 月 24 日 發布之致醫界通函，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Letter to the Medical Community No. 619: local dengue clusters in Kaohsiung City — stay alert, report suspected cases and use NS1 rapid tests to support diagnosis",
+      "summary": "Local dengue clusters in Xiaogang and Gushan districts of Kaohsiung have reached 7 cases from 1 to 24 November (4 DENV-2 in Xiaogang, 3 DENV-1 in Gushan), and some cases went undetected for more than 3 days. Physicians are asked to take a TOCC history, note activity in areas with local transmission, report early and use NS1 rapid tests to support diagnosis.",
+      "bodyMarkdown": "1. Local dengue clusters have recently occurred in Xiaogang and Gushan districts of Kaohsiung City, with **7 cases** from 1 to 24 November 2026: 4 in Xiaogang infected with dengue virus serotype 2 and 3 in Gushan with serotype 1. Investigations found that some cases went undetected for more than 3 days and were active in the community while viraemic, raising transmission risk.\n\n2. Dengue patients are infectious from 1 day before to 5 days after onset. When seeing patients with fever, headache, retro-orbital pain, muscle, joint or bone pain, or rash (some with diarrhoea), please take a detailed TOCC history (travel, occupation, contact and clustering), pay particular attention to activity in areas with local transmission, and **report early and use the dengue NS1 rapid diagnostic test to support diagnosis when appropriate**.\n\n3. According to the Central Weather Administration, this year's El Niño will peak in winter and is very likely to persist into next spring; Taiwan's winter is usually warmer and the following spring wetter, which favours mosquito breeding. With severe outbreaks in nearby Southeast Asian countries, the risk of imported and local transmission continues.\n\n(This text summarises the Taiwan CDC Letter to the Medical Community of 24 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

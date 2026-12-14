@@ -1,0 +1,138 @@
+{
+  "id": "publication.bulletin-42-23",
+  "type": "publication",
+  "title": "疫情報導 第 42 卷第 23 期",
+  "owner": "unit.epidemic-intelligence",
+  "publishedAt": "2026-12-08",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "data"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.hiv"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-14"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "疫情報導第 42 卷第 23 期（2026-12-08 出刊）收錄：原著文章「2021–2024年導入愛滋抗體免疫層析法後之偽陽性探討」；焦點特寫「終結愛滋，從健康平等可及開始(Ending AIDS starts with access)」。",
+  "keywords": [
+    "疫情報導",
+    "第 42 卷",
+    "原著文章",
+    "焦點特寫"
+  ],
+  "sources": [
+    {
+      "title": "疾管署全球資訊網 疫情報導 原著文章：2021–2024年導入愛滋抗體免疫層析法後之偽陽性探討",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/zKNFqsVWxUoUqE6fyhmBNA?archiveId=nCNwbXWkH4nYK1OPXztQsg",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疾管署全球資訊網 疫情報導 焦點特寫：終結愛滋，從健康平等可及開始(Ending AIDS starts with access)",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=gA7m0U8KVzmp9mzZyNA8bA",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疫情報導卷期清單（各期 PDF 下載）",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/List/RUqPpi3fECzMjWFhcl-u_Q",
+      "accessedAt": "2026-12-14"
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "卷期、出刊日與篇目、作者、DOI、摘要取自疾管署全球資訊網各篇文章頁（2026-12-14 擷取）；全文未匯入，本期其他欄目篇目可能未列。",
+    "pendingItems": [
+      "本期其他欄目篇目",
+      "頁碼",
+      "整期 PDF 網址",
+      "ISSN"
+    ],
+    "sources": [
+      {
+        "label": "2021–2024年導入愛滋抗體免疫層析法後之偽陽性探討（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/zKNFqsVWxUoUqE6fyhmBNA?archiveId=nCNwbXWkH4nYK1OPXztQsg",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "終結愛滋，從健康平等可及開始(Ending AIDS starts with access)（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=gA7m0U8KVzmp9mzZyNA8bA",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "note": "2026-12 資料更新：依官網欄目列表與文章頁建立卷期與篇目；只有篇名、作者、DOI 與摘要，未匯入全文（docs/data-refresh-2026-12.md）。",
+  "pubType": "bulletin",
+  "series": "疫情報導",
+  "seriesEn": "Taiwan Epidemiology Bulletin",
+  "volume": 42,
+  "issue": 23,
+  "authors": [
+    "疾病管制署"
+  ],
+  "articles": [
+    {
+      "title": "2021–2024年導入愛滋抗體免疫層析法後之偽陽性探討",
+      "authors": [
+        "廖郁昕",
+        "林雨頡",
+        "沈仁琇",
+        "陳冠彰",
+        "曹世洋",
+        "楊志元"
+      ],
+      "doi": "10.6524/EB.202612_42(23).0001",
+      "abstract": "2021年9月，衛生福利部疾病管制署檢驗及疫苗研製中心收到一例疑似人類免疫缺乏病毒（human immunodeficiency virus，以下簡稱HIV）抗體確認試驗偽陽性而請求銷案的個案，之後陸續收到類似情況，皆為抗體免疫層析法(immunochromatographic assay ICT)檢測陽性通報後，疑似偽陽性而請求銷案的個案，截至2024年底共計17件。此類個案皆為入住長照機構的年長者，ICT檢驗結果主要在gp140、p31、gp41反應帶呈微弱反應而被判讀為陽性通報；但通報後，治療前病毒量檢測結果為陰性，且疫調顯示皆無已知HIV 感染風險因子，最終判斷為HIV 陰性結案。本研究顯示判讀HIV 檢測結果必須結合個別患者的疫調資料；臨床判讀應思考偽陽性結果雖然罕見，但在綜合解讀結果時仍須特別注意，以避免誤判HIV陽性。",
+      "diseases": [
+        "disease.hiv"
+      ]
+    },
+    {
+      "title": "終結愛滋，從健康平等可及開始(Ending AIDS starts with access)",
+      "authors": [
+        "陳玟妤"
+      ],
+      "doi": "10.6524/EB.202612_42(23).0002",
+      "diseases": [
+        "disease.hiv"
+      ]
+    }
+  ],
+  "pdfUrl": "/pending/?ref=publication.bulletin-42-23&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2023%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89"
+}

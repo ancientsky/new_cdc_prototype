@@ -482,17 +482,18 @@ test('端到端：cdc_vaccine_schedule 用時程地圖同一份主檔與規則�
 
 test('端到端：cdc_travel_advice 國家頁預設當頁國家；ISO、中文、英文名查到同一筆；等級與 v1 資料相同', async (tc) => {
   await withBrowser(tc, async ({ browser, origin, base }) => {
-    const { page, errors } = await open(browser, `${origin}/travel/JP/`);
+    // 資料更新輪（2026-12-14）：日本已無針對性建議，改用有等級的越南
+    const { page, errors } = await open(browser, `${origin}/travel/VN/`);
     await toolsOn(page, 3);
     const r = await exec(page, 'cdc_travel_advice', {});
     assertEnvelope(r, 'cdc_travel_advice');
-    const row = await page.evaluate(async (base) => (await (await fetch(`${base}/v1/country-levels.json`)).json()).data.find((x) => x.ISO2 === 'JP'), base);
-    assert.equal(r.items[0].iso2, 'JP');
+    const row = await page.evaluate(async (base) => (await (await fetch(`${base}/v1/country-levels.json`)).json()).data.find((x) => x.ISO2 === 'VN'), base);
+    assert.equal(r.items[0].iso2, 'VN');
     assert.equal(r.items[0].level?.code ?? null, row.TargetedLevelCode ?? null);
     assert.equal(r.items[0].diseases.length, row.Diseases.length);
-    assert.match(r.sources[0].url, /\/travel\/JP\/$/);
+    assert.match(r.sources[0].url, /\/travel\/VN\/$/);
     assert.equal(r.sources[0].owner, '疫情中心');
-    for (const country of ['jp', '日本', 'Japan']) assert.deepEqual((await exec(page, 'cdc_travel_advice', { country })).items, r.items, country);
+    for (const country of ['vn', '越南', 'Vietnam']) assert.deepEqual((await exec(page, 'cdc_travel_advice', { country })).items, r.items, country);
     assert.equal((await exec(page, 'cdc_travel_advice', { country: 'Atlantis' })).refusal?.kind, 'not-found');
     assert.deepEqual(errors, []);
     await page.close();

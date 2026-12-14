@@ -318,8 +318,10 @@ test('治理：post-publish-review 待辦（快車道／緊急發布已上線未
   assert.deepEqual(todosOf(site, 'news.2026-09-30-legacy').filter((t) => t.kind === 'post-publish-review'), [], '車道上線前的舊內容不追溯');
   assert.deepEqual(todosOf(site, 'faq.test-standard-lane').filter((t) => t.kind === 'post-publish-review'), [], '一般車道上線前已審，不需上線後複核');
   // 既有內容（publishedAt 早於車道上線日）不產生任何上線後複核待辦
+  // 資料更新輪（2026-12-14）：車道上線日之後才發布的真實新聞稿／通函摘述走快車道，本來就該有上線後複核待辦，這裡只檢查上線日之前的
+  const since = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/governance/lanes.json'), 'utf8')).rules.postPublishReviewSince;
   const base = govern(TODAY);
-  assert.deepEqual(base.gov.todos.filter((t) => t.kind === 'post-publish-review').map((t) => t.itemId), []);
+  assert.deepEqual(base.gov.todos.filter((t) => t.kind === 'post-publish-review' && (base.byId.get(t.itemId)?.publishedAt ?? '') < since).map((t) => t.itemId), []);
 });
 
 test('排程中不輸出：publicView、API（news／catalog／tasks／whitelist／todos）、sitemap、llms.txt、RSS、答案索引、模板 pages()', async () => {
