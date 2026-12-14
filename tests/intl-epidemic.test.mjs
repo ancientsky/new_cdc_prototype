@@ -380,7 +380,9 @@ test('data/snapshots/travel-epidemic.json：每列有新欄位、provenance.sour
     assert.equal(r.provenance.source, 'official-export');
     for (const k of ['Disease', 'StartDate', 'Summary', 'headline', 'description', 'effective', 'web']) assert.ok(k in r, `${r.id} 缺 ${k}`);
   }
-  const again = planImport({ current: snap, feed: parseFeed(snap, { shape: 'legacy' }), today: TODAY, now: NOW, source: 'official-export' });
+  // 資料更新輪（2026-12-14）：快照是 2026-12-14 的真實匯出，「再匯入一次」以快照匯入當時為準（固定的 TODAY 早於發布日，會被當成未來日期退回）
+  const asOf = snap.meta.importedAt ?? NOW;
+  const again = planImport({ current: snap, feed: parseFeed(snap, { shape: 'legacy' }), now: asOf, source: 'official-export' });
   assert.equal(again.noop, true, describe(again));
   const rec = readJSON('data/snapshots/intl-epidemic-import.json');
   assert.ok(rec.lastRun && Array.isArray(rec.history) && rec.history.length <= 30);

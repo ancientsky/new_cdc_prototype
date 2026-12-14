@@ -1,0 +1,85 @@
+{
+  "id": "news.2026-10-20-flu-antiviral-extended-nov15",
+  "type": "news",
+  "newsType": "press",
+  "title": "因應流感疫情仍處流行期，公費流感抗病毒藥劑擴大用藥條件將延長至2026年11月15日止",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-10-20",
+  "reviewedAt": "2026-10-20",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-10-20"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "流感疫情下降但仍處流行期，疾管署延長公費流感抗病毒藥劑擴大使用條件「有類流感症狀，且具 7 類流感高傳播族群身分」之適用期限至 2026 年 11 月 15 日止；經醫師判斷符合者不需快篩即可開立。",
+  "keywords": [
+    "公費抗病毒藥劑",
+    "高傳播族群",
+    "延長",
+    "11 月 15 日",
+    "不需快篩"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/xftynOgE-N_oMXU2RQo76g?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，國內流感疫情下降，惟仍處流行期，適逢氣溫轉涼，因此延長擴大公費流感抗病毒藥劑使用條件「有類流感症狀，且具下列身分之流感高傳播族群」之適用期限**至 2026 年 11 月 15 日止**：\n\n1. 醫事單位之防疫相關人員（含具執業登記醫事人員及醫療院所非醫事人員）。\n2. 安養、長期照顧（服務）等機構之受照顧者及所屬工作人員。\n3. 幼兒園及托育機構工作人員、居家托育人員（保母）。\n4. 幼兒園、國小、國中、高中、高職、五專 1 至 3 年級學生。\n5. 與流感重症高風險族群同住或其照顧者。\n6. 禽畜養殖等相關行業工作人員、動物園工作人員及動物防疫人員。\n7. 其他人口密集機構（如軍營等）易發生群聚之人員。\n\n公費藥劑配置於全國約 4 千家合約醫療機構，藥劑包括克流感及易剋冒，可透過「流感新冠肺鏈疫苗及流感藥劑地圖」查詢。經醫師判斷符合條件者，不需流感快篩即可開立公費藥劑。\n\n（本文摘述自疾管署 2026 年 10 月 20 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "attachments": [
+    {
+      "label": "附件-公費流感抗病毒藥劑使用對象一覽表.pdf",
+      "url": "https://www.cdc.gov.tw/File/Get/scAtwdK7C4rRYrjBn3v5SQ",
+      "machineReadable": false
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "As influenza remains in the epidemic period, expanded eligibility for government-funded influenza antivirals is extended to 15 November 2026",
+      "summary": "Influenza is declining but still in the epidemic period, so Taiwan CDC has extended to 15 November 2026 the expanded eligibility for government-funded antivirals for people with influenza-like symptoms in seven high-transmission groups; no rapid test is needed when a physician judges a patient eligible.",
+      "bodyMarkdown": "Taiwan CDC said influenza activity is declining but remains in the epidemic period, and with cooler weather arriving it has extended **to 15 November 2026** the expanded eligibility for government-funded influenza antivirals covering \"people with influenza-like symptoms who belong to the following high-transmission groups\":\n\n1. Staff of healthcare units involved in epidemic prevention (including registered medical personnel and non-medical staff of medical institutions).\n2. People cared for in nursing and long-term care (service) facilities, and their staff.\n3. Staff of kindergartens and childcare institutions, and home-based childcare providers (nannies).\n4. Students from kindergarten through senior high school, vocational high school and years 1–3 of five-year junior college.\n5. People who live with, or care for, people at high risk of severe influenza.\n6. Workers in poultry and livestock farming and related trades, zoo workers and animal disease control personnel.\n7. People in other crowded institutions (such as military barracks) where clusters are likely.\n\nThe antivirals (oseltamivir and baloxavir) are stocked at about 4,000 contracted medical institutions, which can be found on the flu/COVID-19/pneumococcal vaccine and antiviral map. If a physician judges a patient eligible, the antiviral can be prescribed without a rapid influenza test.\n\n(This text summarises the Taiwan CDC press release of 20 October 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14",
+      "attachments": [
+        {
+          "label": "List of eligibility for government-funded influenza antivirals (PDF, Chinese)",
+          "url": "https://www.cdc.gov.tw/File/Get/scAtwdK7C4rRYrjBn3v5SQ",
+          "machineReadable": false
+        }
+      ]
+    }
+  }
+}

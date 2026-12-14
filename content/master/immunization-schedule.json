@@ -509,9 +509,9 @@
     "funded": "public",
     "dose": "每年 1 劑",
     "ageLabel": "50–64 歲",
-    "group": "50–64 歲無高風險慢性病成人（第二階段，11 月 1 日起）",
+    "group": "50–64 歲無高風險慢性病成人（第二階段，11 月 2 日起）",
     "recurring": "yearly",
-    "startAt": "2026-11-01",
+    "startAt": "2026-11-02",
     "source": {
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"

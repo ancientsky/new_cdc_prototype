@@ -1,0 +1,74 @@
+{
+  "id": "news.2026-12-04-covid-pj21-who-risk",
+  "type": "news",
+  "newsType": "press",
+  "title": "世界衛生組織發布新冠病毒PJ.2.1變異株風險評估 呼籲民眾尤其是重症高風險族群 儘早接種新冠疫苗",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-04"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "新冠 PJ.2.1 變異株全球定序占比由第 33 週 1.0% 升至第 41 週 11.6%，WHO 11 月 19 日評估其對全球公共衛生額外風險為低，現行疫苗預期仍具保護力。我國 11 月 27 日檢出 1 例印尼移入個案。公費新冠疫苗至 12 月 3 日累計逾 190 萬人次。",
+  "keywords": [
+    "PJ.2.1",
+    "變異株",
+    "WHO 風險評估",
+    "新冠疫苗",
+    "健康幣"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/i5qc-f6mx-KOijFl_1AZnQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，新冠病毒 PJ.2.1 變異株於全球定序占比快速上升（由第 33 週 1.0% 升至第 41 週 11.6%），以美洲及歐洲較明顯。**WHO 於 11 月 19 日發布風險評估，認為其對全球公共衛生的額外風險為低**；現有研究顯示免疫逃脫能力未顯著增加，預期現行疫苗仍具保護力，目前無證據顯示會增加疾病嚴重度或影響抗病毒藥物與快篩效能，但資料仍有限。\n\n全球疫情整體低平，第 45 週全球檢體陽性率 6.2%。**我國於 11 月 27 日檢出 1 例自印尼移入之 PJ.2.1 個案**；國內供應之兩種廠牌公費新冠疫苗對目前主流變異株均安全有效，請符合資格者，尤其重症高風險族群儘早接種。\n\n公費新冠疫苗自 10 月 1 日開打至 12 月 3 日已累計接種逾 190 萬人次，建議先電洽院所預約。年滿 18 歲且具健保身分者完成新冠疫苗可得 900 健康幣，再接種流感疫苗可再得 450 健康幣，自 12 月 1 日起開放兌換。\n\n（本文摘述自疾管署 2026 年 12 月 4 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "WHO publishes risk evaluation of COVID-19 variant PJ.2.1; public, especially those at high risk of severe disease, urged to get COVID-19 vaccine early",
+      "summary": "The global sequencing share of COVID-19 variant PJ.2.1 rose from 1.0% in week 33 to 11.6% in week 41. On 19 November the WHO assessed its additional risk to global public health as low, and current vaccines are expected to remain protective. Taiwan detected one imported case from Indonesia on 27 November. Government-funded COVID-19 vaccinations exceeded 1.9 million by 3 December.",
+      "bodyMarkdown": "Taiwan CDC said the share of COVID-19 variant PJ.2.1 in global sequencing has risen quickly (from 1.0% in week 33 to 11.6% in week 41), most notably in the Americas and Europe. **The WHO published a risk evaluation on 19 November assessing its additional risk to global public health as low**. Current studies show no significant increase in immune escape, so current vaccines are expected to remain protective, and there is no evidence that it increases disease severity or affects antivirals or rapid tests, although data remain limited.\n\nGlobal activity is low overall, with a test positivity rate of 6.2% in week 45. **Taiwan detected one imported PJ.2.1 case from Indonesia on 27 November**. Both brands of government-funded COVID-19 vaccine available in Taiwan are safe and effective against the current main variants, and eligible people, especially those at high risk of severe disease, should get vaccinated early.\n\nMore than 1.9 million government-funded COVID-19 vaccinations were given between 1 October and 3 December; people are advised to call clinics to book first. People aged 18 and over with National Health Insurance earn 900 health coins for COVID-19 vaccination and another 450 for influenza vaccination, redeemable from 1 December.\n\n(This text summarises the Taiwan CDC press release of 4 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

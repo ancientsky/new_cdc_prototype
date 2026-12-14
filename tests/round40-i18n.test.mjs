@@ -22,6 +22,7 @@ import { t } from '../src/client/i18n.js';
 import { engineFromSite } from '../eval/run-eval.mjs';
 
 const site = govern('2026-10-11');
+const SIT_FIXTURE = JSON.parse(fs.readFileSync(new URL('../content/situation/history/2026-09-21.json', import.meta.url), 'utf8'));
 const LANGS = ['zh-TW', 'en', 'ja', 'tl', 'vi', 'id', 'th'];
 const ctxOf = (lang, p = '/', alternates = LANGS) => makeCtx(site, lang, { path: p, alternates });
 const KEY = /\bterm\.[a-z]/;
@@ -102,8 +103,9 @@ test('#73 cjkStats：lang="zh-TW"／lang="ja" 的元素與白名單不算夾雜'
 });
 
 test('#73 疫情數字：外語頁由 metricNumeric＋單位樣板組字，不顯示「本土 23 例」', () => {
-  const dengue = site.situation.items.find((i) => i.disease === 'disease.dengue');
-  const measles = site.situation.items.find((i) => i.disease === 'disease.measles');
+  // 資料更新輪（2026-12-14）：精確字串用封存的態勢（history/2026-09-21.json）當固定輸入；下方逐項檢查仍掃真實的 current.json
+  const dengue = SIT_FIXTURE.items.find((i) => i.disease === 'disease.dengue');
+  const measles = SIT_FIXTURE.items.find((i) => i.disease === 'disease.measles');
   const tEn = (k, v) => t('en', k, v);
   assert.equal(
     sitMetricValue(dengue, 'zh-TW', (k, v) => t('zh-TW', k, v)),
@@ -126,13 +128,15 @@ test('#73 疫情數字：外語頁由 metricNumeric＋單位樣板組字，不�
 });
 
 test('#73 判定依據：有譯文用譯文；沒有譯文顯示通用說明（generic），絕不顯示中文整句', () => {
-  const flu = site.situation.items.find((i) => i.disease === 'disease.influenza');
+  const flu = SIT_FIXTURE.items.find((i) => i.disease === 'disease.influenza');
   assert.match(sitBasisInfo(flu, 'en', (k, v) => t('en', k, v)).text, /epidemic threshold/);
   const ja = sitBasisInfo(flu, 'ja', (k, v) => t('ja', k, v));
   assert.equal(ja.generic, true);
   assert.equal(ja.text, t('ja', 'status.basis.generic'));
   assert.equal(sitField(ctxOf('zh-TW'), flu, 'basis'), flu.basis);
   for (const l of ['en', 'vi', 'id', 'th', 'tl']) assert.doesNotMatch(sitField(ctxOf(l), flu, 'basis'), /[一-鿿]/, l);
+  for (const it of site.situation.items)
+    for (const l of ['en', 'vi', 'id', 'th', 'tl']) assert.doesNotMatch(sitField(ctxOf(l), it, 'basis'), /[一-鿿]/, `${it.disease} ${l}`);
 });
 
 test('#73 清單標題（titleLink）：有譯文用譯文；沒有就退英文（lang="en"）；都沒有加「僅有中文」標記與 lang／hreflang', () => {

@@ -1,0 +1,87 @@
+{
+  "id": "clar.2026-10-moderna-mrna-flu-vaccine-pentagon",
+  "type": "clarification",
+  "title": "網傳「十月十四日突發消息：五角大廈已在全美軍範圍內禁止採購和接種莫德納 Moderna 的 mRNA 流感疫苗」為錯誤訊息",
+  "owner": "unit.pr",
+  "publishedAt": "2026-10-20",
+  "reviewedAt": "2026-10-20",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "rumor",
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza"
+  ],
+  "vaccines": [
+    "vaccine.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-10-20"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "網傳內容發布時間錯誤且曲解原意：來源是美國國防部 2026 年 8 月 26 日的資訊，並非 10 月 14 日；也不是「禁止採購和接種」，而是美國 CDC 尚未將該疫苗納入建議，軍方醫療保險依規定暫不給付，待納入建議後才評估。",
+  "keywords": [
+    "澄清",
+    "莫德納",
+    "mRNA 流感疫苗",
+    "五角大廈",
+    "錯誤訊息"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/I7gPo1eG123fzf3a6k3iTQ?typeid=8772"
+  ],
+  "claim": "十月十四日突發消息：五角大廈已在全美軍範圍內禁止採購和接種莫德納 Moderna 的 mRNA 流感疫苗",
+  "claimVariants": [
+    "美軍禁打莫德納流感疫苗",
+    "五角大廈禁止 mRNA 流感疫苗"
+  ],
+  "verdict": "false",
+  "clarificationMarkdown": "疾管署於 2026 年 10 月 20 日澄清，此網傳訊息**發布時間錯誤且曲解原意，並非事實**，請民眾勿信勿轉傳：\n\n1. **來源與時間錯誤**：網傳訊息所用來源為美國國防部 2026 年 8 月 26 日發布之資訊，並非「10 月 14 日突發消息」；內容也不是「禁止採購和接種莫德納流感疫苗」，而是待美國 CDC 納入建議後，就會依規定評估納入給付。\n2. **實際內容**：莫德納流感疫苗於 2026 年 8 月 5 日獲美國 FDA 核可用於 50 歲以上成人；因美國 CDC 尚未將此疫苗納入建議，軍方醫療保險今年依規定不納入，須待美國 CDC 正式納入建議才能評估給付。\n3. **美國 CDC 暫行建議**：美國 CDC 於 9 月 1 日公布 2026–2027 流感疫苗「暫行建議」，因該國 ACIP 無法開會提供建議，僅沿用前一年度建議，前一年度尚無莫德納流感疫苗，故未列入。\n4. **軍方醫療保險說明**：TRICARE 官網（10 月 1 日更新）載明僅給付美國 CDC 所建議之疫苗，目前未給付 mFLUSIVA mRNA 流感疫苗，若未來美國 CDC 建議使用將更新給付政策。\n\n（本文摘述自疾管署 2026 年 10 月 20 日澄清專區原文，完整內容以疾管署官網為準。）",
+  "shareText": "【疾管署澄清】網傳「10/14 五角大廈全面禁止採購和接種莫德納 mRNA 流感疫苗」是錯的：來源是美國國防部 8/26 的資訊，內容是美國 CDC 尚未建議該疫苗、軍方保險暫不給付，不是禁止。請勿信勿轉傳。",
+  "channels": [
+    "LINE",
+    "Facebook"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Online claim that \"on 14 October the Pentagon banned the purchase and use of Moderna's mRNA flu vaccine across the US military\" is false",
+      "summary": "The claim misdates and misrepresents its source: it comes from US Department of Defense information of 26 August 2026, not 14 October, and it is not a ban — the military health insurer does not yet cover the vaccine because the US CDC has not recommended it, and will review coverage once it does.",
+      "claim": "Breaking news on 14 October: the Pentagon has banned the purchase and use of Moderna's mRNA flu vaccine across the entire US military",
+      "clarificationMarkdown": "On 20 October 2026 Taiwan CDC clarified that this online message **is misdated, misrepresents its source and is not true**; please do not believe or share it:\n\n1. **Wrong source date**: the message is based on information released by the US Department of Defense on 26 August 2026, not \"breaking news on 14 October\"; and it is not a ban on purchasing or using Moderna's flu vaccine, but a statement that coverage will be reviewed once the US CDC includes the vaccine in its recommendations.\n2. **What was actually said**: Moderna's flu vaccine was approved by the US FDA on 5 August 2026 for adults aged 50 and over; because the US CDC has not yet included it in its recommendations, the military health insurer does not cover it this year under its rules, and coverage can be reviewed only after the US CDC recommends it.\n3. **US CDC interim recommendations**: on 1 September the US CDC published interim 2026–27 influenza vaccine recommendations that carry over the previous year's recommendations because its ACIP could not meet; the previous year had no Moderna flu vaccine, so it is not included.\n4. **Military health insurer**: the TRICARE website (updated 1 October) states it covers only vaccines recommended by the US CDC and does not currently cover the mFLUSIVA mRNA flu vaccine, and will update its policy if the US CDC recommends it in future.\n\n(This text summarises the Taiwan CDC clarification of 20 October 2026; the original on the Taiwan CDC website prevails.)",
+      "shareText": "[Taiwan CDC clarification] The claim that \"on 14 Oct the Pentagon banned Moderna's mRNA flu vaccine across the military\" is wrong: it is based on US DoD information from 26 Aug saying the US CDC has not yet recommended the vaccine, so military insurance does not cover it yet — not a ban. Please don't share it.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

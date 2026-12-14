@@ -1,0 +1,66 @@
+{
+  "id": "news.2026-12-08-epidemic-prevention-awards",
+  "type": "news",
+  "newsType": "press",
+  "title": "「同心共守護 防疫罩得住」疾病管制署感謝76個全國防疫績優個人及團體，匯聚力量共築防疫守護網",
+  "owner": "unit.pr",
+  "publishedAt": "2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-08"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "疾管署 12 月 8 日舉行「115 年度防疫績優獎頒獎典禮」，以「同心共守護 防疫罩得住」為主題，表揚全國 76 個對傳染病防治貢獻卓著的個人與團體，由衛福部次長及疾管署署長共同頒獎。",
+  "keywords": [
+    "防疫績優獎",
+    "頒獎典禮",
+    "115 年度",
+    "同心共守護"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/5AigtHA2KziYL9rVHXfWrg?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署於 12 月 8 日舉行「115 年度防疫績優獎頒獎典禮」，以「同心共守護 防疫罩得住」為主題，**表揚全國 76 個對傳染病防治貢獻卓著的個人與團體**，由衛福部次長及疾管署署長共同頒獎。\n\n得獎者包括地方衛生單位、第一線醫療照護、環保、司法與公衛人員，以及企業與民間團體。例如獲團體獎的民間團體與疾管署合作建置「外籍人士愛滋感染者醫療及衛教諮詢外語通譯服務」，已培訓 36 位通譯人員，提供 7 種東南亞語言通譯；獲個人獎的地方衛生局同仁推動逾百家基層診所加入登革熱定點醫師監測計畫，並導入無人機空拍巡查。\n\n疾管署期盼中央與地方政府、醫療院所及民間團體持續同心合作，共同守護全民健康。\n\n（本文摘述自疾管署 2026 年 12 月 8 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "\"Together we protect\" — Taiwan CDC thanks 76 outstanding individuals and organisations in disease prevention",
+      "summary": "On 8 December Taiwan CDC held its 2026 awards ceremony for excellence in disease prevention, themed \"Together we protect\", honouring 76 individuals and organisations nationwide for outstanding contributions to communicable disease control; awards were presented by the Deputy Minister of Health and Welfare and the Director-General of Taiwan CDC.",
+      "bodyMarkdown": "On 8 December Taiwan CDC held its 2026 awards ceremony for excellence in disease prevention under the theme \"Together we protect\", **honouring 76 individuals and organisations nationwide for outstanding contributions to communicable disease control**. The awards were presented by the Deputy Minister of Health and Welfare and the Director-General of Taiwan CDC.\n\nAwardees included local health workers, frontline healthcare, environmental, judicial and public health staff, and companies and civil society groups. For example, a civil society group that won an organisational award worked with Taiwan CDC to set up an interpretation service for foreign nationals living with HIV, training 36 interpreters covering 7 Southeast Asian languages; an individual awardee from a local health bureau brought more than 100 primary care clinics into a dengue sentinel physician surveillance programme and introduced drone surveys.\n\nTaiwan CDC hopes central and local government, healthcare institutions and civil society will keep working together to protect everyone's health.\n\n(This text summarises the Taiwan CDC press release of 8 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

@@ -21,10 +21,13 @@ const RECENT_YEARS = 3;
 
 // 模擬舊站快照（2026-10-03）：已自正式內容移除、但當時舊站上有的項目放在 data/legacy-export/_retired/（第二十輪：虛構的登革熱指引第 15～17 版與其通函）；
 // 快照之後由 PDF 轉入的文件（有 derivedFrom）不屬於舊站，排除
+// 資料更新輪（2026-12-14）：快照日之後才發布的內容（新聞稿、通函、文件新版次）當時不在舊站上，也排除；否則每加一則新內容，已提交的模擬匯出就不能重現
+//   只看新聞稿／通函／澄清與文件版次（其他型別沿用既有行為，已提交的匯出才不會變）
+const afterSnapshot = (j) => ['news', 'letter', 'clarification', 'document'].includes(j.type) && String(j.publishedAt ?? '').slice(0, 10) > EXPORTED_AT;
 const RETIRED = path.join(ROOT, 'data/legacy-export/_retired');
 const filesOf = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => [f, path.join(d, f)]) : []);
 const readDir = (d) => [...filesOf(d), ...(d.startsWith(CONTENT) ? filesOf(path.join(RETIRED, path.relative(CONTENT, d))) : [])]
-  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom);
+  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom && !afterSnapshot(j));
 const seed = (s) => parseInt(fakeId(s).replace(/[^0-9]/g, '').slice(0, 6) || '7', 10);
 const firstPara = (md) => String(md ?? '').split(/\n{2,}/).map((x) => x.trim()).filter((x) => x && !/^#{1,6}\s/.test(x))[0] ?? '';
 const stripHeadings = (md) => String(md ?? '').split('\n').filter((l) => !/^#{1,6}\s/.test(l)).join('\n').trim();

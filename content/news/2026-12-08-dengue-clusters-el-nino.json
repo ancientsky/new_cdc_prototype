@@ -1,0 +1,73 @@
+{
+  "id": "news.2026-12-08-dengue-clusters-el-nino",
+  "type": "news",
+  "newsType": "press",
+  "title": "2026 年（今年）為聖嬰年 暖冬有利病媒蚊孳生 國內尚有2起本土登革熱群聚事件於監測期 呼籲民眾落實清除孳生源 降低蚊媒病傳播風險",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "situation",
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.dengue"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-08"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "2026 年（今年）為聖嬰年，暖冬有利病媒蚊孳生。高雄市鼓山區及小港區 2 起本土登革熱群聚仍在監測期（小港區近 2 週無新增），另 1 例前鎮區散發病例亦在監測期。2026 年累計 282 例確定病例，其中本土 32 例、境外移入 250 例。",
+  "keywords": [
+    "登革熱",
+    "聖嬰年",
+    "群聚",
+    "高雄市",
+    "巡倒清刷",
+    "NS1"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/pxN5x4kvgcW4z6_zuYQA3g?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，世界氣象組織已警告 2026 年（今年）為聖嬰年，暖冬及雨量可能增加，有利病媒蚊孳生。目前國內尚有 **2 起本土登革熱群聚事件於監測期**，分別為高雄市鼓山區及小港區社區群聚，其中小港區已近 2 週無新增個案；另有 1 例 11 月中旬前鎮區散發病例亦在監測期。疾管署機動防疫隊自 11 月上旬起已出動 49 組 99 人次協助地方防治。\n\n監測資料顯示，**2026 年全國累計 282 例登革熱確定病例**，其中 32 例本土（高雄市 27 例、彰化縣及屏東縣各 2 例、新北市 1 例）、250 例境外移入，感染地以越南（78 例）、菲律賓（40 例）、印尼（32 例）為主。\n\n請民眾定期及雨後巡檢家戶內外積水容器，落實「巡、倒、清、刷」；戶外活動做好防蚊措施。出現發燒、頭痛、後眼窩痛、肌肉關節痛、出疹等症狀應儘速就醫並告知旅遊活動史；醫療院所可使用登革熱 NS1 快篩試劑輔助診斷並及早通報。\n\n（本文摘述自疾管署 2026 年 12 月 8 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "This is an El Niño year and a warm winter favours mosquito breeding; two local dengue clusters remain under monitoring, and the public is urged to remove breeding sites",
+      "summary": "This is an El Niño year, and a warm winter favours mosquito breeding. Two local dengue clusters in Gushan and Xiaogang districts of Kaohsiung remain under monitoring (Xiaogang has had no new cases for nearly two weeks), as does one sporadic case in Qianzhen. This year there have been 282 confirmed cases: 32 local and 250 imported.",
+      "bodyMarkdown": "Taiwan CDC said the World Meteorological Organization has warned that this is an El Niño year, and a warm winter with possibly more rain will favour mosquito breeding. **Two local dengue clusters remain under monitoring**, community clusters in Gushan and Xiaogang districts of Kaohsiung; Xiaogang has had no new cases for nearly two weeks. A sporadic case in Qianzhen District from mid-November is also still under monitoring. Taiwan CDC mobile teams have made 99 person-visits in 49 teams since early November to support local control work.\n\n**There have been 282 confirmed dengue cases nationwide this year**: 32 local (27 in Kaohsiung City, 2 each in Changhua and Pingtung counties, 1 in New Taipei City) and 250 imported, mainly from Vietnam (78), the Philippines (40) and Indonesia (32).\n\nPeople should check for standing water inside and outside their homes regularly and after rain, following \"inspect, empty, clean, scrub\", and protect themselves from mosquitoes outdoors. Anyone with fever, headache, pain behind the eyes, muscle or joint pain or rash should seek care promptly and mention travel and activity history; clinics can use NS1 rapid tests to support diagnosis and report early.\n\n(This text summarises the Taiwan CDC press release of 8 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}
