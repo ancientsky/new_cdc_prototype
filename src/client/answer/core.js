@@ -58,6 +58,8 @@ const ROUTES = {
   'travel-changes': () => import('./route-travel-changes.js'),
   // 第六十五輪：同音字／注音文／鍵盤亂碼（docs/ask-search-llm.md §19）。不是意圖分支，是「照原字查不到」或問句帶注音時才載入的容錯層
   phonetic: () => import('./route-phonetic.js'),
+  // 第八十輪：問句帶縣市字樣時才載入（疫苗接種點加 city=、登革熱地圖加 county=）
+  county: () => import('./route-county.js'),
 };
 const ROUTE_MODS = {};
 const importRoute = async (name) => (ROUTE_MODS[name] ??= await ROUTES[name]());
@@ -67,6 +69,8 @@ class RouteNotLoaded extends Error {
 if (globalThis.process?.versions?.node) await Promise.all(Object.keys(ROUTES).map(importRoute));
 
 /** 第六十五輪：像大千鍵盤亂碼（只有鍵位字元、至少一個聲調數字 3467）⇒ 先載入讀音容錯再查；真正的判定在 route-phonetic.js decodeKeyboard */
+/** 第八十輪：問句可能帶縣市字樣才去載入 route-county.js（粗篩；真正的比對與歧義判斷在該檔） */
+const COUNTY_HINT = /[臺台縣北桃竹彰投雲嘉屏宜花東澎金連基高]|苗栗/;
 const KEYBOARD_HINT = /^(?=.*[3467])[a-z0-9,./; -]{3,40}$/;
 /** 第四十九輪：有官方 FAQ／服務頁正面回答時可改答的拒答種類（急症等其他拒答永不改答） */
 const OFFICIAL_KINDS = new Set(['medication', 'legal', 'media']);
@@ -83,7 +87,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
   const {
     index = [], indexPro = [], situation = null, clarifications = [], glossary: rawGlossary = [], diseases = [], vaccines = [], countries = [],
     datasets = [], faq = [], units = [], aiStatus = {}, today, random = Math.random, now = () => new Date(), travel = [],
-    services = [], notifyTable = null, media = [], schedule = [],
+    services = [], notifyTable = null, media = [], schedule = [], counties,
   } = deps;
   const glossary = withFolk(rawGlossary); // 第六十五輪：長輩說法、台語（folk）檢索時當別名用，見 lexicon.js withFolk
   // 疫苗接種時程主檔（site.master.immunizationSchedule／v1/immunization-schedule.json）：跨疫苗年齡查詢用
@@ -955,7 +959,13 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     return `A-${d}-${x}`;
   }
 
+  /** 第八十輪：疫苗與登革熱的地圖連結帶上問句裡的縣市（沒有縣市字樣就不載入 route-county.js；歧義的嘉義、新竹給全國） */
   function actionsFor(result, entities, sit) {
+    const a = actionsBase(result, entities, sit);
+    return COUNTY_HINT.test(result.query) && ['vaccine', 'situation'].includes(result.intent) ? route('county').apply(a, result.query, counties) : a;
+  }
+
+  function actionsBase(result, entities, sit) {
     const LL = result.lang;
     const a = [];
     const d = diseaseById.get(result.disease);

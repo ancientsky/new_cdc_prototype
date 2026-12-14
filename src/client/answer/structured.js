@@ -11,8 +11,9 @@ export const VAXMAP_LANGS = new Set(['en', 'ja', 'vi', 'id', 'th', 'tl']);
 export const VAXMAP_GROUP_OF = { 'vaccine.influenza': 'flu', 'vaccine.covid-19': 'covid', 'vaccine.pneumococcal': 'pcv' };
 export const VAXMAP_GROUP_OF_DISEASE = { 'disease.influenza': 'flu', 'disease.covid-19': 'covid', 'disease.ipd': 'pcv' };
 export const ANTIVIRAL_RE = /抗病毒|克流感|瑞樂沙|柏洛沙韋|antiviral|oseltamivir|tamiflu|xofluza|baloxavir|タミフル|ゾフルーザ|抗ウイルス|thuốc kháng vi-rút|antivirus|obat antiviral|ยาต้านไวรัส|gamot na antiviral/i;
+const siteCfg = () => globalThis.window?.CDC?.config ?? {};
 export function vaxmapHref(group, lang, { info = false, anchor = '' } = {}) {
-  const cfg = (typeof window !== 'undefined' && window.CDC && window.CDC.config) || {};
+  const cfg = siteCfg();
   const lg = VAXMAP_LANGS.has(lang) ? `lang=${lang}` : '';
   if (info) {
     const h = [anchor, lg].filter(Boolean).join('&');
@@ -25,7 +26,7 @@ export function vaxmapHref(group, lang, { info = false, anchor = '' } = {}) {
 // ───────── 第五十七輪：登革熱地圖深連結（docs/denguemap-integration.md 1.2；與 _partials.mjs 的 denguemapLink 同規則：繁中不帶、其他語言 lang=en）─────────
 export const DENGUEMAP_URL = 'https://ancientsky.github.io/denguemap/';
 export function denguemapHref(lang) {
-  const cfg = (typeof window !== 'undefined' && window.CDC && window.CDC.config) || {};
+  const cfg = siteCfg();
   return `${cfg.denguemapUrl || DENGUEMAP_URL}#/map${lang && lang !== 'zh-TW' ? '?lang=en' : ''}`;
 }
 
