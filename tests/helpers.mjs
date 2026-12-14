@@ -5,6 +5,7 @@ import path from 'node:path';
 import { config } from '../site.config.mjs';
 import { loadSite, sourceHashOf } from '../scripts/lib/load.mjs';
 import { applyGovernance } from '../scripts/lib/governance.mjs';
+import { DEMO_TODAY } from '../scripts/lib/demo-clock.mjs';
 
 const COLLECTION_OF = { disease: 'diseases', faq: 'faq', news: 'news', letter: 'news', document: 'documents', clarification: 'clarifications', vaccine: 'vaccines', dataset: 'datasets', banner: 'banners', page: 'pages', media: 'media', topic: 'topics', service: 'services', publication: 'publications', labtest: 'labtests', research: 'research', job: 'jobs', tender: 'tenders', article: 'articles', theme: 'themes', interactive: 'interactives' };
 const ID_PREFIX = { document: 'doc', publication: 'pub', labtest: 'lab', article: 'article' };
@@ -42,8 +43,8 @@ export function addItem(site, item) {
   return item;
 }
 
-/** 載入站台 → 可選 mutate → 治理 */
-export function govern(today = '2026-10-01', mutate) {
+/** 載入站台 → 可選 mutate → 治理（預設以示範時鐘 DEMO_TODAY 當今天，與 CI、示範站一致） */
+export function govern(today = DEMO_TODAY, mutate) {
   const site = loadSite(config);
   site.today = today;
   if (mutate) mutate(site);
@@ -57,7 +58,7 @@ export function memWriter() {
   return { files, write: (rel, content) => files.set(rel, String(content)) };
 }
 
-export { config };
+export { config, DEMO_TODAY };
 
 /**
  * 已建置的 dist 實際用的 basePath（e2e 測試用）。

@@ -71,7 +71,7 @@ function translationBar(ctx, item, hide) {
 }
 
 /** 第二十三輪：原型模式每頁頂端的「非官方原型」橫幅（SITE_MODE=production 不輸出）。role=region＋aria-label 成為具名地標（axe region 規則）；不可關閉，避免截圖被當成官網。 */
-// 第七十一輪（U1、U9）：說明文字後加「示範資料凍結於 {建置日}」（site.today＝BUILD_TODAY；CI 與 Pages 凍結在 2026-10-01），
+// 第七十一輪（U1、U9）：說明文字後加「示範資料凍結於 {建置日}」（site.today＝BUILD_TODAY；CI 與 Pages 凍結在示範時鐘 DEMO_TODAY，scripts/lib/demo-clock.mjs），
 // 否則首頁「資料日」與真實日期差幾十天，看起來像沒更新。文字與連結各給 class，手機版（≤640px）由 base.css 排成「標籤＋連結」一行、說明一行，
 // 從三行壓成兩行；DOM 順序不動（讀屏仍是標籤 → 說明 → 連結，且連結是唯一可聚焦元素，視覺換位不影響焦點順序）。
 function protoBanner(ctx) {

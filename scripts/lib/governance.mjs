@@ -1553,7 +1553,7 @@ function kpiStatus(k) {
 
 /**
  * 第五十輪：以另一個日期（通常是真實的今天）來看，哪些已上線內容會逾審閱期限、但在這次建置（site.today）還沒逾期。
- * 為什麼需要：CI 與 GitHub Pages 用 BUILD_TODAY=2026-10-01 凍結「今天」（讓示範案例穩定），真實日期往後走時，
+ * 為什麼需要：CI 與 GitHub Pages 用 BUILD_TODAY=demo（示範時鐘 DEMO_TODAY）凍結「今天」（讓示範案例穩定），真實日期往後走時，
  * 已逾期的內容在 CI 建出來的站上仍算「未逾期」、仍在 AI 白名單，CI 看不到這個落差。build.mjs 用它印警告（docs/deploy.md §21）。
  * 必須在 applyGovernance(site) 之後呼叫。
  * @returns {{ id: string, title: string, owner: string, nextReviewAt: string, whitelisted: boolean }[]}

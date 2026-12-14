@@ -12,6 +12,7 @@ import { applyGovernance } from '../scripts/lib/governance.mjs';
 import { buildSearchIndex } from '../scripts/lib/index-builder.mjs';
 import { applyConsistency } from '../scripts/lib/consistency.mjs';
 import { INTENT_RULES, REFUSAL_RULES } from '../src/client/answer/rules.js';
+import { DEMO_TODAY } from '../scripts/lib/demo-clock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REREVIEWED = ['disease.chikungunya', 'disease.japanese-encephalitis'];
@@ -49,8 +50,8 @@ test('測試題不是挑戰集或評估集原題（行為測試用同類的其�
 });
 
 // ───────── 〇、屈公病、日本腦炎：假設重審後回到白名單（Yulun 2026-10-14 決定） ─────────
-test('屈公病、日本腦炎頁：審閱日 2026-10-14，BUILD_TODAY=2026-10-01 與 2026-10-14 都在 AI 白名單、不逾期', () => {
-  for (const today of ['2026-10-01', '2026-10-14']) {
+test('屈公病、日本腦炎頁：審閱日 2026-10-14，BUILD_TODAY=2026-10-01、2026-10-14 與示範日（DEMO_TODAY）都在 AI 白名單、不逾期', () => {
+  for (const today of ['2026-10-01', '2026-10-14', DEMO_TODAY]) {
     const s = governed(today);
     for (const id of REREVIEWED) {
       const item = s.byId.get(id);

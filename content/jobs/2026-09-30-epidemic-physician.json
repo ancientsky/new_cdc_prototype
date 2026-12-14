@@ -4,8 +4,8 @@
   "title": "徵求防疫醫師（公費醫師）3 名",
   "owner": "unit.personnel",
   "steward": "人事室承辦人",
-  "publishedAt": "2026-09-30",
-  "reviewedAt": "2026-09-30",
+  "publishedAt": "2026-12-13",
+  "reviewedAt": "2026-12-13",
   "reviewPeriodMonths": 0,
   "status": "published",
   "audience": [
@@ -16,7 +16,7 @@
   "aiWhitelist": {
     "requested": true,
     "approvedBy": "unit.oasis",
-    "approvedAt": "2026-09-30"
+    "approvedAt": "2026-12-13"
   },
   "languages": {
     "zh-TW": {
@@ -24,7 +24,7 @@
     },
     "en": {
       "status": "reviewed",
-      "reviewedAt": "2026-09-30",
+      "reviewedAt": "2026-12-13",
       "reviewer": "內部英文審核人"
     },
     "ja": {
@@ -43,7 +43,7 @@
       "status": "none"
     }
   },
-  "summary": "徵求具醫師證書之防疫醫師 3 名，負責疫情調查、應變指揮、國際衛生事務與政策研擬；2026 年 11 月 5 日前於本站線上報名。",
+  "summary": "徵求具醫師證書之防疫醫師 3 名，負責疫情調查、應變指揮、國際衛生事務與政策研擬；2027 年 1 月 18 日前於本站線上報名。",
   "keywords": [
     "人才招募",
     "防疫醫師",
@@ -54,7 +54,7 @@
   "i18n": {
     "en": {
       "title": "Recruiting three epidemic intelligence physicians",
-      "summary": "Three licensed physicians for outbreak investigation, emergency response, IHR liaison and policy; apply online by 5 November 2026."
+      "summary": "Three licensed physicians for outbreak investigation, emergency response, IHR liaison and policy; apply online by 18 January 2027."
     }
   },
   "slug": "epidemic-physician",
@@ -84,21 +84,21 @@
     "專科醫師證書影本（有者檢附）",
     "最高學歷畢業證書影本"
   ],
-  "applyStart": "2026-09-30",
-  "deadlineAt": "2026-11-05",
+  "applyStart": "2026-12-13",
+  "deadlineAt": "2027-01-18",
   "applyMethod": "online",
   "examPlan": [
     {
       "stage": "書面審查",
-      "date": "2026-11-10"
+      "date": "2027-01-23"
     },
     {
       "stage": "口試",
-      "date": "2026-11-17",
+      "date": "2027-01-30",
       "note": "書面審查合格者另行通知"
     }
   ],
-  "resultPlannedAt": "2026-11-24",
+  "resultPlannedAt": "2027-02-06",
   "contact": "疾管署人事室：（02）2395-9825 轉人事室分機（示意）；職務內容洽詢：新興傳染病整備組（同總機轉接）",
   "attachments": [
     {
@@ -108,5 +108,11 @@
       "machineReadable": false
     }
   ],
-  "note": "聯絡電話為疾管署總機，分機與報名信箱以正式簡章為準（本原型為示意，不放承辦人姓名）；薪資待遇為示意文字，實際依核定薪點折算。"
+  "note": "聯絡電話為疾管署總機，分機與報名信箱以正式簡章為準（本原型為示意，不放承辦人姓名）；薪資待遇為示意文字，實際依核定薪點折算。",
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-13",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘換日時這筆的日期整段往後搬，見 docs/demo-clock.md；比照節慶主題、互動模組示範檔），正式環境由公關室在 24 小時內實際複核"
+  }
 }
