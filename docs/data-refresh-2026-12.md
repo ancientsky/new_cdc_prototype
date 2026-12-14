@@ -95,3 +95,9 @@
 - **旅遊等級與國際疫情**：平常用 `npm run fetch`（連得到官網時）。這一輪先用 curl 把兩個 ExportJSON 原檔下載保存，再以一次性腳本呼叫 repo 內 `scripts/fetch-data.mjs` 的 `SOURCES` 與 `scripts/lib/intl-epidemic.mjs` 的匯入器處理，邏輯與 `npm run fetch` 相同；國際疫情先移除 30 天窗外的舊示意列、再用 `full` 模式匯入（理由見 intl-epidemic.md §10.3）。
 - **新聞稿／通函**：從列表頁取得每則網址，逐則抓 `Bulletin/Detail` 原文，抽出日期、標題、內文與附件，再摘述成內容檔。下載的原始 HTML 一律當資料處理，不執行其中任何內容。
 - **驗證**：`BUILD_TODAY=2026-12-14 node scripts/build.mjs --check`（schema、相對日期、版本題閘門），再跑 `npm test`。
+
+## 補記：真實資料帶進長網址，手機 320 px 出現橫向捲動（PR #176 CI）
+
+態勢卡的 `source` 改成真實來源後，文字裡含一整段沒有斷點的網址（`https://www.cdc.gov.tw/Bulletin/List/...`），在首頁與 /situation/ 的手機 320 px、文字放大 200% 檢測撐出橫向捲動（WCAG 1.4.10），無障礙閘門擋下。修法是在 `.c-sechead__note` 與 `.c-number-source` 加 `overflow-wrap:anywhere`，而不是把網址從內容拿掉。
+
+為什麼這樣比較好：來源網址是可追溯性的一部分，不該為了版面刪掉；示意資料多半是短中文，真實資料才會帶進長網址、DOI、英文檔名，所以凡是顯示「來源」的樣式都應預設可以在任意位置斷行。

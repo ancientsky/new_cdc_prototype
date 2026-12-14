@@ -56,7 +56,7 @@
 .c-pagehead__actions{display:flex;gap:var(--sp-2);flex:none}
 .c-sechead{display:flex;align-items:baseline;gap:var(--sp-3) var(--sp-4);flex-wrap:wrap;margin:var(--sp-6) 0 var(--sp-4)}
 .c-sechead h2{margin:0}
-.c-sechead__note{color:var(--ink-3);font-size:var(--fs-sm)}
+.c-sechead__note{color:var(--ink-3);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .c-sechead__more{margin-left:auto;font-weight:700;font-size:var(--fs-sm)}
 .c-sechead__more+.c-sechead__more{margin-left:0}
 .c-deflist{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:6px var(--sp-4);margin:0 0 var(--sp-3)}
@@ -449,7 +449,7 @@ html[data-q] .c-answer[aria-busy="true"],html[data-q] #search-results:empty{min-
 .c-status__pop-note{color:#c9ced4;margin-top:6px;border-top:1px solid #4a5159;padding-top:6px}
 .c-status:hover .c-status__pop,.c-status:focus-within .c-status__pop,.c-status.is-open .c-status__pop{display:block}
 /* 9 數字的來源卡 */
-.c-number-source{font-size:var(--fs-xs);color:var(--ink-3)} .c-number-source a{color:var(--ink-2)}
+.c-number-source{font-size:var(--fs-xs);color:var(--ink-3);overflow-wrap:anywhere} .c-number-source a{color:var(--ink-2)}
 .c-source-card{margin:var(--sp-3) 0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:var(--fs-sm)}
 .c-source-card>summary{cursor:pointer;padding:var(--sp-2) var(--sp-4);font-weight:700;color:var(--green-900)}
 .c-source-card>dl{margin:0;padding:var(--sp-2) var(--sp-4) var(--sp-3);display:grid;grid-template-columns:max-content 1fr;gap:6px var(--sp-4)}
