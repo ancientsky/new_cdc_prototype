@@ -14,7 +14,7 @@ const EVENT = 'cdc:county';
 /** @returns {{code:string,name:string,nameEn:string,aliases?:string[]}[]} */
 export function counties() {
   const g = /** @type {any} */ (globalThis);
-  // ui.js 會先把版面資料島（#cdc-counties）讀進 window.CDC.counties；本模組比 ui.js 早被執行時（測試、獨立頁）自己讀一次
+  // 第一次呼叫時讀版面資料島（#cdc-counties）存進 window.CDC.counties（ui.js 不先讀：答案引擎頁 JS 預算已滿）
   if (!Array.isArray(g.CDC?.counties) && g.document?.getElementById) {
     try {
       const el = g.document.getElementById('cdc-counties');

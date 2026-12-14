@@ -243,5 +243,5 @@ test('答案引擎：縣市抽取是 route（問到才載入），core.js 不靜
   const core = fs.readFileSync(path.join(ROOT, 'src/client/answer/core.js'), 'utf8');
   assert.ok(!/from '\.\/route-county/.test(core));
   assert.match(core, /county: \(\) => import\('\.\/route-county\.js'\)/);
-  assert.ok(fs.statSync(path.join(ROOT, 'src/client/answer/route-county.js')).size < 4096, '縣市分支保持小檔');
+  assert.ok(fs.statSync(path.join(ROOT, 'src/client/answer/route-county.js')).size < 5120, '縣市分支保持小檔（原始碼含註解；壓縮後約 1–2 KB）');
 });

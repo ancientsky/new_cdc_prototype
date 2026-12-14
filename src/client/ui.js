@@ -10,9 +10,6 @@ CDC.base = root.dataset.base || '';
 CDC.langPath = root.dataset.langPath || '';
 CDC.url = (p, { noLang = false } = {}) => (/^https?:|^tel:|^mailto:/.test(p) ? p : `${CDC.base}${noLang ? '' : CDC.langPath}${p.startsWith('/') ? p : `/${p}`}`);
 CDC.api = async (name) => (await fetch(`${CDC.base}/v1/${name}.json`)).json();
-// 第八十輪：22 縣市表（版面的 JSON 資料島 #cdc-counties）→ window.CDC.counties。ui.js 先於頁面模組執行，所以其他模組讀得到。
-// 縣市選單與地圖面板的程式不放這裡（答案引擎頁的 JS 預算已滿）：版面在頁面有 data-county-picker／data-map-sheet 時才加 <script>（layout.mjs）。
-try { const el = document.getElementById('cdc-counties'); if (el && !Array.isArray(CDC.counties)) CDC.counties = JSON.parse(el.textContent || '[]'); } catch { /* 壞資料島：縣市功能退回「全國」 */ }
 
 /* ───────── localStorage（任何情況都不能丟例外） ───────── */
 export const store = {
@@ -588,8 +585,6 @@ try { staffEditFab(); } catch { /* 任何情況都不能影響公開頁 */ }
 // 只有真的有倒數標記的頁面才下載 countdown.js（動態 import，不計入沒有倒數的頁面，包含答案引擎頁的 JS 預算）
 if (CDC.t && document.querySelector('[data-deadline]')) import('./countdown.js').then((m) => m.applyCountdowns(document, T)).catch(() => { /* 失敗時保留建置時的後備文字 */ });
 
-/* ───────── 我的縣市（第八十輪，docs/map-integration.md）：只有頁面上真的有地圖連結／縣市小卡才下載（動態 import，不計入頁面 JS 預算） ───────── */
-if (document.querySelector('[href*=".github.io/"],[data-dm-county]')) import('./county-boot.js').catch(() => { /* 失敗時連結維持全國視圖 */ });
 
 /* ───────── WebMCP（第七十九輪，docs/webmcp.md）：瀏覽器有 modelContext 才載入工具登錄程式 ───────── */
 // 沒有 WebMCP 的瀏覽器到這裡就結束：不下載、不執行、不發請求。動態 import 不計入任何頁面的 JS 預算（webmcp.js 的大小由 tests/webmcp.test.mjs 另外擋）

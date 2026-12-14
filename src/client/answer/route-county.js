@@ -72,9 +72,18 @@ export function retarget(href, county) {
   return href.startsWith(d) ? withCounty(href, county) : href;
 }
 
+/** 頁面版面的縣市資料島（#cdc-counties）；第八十輪：答案引擎頁 JS 預算已滿，ui.js 不先讀，改由這個 lazy route 自己讀 */
+function pageCounties() {
+  try {
+    return JSON.parse(globalThis.document?.getElementById('cdc-counties')?.textContent || '[]');
+  } catch {
+    return [];
+  }
+}
+
 /** 動作清單裡的地圖連結帶上問句的縣市（原地修改並回傳）；縣市表優先用引擎 deps，沒有就用頁面注入的 window.CDC.counties */
 export function apply(actions, query, counties) {
-  const c = countyOf(query, counties?.length ? counties : globalThis.CDC?.counties);
+  const c = countyOf(query, counties?.length ? counties : pageCounties());
   if (c) for (const x of actions) x.href = retarget(x.href, c);
   return actions;
 }

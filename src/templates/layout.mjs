@@ -98,6 +98,8 @@ export function autoScripts(body, scripts = []) {
   const out = [];
   if (b.includes('data-county-picker')) out.push('/assets/js/county-picker.js');
   if (b.includes('data-map-sheet')) out.push('/assets/js/map-sheet.js');
+  // 「我的縣市」連結改寫＋登革熱縣市小卡：內文有兩個地圖的連結或縣市小卡才載入（頁尾的相關專案連結不算，答案頁的動作鈕由引擎自己帶縣市）
+  if (b.includes('ancientsky.github.io/') || b.includes('data-dm-county')) out.push('/assets/js/county-boot.js');
   return out.filter((s) => !scripts.includes(s));
 }
 
