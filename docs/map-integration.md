@@ -47,7 +47,7 @@
 
 時效：元件以**瀏覽器的真實時間**比對 `generatedAt`，超過 36 小時收起清單、只留地圖按鈕（建置時的 `state` 只供參考——靜態檔可能被 CDN 快取很久）。資料目錄 `twice-daily`＝1.5 天，`lastUpdated` 只到日，所以治理待辦是「落後 2 個日曆日」。
 
-## 3. 兩個地圖 repo 要做的事（已開 issue）
+## 3. 兩個地圖 repo 要做的事（已開 issue：vaxmap-next #14、#15、#16，denguemap #20）
 
 詳見各 repo 的 issue；摘要：
 
