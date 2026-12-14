@@ -424,7 +424,7 @@ test('content-pr.yml：觸發、權限、併發、檢查、車道、預覽、留
     // 第四十輪（#81）：test／lane 兩個 job 之間用 artifact 傳遞，兩個 action 一樣釘 commit SHA
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2', 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2',
     'npm run format:check', 'npm run typecheck',
-    // 第八十輪：凍結日期改由示範時鐘決定（scripts/lib/demo-clock.mjs），工作流程只寫 demo
+    // 第八十一輪：凍結日期改由示範時鐘決定（scripts/lib/demo-clock.mjs），工作流程只寫 demo
     'BUILD_TODAY=demo node scripts/build.mjs --check',
     'node scripts/lane.mjs', 'git diff --name-only --no-renames origin/main...HEAD', '--files-from="$RUNNER_TEMP/changed.txt"',
     // 第五十六輪：純內容分流、內容測試子集、一次建置、Chromium 快取（只還原）、合併只合檢查過的 head

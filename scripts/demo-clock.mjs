@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 示範時鐘換日（第八十輪，docs/demo-clock.md）。
+// 示範時鐘換日（第八十一輪，docs/demo-clock.md）。
 //
 // 用法：
 //   npm run demo:clock                         列出目前示範日（DEMO_TODAY）與真實日期

@@ -1,4 +1,4 @@
-// 第八十輪：示範時鐘（scripts/lib/demo-clock.mjs、scripts/demo-clock.mjs、docs/demo-clock.md）
+// 第八十一輪：示範時鐘（scripts/lib/demo-clock.mjs、scripts/demo-clock.mjs、docs/demo-clock.md）
 //   - 凍結日期只有一個來源：工作流程寫 BUILD_TODAY=demo、建置與測試都讀 DEMO_TODAY
 //   - 換日工具：日期文字一起搬（跨年補年份、民國年、英文）、識別字不搬、已發生的日期不超過今天
 //   - 示範案例在示範日成立（docs/demo-clock.md §2 的表）：逾期、即將到期、職缺與採購的階段組合、Banner 檔期

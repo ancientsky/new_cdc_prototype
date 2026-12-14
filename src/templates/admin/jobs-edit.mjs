@@ -21,7 +21,7 @@ export function render(ctx) {
     jobs: jobs.map((j) => ({ ...stripBuild(j), stage: jobStage(site, j) })),
     // 第五十二輪（docs/deploy.md §24）：修改既有職缺時以現行版為底合併。sourceHash＝建置算的正本雜湊（改到中文時把既有英譯標成「依舊版翻譯」）；
     // resultTakenDown＝甄選結果已過下架日：建置已把名單從記憶體拿掉（這頁本來就是公開的靜態頁，不能放名單），匯出的檔案因此不含名單，畫面要明說。
-    // 第八十輪：只放人事系統連結（externalUrl）的結果下架時，連結與結果備註也一起拿掉（withdrawJobResult），以前沒列在這裡，
+    // 第八十一輪：只放人事系統連結（externalUrl）的結果下架時，連結與結果備註也一起拿掉（withdrawJobResult），以前沒列在這裡，
     // 匯出會靜靜少掉這兩欄；示範時鐘撥到 2026-12-14、東區職缺的結果過了下架日才看到。現在一律列出，畫面照樣明說。
     sourceHashes: Object.fromEntries(jobs.map((j) => [j.id, j.sourceHash ?? null])),
     resultTakenDown: jobs.filter((j) => j.gov?.resultTakenDown).map((j) => j.id),
