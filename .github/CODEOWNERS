@@ -73,5 +73,7 @@
 /content/migration/ @ancientsky
 # 各權責單位（檔案資產，隨所屬內容）
 /content/assets/ @ancientsky
+# 各權責單位（短網址：快車道，以 owner 為準；退役清單 _retired.json 走一般車道，第七十八輪）
+/content/shortlinks/ @ancientsky
 # 疫情中心（官方資料快照：排程回寫）
 /data/snapshots/ @ancientsky

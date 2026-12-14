@@ -19,6 +19,7 @@ import { ROOT } from './load.mjs';
 import { jobPiiErrors, jobResultProblems } from '../../src/client/careers-rules.js';
 import { themeProblems, overlappingThemes } from './theme.mjs';
 import { interactiveProblems } from './interactives.mjs';
+import { shortlinkProblems, tokenConflicts } from '../../src/client/shortlink-rules.js';
 
 const SCHEMAS = path.join(ROOT, 'schemas');
 
@@ -301,6 +302,27 @@ export function validateSite(site) {
     // 新站內部欄位仍檢查佔位網址；oldUrl／legacyRoot（舊站網址，可含 {id}）豁免
     for (const hit of findPlaceholderUrls(list)) push(file, `${hit.path} 含佔位／示意網址：${hit.value}`);
   }
+
+  // 4c. 第七十八輪：短網址（docs/shortlinks.md）。擋建置的只有「會讓轉址出錯」的：schema、碼的格式與 id、重複、只差大小寫、與退役碼衝突、owner。
+  //     目標內容不存在、未公開、站外網址不在白名單、舊目標對不到——這些只開待辦（scripts/lib/shortlinks.mjs），不擋：承辦人要能先上線其他內容。
+  const vSl = ajv.getSchema('https://cdc-prototype/schemas/shortlink.json');
+  const vSlRetired = ajv.getSchema('https://cdc-prototype/schemas/shortlink-retired.json');
+  const noMeta = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => !k.startsWith('__')));
+  const slItems = site.shortlinks?.items ?? [];
+  const slIds = new Set();
+  for (const sl of slItems) {
+    const file = sl.__file ?? `content/shortlinks/${String(sl.id ?? '').replace(/^shortlink\./, '')}.json`;
+    if (!vSl(noMeta(sl))) for (const e of vSl.errors) push(file, `${e.instancePath || '/'} ${e.message}`);
+    for (const msg of shortlinkProblems(sl)) push(file, `[短網址] ${msg}`);
+    if (slIds.has(sl.id)) push(file, `重複 id：${sl.id}`);
+    slIds.add(sl.id);
+    if (sl.owner && !units.has(sl.owner)) push(file, `owner ${sl.owner} 不在 units 主檔`);
+    else if (sl.owner && retiredUnitOf(sl.owner, unitById, site.today)) push(file, retiredOwnerMsg('owner', retiredUnitOf(sl.owner, unitById, site.today)));
+  }
+  const slRetired = site.shortlinks?.retired ?? { tokens: [] };
+  const retiredFile = slRetired.__file ?? 'content/shortlinks/_retired.json';
+  if (!vSlRetired(noMeta(slRetired))) for (const e of vSlRetired.errors) push(retiredFile, `${e.instancePath || '/'} ${e.message}`);
+  for (const c of tokenConflicts(slItems, slRetired.tokens ?? [])) push(c.file ?? retiredFile, `[短網址] ${c.message}`);
 
   for (const it of site.situation.items) if (!diseaseIds.has(it.disease)) push('content/situation/current.json', `disease ${it.disease} 不在主檔`);
   if (!units.has(site.situation.publisher)) push('content/situation/current.json', `publisher ${site.situation.publisher} 不在 units`);

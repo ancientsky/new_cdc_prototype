@@ -129,6 +129,7 @@ await document.modelContext.executeTool(tools.find((t) => t.name === 'cdc_get_di
 1. **由 repo 擁有者**到 Chrome 與 Edge 各自的 origin trial 網站，以網站的網域（示範站是 `https://ancientsky.github.io`）註冊 WebMCP 試行，各拿到一個 token。這是外部帳號操作，原型不代為註冊，也**不要自己編 token**。
 2. token 放 `site.config.mjs` 的 `webmcp.originTrialTokens`（陣列），或在建置環境設 `WEBMCP_OT_TOKENS`（多個用逗號分隔；GitHub Actions 可放在 repository variables，再於 `pages.yml` 的 build 步驟帶入）。token 不是秘密（本來就寫在公開 HTML 裡），兩種放法都可以。
 3. 空陣列（預設）就不輸出 meta。`layout.mjs` 在 `<head>` 依設定輸出，每頁都有。
+   示範站已放 Chrome token（2026-12-14 註冊，`https://ancientsky.github.io`，到期 2027-03-30）；Edge token 尚未註冊。
 4. token 有到期日、綁網域；試行結束或換網域要重新註冊。到期沒更新的後果只是「瀏覽器不再提供 WebMCP」，頁面不受影響。
 
 ## 8. 測試（`tests/webmcp.test.mjs`）

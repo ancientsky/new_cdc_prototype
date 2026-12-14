@@ -158,6 +158,15 @@ eval/**/*.mjs
 !tests/round77-mcp-server.test.mjs
 !tests/round77-travel-levels.test.mjs
 !tests/round77-mcp-bulletin.test.mjs
+# 第七十八輪：短網址 at.cdc.gov.tw（docs/shortlinks.md）
+!scripts/lib/shortlinks.mjs
+!scripts/lib/import-shortlinks.mjs
+!scripts/import-shortlinks.mjs
+!src/client/shortlink-rules.js
+!src/client/admin/shortlinks.js
+!src/templates/admin/shortlinks.mjs
+!src/templates/public/shortlink-gone.mjs
+!tests/shortlinks.test.mjs
 # 第七十九輪：WebMCP 唯讀工具試行（docs/webmcp.md）
 !src/client/webmcp.js
 !src/client/webmcp-tools.js

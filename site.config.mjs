@@ -33,6 +33,10 @@ export const config = {
   denguemapRawDataUrl: 'https://raw.githubusercontent.com/ancientsky/denguemap/main/public/data/',
   // 小卡的新鮮度門檻（小時）：manifest.generatedAt 距建置時間超過此值 ⇒ 不顯示數字（與資料目錄 daily 容許 2 天對齊）
   denguemapMaxAgeHours: 48,
+  // 第七十八輪：短網址（docs/shortlinks.md）。host＝印在單張與 QR code 上的網域；轉址目標一律是 siteOrigin()＋新站路徑
+  // （正式站 SITE_URL=https://www.cdc.gov.tw、BASE_PATH='' ⇒ https://www.cdc.gov.tw/diseases/dengue/）。
+  // allowedHosts：站外網址（target.url）只准轉到這些網域，防開放轉址；'*.gov.tw'＝任何 gov.tw 子網域。
+  shortlinks: { host: 'at.cdc.gov.tw', allowedHosts: ['cdc.gov.tw', '*.gov.tw'] },
   hotline: '1922',
   hotlineIntl: '+886-800-001922',
   defaultLang: 'zh-TW',
@@ -110,8 +114,12 @@ export const config = {
   // 頁面要帶 <meta http-equiv="origin-trial" content="token">。token 由 repo 擁有者到各瀏覽器的 origin trial 網站以「網域」註冊取得（每個瀏覽器、每個網域各一個，有到期日）。
   // token 不是秘密（本來就寫在公開的 HTML 裡），可以直接寫在這裡，或在建置環境設 WEBMCP_OT_TOKENS（多個用逗號分隔）。
   // 空陣列（預設）＝不輸出 meta；本機測試改用 chrome://flags/#enable-webmcp-testing，不需要 token。
+  // 示範站 token（2026-12-14 由 repo 擁有者註冊）：Chrome，origin https://ancientsky.github.io，到期 2027-03-30（UTC）。只對這個網域有效，自架或正式網域要另行註冊。
   webmcp: {
-    originTrialTokens: (process.env.WEBMCP_OT_TOKENS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+    originTrialTokens: [
+      'Asa9JWb4+q0lXMKGJlyI2FLIcRn4EoUGsBpeihkQ2Cs9DZo2rPEMwYNo25jig7AemtBxXRQNTfwVZBX6v3dvdAIAAABUeyJvcmlnaW4iOiJodHRwczovL2FuY2llbnRza3kuZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9',
+      ...(process.env.WEBMCP_OT_TOKENS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+    ],
   },
   licenses: {
     allowed: ['OGDL-1.0', 'CC0-1.0', 'CC-BY-4.0'],

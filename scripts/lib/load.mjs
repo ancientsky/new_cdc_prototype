@@ -1,5 +1,5 @@
 // 讀取 content/ 與 data/snapshots/ → site.collections（第七輪加 jobs、tenders；＋ site.migrationLists：content/migration/*.json；
-// 底線開頭的 content/migration/_*.json 是模板 → site.migrationTemplates，ARCHITECTURE 14.1）
+// 底線開頭的 content/migration/_*.json 是模板 → site.migrationTemplates，ARCHITECTURE 14.1；第七十八輪＋ site.shortlinks：content/shortlinks/*.json）
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -109,9 +109,17 @@ export function loadSite(config) {
   const isTemplateFile = (x) => path.basename(x.__file ?? '').startsWith('_') || x.type === 'migration-template';
   const migrationLists = migrationFiles.filter((x) => !isTemplateFile(x));
   const migrationTemplates = migrationFiles.filter(isTemplateFile);
+  // 第七十八輪：短網址（docs/shortlinks.md）。和移轉清單一樣不是頁面，不放進 collections／all（不進索引、sitemap、白名單、KPI）；
+  // 一個碼一個檔，底線開頭的 _retired.json 是退役清單。解析目標（contentId → 現行網址）在治理之後（scripts/lib/shortlinks.mjs）。
+  const shortlinkFiles = readDirJSON(path.join(CONTENT, 'shortlinks'));
+  const retiredFile = shortlinkFiles.find((x) => path.basename(x.__file ?? '') === '_retired.json');
+  const shortlinks = {
+    items: shortlinkFiles.filter((x) => !path.basename(x.__file ?? '').startsWith('_')),
+    retired: retiredFile ?? { tokens: [], __file: 'content/shortlinks/_retired.json' },
+  };
   const all = Object.values(collections).flat();
   const byId = new Map(all.map((i) => [i.id, i]));
   const unitById = new Map(master.units.map((u) => [u.id, u]));
   const diseaseMasterById = new Map(master.diseases.map((d) => [d.id, d]));
-  return { config, master, collections, migrationLists, migrationTemplates, situation, governance, snapshots, all, byId, unitById, diseaseMasterById };
+  return { config, master, collections, migrationLists, migrationTemplates, shortlinks, situation, governance, snapshots, all, byId, unitById, diseaseMasterById };
 }

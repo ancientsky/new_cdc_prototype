@@ -121,6 +121,17 @@ AI推動辦公室（OASIS）評估 WebMCP（W3C 社群小組草案）能不能�
 - **測試**：用 `@w3c/webmcp-polyfill` 在 Playwright 呼叫 `getTools()`／`executeTool()`，評估集 26 題與 /ask/ 引擎的引用來源逐題相同（`tests/webmcp.test.mjs`）。
 - **限制**：最後的措辭由使用者的 AI 寫，不在署方控制內；瀏覽器覆蓋率低、規格仍在變，所以只是第二個出口。
 
+## 第七十八輪：短網址 at.cdc.gov.tw——舊碼不失效、同事自己產生新碼、頁面直接附 QR code
+
+現行官網有 at.cdc.gov.tw/{6 碼} 短網址服務，已印在衛教單張、海報、QR code 上。新站接手同一個網域與同一批碼（2026-12-14）。
+
+- **做法**：每個短網址是一筆內容（`content/shortlinks/*.json`），存的是**內容 id** 而不是網址，建置時換成這筆內容現在的網址；頁面改網址、文件出新版，印出去的 QR code 不用重印。建置輸出 at 網域專用的對照檔（`/redirects/at/`：nginx、IIS、`_redirects`）、`/v1/shortlinks.json` 與每個碼的 QR code（`/qr/{碼}.svg`）。部署時 Front Door 把 at 網域路由到只讀對照表的轉址原站。
+- **規則**：轉址用 302（目標會改，301 會被永久快取）；未知與退役的碼回 410「這個短網址已失效」（有搜尋框與首頁連結）。碼分大小寫；新碼不用 `0 O o 1 l I`，也不和既有碼只差大小寫。站外網址只限 `*.gov.tw`，防止被拿去包裝釣魚網站。目標失效、對不到新頁開待辦給權責單位，不擋建置；碼重複、撞退役碼才擋。
+- **同事**：後台 `/admin/shortlinks/` 選一筆內容就產生不衝突的碼，走快車道上線；內容頁的「本頁的資料」顯示短網址與「下載 QR code」（純 HTML，沒有第三方分享按鈕）。
+- **舊碼匯入**：`node scripts/import-shortlinks.mjs --csv <檔案>` 把舊碼分成已對到／對不到／已退役／不匯入，報告依單位列出對不到的碼；舊碼經舊網址對照一跳轉到新頁，不先回舊站。
+- **文件**：[docs/shortlinks.md](docs/shortlinks.md)（為什麼保留 at 網域、為什麼 302、為什麼存內容 id、為什麼不用第三方、匯入、部署、上線前資訊室工作）；[guide-staff](docs/guide-staff.md) §63；[migration-playbook](docs/migration-playbook.md) §12；ARCHITECTURE §79。
+
+> 限制：看不到點擊次數（要由轉址原站的存取紀錄統計）；nginx／IIS 設定沒有實機驗證，資訊室要在測試環境實測；後台只產生新碼，改指向或退役要直接改 JSON。
 ## 第七十七輪：同事從自己的 AI 助理（MCP）查詢、修改、送審，疫情中心發布國際疫情與旅遊等級，上架疫情報導
 
 Yulun 問（2026-12-05）：改版討論中有人建議 AI 的操作（查詢、起草、修改、送審）以 MCP 提供，原型做得到嗎？也請實測；疫情中心更新旅遊疫情建議等級、上架國際疫情能不能用 MCP？疫情報導能不能讓同事從自己的 Claude、ChatGPT 上架？
@@ -1121,6 +1132,7 @@ docs/                使用說明與治理文件
 | [docs/i18n.md](docs/i18n.md) | **多語工程筆記**：詞彙退回規則（`id_` 欄位、永不顯示 `term.*` 鍵值）、外語頁中文比例檢查（`I18N_CJK_CHECK`）、「這頁沒有你的語言」提示、機器翻譯初稿怎麼審核後上線、來臺專區（第四十輪） |
 | [docs/ask-log.md](docs/ask-log.md) | **智慧問答查詢紀錄**：記什麼、不記什麼（遮兩次、無 IP、時間到分鐘、不要追蹤就不送）、為什麼用 fetch keepalive 不用 sendBeacon、k-匿名報表與疑似同義詞候選、正式收件端契約與資訊室確認清單、離線 LLM 掛點（第四十一輪） |
 | [docs/mcp.md](docs/mcp.md) | **AI 助理（MCP）操作後台**（第七十七輪）：架構（只包閘道）、`X-CDC-Agent` 限制、工具清單、試算確認碼、正式環境（遠端 MCP、OAuth）、採購驗收標準、實測紀錄與教訓 |
+| [docs/shortlinks.md](docs/shortlinks.md) | **短網址 at.cdc.gov.tw**（第七十八輪）：保留 at 網域、302、存內容 id、不用第三方的理由；舊碼匯入 CSV、後台產生、QR code、Front Door＋轉址原站部署、上線前資訊室工作 |
 | [docs/webmcp.md](docs/webmcp.md) | **WebMCP 唯讀工具試行**（第七十九輪）：定位（/ask/ 之外的第二個出口）、和後端 MCP 的差別、六個工具與輸出格式、載入方式與 JS 預算、提示注入與個資、origin trial token、規格改版要改哪個檔、怎麼移除 |
 | [docs/intl-epidemic.md](docs/intl-epidemic.md) | **國際重要疫情資訊自動上架**：四種做法比較（表單／拉取／推送／標準 feed）、交換格式 v1（JSON、CSV、舊官網匯出）、三條路一個匯入器、機器把關規則、實作位置、要請疫情中心與資訊室回答的問題、本輪教訓（第四十三輪） |
 | [docs/ci-cd-overview.md](docs/ci-cd-overview.md) | **CI／CD 流程總覽（拿去談的版本）**：原型與正式環境的流程圖、11 道關卡各擋什麼錯、可重跑的基準數字表、與傳統上架的比較、常見質疑與回答、反問 CMS 廠商的題目 |

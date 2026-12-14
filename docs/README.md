@@ -1,6 +1,6 @@
 # docs/ 文件索引
 
-> 第七十一輪（2026-11-12）新增。`docs/` 有 39 份文件，這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
+> 第七十一輪（2026-11-12）新增。`docs/` 有 45 份文件，這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
 > 系統現在長什麼樣、哪個子系統的規則在哪一節，先看 [ARCHITECTURE.md](../ARCHITECTURE.md) §0.5「現況地圖」；測試檔在哪，看 [tests/README.md](../tests/README.md)。
 > 新增一份文件時，請在第 1 節與第 2 節各加一行。
 
@@ -30,6 +30,7 @@
 | [careers-privacy.md](careers-privacy.md) | 人才招募個資處理原則：報名資料不進 repo、公布方式、保存與刪除 |
 | [legacy-import.md](legacy-import.md) | 舊站匯出批次轉換：匯出格式、規則檔、信心分級，以及各批次的處理經驗 |
 | [migration-playbook.md](migration-playbook.md) | 舊站→新站內容移轉與轉址手冊：301／410、舊站保留期、切換日檢查清單 |
+| [shortlinks.md](shortlinks.md) | 短網址 at.cdc.gov.tw（第七十八輪）：為什麼保留 at 網域、302、存內容 id、不用第三方；舊碼匯入、後台產生、QR code、部署與上線前資訊室工作 |
 
 ### 1.4 資訊室（部署、維運與資安）
 
@@ -83,13 +84,13 @@
 | 主題 | 文件 |
 | --- | --- |
 | 治理與內容模型 | governance-model.md、assets-policy.md、architecture-decisions.md、plan-supplement.md |
-| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、bulletin.md、pdf-ingest.md |
+| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、bulletin.md、pdf-ingest.md、shortlinks.md |
 | 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md、webmcp.md |
 | 多語 | i18n.md、guide-public.md |
 | 介面、導覽與無障礙 | architecture-ux-review.md、navigation.md、a11y.md、interactives.md |
 | 部署與 CI | deploy.md、ci-cd-overview.md、ci-scaling.md、performance-lighthouse.md、git-platform-choice.md |
 | 資安與個資 | attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、deploy.md（§9、§10、§30–§32） |
-| 舊站移轉 | migration-playbook.md、legacy-import.md、transition-faq.md |
+| 舊站移轉 | migration-playbook.md、legacy-import.md、transition-faq.md、shortlinks.md |
 | 各專區與外部系統 | bulletin.md（疫情報導）、immunization-ia.md（預防接種）、intl-epidemic.md（國際疫情）、denguemap-integration.md、vaxmap-integration.md |
 | 規劃與路線 | roadmap-mapping.md、plan-supplement.md、transition-faq.md、architecture-ux-review.md |
 | 使用說明 | guide-public.md、guide-professional.md、guide-staff.md |

@@ -23,6 +23,7 @@ export const TYPE_DIR = {
   dataset: 'datasets', banner: 'banners', page: 'pages', media: 'media', topic: 'topics', service: 'services', publication: 'publications',
   labtest: 'labtests', research: 'research', job: 'jobs', tender: 'tenders', article: 'articles',
   interactive: 'interactives', // 第六十二輪：互動模組（後台 /admin/interactives/ 的開關經閘道送審）
+  shortlink: 'shortlinks', // 第七十八輪：短網址（後台 /admin/shortlinks/ 產生後經閘道送出；不是頁面，不在 collections，見 validate() 的分支）
 };
 const COLLECTION_OF = { ...TYPE_DIR, letter: 'news' };
 /**
@@ -233,6 +234,14 @@ export function createValidator({ loadBase = () => loadSite(config) } = {}) {
       // 把這一筆放進站台資料（同 id 取代），其餘內容原封不動
       const copy = { ...structuredClone(item), __file: where.path };
       for (const k of Object.keys(copy)) if (k.startsWith('__') && k !== '__file') delete copy[k];
+      // 第七十八輪：短網址不是頁面（不在 collections／all），放進 site.shortlinks.items 再用建置同一套 validateSite 檢查（重複碼、退役碼、格式）
+      if (item.type === 'shortlink') {
+        const view = { ...s, shortlinks: { ...(s.shortlinks ?? { retired: { tokens: [] } }), items: [...(s.shortlinks?.items ?? []).filter((x) => x.id !== item.id), copy] } };
+        const prefix = `${where.path}: `;
+        const raw = validateSite(view).filter((e) => e.startsWith(prefix)).map((e) => e.slice(prefix.length));
+        const errors = [...new Map(raw.map(plainError).map((e) => [`${e.field}|${e.message}`, e])).values()];
+        return { ok: errors.length === 0, path: where.path, errors };
+      }
       // 第四十五輪：同時送出的配套內容（例如疫情報導文章的新卷期）也放進站台資料，文章的「所屬卷期存在」才查得到
       const adds = [copy, ...extra.map((x) => { const w = contentPathOf(x); const c = { ...structuredClone(x), __file: w.ok === false ? '' : w.path }; for (const k of Object.keys(c)) if (k.startsWith('__') && k !== '__file') delete c[k]; return c; })];
       const ids = new Set(adds.map((x) => x.id));

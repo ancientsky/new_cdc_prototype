@@ -28,6 +28,7 @@
 | `migration-scale.test.mjs` | 移轉清單規模化：主檔每種疾病推導一份、人工清單覆蓋同 key（第六輪） |
 | `migration-ui.test.mjs` | 疾病頁專區導覽、舊網址揭露、`/legacy/`、404 自動轉址、後台移轉進度（第五輪） |
 | `import-legacy.test.mjs` | 舊站匯出批次轉換：規則比對、HTML→草稿、附件宣告（第九輪） |
+| `shortlinks.test.mjs` | 第七十八輪：短網址 at.cdc.gov.tw——碼的規則與衝突（擋建置）、目標解析與待辦、at 對照檔（302／410、分大小寫）、QR、`/v1/shortlinks.json`、匯入工具、前台與後台、車道。另見：建置與輸出、後台。在 `test:content` |
 
 ## 建置與輸出
 

@@ -14,6 +14,9 @@ import { STRINGS, t as i18nT } from '../../src/client/i18n.js';
 import { sitMetricValue, sitBasisInfo } from '../../src/client/situation-text.js';
 // 第九輪（ARCHITECTURE 17.1）：對外輸出一律經 isPublic()（published［＋archived］且 publishAt 已到）；emitApi 一進來就換成 publicView（排程中內容整筆消失，含治理待辦與版本鏈）
 import { isPublic, nowOf, publicView } from './lanes.mjs';
+// 第七十八輪：短網址（docs/shortlinks.md）。解析需要本檔的舊網址對照（legacy-map），所以由這裡組 lookup 傳進去（shortlinks.mjs 不回頭 import 本檔）
+import { resolveShortlinks, shortlinkTodos, publicRow as shortlinkRow, toAtNginxMap, toAtIisRewriteMap, toAtRedirectsFile, goneHtml, qrSvg, SHORTLINK_STATUS_LABELS } from './shortlinks.mjs';
+import { addLateTodos } from './governance.mjs';
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
 const absUrl = (p) => (p == null ? null : /^https?:/.test(p) ? p : `${siteOrigin()}${p}`);
@@ -356,6 +359,41 @@ export function goneEntries(site) {
   return gone;
 }
 
+/**
+ * 第七十八輪：短網址解析結果（快取在 site.shortlinkState）。legacy 碼沒有 contentId 時，用與伺服器對照檔同一份 legacy-map 把舊目標
+ * 直接換成新路徑（一跳到位，不經過舊網址再 301 一次）；移轉清單標 dropped 的舊目標視為失效。
+ */
+export function shortlinkState(site) {
+  const full = site.fullSite ?? site;
+  if (full.shortlinkState) return full.shortlinkState;
+  return resolveShortlinks(full, { lookup: legacyLookup(full) });
+}
+/**
+ * 舊網址 → { to, itemId, listId }（與伺服器對照檔、v1/legacy-map.json 同一份規則）；移轉清單標 dropped ⇒ { gone: true }；對不到或不是現行官網網址 ⇒ null。
+ * 短網址解析與 scripts/import-shortlinks.mjs 共用。
+ */
+export function legacyLookup(site) {
+  const full = site.fullSite ?? site;
+  const server = serverRedirects(buildRedirects(publicView(full)));
+  const byKey = new Map(server.entries.map((e) => [e.key, e]));
+  const gone = new Set(goneEntries(full).filter((g) => !g.pattern).map((g) => g.key));
+  return (oldUrl) => {
+    if (!isLegacyHost(oldUrl)) return null;
+    const key = legacyKey(oldUrl);
+    if (gone.has(key)) return { gone: true };
+    const e = byKey.get(key);
+    return e ? { to: e.to, itemId: e.itemId ?? null, listId: e.listId ?? null } : null;
+  };
+}
+/** build.mjs 在 applyGovernance 之後呼叫：解析一次、快取，並把目標失效／對不到的待辦併進治理待辦（不擋建置） */
+export function applyShortlinks(site) {
+  const st = shortlinkState(site);
+  site.shortlinkState = st;
+  const todos = shortlinkTodos(st, site);
+  if (todos.length) addLateTodos(site, todos);
+  return st;
+}
+
 export function emitApi(fullSite, write) {
   const site = publicView(fullSite);
   const now = nowOf(site);
@@ -574,6 +612,23 @@ export function emitApi(fullSite, write) {
     write(file, text);
     manifest.push({ path: `/${file}`, url: absUrl(`/${file}`), description: `${description}：舊網址 → 新網址 301（由 redirects.json 產生，不含 pattern 項）`, count: server.entries.length });
   }
+  // 第七十八輪：短網址（docs/shortlinks.md）——at 網域專用的轉址對照（302／410）、公開清單、每個碼一個 QR code
+  const sl = shortlinkState(fullSite);
+  for (const [file, text, description] of [
+    ['redirects/at/nginx.map', toAtNginxMap(sl, site), 'at.cdc.gov.tw 短網址 nginx map（分大小寫；302 轉址、其餘 410）'],
+    ['redirects/at/web.config.rewritemap.xml', toAtIisRewriteMap(sl, site), 'at.cdc.gov.tw 短網址 IIS rewriteMap（ignoreCase=false；302／410）'],
+    ['redirects/at/_redirects', toAtRedirectsFile(sl, site), 'at.cdc.gov.tw 短網址 Netlify／Cloudflare Pages 格式（測試站用）'],
+  ]) {
+    write(file, text);
+    manifest.push({ path: `/${file}`, url: absUrl(`/${file}`), description, count: sl.active.length });
+  }
+  write('redirects/at/gone.html', goneHtml());
+  for (const r of sl.active) write(r.qrPath.slice(1), qrSvg(r.shortUrl));
+  put('v1/shortlinks.json', sl.active.map(shortlinkRow), {
+    lastModified: site.today, host: sl.host, retired: sl.retired.map((t) => t.token), counts: sl.counts, statusLabels: SHORTLINK_STATUS_LABELS,
+    rule: '只列轉址中的碼；target＝新站路徑（站外網址則為完整網址）、targetUrl＝實際轉址目標；碼分大小寫；retired 為永不重用的碼（回 410）',
+  }, {}, `${sl.host} 短網址清單（轉址中的碼、目標、權責單位、用途；QR code 在 /qr/{token}.svg）`);
+
   // 移轉清單（ARCHITECTURE 14.1）：各清單摘要＋每份完整清單（含 derived 標記，可下載當人工清單起點）
   const mig = site.migration;
   if (mig?.lists) {

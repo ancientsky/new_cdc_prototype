@@ -35,6 +35,7 @@
 | 國際疫情 | §12（出國與入境）；§47（國際重要疫情資訊） | `scripts/lib/intl-epidemic.mjs`、`intl-feed-api.mjs`、`travel-alerts.mjs`、`src/templates/public/travel.mjs`、`travel-alert.mjs` | `travel.test.mjs`、`travel-data.test.mjs`、`travel-ui.test.mjs`、`travel-alert-ui.test.mjs`、`intl-epidemic.test.mjs`、`intl-epidemic-api.test.mjs` | intl-epidemic.md（§9 為第六十九輪 API／MCP 評估，只有文件） | 第四十三輪（§47） |
 | 疫情報導 | §34；§41、§49（含 §49.4 第四十六輪）、§55 | `src/templates/public/bulletin.mjs`、`_bulletin.mjs`、`src/client/admin/bulletin-edit.js`、`pdf-manuscript.js`、`src/client/bulletin-rules.js` | `round29-bulletin.test.mjs`、`round35-bulletin.test.mjs`、`round45-pdf-gateway.test.mjs`、`round46-pdf-parse.test.mjs`、`round52-bulletin-gateway.test.mjs` | bulletin.md | 第五十二輪（§55） |
 | 互動與主題 | §63（節慶主題）、§66（互動模組，含 §66.1 第六十四輪） | `scripts/lib/theme.mjs`、`scripts/lib/interactives.mjs`、`src/templates/public/play.mjs`、`src/client/play.js` | `round60-theme.test.mjs`、`round62-interactives.test.mjs` | interactives.md | 第六十四輪（§66.1） |
+| 短網址 | §79 | `src/client/shortlink-rules.js`、`scripts/lib/shortlinks.mjs`、`scripts/lib/import-shortlinks.mjs`、`src/templates/admin/shortlinks.mjs`、`content/shortlinks/` | `shortlinks.test.mjs` | shortlinks.md、migration-playbook.md §12、guide-staff.md §63 | 第七十八輪（§79） |
 | WebMCP 唯讀工具 | §80 | `src/client/webmcp.js`（偵測後才由 `ui.js` 以 `import()` 載入；工具登錄與頁面對應）、`src/client/webmcp-tools.js`（執行，第一次呼叫才載入）、`site.config.mjs` 的 `webmcp.originTrialTokens` | `webmcp.test.mjs` | webmcp.md、mcp.md（後端 MCP 的差別） | 第七十九輪（§80） |
 | 導覽與版面 | §7、§8；§20（頁尾分組）、§27（無障礙）、§50（主選單面板）、§65（研究與媒體入口）、§73 | `src/templates/layout.mjs`、`src/templates/public/_nav-panels.mjs`、`_partials.mjs`、`src/styles/{tokens,base,components}.css`、`src/client/ui.js` | `round24-a11y.test.mjs`、`round47-nav-panels.test.mjs`、`round48-ui.test.mjs`、`round61-research-media.test.mjs` | navigation.md、a11y.md | 第六十一輪（§65）；第七十一輪（§72）再調 skip link、頁尾服務欄與字級 token |
 
@@ -2949,6 +2950,34 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 
 教訓：工具回空結果時，模型不會懷疑工具壞了，會改用猜的（第一次實測搜尋全部落空，模型猜 ID 才完成）；工具要有對真實資料形狀的測試。另一個：「人確認」若只發生在模型對話裡就無法驗證，要做成伺服器簽發、綁內容的確認碼。
 
+## 79. 第七十八輪：短網址 at.cdc.gov.tw（2026-12-14）
+
+現行官網有 `at.cdc.gov.tw/{6 碼}` 短網址服務，已印在衛教單張、海報、QR code 上。新站接手同一個網域與同一批碼，並讓同事在後台產生新碼。設計理由、匯入流程、部署與上線前資訊室工作在 `docs/shortlinks.md`；同事操作在 guide-staff §63；與舊網址轉址的關係在 migration-playbook §12。
+
+| 項目 | 契約 |
+| --- | --- |
+| 型別 | `shortlink`：`content/shortlinks/{id}.json`（`schemas/shortlink.json`，獨立、不用 `_common`）。必填 `id type token title owner status purpose createdAt`；`target`（`{contentId}` 或 `{url}`）與 `legacy { oldTarget, importedAt, startAt?, endAt? }` 至少一個；選填 `expiresAt`（含當天）、`steward`、`note`（不公開）、閘道寫入的 `publishedAt`／`reviewedAt` |
+| id | `shortlinkIdOf(token)`＝`shortlink.{小寫碼}-{大寫位置遮罩，2 位十六進位}`（`Dg7Kpw` → `shortlink.dg7kpw-09`）；不分大小寫的檔案系統不撞名。驗證要求 `id === shortlinkIdOf(token)` |
+| 碼 | `src/client/shortlink-rules.js`（純，前後台共用）：`TOKEN_RE` 6 碼英數；新碼 `NEW_TOKEN_RE`（56 字元，排除 `0 O o 1 l I`）；`generateToken(taken)` 拒絕取樣、避開既有／退役／只差大小寫；`tokenConflicts(items, retired)`：重複、新碼只差大小寫（兩個舊碼除外）、撞退役碼 |
+| 退役清單 | `content/shortlinks/_retired.json`（`schemas/shortlink-retired.json`）：`tokens[{ token, retiredAt, reason: legacy-deleted|withdrawn|expired|misprint }]`；回 410、永不重發；變更走一般車道（`classifyFile`） |
+| 載入 | `load.mjs` → `site.shortlinks = { items, retired }`；**不進** `collections`／`all`（不進索引、sitemap、白名單、KPI），與移轉清單同樣處理 |
+| 驗證（擋建置） | `validate.mjs` §4c：schema、`shortlinkProblems`（格式、id、白名單外的 `target.url`、legacy 碼才可用非安全字元）、重複 id、`owner` 存在且未裁撤、`tokenConflicts`。`validate.mjs` 只 import 純規則檔（避免與 governance 循環） |
+| 解析 | `scripts/lib/shortlinks.mjs` `resolveShortlinks(site, { lookup })` → `{ host, items, active, retired, byTarget, counts, problems }`；狀態 `active|scheduled|broken|expired|inactive`。contentId：失效版跟到現行版；封存仍轉但開待辦；排程中不開待辦。url：`hostAllowed`（https、無帳密、只 443、`cdc.gov.tw`／`*.gov.tw`）。legacy：`lookup(oldTarget)`（`emit-api.mjs` `legacyLookup`，用 `serverRedirects`＋`goneEntries`）→ 新路徑（一跳）、`{gone}` ⇒ broken、舊站網址對不到 ⇒ 轉回舊網址＋`shortlink-unmapped` |
+| 建置接點 | `scripts/build.mjs`：`applyGovernance` 之後 `applyShortlinks(site)`（`emit-api.mjs`）→ `site.shortlinkState`，並以 `addLateTodos` 加待辦 |
+| 待辦（不擋建置） | `shortlink-broken`、`shortlink-unmapped`（`TODO_KIND_LABELS`、後台 `KIND_LABEL`／`KIND_ORDER`）；id `${kind}:${token}`、`href /admin/shortlinks/`；期限 print／qr 3 天（high）、legacy 14、其他 7；文字不含非公開內容的 id |
+| 產物 | `redirects/at/nginx.map`（分大小寫正規表示式鍵 `"~^/Tok/?$"`，`default "410"`）、`web.config.rewritemap.xml`（`ignoreCase="false"`、`{URL}`、`redirectType="Found"`）、`_redirects`（結尾 `/* /gone.html 410`）、`gone.html`（獨立 410 內文 → 主站 `/shortlink-gone/`）；`v1/shortlinks.json`（`publicRow`，不含 `note`；`meta.retired`、`counts`、`statusLabels`）；`qr/{token}.svg`（`qrcode` 套件，等級 Q、4 格靜區、決定性輸出，只在建置端）。轉址目標＝`siteOrigin()`＋路徑 |
+| 公開產物白名單 | `dist-profile.mjs`：`**/*.map` 例外加 `redirects/at/nginx.map`；`PUBLIC_ALLOW_PATHS` 加 `redirects/at/_redirects`、`redirects/at/nginx.map` |
+| API | `openapi.mjs`：`/v1/shortlinks.json`（`Shortlink` schema） |
+| 前台 | `_partials.mjs` `shortlinkLines(ctx, item)`：「本頁的資料」列出 `byTarget` 的碼與 QR 下載（純 HTML，`translate="no"`）；i18n `pagedata.shortlink`、`pagedata.qr`（七語）；`/shortlink-gone/`（`shortlink-gone.mjs`，zh-TW、noindex、搜尋框） |
+| 後台 | `/admin/shortlinks/`（`src/templates/admin/shortlinks.mjs`、`src/client/admin/shortlinks.js`）：清單、搜尋、產生表單（內容或白名單網址 → `generateToken` → JSON／`initPublishGateway`）；QR 只顯示已轉址中的碼；`NAV` 加入口 |
+| 車道與閘道 | `lanes.json` fast.types 加 `shortlink`；`lanes.mjs` `DIR_TYPE.shortlinks`；閘道 `validate-item.mjs` `TYPE_DIR.shortlink` 與短網址驗證分支；CODEOWNERS `/content/shortlinks/` |
+| 匯入 | `scripts/import-shortlinks.mjs`（CLI）＋`scripts/lib/import-shortlinks.mjs` `planImport()`：CSV `token,url,startAt,endAt,deleted` → mapped／unmapped／retired／rejected；`formatImportReport` 依單位列出對不到的碼；示範 `data/samples/shortlinks-legacy.sample.csv`（假資料） |
+| 設定 | `site.config.mjs` `shortlinks: { host, allowedHosts }` |
+| 測試 | `tests/shortlinks.test.mjs`（16 項，加入 `npm run test:content` 與 deploy.md §28.4） |
+
+與原設計不同之處（詳見 docs/shortlinks.md 第 11 節）：schema 不用 `_common`；id 由碼推出；新碼不在瀏覽器算 QR（上線後才有）；410 內文分 `gone.html`＋主站說明頁；對不到的舊碼先轉回舊站並開待辦；`endAt` 已過的舊碼也退役；nginx 用正規表示式鍵；排程中的目標不開待辦；後台只產生新碼、不編輯既有碼。
+
+教訓：nginx `map` 的字串鍵不分大小寫，照一般寫法 `"/Ab3xYz"` 會讓只差大小寫的兩個碼互相蓋掉，要用 `~` 正規表示式鍵；短網址的檔名也不能直接用碼（Windows／macOS 不分大小寫）。「分大小寫」這件事要從檔案系統一路檢查到伺服器設定。
 ---
 
 ## 80. 第七十九輪：WebMCP 唯讀工具試行（2026-12-14）

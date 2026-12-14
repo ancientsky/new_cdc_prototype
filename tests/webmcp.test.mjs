@@ -136,7 +136,13 @@ test('origin trial token：site.config 的可選設定，空陣列不輸出 meta
   } finally {
     config.webmcp.originTrialTokens = prev;
   }
-  assert.deepEqual(prev, [], '預設不帶 token（repo 不放未經擁有者註冊的 token）');
+  // 2026-12-14 起示範站放了 repo 擁有者註冊的 Chrome token：每個 token 都要是 WebMCP、綁示範站網域（防止貼錯或自己編）
+  for (const t of prev) {
+    const payload = Buffer.from(t, 'base64').toString('latin1');
+    const json = JSON.parse(payload.slice(payload.indexOf('{')));
+    assert.equal(json.feature, 'WebMCP', 'token 必須是 WebMCP 試行');
+    assert.match(json.origin, /^https:\/\/ancientsky\.github\.io(:443)?$/, 'token 必須綁示範站網域');
+  }
 });
 
 // ───────────────────────── 需要 dist：JS 預算 ─────────────────────────

@@ -50,7 +50,7 @@ export function globToRegExp(glob) {
 
 /**
  * 公開主機不得出現的路徑。prototypeOnly：原型站預期會有（後台、除錯、維運素材）；其餘為防禦性規則（任何時候出現都是錯）。
- * except：同一規則下的例外（redirects/nginx.map 是 nginx 的 map 指令檔＝公開的舊網址對照，openapi.json 有寫，不是 source map）。
+ * except：同一規則下的例外（redirects/nginx.map 是 nginx 的 map 指令檔＝公開的舊網址對照，openapi.json 有寫，不是 source map；第七十八輪 redirects/at/nginx.map 同理，是短網址對照）。
  * @type {Array<{ pattern: string, reason: string, prototypeOnly?: boolean, except?: string[] }>}
  */
 export const FORBIDDEN_PUBLIC = [
@@ -75,7 +75,12 @@ export const FORBIDDEN_PUBLIC = [
   { pattern: 'admin/**', reason: '後台頁：只給同事，放在內部反向代理後面（docs/deploy.md §14.5）', prototypeOnly: true },
   { pattern: 'assets/js/admin/**', reason: '後台 JS：列出寫入閘道的每個端點與參數', prototypeOnly: true },
   { pattern: 'vendor/**', reason: '後台專用第三方函式庫（marked、pdf.js）：版本號可直接比對已知漏洞，公開頁不用', prototypeOnly: true },
-  { pattern: '**/*.map', reason: 'source map：含完整原始碼與註解（決策理由、內部流程）', prototypeOnly: true, except: ['redirects/nginx.map'] },
+  {
+    pattern: '**/*.map',
+    reason: 'source map：含完整原始碼與註解（決策理由、內部流程）',
+    prototypeOnly: true,
+    except: ['redirects/nginx.map', 'redirects/at/nginx.map'],
+  },
   { pattern: 'headers/**', reason: '伺服器標頭設定檔：維運素材，屬於公開主機的 CDN／伺服器設定，不該當網頁提供', prototypeOnly: true },
   { pattern: 'assets/js/globals.d.ts', reason: '型別宣告檔：開發用，列出全域物件結構', prototypeOnly: true },
   { pattern: 'robots.production.txt', reason: '原型站對照用的正式版 robots，正式站直接輸出成 robots.txt', prototypeOnly: true },
@@ -126,6 +131,9 @@ export const PUBLIC_ALLOW_PATHS = {
   '.nojekyll': 'GitHub Pages 用的空白標記檔',
   'redirects/_redirects': '舊網址 301 對照（Netlify／Cloudflare Pages 格式；openapi.json 有寫）',
   'redirects/nginx.map': '舊網址 301 對照（nginx map 格式；openapi.json 有寫）',
+  // 第七十八輪：at.cdc.gov.tw 短網址對照（docs/shortlinks.md）。公開無妨：碼本來就印在單張上，目標也都是公開頁；轉址原站部署時從這裡取檔
+  'redirects/at/_redirects': '短網址 302／410 對照（Netlify／Cloudflare Pages 格式，測試站用；openapi.json 有寫）',
+  'redirects/at/nginx.map': '短網址 302／410 對照（nginx map 格式，分大小寫的正規表示式；openapi.json 有寫）',
 };
 const EXT_SET = new Set(PUBLIC_EXTENSIONS);
 
