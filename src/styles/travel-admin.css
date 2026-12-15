@@ -1,0 +1,46 @@
+/* /admin/travel-levels/ 旅遊疫情等級矩陣（第九十一輪）。只有這一頁載入，不佔 admin.css 預算。
+   等級顏色沿用前台 .c-level--N（components.css），格子同時寫出等級文字，不只靠顏色（WCAG 1.4.1）。 */
+.tl-step { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: .4em; border-radius: 50%; background: var(--green-700, #1d6b4f); color: #fff; font-size: .85em; }
+.tl-stats { display: flex; flex-wrap: wrap; gap: var(--sp-3); list-style: none; padding: 0; margin: var(--sp-2) 0 0; align-items: center; font-weight: 600; }
+.tl-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; }
+.tl-only { padding-bottom: 10px; }
+.tl-groups { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-3) 0; }
+.tl-groups__h { font-weight: 700; font-size: var(--fs-sm); }
+.tl-count { font-weight: 700; margin: var(--sp-2) 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--green-50, #eef7f2); }
+.tl-count.is-over { background: var(--alert-superseded-bg); color: var(--alert-superseded); }
+.tl-region { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--sp-2) var(--sp-3) var(--sp-3); margin: 0 0 var(--sp-3); }
+.tl-region legend { font-weight: 700; padding: 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+.tl-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.tl-tile { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; cursor: pointer; font-size: var(--fs-sm); }
+.tl-tile:hover { border-color: var(--green-600, #2e7d5b); }
+.tl-tile input { width: 18px; height: 18px; flex: none; }
+.tl-tile:has(input:checked) { border-color: var(--green-700, #1d6b4f); background: var(--green-50, #eef7f2); box-shadow: inset 0 0 0 1px var(--green-700, #1d6b4f); }
+.tl-tile:has(input:focus-visible) { outline: var(--focus); outline-offset: 1px; }
+.tl-tile.is-locked { cursor: not-allowed; background: var(--neutral-bg, #f3f3f3); }
+.tl-tile__n { flex: 1 1 auto; font-weight: 600; }
+.tl-tile__iso { margin-left: 4px; color: var(--ink-2); font-weight: 400; font-size: var(--fs-xs); }
+.tl-pill { font-size: var(--fs-xs); }
+.tl-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); border: 0; padding: 0; margin: 0 0 var(--sp-3); }
+.tl-seg legend { font-weight: 700; margin-bottom: var(--sp-2); }
+.tl-seg__opt { position: relative; display: block; cursor: pointer; }
+.tl-seg__opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.tl-seg__opt span { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.tl-seg__opt small { color: var(--ink-2); font-size: var(--fs-xs); }
+.tl-seg__opt--1 span { border-left: 6px solid var(--info); }
+.tl-seg__opt--2 span { border-left: 6px solid var(--warn); }
+.tl-seg__opt--3 span { border-left: 6px solid var(--status-peak); }
+.tl-seg__opt input:checked + span { border-color: var(--green-700, #1d6b4f); background: var(--green-50, #eef7f2); box-shadow: inset 0 0 0 1px var(--green-700, #1d6b4f); }
+.tl-seg__opt input:checked + span b::before { content: "✓ "; }
+.tl-seg__opt input:focus-visible + span { outline: var(--focus); outline-offset: 2px; }
+.tl-seg__opt.is-locked { cursor: not-allowed; }
+.tl-seg__opt.is-locked span { background: var(--neutral-bg, #f3f3f3); color: var(--ink-2); }
+.tl-tally { font-weight: 700; }
+.tl-prev tr.is-locked th, .tl-prev tr.is-locked td { background: var(--alert-superseded-bg); }
+.tl-sched { padding-left: 1.2em; }
+.tl-sched li { margin: 4px 0; }
+@media (max-width: 760px) {
+  .tl-tools { grid-template-columns: minmax(0, 1fr); }
+  .tl-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-tiles { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+#tl-form textarea { min-height: 4.5em; height: auto; }

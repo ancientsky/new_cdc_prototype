@@ -177,7 +177,9 @@ export function aggregateCountryLevels(rows, { countries = [], today = new Date(
     if (prev && (prev.LevelCode > d.LevelCode || (prev.LevelCode === d.LevelCode && String(prev.StartDate ?? '') >= date))) continue;
     g.items.set(d.Disease, {
       Disease: d.Disease, ...(d.DiseaseEn ? { DiseaseEn: d.DiseaseEn } : {}), ...(d.DiseaseId ? { DiseaseId: d.DiseaseId } : {}),
-      Level: LEVEL_TEXT[d.LevelCode], LevelCode: d.LevelCode, StartDate: date || null, ...(d.Area ? { Area: d.Area } : {}), Summary: d.Summary ?? null, Url: d.Url ?? g.Url,
+      Level: LEVEL_TEXT[d.LevelCode], LevelCode: d.LevelCode, StartDate: date || null, ...(d.Area ? { Area: d.Area } : {}), Summary: d.Summary ?? null,
+      ...(d.SummaryEn ? { SummaryEn: d.SummaryEn } : {}), // 第九十一輪：後台中英同編的英文說明（官方匯出檔沒有這欄；重算時要帶著走，不然一重算就消失）
+      Url: d.Url ?? g.Url,
     });
   }
   for (const c of master) if (![...groups.values()].some((g) => g.ISO2 === c.iso2)) groups.set(c.iso2, { ISO2: c.iso2, Country: c.name, CountryEn: c.nameEn ?? null, Region: c.region ?? null, Url: TRAVEL_LEVEL_PAGE, items: new Map() });

@@ -56,6 +56,7 @@ export const NAV = [
   { key: 'glossary', href: '/admin/glossary/', label: '詞彙主檔' },
   { key: 'situation', href: '/admin/situation/', label: '疫情發布' },
   { key: 'intl-epidemic', href: '/admin/intl-epidemic/', label: '國際疫情匯入' }, // 第四十三輪（docs/intl-epidemic.md）
+  { key: 'travel-levels', href: '/admin/travel-levels/', label: '旅遊疫情等級' }, // 第九十一輪（docs/travel-levels-admin.md）
   { key: 'vaxschedule', href: '/admin/vaccines/schedule/', label: '疫苗時程' },
   { key: 'bulletin', href: '/admin/bulletin/edit/', label: '疫情報導' },
   { key: 'interactives', href: '/admin/interactives/', label: '互動與彩蛋' }, // 第六十二輪（docs/interactives.md）

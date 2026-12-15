@@ -52,7 +52,7 @@ export function normRow(r) {
   return {
     country: pick(r, KEYS.country), countryEn: pick(r, KEYS.countryEn), iso2: (pick(r, KEYS.iso2) ?? '').toString().toUpperCase().slice(0, 2) || null, isoList,
     disease: pick(r, KEYS.disease), diseaseEn: pick(r, KEYS.diseaseEn), diseaseId: pick(r, KEYS.diseaseId), level: levelText, code,
-    start: pick(r, KEYS.start) ? String(pick(r, KEYS.start)).slice(0, 10) : null, summary: pick(r, KEYS.summary), area: pick(r, KEYS.area),
+    start: pick(r, KEYS.start) ? String(pick(r, KEYS.start)).slice(0, 10) : null, summary: pick(r, KEYS.summary), summaryEn: r?.SummaryEn ?? null, area: pick(r, KEYS.area),
     bg: r?.Background === true, targetedCode: r?.TargetedLevelCode != null ? levelCodeOf(r.TargetedLevelCode) : null,
     diseases: Array.isArray(r?.Diseases) ? r.Diseases.map(normRow) : null,
   };
@@ -112,7 +112,7 @@ export function travelModel(site) {
       const prev = list.find((x) => `${x.disease}|${x.area ?? ''}` === key);
       if (prev && (prev.code > d.code || (prev.code === d.code && String(prev.start ?? '') >= String(d.start ?? '')))) continue;
       if (prev) list.splice(list.indexOf(prev), 1);
-      list.push({ disease: d.disease, diseaseEn: d.diseaseEn, diseaseId: d.diseaseId, code: d.code, start: d.start, summary: d.summary, area: d.area, bg: d.bg });
+      list.push({ disease: d.disease, diseaseEn: d.diseaseEn, diseaseId: d.diseaseId, code: d.code, start: d.start, summary: d.summary, summaryEn: d.summaryEn, area: d.area, bg: d.bg });
     }
     return list;
   };
@@ -278,7 +278,7 @@ export function resultCard(ctx, c, entries, { more = true, headingLevel = 3, vax
     const m = diseaseMasterOf(site, e); const page = m ? diseasePage(ctx, m.id) : null; const vs = vax ? vaccinesFor(ctx, [e]) : []; const du = durationOf(ctx, e.start);
     return html`<li class="tv-adv">
     <p class="tv-adv__h">${levelPill(ctx, e.code)} <strong>${page ? html`<a href="${hrefFor(ctx, page)}">${dname(ctx, site, e)}</a>` : dname(ctx, site, e)}</strong>${e.area ? html` <span class="muted">（${e.area}）</span>` : ''}${e.start ? html` <span class="muted">${t('travel.result.issued')} <time datetime="${e.start}">${fmtDate(e.start)}</time></span>` : ''}${du ? html` <span class="muted tv-adv__dur">${du.text}</span>` : ''}${du?.long ? html` <span class="tv-longterm" title="${t('travel.longterm.d')}">${t('travel.longterm')}</span>` : ''}</p>
-    ${e.summary ? html`<p class="tv-adv__s"${zhAttr}>${e.summary}</p>` : ''}
+    ${ctx.lang === 'en' && e.summaryEn ? html`<p class="tv-adv__s">${e.summaryEn}</p>` : e.summary ? html`<p class="tv-adv__s"${zhAttr}>${e.summary}</p>` : ''}
     ${vs.length ? html`<p class="tv-adv__v muted">${t('travel.result.vax')}：${vs.map((v, i) => html`${i ? '、' : ''}${v}`)}</p>` : ''}
   </li>`;
   })}</ul>
@@ -349,7 +349,7 @@ function provCard(ctx) {
   return html`<details class="c-source-card" data-group="ondemand"><summary>${t('source.card')} · ${t('travel.src.t')}</summary><dl>
     ${metas.map(([k, label]) => { const m = site.snapshots?.[k]?.meta ?? {}; const dd = m.dataDate ?? (m.fetchedAt ? String(m.fetchedAt).slice(0, 10) : null); return html`<div><dt>${label}</dt><dd>${pill(m.mode === 'live' ? t('travel.mode.live') : m.mode === 'missing' ? t('travel.mode.missing') : t('travel.mode.snapshot'), m.mode === 'live' ? 'ok' : 'warn')} ${dd ? html`${t('travel.src.dataDate')} <time datetime="${dd}">${fmtDate(dd)}</time>` : t('travel.nofetch')}${m.sourceUrl ? html` · <a href="${m.sourceUrl}" rel="noopener">ExportJSON</a>` : ''}${m.count != null ? ` · ${m.count}` : ''}</dd></div>`; })}
     <div><dt>${t('travel.src.page')}</dt><dd><a href="${page}" rel="noopener">${t('travel.src.page')} ↗</a></dd></div>
-    <div><dt>${t('source.formats')}</dt><dd><a class="c-source-card__fmt" href="${url('/v1/country-levels.json', { noLang: true })}">/v1/country-levels.json</a> <a class="c-source-card__fmt" href="${url('/v1/travel-alerts.json', { noLang: true })}">/v1/travel-alerts.json</a></dd></div>
+    <div><dt>${t('source.formats')}</dt><dd><a class="c-source-card__fmt" href="${url('/v1/country-levels.json', { noLang: true })}">/v1/country-levels.json</a> <a class="c-source-card__fmt" href="${url('/v1/travel-alerts.json', { noLang: true })}">/v1/travel-alerts.json</a> <a class="c-source-card__fmt" href="${url('/travel/levels.csv', { noLang: true })}" download>levels.csv</a> <a class="c-source-card__fmt" href="${url('/travel/level-changes.csv', { noLang: true })}" download>level-changes.csv</a></dd></div>
   </dl><p class="muted">${t('travel.src.note')}${lv.mode !== 'live' && lv.note ? html` <span lang="zh-TW">${lv.note}</span>` : ''}</p></details>`;
 }
 
