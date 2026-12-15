@@ -617,3 +617,9 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-te-pdfextra { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .adm-te-pdfextra figure { margin: 0; width: 160px; font-size: var(--fs-sm); }
 .adm-te-pdfextra img { width: 160px; height: 90px; object-fit: contain; border: 1px solid var(--border, #ccc); background: #fff; }
+/* 第八十六輪：影音逐字稿輔助、模型建議替代文字（docs/media-ai-assist.md） */
+.adm-txa { border: 1px dashed var(--line); border-radius: 8px; padding: var(--sp-2) var(--sp-3); }
+.adm-txa__h { font-weight: 600; font-size: var(--fs-sm); }
+.adm-txa progress { width: 100%; }
+.adm-altai { margin-top: 6px; }
+.adm-altai__note details { margin-top: 4px; }

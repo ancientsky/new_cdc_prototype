@@ -9,6 +9,8 @@ import { mdToHtml } from './md-convert.js';
 import { initPublishGateway } from './publish-gateway.js';
 import { fieldLabel } from './field-labels.js';
 import { contentVersion, NEW_VERSION } from './content-version.js';
+import { initMediaAssist, modelSummary, suggestAlt, altAvailability } from './media-assist.js';
+import { summarizeTranscript } from './media-assist-core.js';
 
 const D = readEmbedded('adm-publish-data', {});
 const KEY = 'cdc.admin.draft';
@@ -27,6 +29,7 @@ let sel = { chips: {}, manual: [], summary: '', st: {}, ack: false, stage: 'edit
 let llmDrafts = {};
 let ED = null; // 內文編輯器（editor.js）
 let ASSETS = null; // 附件與圖片面板（assets-panel.js）
+let MA = null; // 影音逐字稿輔助（media-assist.js，第八十六輪）
 let PV = null; // 右側「頁面預覽」（page-preview.js，第二十二輪）
 let lastId = ''; // 內容 ID 變動時，內文裡的 /files/{舊id}/ 引用跟著改
 const LIMITS = P.normalizeLimits(window.CDC_ASSETS_LIMITS ?? D.assetsLimits);
@@ -66,6 +69,7 @@ function readForm() {
       // 影音
       mediaType: val('#x-mediatype'), youtube: val('#x-ytid').trim(), producedAt: val('#x-produced'), versionLabel: val('#x-vlabel').trim(), chapters: val('#x-chapters'), transcript: val('#x-transcript'),
       captions: $$('input[name="captions"]:checked').map((x) => x.value),
+      transcriptSource: val('#x-txsource'), transcriptProofread: !!$('#x-proofread')?.checked,
       // 機關／政策頁（第四十四輪：首長簡介）
       pageSlug: val('#x-pageslug').trim(), profileRole: val('#x-profilerole'), profileName: val('#x-profilename').trim(), profileNameEn: val('#x-profilenameen').trim(), profileTermNo: val('#x-profileterm').trim(), profileSince: val('#x-profilesince').trim(), profileOrder: val('#x-profileorder').trim(), profilePhotoAlt: val('#x-profilephotoalt').trim(),
       // 專區
@@ -110,6 +114,7 @@ function writeForm(s) {
   $('#x-letterno').value = ex.letterNo ?? ''; $('#x-claim').value = ex.claim ?? ''; $('#x-verdict').value = ex.verdict || 'false'; $('#x-share').value = ex.shareText ?? '';
   $('#x-disease').value = ex.disease ?? ''; $('#x-vaccine').value = ex.vaccine ?? '';
   $('#x-mediatype').value = ex.mediaType || 'video'; $('#x-ytid').value = ex.youtube ?? ''; $('#x-produced').value = ex.producedAt ?? ''; $('#x-vlabel').value = ex.versionLabel ?? '';
+  $('#x-txsource').value = ex.transcriptSource ?? ''; $('#x-proofread').checked = !!ex.transcriptProofread; MA?.paintSource();
   $('#x-chapters').value = ex.chapters ?? ''; $('#x-transcript').value = ex.transcript ?? ''; $('#x-transcript-count').textContent = `${(ex.transcript ?? '').length} 字`;
   $$('input[name="captions"]').forEach((x) => { x.checked = (ex.captions ?? []).includes(x.value); });
   $('#x-pageslug').value = ex.pageSlug ?? ''; $('#x-profilerole').value = ex.profileRole ?? ''; $('#x-profilename').value = ex.profileName ?? ''; $('#x-profilenameen').value = ex.profileNameEn ?? ''; $('#x-profileterm').value = ex.profileTermNo ?? ''; $('#x-profilesince').value = ex.profileSince ?? ''; $('#x-profileorder').value = ex.profileOrder ?? ''; $('#x-profilephotoalt').value = ex.profilePhotoAlt ?? '';
@@ -333,7 +338,7 @@ function analysisText(st) {
 /** 每次重繪都重算的型別檢查（便宜且確定；改欄位立即反映）。 */
 function typeChecks(f) {
   const ex = f.extra;
-  if (f.type === 'media') return P.mediaChecks({ transcript: ex.transcript, producedAt: ex.producedAt, basedOn: f.basedOn, label: ex.versionLabel, youtube: ex.youtube, chapters: ex.chapters, captions: ex.captions }, D.families);
+  if (f.type === 'media') return P.mediaChecks({ transcript: ex.transcript, producedAt: ex.producedAt, basedOn: f.basedOn, label: ex.versionLabel, youtube: ex.youtube, chapters: ex.chapters, captions: ex.captions, transcriptSource: ex.transcriptSource, transcriptProofread: ex.transcriptProofread }, D.families);
   if (f.type === 'labtest') return P.labtestChecks({ disease: ex.labDisease, specimens: ex.specimens, sendWithinHours: ex.sendHours }, D.diseaseMaster);
   return P.miscChecks(f.type, ex, D.today);
 }
@@ -359,7 +364,9 @@ async function runPreprocess({ silent = false } = {}) {
   const lex = P.buildLexicon(M);
   const entities = P.extractEntities(text, lex);
   const structured = P.extractStructured(spoken);
-  const summary0 = P.suggestSummary(isMedia ? (st.body || st.extra.transcript || st.title) : (st.body || st.title), entities);
+  // 第八十六輪：影音用多句抽取式摘要（口語逐字稿一句太短，見 media-assist-core.js summarizeTranscript）
+  const mediaSum = isMedia && !st.body && st.extra.transcript ? summarizeTranscript(st.extra.transcript, { title: st.title }).summary : '';
+  const summary0 = mediaSum || P.suggestSummary(isMedia ? (st.body || st.extra.transcript || st.title) : (st.body || st.title), entities);
   // 疾病頁（取主要疾病的 v1/diseases/<slug>.json）
   const diseasePages = {};
   const pids = [...new Set([...(entities.relatedDiseaseIds ?? []).slice(0, 3)])];
@@ -615,7 +622,7 @@ function paintResult() {
     <p class="adm-muted">勾選者會寫入 content JSON 的 <code>keywords</code>／<code>diseases</code>／<code>vaccines</code>／<code>countries</code>（目前 ${dv.keywords.length} 個關鍵字）。${editing ? '修改模式：已帶入現行版的關鍵字；只有你勾選、取消或新增的會改變，現行版其他的相關疾病、疫苗、國家照舊。' : ''}</p></section>
   <section aria-labelledby="r-b"><h3 id="r-b">(b) 摘要與 meta description 建議</h3>
     <div class="adm-field"><label for="sum" class="adm-muted">抽取式（第一句或最高資訊密度句），可編輯</label><textarea id="sum" rows="3" style="min-height:70px">${esc(sel.summary)}</textarea><span class="adm-counter ${sel.summary.length > 120 ? 'adm-counter--over' : ''}" id="sum-count">${sel.summary.length} / 120 字</span></div>
-    <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="sum-reset">重新擬摘要</button>${editing ? '<p class="adm-muted" id="sum-edit-note">修改模式：這是現行版的摘要。按「重新擬摘要」才會換成系統建議。</p>' : ''}</section>
+    <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="sum-reset">重新擬摘要</button>${val('#f-type') === 'media' ? ' <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="sum-llm">從逐字稿以模型改寫摘要</button><p class="adm-muted" id="sum-llm-note" aria-live="polite"></p>' : ''}${editing ? '<p class="adm-muted" id="sum-edit-note">修改模式：這是現行版的摘要。按「重新擬摘要」才會換成系統建議。</p>' : ''}</section>
   <section aria-labelledby="r-c"><h3 id="r-c">(c) 結構化欄位建議</h3>
     ${structured.length ? `<ul class="adm-kv">${structured.map((s) => `<li><label><input type="checkbox" data-st="${esc(s.key)}" ${sel.st[s.key] ? 'checked' : ''}> <span>${esc(s.label)}：<code>${esc(s.value)}</code> <span class="adm-muted">原文「${esc(s.evidence)}」→ <code>structured.${esc(s.key)}</code></span></span></label></li>`).join('')}</ul>` : '<p class="adm-muted">內文未找到可抽出的數字欄位（潛伏期、時限、年份、劑數、年齡）。</p>'}</section>
   <section aria-labelledby="r-d"><h3 id="r-d">(d) 一致性檢查</h3>
@@ -829,6 +836,7 @@ resultEl.addEventListener('click', async (e) => {
   if (t.id === 'kw-add-btn') addKw();
   else if (t.dataset.kwrm) { sel.manual.splice(Number(t.dataset.kwrm), 1); paintResult(); autosave(); }
   else if (t.id === 'sum-reset') { sel.summary = A.summary0; paintResult(); autosave(); }
+  else if (t.id === 'sum-llm') await llmSummary(t);
   else if (t.id === 'btn-zip') await buildPackage();
   else if (t.id === 'btn-sim') showSim();
   else if (t.id === 'btn-dl') { const o = exportObj(); downloadText(`${String(o.id).replace(/[^a-z0-9.-]/gi, '_')}.json`, `${JSON.stringify(o, null, 2)}\n`); }
@@ -912,6 +920,36 @@ async function llmOne(lang) {
   paintResultKeepFocus();
 }
 
+// 第八十六輪：影片摘要以模型改寫（閘道或 BYOK；數字必須出現在逐字稿，否則退回抽取式）。結果只是草稿，承辦人在摘要欄修改
+async function llmSummary(btn) {
+  const note = () => $('#sum-llm-note');
+  const transcript = val('#x-transcript');
+  if (transcript.trim().length < 20) { note().textContent = '請先取得或貼上逐字稿。'; return; }
+  btn.disabled = true; note().textContent = '產生中…';
+  try {
+    const r = await modelSummary({ title: val('#f-title'), transcript });
+    if (!r) { note().textContent = '沒有可用的模型服務（示範站：到 /ask/「進階」輸入自己的金鑰；正式環境由閘道提供）。目前的摘要是抽取式，可直接編輯。'; return; }
+    sel.summary = r.summary; autosave();
+    const msg = r.provider === 'llm' ? `已換成模型改寫的摘要（${r.model || r.via}），數字都核對過出現在逐字稿。請確認語意正確再送出。` : (r.note || '目前是抽取式摘要。');
+    paintResultKeepFocus();
+    note().textContent = msg;
+  } catch (e) { note().textContent = `產生失敗：${e?.message ?? e}`; } finally { const b = $('#sum-llm'); if (b) b.disabled = false; }
+}
+/** 給語音辨識的專有名詞：標題裡提到的疾病優先，再補其他疾病名（Whisper 提示詞有長度上限，core 會截斷） */
+function asrTerms() {
+  const title = val('#f-title');
+  const names = $$('#x-disease option').map((o) => (o.textContent ?? '').replace(/（.*$/, '').trim()).filter((n) => n && !n.startsWith('（'));
+  return [...names.filter((n) => title.includes(n)), ...names.filter((n) => !title.includes(n))];
+}
+/** 內文裡這張圖下一行的文字（多半是圖說），給模型當脈絡 */
+function captionAfter(body, file) {
+  const ls = String(body).split('\n');
+  const i = ls.findIndex((l) => l.includes('![') && l.includes(`/${file})`));
+  if (i < 0) return '';
+  const next = ls.slice(i + 1).find((l) => l.trim());
+  return next && !next.includes('![') ? next.replace(/^[*_\s]+|[*_\s]+$/g, '').slice(0, 120) : '';
+}
+
 // ---------- 啟動 ----------
 function mountEditor() {
   const ta = $('#f-body');
@@ -921,6 +959,19 @@ function mountEditor() {
     onChange: ({ structural } = {}) => { markDirty(); autosave(); if (structural) ED?.repaint(); repaintResultSoon(); PV?.repaintSoon(); },
     insertImage: (im) => ED?.insertImage(im),
     renameRefs: (from, to) => rewriteBody((b) => b.split(from).join(to)),
+    // 第八十六輪：模型建議替代文字（頁面標題、圖說與內文開頭當脈絡；docs/media-ai-assist.md §5）
+    suggestAlt: async (a) => {
+      const av = await altAvailability();
+      if (!av.ok) throw new Error(av.why);
+      const body = val('#f-body');
+      return suggestAlt(a, { title: val('#f-title'), caption: captionAfter(body, a.file), bodyExcerpt: body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').slice(0, 300) });
+    },
+  });
+  MA = initMediaAssist({
+    getTitle: () => val('#f-title'), getTerms: asrTerms, getChapters: () => P.parseChapters(val('#x-chapters')).items,
+    getTranscript: () => val('#x-transcript'),
+    setTranscript: (md) => { const x = $('#x-transcript'); x.value = md; x.dispatchEvent(new Event('input', { bubbles: true })); },
+    onChange: () => { markDirty(); autosave(); },
   });
   ED = initEditor({
     textarea: ta, resolveImg: (p) => ASSETS?.resolveImg(p),

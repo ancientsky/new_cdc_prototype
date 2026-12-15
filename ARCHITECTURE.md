@@ -3048,3 +3048,18 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 載入 | `county-boot.js`：有 `a[data-map-sheet="vaxmap"]` 或 `iframe[data-vx-sync]` 才 `import('./vaxmap-sync.js')`；不進 `ui.js`／`answer/` |
 | 測試 | `round83-vaxmap-sync.test.mjs`：純函式、面板屬性、e2e（攔截 `https://ancientsky.github.io/vaxmap-next/**` 放假疫苗地圖：embed=1、本站換縣市送 set、地圖內換縣市寫回、全部縣市不清、非 iframe 來源不採用） |
 | 院所資訊有誤回報 | `/vaccines/sites/report/`（`lang:'*'`，模板 `vaccine-site-report.mjs`）；`forms.siteReport`（`receiver: 'unit.it'`，Yulun 2026-12-15「先由資訊室收」；`FORM_SITE_REPORT_ENDPOINT`）；欄位只有 `code`／`type`／`note`，不收個資（`formNotice(..., { pii: false })` 不列個資法權利）；`site-report-rules.js`：`CODE_RE` 與 vaxmap 相同、`validate`（擋說明裡的 email／身分證號）、`buildPrefixMap`（前 4 碼 → 縣市，衝突不放）；`site-report.js` 只在本頁載入，mock 不連網只顯示預覽、post 走 `sendToEndpoint`（`form: 'site-report'`）；測試 `round83-site-report.test.mjs`（含 mock／post 端到端）；`scripts/a11y.mjs` 代表頁加本頁 zh（帶 `?code=`）與 en |
+
+## 85. 第八十六輪：影音逐字稿（字幕檔、YouTube、影片聽寫）→ 摘要；圖片模型建議替代文字（2026-12-15）
+
+設計與理由在 `docs/media-ai-assist.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 純規則 | `src/client/admin/media-assist-core.js`（瀏覽器與閘道共用，不碰 DOM、不連網）：`parseCaptions`（SRT／VTT／SBV／純文字，`dedupeRolling` 去 YouTube 滾動字幕）、`cuesToTranscript`（有章節＝`**[mm:ss] 標題**`，沒有＝段落前 `[mm:ss]`）、`segmentsToCues`、`captionLangFrom`、`simplifiedChars`、`summarizeTranscript`（多句抽取式 ≤120 字）、`guardSummary`（數字須在逐字稿）、`cleanAltText`、`ALT_*`／`SUMMARY_*` 提示與 JSON Schema、`encodeWav`、`planChunks`（≤300 秒、切在安靜處）、`asrPrompt` |
+| 後台 | `media-assist.js`：`initMediaAssist`（publish 表單 `#x-txa` 三按鈕、`#x-txsource`、`#x-proofread`）、`extractAudio`（`decodeAudioData`＋`OfflineAudioContext` 16 kHz 單聲道；≤1 GB、≤90 分鐘）、`modelSummary`、`suggestAlt`（縮圖長邊 ≤1568 px JPEG）、`altAvailability`；有閘道走 `/api/gateway/ai/*`，沒閘道有 BYOK 金鑰時摘要與替代文字直接呼叫 `llm.js` `callClaude`，否則只剩字幕檔與抽取式 |
+| 附件面板 | `assets-panel.js` 選項 `suggestAlt(asset)`：圖片列 `data-act="ai-alt"`／`ai-alt-ok`；`a.altAi.pending` 期間 `issueMap` 加 warn；改 alt 文字即視為已確認；SVG 不顯示按鈕 |
+| 閘道 | `scripts/lib/gateway/ai-assist.mjs`：`aiAssistFromEnv(env, { dev })`（未設＝off；dev 身分預設 mock；`AI_ASSIST=off\|mock`）、`createAiAssist(cfg, { fetchImpl, audit })` → `route(method, sub, body, actor)`；`index.mjs` `GET /ai/status`、`POST /ai/*` 本體上限 `AI_MAX_BODY` 16 MB，身分／CSRF／限流同其他寫入；稽核 `ai-assist` 只記 op、provider、bytes、ms |
+| 外部服務 | YouTube Data API v3 `captions.list`＋`captions.download?tfmt=vtt`（OAuth refresh token：`YOUTUBE_CLIENT_ID`／`_SECRET`／`_REFRESH_TOKEN`）；OpenAI 相容 `/v1/audio/transcriptions` `verbose_json`（`ASR_URL`／`ASR_KEY`／`ASR_MODEL`／`ASR_LANGUAGE`）；Messages API（`AI_LLM_URL`／`AI_LLM_KEY`／`AI_LLM_MODEL`） |
+| 資料模型 | `schemas/media.json` 新增 `transcriptSource`（manual／captions-file／youtube-captions／youtube-asr／asr）、`transcriptProofread`；`buildExport` 人工輸入不寫來源；`mediaChecks` 機器來源未校對＝error；`validate.mjs` 已發布＋機器來源＋未校對 ⇒ 建置失敗 |
+| 摘要 | publish 預處理：影音沒有內文時 `summary0` 改用 `summarizeTranscript`；摘要區 `#sum-llm`（只在影音）→ `modelSummary` |
+| 測試 | `tests/round86-media-ai-assist.test.mjs`（16 項：格式、去重、逐字稿、摘要、數字檢查、替代文字、WAV／切段、治理、建置驗證、YouTube／ASR／模型路徑以假 fetch、HTTP 層） |

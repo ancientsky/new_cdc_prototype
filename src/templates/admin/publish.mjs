@@ -148,7 +148,21 @@ ${pageHead({
           <div class="adm-field" data-for="media"><label for="x-produced">製作日期（必填）</label><input type="date" id="x-produced"><span class="adm-hint">與依據正本現行版的生效日比對；早於生效日＝紅框。</span></div>
           <div class="adm-field" data-for="media"><label for="x-vlabel">依據版本標示</label><input type="text" id="x-vlabel" placeholder="例：114.04.16 建議"><span class="adm-hint">畫面與說明欄印出的「依 … 版製作」。</span></div>
           <div class="adm-field adm-field--wide" data-for="media"><label for="x-chapters">章節（每行「秒數 標題」，也可寫 1:30）</label><textarea id="x-chapters" class="adm-ta-sm" placeholder="0 開場&#10;45 誰需要評估接種&#10;130 怎麼接種"></textarea></div>
+          <div class="adm-field adm-field--wide adm-txa" data-for="media" id="x-txa" role="group" aria-labelledby="x-txa-h">
+            <span class="adm-txa__h" id="x-txa-h">自動取得逐字稿（三選一；取得後一定要對照影片校對）</span>
+            <div class="adm-actions">
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-cap">上傳字幕檔（.srt／.vtt／.sbv）</button>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-yt">從 YouTube 取字幕</button>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-video">上傳影片自動聽寫</button>
+            </div>
+            <label for="x-txa-capfile" class="sr-only">選擇字幕檔</label><input type="file" id="x-txa-capfile" accept=".srt,.vtt,.sbv,.txt,text/vtt,text/plain" hidden>
+            <label for="x-txa-videofile" class="sr-only">選擇影片或聲音檔</label><input type="file" id="x-txa-videofile" accept="video/*,audio/*" hidden>
+            <progress id="x-txa-prog" max="1" value="0" hidden></progress>
+            <p class="adm-hint" id="x-txa-msg" aria-live="polite">廠商交片附的字幕檔最準、不需要任何模型；YouTube 字幕與影片自動聽寫要透過機關系統（閘道）處理，影片只抽出聲音送辨識，不上傳影片本身。</p>
+            <input type="hidden" id="x-txsource">
+          </div>
           <div class="adm-field adm-field--wide" data-for="media"><label for="x-transcript">逐字稿（必填，進索引與反向稽核）</label><textarea id="x-transcript" placeholder="貼上完整逐字稿，每行一段。系統會對逐字稿做實體抽取、反向稽核、數字一致性。"></textarea><span class="adm-counter" id="x-transcript-count" aria-live="off">0 字</span></div>
+          <div class="adm-field adm-field--wide" data-for="media"><label class="adm-check"><input type="checkbox" id="x-proofread"> 我已對照影片逐句校對逐字稿（自動聽寫或 YouTube 自動字幕必勾）</label><span class="adm-hint" id="x-txsource-note"></span></div>
           <fieldset class="adm-fieldset adm-field--wide" data-for="media"><legend>字幕語言（有字幕者勾選）</legend><div class="adm-pills" id="x-captions">${CAPTION_LANGS.map((l) => html`<label class="adm-pill"><input type="checkbox" name="captions" value="${l.code}"><span>${l.label}</span></label>`)}</div></fieldset>
 
           <div class="adm-field" data-for="topic"><label for="x-topickind">專區類型</label><select id="x-topickind">${[['campaign', '宣導專題'], ['resource-hub', '資源彙整'], ['program', '計畫方案'], ['emergency', '緊急防災']].map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select></div>

@@ -2393,3 +2393,19 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 4. `curl --path-as-is https://<後台>/..%2fpackage.json` 回 404；`curl https://<後台>/api/dev/outbox` 回 404。
 
 **本輪沒有改的（已知，留待後續）：** `serve.mjs` 仍監聽所有網路介面（稽核 §18-d，建議另加 `HOST` 環境變數、預設 `127.0.0.1`）；速率限制的記憶體淘汰仍是「最早出現的 key 先淘汰」，能大量產生 key 的人仍可能讓自己的計數被淘汰（IPv6 改成 `/64` 後已大幅降低）；`INTL_FEED_TOKEN` 收與拉共用一把（稽核第 13 項）；`audit-dist` 的大小寫與 symlink 漏網（第 15 項）。
+
+## 36. AI 輔助端點：影音逐字稿、摘要、圖片替代文字（第八十六輪）
+
+寫入閘道新增 `/api/gateway/ai/*`。沒設任何服務時全部為 `off`（後台按鈕會引導改用字幕檔或手動填寫），所以**不設也能上線**；要啟用時設下列環境變數（祕密放金鑰保管服務，不進 Git）：
+
+| 功能 | 環境變數 |
+| --- | --- |
+| YouTube 字幕 | `YOUTUBE_CLIENT_ID`、`YOUTUBE_CLIENT_SECRET`、`YOUTUBE_REFRESH_TOKEN`（本署頻道擁有者授權 `youtube.force-ssl`） |
+| 影片自動聽寫 | `ASR_URL`（OpenAI 相容 `/v1/audio/transcriptions`）、`ASR_KEY`、`ASR_MODEL`、`ASR_LANGUAGE`（預設 `zh`） |
+| 摘要改寫、圖片說明 | `AI_LLM_URL`（預設 Anthropic Messages API，建議改機關代理）、`AI_LLM_KEY`、`AI_LLM_MODEL` |
+| 總開關 | `AI_ASSIST=off`（全關）或 `mock`（示範回應）；本機開發身分 `dev` 沒設服務時預設 `mock` |
+
+- AI 端點本體上限 16 MB（聲音每段 ≤ 12 MB，前端自動切 5 分鐘一段）；反向代理的本體上限沿用 §14.9 的 ≥ 24 MB 即可。
+- 閘道主機要能連出：`oauth2.googleapis.com`、`www.googleapis.com`（YouTube）、`ASR_URL` 與 `AI_LLM_URL` 的主機。
+- 稽核事件 `ai-assist`：op、provider、bytes、ms，不記內容。
+- 為什麼這樣設計、建議自架語音辨識的理由、上線前實測清單：見 [media-ai-assist.md](media-ai-assist.md) §6、§7。

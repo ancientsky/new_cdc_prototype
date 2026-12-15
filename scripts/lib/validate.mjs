@@ -119,6 +119,8 @@ export function validateSite(site) {
   const errors = [];
   const push = (file, msg) => errors.push(`${file}: ${msg}`);
   for (const item of site.all) if (item.type === 'clarification') for (const f of relativeDateFindings(item)) push(item.__file, relativeDateMsg(f));
+  // 第八十六輪（docs/media-ai-assist.md §4）：機器產生的逐字稿（影片自動聽寫、YouTube 自動字幕）未經人工校對不得發布
+  for (const item of site.all) if (item.type === 'media' && item.status === 'published' && ['asr', 'youtube-asr'].includes(item.transcriptSource) && item.transcriptProofread !== true) push(item.__file, `逐字稿來源是 ${item.transcriptSource}（機器產生），發布前要有人對照影片逐句校對並設 transcriptProofread: true`);
 
   // 1. schema
   for (const item of site.all) {

@@ -21,7 +21,8 @@ const TYPE_BADGE = { pdf: 'PDF', png: 'PNG', jpg: 'JPG', jpeg: 'JPG', webp: 'WEB
 /**
  * opts: {
  *   root, limits, licenses[], getContentId(), getBody(),
- *   onChange({structural}), insertImage({path,alt,blobUrl}), renameRefs(from,to), announce(msg)
+ *   onChange({structural}), insertImage({path,alt,blobUrl}), renameRefs(from,to), announce(msg),
+ *   suggestAlt?(asset) → Promise<{alt, kind, warnings, textInImage, longDescription, model, note}>（第八十六輪，模型建議替代文字）
  * }
  */
 export function initAssets(opts) {
@@ -132,6 +133,8 @@ export function initAssets(opts) {
   function issueMap() {
     const m = new Map();
     for (const i of P.assetIssues(issuesObj(), limits)) { const k = i.file ?? ''; if (!m.has(k)) m.set(k, []); m.get(k).push(i); }
+    // 第八十六輪：模型建議的替代文字，承辦人改過或按「確認無誤」之前一律提醒（模型可能看錯圖上的字或數字）
+    for (const a of items) if (a.kind === 'image' && a.altAi?.pending && a.alt.trim()) { if (!m.has(a.file)) m.set(a.file, []); m.get(a.file).push({ level: 'warn', file: a.file, msg: '替代文字是模型建議，請對照圖片修改，或按「確認無誤」' }); }
     return m;
   }
   const field = (a, key, label, inner, extra = '') => `<div class="adm-field ${extra}"><label for="as-${a.uid}-${key}">${label}</label>${inner}</div>`;
@@ -164,7 +167,7 @@ export function initAssets(opts) {
     ${field(a, 'file', '檔名（小寫英數、連字號、底線、點）', `<input type="text" id="as-${a.uid}-file" data-f="file" value="${esc(a.file)}" spellcheck="false" autocomplete="off">`)}
     ${field(a, 'kind', '種類', `<select id="as-${a.uid}-kind" data-f="kind">${P.ASSET_KINDS.map(([v, l]) => `<option value="${v}" ${a.kind === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`)}
     ${isImg
-    ? field(a, 'alt', '替代文字 alt<span class="adm-req"> · 必填（≤ 150 字）</span>', `<input type="text" id="as-${a.uid}-alt" data-f="alt" value="${esc(a.alt)}" maxlength="150" aria-required="true" placeholder="描述圖片內容，給看不到圖的人">`, 'adm-field--wide')
+    ? field(a, 'alt', '替代文字 alt<span class="adm-req"> · 必填（≤ 150 字）</span>', `<input type="text" id="as-${a.uid}-alt" data-f="alt" value="${esc(a.alt)}" maxlength="150" aria-required="true" placeholder="描述圖片內容，給看不到圖的人">${altAiHtml(a)}`, 'adm-field--wide')
     : field(a, 'label', '顯示名稱 label<span class="adm-req"> · 必填</span>', `<input type="text" id="as-${a.uid}-label" data-f="label" value="${esc(a.label)}" aria-required="true" placeholder="例：新聞稿全文（PDF）">`, 'adm-field--wide')}
     ${isImg ? `${field(a, 'license', '授權 license<span class="adm-req"> · 必填</span>', `<input type="text" id="as-${a.uid}-license" data-f="license" list="as-licenses" value="${esc(a.license)}" aria-required="true" placeholder="例：OGDL-1.0">`)}
     ${field(a, 'source', '來源 source（非本署素材必填）', `<input type="text" id="as-${a.uid}-source" data-f="source" value="${esc(a.source)}" placeholder="例：示意圖，本署自製">`)}
@@ -176,6 +179,27 @@ export function initAssets(opts) {
   ${a.notes?.length ? `<p class="adm-hint adm-asset__notes">${a.notes.map(esc).join('；')}。</p>` : ''}
   <ul class="adm-asset__issues" role="list" data-issues>${issuesHtml(errs, warns)}</ul>
 </li>`;
+  }
+  /** 第八十六輪：「建議替代文字」按鈕與模型建議的說明（類型、圖中文字、複雜圖的長描述）。opts.suggestAlt 沒給就不顯示 */
+  function altAiHtml(a) {
+    if (!opts.suggestAlt || a.missing || /\.svg$/i.test(a.file)) return '';
+    const r = a.altAi;
+    const kindTxt = { complex: '複雜圖（圖表、流程、地圖）：替代文字只放結論，細節請寫進內文或圖說', decorative: '模型判斷為裝飾性圖片：若真的只是裝飾，考慮不放這張圖；內容圖片仍要寫替代文字' }[r?.kind] ?? '';
+    return `<div class="adm-actions adm-altai">
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt" ${a.altAiBusy ? 'disabled aria-busy="true"' : ''}>${a.altAiBusy ? '產生中…' : r ? '重新建議' : '模型建議替代文字'}</button>
+      ${r?.pending && a.alt.trim() ? '<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt-ok">確認無誤</button>' : ''}</div>
+      ${r ? `<div class="adm-hint adm-altai__note">${r.note ? `${esc(r.note)}。` : `模型建議${r.model ? `（${esc(r.model)}）` : ''}${r.pending ? '，請對照圖片確認' : '，已確認'}。`}${kindTxt ? ` ${esc(kindTxt)}。` : ''}${(r.warnings ?? []).map((w) => ` ${esc(w)}。`).join('')}
+        ${r.textInImage ? `<br>圖中文字：「${esc(r.textInImage)}」` : ''}
+        ${r.longDescription ? `<details><summary>長描述建議（貼到內文圖下方）</summary><div style="white-space:pre-wrap">${esc(r.longDescription)}</div></details>` : ''}</div>` : ''}`;
+  }
+  async function aiAlt(a) {
+    a.altAiBusy = true; paint(true);
+    try {
+      const r = await opts.suggestAlt(a);
+      if (r.alt) a.alt = r.alt;
+      a.altAi = { kind: r.kind, warnings: r.warnings ?? [], textInImage: r.textInImage ?? '', longDescription: r.longDescription ?? '', model: r.model ?? '', note: r.note ?? '', pending: !!r.alt };
+      say(r.alt ? `已填入 ${a.file} 的替代文字建議，請對照圖片修改或按「確認無誤」。` : (r.note || '模型沒有給出建議，請自行填寫。'));
+    } catch (e) { say(`${a.file}：${e?.message ?? e}`); } finally { a.altAiBusy = false; changed(true); $(`li[data-uid="${a.uid}"] [data-act="ai-alt"]`, list)?.focus(); }
   }
   const issuesHtml = (errs, warns) => [...errs.map((i) => `<li class="adm-red">${esc(i.msg)}</li>`), ...warns.map((i) => `<li class="adm-yellow">${esc(i.msg)}</li>`)].join('');
   function paint(structural = true) {
@@ -204,6 +228,7 @@ export function initAssets(opts) {
   list.addEventListener('input', (e) => {
     const a = itemOf(e.target); const f = e.target.dataset.f; if (!a || !f || f === 'file' || f === 'kind' || f === 'machineReadable' || f === 'accessibleAlt') return;
     a[f] = e.target.value;
+    if (f === 'alt' && a.altAi?.pending) { a.altAi.pending = false; } // 承辦人動手改過＝看過了
     changed(false);
   });
   list.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input[type="text"]')) { e.preventDefault(); e.target.blur(); } });
@@ -231,6 +256,8 @@ export function initAssets(opts) {
     const b = e.target.closest('button[data-act]'); if (!b) return;
     const a = itemOf(b); if (!a) return;
     if (b.dataset.act === 'insert') insertImg(a);
+    else if (b.dataset.act === 'ai-alt') aiAlt(a);
+    else if (b.dataset.act === 'ai-alt-ok') { if (a.altAi) a.altAi.pending = false; changed(true); say(`${a.file} 的替代文字已確認。`); }
     else if (b.dataset.act === 'cancel-remove') { pendingRemove = null; changed(true); }
     else if (b.dataset.act === 'remove') {
       const refs = P.bodyFileRefs(opts.getBody?.() ?? '').filter((r) => r.id === id() && r.file === a.file).length;
