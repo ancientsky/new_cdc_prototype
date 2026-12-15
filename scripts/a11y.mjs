@@ -41,6 +41,7 @@ export const PAGES = [
   '/vaccines/sites/report/?code=0102020011', '/en/vaccines/sites/report/',
   '/facilities/', '/facilities/travel-medicine/', '/facilities/travel-medicine/?county=%E8%87%BA%E5%8C%97%E5%B8%82&q=%E9%86%AB%E9%99%A2', '/admin/facilities/', // 第八十八輪：院所名單（篩選後的狀態另掃一次）、後台上傳頁
   '/reports/', '/reports/surveillance-express/', '/reports/ev-weekly/?d=2025-03-12', '/reports/vaccine-fund-travel/', '/admin/periodic-reports/', // 第八十九輪：定期報告（週格子、日期查詢結果）、公開揭露清單、後台加期
+  '/foreign-workers/health-check/', '/foreign-workers/health-check/?cat=second-class&d=2025-11-20', '/vi/foreign-workers/health-check/?cat=skilled-abroad&d=2024-01-31', '/foreign-workers/health-check/?cat=skilled-domestic', // 第九十輪：外國人健檢日期查詢（空白、有結果、越南文、境內聘僱）
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 // 第四十八輪（#98）：新增「文字 200%／390」——390 px 寬、根字級放大到 200%（WCAG 1.4.4 放大文字＋1.4.10 Reflow 的實際合併情境）；
