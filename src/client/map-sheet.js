@@ -8,10 +8,13 @@
 //   - 開啟時鎖住背景捲動（html.is-mapsheet-open），關閉後還原捲動位置、焦點回到觸發的連結。
 //   - iframe：sandbox 與 _denguemap.mjs 的 denguemapEmbed 相同五項；只有疫苗地圖給 allow="geolocation"（地圖自己的「我的位置」），登革熱地圖不需要。
 //   - 登革熱地圖用 data-map-src（伺服器端 denguemapLink({embed:true}) 產生的嵌入網址）；疫苗地圖直接用 href。
-//   - 登革熱地圖的 iframe 標 data-dm-sync（denguemap-sync.js 雙向同步縣市，第八十二輪）。
+//   - 登革熱地圖的 iframe 標 data-dm-sync（denguemap-sync.js 雙向同步縣市，第八十二輪）；疫苗地圖標 data-vx-sync、hash 加 embed=1（vaxmap-sync.js，第八十三輪）。
 //   - 只接受 http(s) 網址；CSP frame-src 另外只放行兩個地圖來源（scripts/lib/emit-headers.mjs）。
 // 字串不走 window.CDC.t：答案引擎頁的 JS 預算（240 KB）已滿，所以面板用的字由連結自己帶——標題 data-map-title、關閉 data-map-close、
 // 「開新視窗」沿用連結原本的 title（vaxmapButton／denguemapButton 一律有）。
+import { vaxmapEmbedSrc } from './vaxmap-embed.js';
+
+export { vaxmapEmbedSrc };
 const SANDBOX = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads';
 
 /** @type {HTMLDialogElement|null} */
@@ -102,13 +105,15 @@ export function openMapSheet(a) {
   const f = document.createElement('iframe');
   f.className = 'c-mapsheet__frame';
   f.title = title;
-  // 登革熱地圖：data-dm-sync 讓 denguemap-sync.js 與「我的縣市」雙向同步；referrer 只送來源（origin，不含路徑），
-  // 地圖才知道父頁是誰、可以回報（Firefox 沒有 location.ancestorOrigins）。疫苗地圖維持 no-referrer。
-  f.setAttribute('referrerpolicy', kind === 'denguemap' ? 'strict-origin' : 'no-referrer');
+  // 兩張地圖都與「我的縣市」雙向同步：登革熱 data-dm-sync（denguemap-sync.js）、疫苗 data-vx-sync（vaxmap-sync.js，第八十三輪）。
+  // referrer 只送來源（origin，不含路徑），地圖才知道父頁是誰、可以回報（Firefox 沒有 location.ancestorOrigins）。
+  f.setAttribute('referrerpolicy', 'strict-origin');
   if (kind === 'denguemap') f.dataset.dmSync = '';
+  else f.dataset.vxSync = '';
   f.setAttribute('sandbox', SANDBOX);
   f.setAttribute('allow', kind === 'vaxmap' ? 'geolocation; fullscreen' : 'fullscreen');
-  f.src = src;
+  // 疫苗地圖：hash 加 embed=1 進嵌入模式（只剩搜尋、篩選、地圖、清單；vaxmap docs/EMBEDDING.md）。「開新視窗」仍是原連結（完整版）。
+  f.src = kind === 'vaxmap' ? vaxmapEmbedSrc(src) : src;
   body.replaceChildren(f);
   document.documentElement.classList.add('is-mapsheet-open');
   dlg.showModal();

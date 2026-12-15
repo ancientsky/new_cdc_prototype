@@ -59,9 +59,10 @@ test('decide：第一則推本站偏好（網址沒帶縣市時）；之後採�
 });
 
 // ───────── 二、模板與載入 ─────────
-test('面板與專區內嵌：登革熱 iframe 標 data-dm-sync、referrer 只送 origin；疫苗地圖仍 no-referrer；送出不用 *', () => {
+test('面板與專區內嵌：登革熱 iframe 標 data-dm-sync、referrer 只送 origin；送出不用 *', () => {
   const ms = fs.readFileSync(path.join(ROOT, 'src/client/map-sheet.js'), 'utf8');
-  assert.match(ms, /kind === 'denguemap' \? 'strict-origin' : 'no-referrer'/);
+  // 第八十三輪起疫苗地圖也雙向同步，面板兩種地圖都送 strict-origin（tests/round83-vaxmap-sync.test.mjs）
+  assert.match(ms, /f\.setAttribute\('referrerpolicy', 'strict-origin'\)/);
   assert.match(ms, /if \(kind === 'denguemap'\) f\.dataset\.dmSync = ''/);
   const dm = fs.readFileSync(path.join(ROOT, 'src/templates/public/_denguemap.mjs'), 'utf8');
   assert.match(dm, /referrerpolicy="strict-origin"\s+data-dm-sync/);

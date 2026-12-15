@@ -65,10 +65,30 @@
 - **等地圖說「好了」才送**：地圖載入完成前收到的訊息會被丟掉，所以每個 iframe 都等第一則 `state` 才送 `set`。
 - **iframe 網址本來就指定縣市就不覆蓋**：例如指向某鄉鎮的連結，尊重連結的意圖。
 - **地圖選「全國」不清除偏好**：「我的縣市」是讀者在本站設定的，看一下全國不代表要取消；同理，在本站清除偏好也不把地圖拉回全國。
-- **referrer 只送來源**：登革熱地圖 iframe 改用 `referrerpolicy="strict-origin"`（只送 `https://ancientsky.github.io`，不含路徑）。Firefox 沒有 `location.ancestorOrigins`，地圖要靠 referrer 才知道父頁是誰、能不能回報。疫苗地圖維持 `no-referrer`。
+- **referrer 只送來源**：登革熱地圖 iframe 改用 `referrerpolicy="strict-origin"`（只送 `https://ancientsky.github.io`，不含路徑）。Firefox 沒有 `location.ancestorOrigins`，地圖要靠 referrer 才知道父頁是誰、能不能回報。第八十三輪起疫苗地圖也改 `strict-origin`（見 §2.3）。
 - **防迴圈**：與地圖最後回報的縣市相同就不送，與目前偏好相同就不寫。
 
 載入：`county-boot.js` 只在頁面有登革熱地圖面板連結或 `iframe[data-dm-sync]` 時才動態載入 `denguemap-sync.js`，不進 `ui.js`，答案引擎頁 JS 預算不變。測試：`tests/round82-denguemap-sync.test.mjs`（端到端用 Playwright 攔截真實地圖網域、放一個照協定運作的假地圖）。
+
+### 2.3 嵌入的疫苗地圖：嵌入模式與「我的縣市」雙向同步（第八十三輪）
+
+地圖那邊（vaxmap-next PR #17，`docs/EMBEDDING.md`）做了嵌入模式與 `postMessage`；本站由 `src/client/vaxmap-sync.js` 接上，規則與 §2.2 登革熱地圖**刻意一致**（同一套信任、等第一則、不覆蓋網址指定、全部縣市不清偏好、防迴圈）。
+
+| 方向 | 訊息 | 本站怎麼處理 |
+| --- | --- | --- |
+| 本站 → 地圖 | `{ type: 'vaxmap:set', city: '高雄市' }` | 讀者在本站換縣市時，對已回報過的面板地圖送出；地圖不重載就切換 |
+| 地圖 → 本站 | `{ type: 'vaxmap:state', city, dist, groups, products, today, stock, id }` | 只取 `city`（主檔正式名稱或 `''`＝全部縣市，其他整則不收）。第一則：網址沒帶 `city`、讀者已選縣市 ⇒ 送 `set`；之後讀者在地圖裡換縣市 ⇒ 寫入「我的縣市」 |
+
+為什麼這樣定（與登革熱不同之處）：
+
+- **欄位是縣市名不是代碼**：疫苗地圖的深連結本來就用 `city=高雄市`（臺字寫法），與 `content/master/counties.json` 的 `name` 相同；本站收到後用主檔換回 5 碼再寫偏好。別名（台北市）不收——地圖送的一定是正式名稱，收別名只會多一個被誤用的入口。
+- **嵌入模式放在 hash**：面板載入時在網址 hash 加 `embed=1`（`vaxmap-embed.js`），因為疫苗地圖的狀態（`g`、`city`、`lang`）全在 hash；地圖只剩搜尋、篩選、地圖、清單，底部有「開完整版 ↗」。面板的「開新視窗」仍是原連結（完整版）。
+- **另寫一支而不併進 `denguemap-sync.js`**：兩邊訊息格式不同，硬併要在每個判斷裡分支，反而難讀；兩支開頭都註明「改一邊請對照另一邊」。
+- **兩邊都要放行**：地圖端只對白名單網域（vaxmap `public/js/config.js`，目前 `https://ancientsky.github.io`）回報與接受 `set`；正式上線時兩邊的網域設定要一起改（本站 CSP `frame-src`、地圖端白名單與 `frame-ancestors`）。
+
+載入：`county-boot.js` 只在頁面有 `a[data-map-sheet="vaxmap"]` 或 `iframe[data-vx-sync]` 時才載入 `vaxmap-sync.js`，答案引擎頁 JS 預算不變。測試：`tests/round83-vaxmap-sync.test.mjs`（純函式＋假疫苗地圖端到端）。
+
+尚未做：院所卡片的「資訊有誤？」回報頁（地圖端已預留連結 `/vaccines/sites/report/?code=`），回報要送到哪裡、由誰處理（衛生局、1922 或疾管署哪個組室）待 Yulun 決定，原型不自行假設流程。
 
 ## 3. 兩個地圖 repo 要做的事（已開 issue：vaxmap-next #14、#15、#16，denguemap #20）
 

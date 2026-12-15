@@ -4,3 +4,5 @@ import './county-links.js';
 if (document.querySelector('[data-dm-county]')) import('./county-card.js').catch(() => { /* 失敗時小卡只顯示全國數字 */ });
 // 第八十二輪：頁面上有登革熱地圖面板或內嵌地圖 ⇒ 與地圖 postMessage 雙向同步縣市（denguemap-sync.js）
 if (document.querySelector('a[data-map-sheet="denguemap"], iframe[data-dm-sync]')) import('./denguemap-sync.js').catch(() => { /* 失敗時地圖只是不跟著換 */ });
+// 第八十三輪：頁面上有疫苗地圖面板 ⇒ 與疫苗地圖 postMessage 雙向同步縣市（vaxmap-sync.js）
+if (document.querySelector('a[data-map-sheet="vaxmap"], iframe[data-vx-sync]')) import('./vaxmap-sync.js').catch(() => { /* 失敗時地圖只是不跟著換 */ });
