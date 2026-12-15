@@ -6,7 +6,7 @@
   "imageWide": "/img/banners/2026-flu-vaccine-wide.svg",
   "imageAlt": "診所裡的長者捲起袖子接種流感疫苗，護理師手持針筒，孫子站在一旁；窗外是覆著白雪的松樹，窗上掛著耶誕花圈",
   "headline": "公費流感疫苗接種中",
-  "subline": "1 月 5 日起 65 歲以上長者可公費接種加強型流感疫苗",
+  "subline": "1 月 5 日起，65 歲以上尚未接種本季流感疫苗的長者可公費接種加強型流感疫苗",
   "cta": {
     "label": "查詢接種點",
     "url": "https://ancientsky.github.io/vaxmap-next/#g=flu"
@@ -43,12 +43,12 @@
   "i18n": {
     "en": {
       "headline": "Government-funded flu vaccination under way",
-      "subline": "Adults 65+ can get the free enhanced flu vaccine from 5 January",
+      "subline": "From 5 January, adults 65+ who have not had this season's flu vaccine can get the free enhanced flu vaccine",
       "cta": {
         "label": "Find a clinic",
         "url": "https://ancientsky.github.io/vaxmap-next/#g=flu&lang=en"
       }
     }
   },
-  "note": "檔期延到 2027-01-31（示範時鐘 2026-12-14，docs/demo-clock.md）：第二階段對象與日期取自 content/vaccines/influenza.json；正式上線依公費疫苗實際供應調整；2026-12-15 副標改為加強型流感疫苗擴大對象（依 2026-12-15 新聞稿）"
+  "note": "檔期延到 2027-01-31（示範時鐘 2026-12-14，docs/demo-clock.md）：第二階段對象與日期取自 content/vaccines/influenza.json；正式上線依公費疫苗實際供應調整；2026-12-15 副標改為加強型流感疫苗擴大對象（依 2026-12-15 新聞稿；副標保留「尚未接種本季流感疫苗」條件，避免已打過的長輩誤以為可再打一劑。接種點連結是一般流感地圖，不顯示加強型庫存，Q&A 已提醒先電洽院所）"
 }
