@@ -70,7 +70,8 @@ test('/subscribe/：七語都有；列出全部頻道（網址與 buildFeeds 一
 test('頁面沒有第三方腳本、inline script；用戶端程式不用 innerHTML／eval', () => {
   const htmlZh = String(layout(ctxOf(), { body: String(subscribe.render(ctxOf())), ...subscribe.meta(ctxOf()) }));
   assert.ok(!/<script[^>]+src="https?:\/\//.test(htmlZh));
-  assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>[^<]/.test(htmlZh.replace(/<script>try\{var d=document[\s\S]*?<\/script>/, '')), '除版面既有的 EARLY_JS 外沒有新的 inline script');
+  // 第八十輪：版面的縣市資料島 <script type="application/json" id="cdc-counties"> 不會執行（與 ld+json 同類），不算 inline script
+  assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)(?![^>]*application\/json)[^>]*>[^<]/.test(htmlZh.replace(/<script>try\{var d=document[\s\S]*?<\/script>/, '')), '除版面既有的 EARLY_JS 外沒有新的 inline script');
   for (const f of ['src/client/subscribe.js', 'src/client/subscribe-service.js', 'src/client/subscribe-rules.js']) {
     const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function/.test(code), f);

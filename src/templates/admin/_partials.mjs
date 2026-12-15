@@ -34,7 +34,7 @@ export const WL_REASON_LABEL = {
   'not-published': '尚未發布', overdue: '逾期未審閱', superseded: '已被新版取代', sensitivity: '敏感等級非公開',
   'based-on-revised': '依據正本已修訂', 'not-requested': '未申請進白名單', 'type-not-allowed': '型別不在白名單政策', 'reverse-audit': '反向稽核命中', 'pdf-unreviewed': 'PDF 機讀版未校對',
 };
-export const FREQ_LABEL = { daily: '每日', weekly: '每週', monthly: '每月', quarterly: '每季', yearly: '每年', irregular: '不定期' };
+export const FREQ_LABEL = { 'twice-daily': '每日兩次', daily: '每日', weekly: '每週', monthly: '每月', quarterly: '每季', yearly: '每年', irregular: '不定期' };
 export const SENS_LABEL = { public: '公開', professional: '專業人員', internal: '內部' };
 export const LANGS = [
   { code: 'zh-TW', label: '繁體中文' }, { code: 'en', label: 'English' }, { code: 'ja', label: '日本語' }, { code: 'tl', label: 'Tagalog' },

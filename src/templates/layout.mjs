@@ -4,7 +4,7 @@ import { html, raw, esc, jsonScript, makeUrl } from '../../scripts/lib/render.mj
 import { t as i18nT } from '../client/i18n.js';
 import { config } from '../../site.config.mjs';
 import * as JL from '../../scripts/lib/jsonld.mjs';
-import { pausedBanner, translationBadge, unitName } from './public/_partials.mjs';
+import { pausedBanner, translationBadge, unitName, countiesIsland } from './public/_partials.mjs';
 import { pagefindFor, pagefindMarks } from './public/_pagefind.mjs';
 import { intlTopic } from './public/_international.mjs';
 import { PANEL_OF, navPanelHtml } from './public/_nav-panels.mjs';
@@ -88,6 +88,20 @@ const ICONS = {
   phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
 };
 const icon = (n) => raw(`<svg class="c-tabbar__ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`);
+
+/**
+ * 第八十輪：頁面裡有縣市選單或地圖面板連結才載入對應模組（不放進每頁都載的 ui.js：答案引擎頁的 JS 預算已滿，且多數頁用不到）。
+ * 看的是伺服器端輸出的 body；client 動態插入的地圖連結（答案頁）沒有面板，維持開新視窗。
+ */
+export function autoScripts(body, scripts = []) {
+  const b = String(body ?? '');
+  const out = [];
+  if (b.includes('data-county-picker')) out.push('/assets/js/county-picker.js');
+  if (b.includes('data-map-sheet')) out.push('/assets/js/map-sheet.js');
+  // 「我的縣市」連結改寫＋登革熱縣市小卡：內文有兩個地圖的連結或縣市小卡才載入（頁尾的相關專案連結不算，答案頁的動作鈕由引擎自己帶縣市）
+  if (b.includes('ancientsky.github.io/') || b.includes('data-dm-county')) out.push('/assets/js/county-boot.js');
+  return out.filter((s) => !scripts.includes(s));
+}
 
 export function layout(ctx, { styles = [], title, description, body, jsonLd = [], noindex = false, bodyClass = '', scripts = [], item = null, canonicalPath = null, hideTranslationBar = false, pagefind = undefined }) {
   const { site, lang, url, t } = ctx;
@@ -222,9 +236,9 @@ ${translationBar(ctx, item, hideTranslationBar)}
   <a href="${url('/situation/')}" ${path.startsWith('/situation/') ? raw('aria-current="page"') : ''}>${icon('chart')}<span>${t('tab.situation')}</span></a>
   <a href="tel:1922">${icon('phone')}<span>1922</span></a>
 </nav>
-<script type="module" src="${url(`/assets/js/i18n.${lang}.js`, { noLang: true })}"></script>
+${countiesIsland(ctx)}<script type="module" src="${url(`/assets/js/i18n.${lang}.js`, { noLang: true })}"></script>
 <script type="module" src="${url('/assets/js/ui.js', { noLang: true })}"></script>
-${scripts.map((s) => html`<script type="module" src="${url(s, { noLang: true })}"></script>`)}
+${[...scripts, ...autoScripts(body, scripts)].map((s) => html`<script type="module" src="${url(s, { noLang: true })}"></script>`)}
 </body>
 </html>`;
 }

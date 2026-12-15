@@ -33,6 +33,12 @@ export const config = {
   denguemapRawDataUrl: 'https://raw.githubusercontent.com/ancientsky/denguemap/main/public/data/',
   // 小卡的新鮮度門檻（小時）：manifest.generatedAt 距建置時間超過此值 ⇒ 不顯示數字（與資料目錄 daily 容許 2 天對齊）
   denguemapMaxAgeHours: 48,
+  // 第八十輪（docs/map-integration.md §2）：疫苗地圖的院所＋庫存快照（hospitals.json）。建置前 fetch-data --vaxmap 先抓 Pages 版、再抓 data 分支 raw 版，
+  // 白名單驗證後切成 v1/vaccine-sites/summary.json 與每縣市一檔，疫苗頁「附近接種點」讀它。
+  // 新鮮度門檻 36 小時＝vaxmap freshness.yml 的門檻、資料目錄 twice-daily：超過就收起清單、只留地圖按鈕（不顯示舊庫存）。
+  vaxmapDataUrl: 'https://ancientsky.github.io/vaxmap-next/data/hospitals.json',
+  vaxmapRawDataUrl: 'https://raw.githubusercontent.com/ancientsky/vaxmap-next/data/hospitals.json',
+  vaxmapMaxAgeHours: 36,
   // 第七十八輪：短網址（docs/shortlinks.md）。host＝印在單張與 QR code 上的網域；轉址目標一律是 siteOrigin()＋新站路徑
   // （正式站 SITE_URL=https://www.cdc.gov.tw、BASE_PATH='' ⇒ https://www.cdc.gov.tw/diseases/dengue/）。
   // allowedHosts：站外網址（target.url）只准轉到這些網域，防開放轉址；'*.gov.tw'＝任何 gov.tw 子網域。

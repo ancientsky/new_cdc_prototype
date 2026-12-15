@@ -145,6 +145,12 @@ jobs:
         if: steps.refresh.outputs.refresh != 'true'
         run: node scripts/fetch-data.mjs --denguemap
         continue-on-error: true
+      # 第八十輪（docs/map-integration.md §2）：疫苗地圖院所＋庫存快照（hospitals.json，每日兩次）。同上：每次建置前重抓、只用於這次建置、不 commit；
+      # 抓不到或驗證不過就沿用已提交的快照，疫苗頁「附近接種點」在瀏覽器以真實時間判斷 36 小時門檻，過期只留地圖按鈕。
+      - name: Refresh vaccine map sites (every build; falls back to the committed snapshot)
+        if: steps.refresh.outputs.refresh != 'true'
+        run: node scripts/fetch-data.mjs --vaxmap
+        continue-on-error: true
       - name: Commit refreshed snapshots back to main (02 UTC schedule / manual runs only)
         if: steps.refresh.outputs.refresh == 'true'
         env:

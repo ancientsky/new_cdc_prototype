@@ -12,7 +12,7 @@
     "portalUrl": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" },
     "canonicalUrl": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)", "description": "正本位置，唯一" },
     "mirrors": { "type": "array", "items": { "type": "string" } },
-    "updateFrequency": { "enum": ["daily", "weekly", "monthly", "quarterly", "yearly", "irregular"] },
+    "updateFrequency": { "enum": ["twice-daily", "daily", "weekly", "monthly", "quarterly", "yearly", "irregular"] },
     "lastUpdated": { "type": "string", "format": "date" },
     "formats": { "type": "array", "items": { "type": "string" } },
     "schemaUrl": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" },

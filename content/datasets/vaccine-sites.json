@@ -1,0 +1,97 @@
+{
+  "id": "dataset.vaccine-sites",
+  "type": "dataset",
+  "category": "structured-table",
+  "title": "疫苗及流感藥劑接種點與庫存快照",
+  "owner": "unit.acute-infectious",
+  "steward": "急性傳染病組 Data Steward；技術維運原型階段由疫苗地圖（vaxmap-next）維護者代管擷取與部署，正式上線移交新官網維運廠商與資訊室（docs/map-integration.md §4.4）",
+  "publishedAt": "2026-12-14",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "data",
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "summary": "全臺提供流感疫苗、COVID-19 疫苗、肺炎鏈球菌疫苗與流感抗病毒藥劑的院所：地址、電話、看診時段、有／無庫存（不含數量）。疫苗地圖每日兩次快照，本站建置時白名單驗證後切成每縣市一檔（v1/vaccine-sites/）。",
+  "keywords": [
+    "接種點",
+    "疫苗地圖",
+    "流感疫苗",
+    "COVID-19 疫苗",
+    "肺炎鏈球菌疫苗",
+    "抗病毒藥劑",
+    "庫存",
+    "hospitals.json"
+  ],
+  "provenance": {
+    "fetchedAt": "2026-12-14",
+    "mode": "snapshot",
+    "sourceUrl": "https://vaxmap.cdc.gov.tw/"
+  },
+  "updateFrequency": "twice-daily",
+  "lastUpdated": "2026-12-15",
+  "formats": [
+    "JSON"
+  ],
+  "canonicalUrl": "https://ancientsky.github.io/vaxmap-next/data/hospitals.json",
+  "mirrors": [
+    "https://raw.githubusercontent.com/ancientsky/vaxmap-next/data/hospitals.json"
+  ],
+  "schemaUrl": "https://github.com/ancientsky/vaxmap-next/blob/main/docs/DATA_SCHEMA.md",
+  "resources": [
+    {
+      "name": "hospitals.json（疫苗地圖正本：院所、看診時段、有／無庫存）",
+      "format": "JSON",
+      "url": "https://ancientsky.github.io/vaxmap-next/data/hospitals.json"
+    },
+    {
+      "name": "本站縣市計數與資料時間（v1/vaccine-sites/summary.json）",
+      "format": "JSON",
+      "url": "/v1/vaccine-sites/summary.json"
+    }
+  ],
+  "note": "原型：正本是疫苗地圖 GitHub Pages 發布的 data/hospitals.json（源自 vaxmap.cdc.gov.tw 公開資料的快照），本站不另存可編輯副本，只在建置時快照（data/snapshots/vaccine-sites.json）供疫苗頁「附近接種點」使用；超過 36 小時不顯示清單。twice-daily＝容許 36 小時，與疫苗地圖 freshness.yml 同一門檻。授權原型暫填 OGDL-1.0，正式登錄前請急性傳染病組確認授權與是否可再散布（docs/vaxmap-integration.md 2.3）。正式來源與管線建議見 docs/map-integration.md §4。",
+  "i18n": {
+    "en": {
+      "title": "Vaccination sites and stock snapshot",
+      "summary": "Clinics and hospitals across Taiwan offering influenza vaccine, COVID-19 vaccine, pneumococcal vaccine and influenza antivirals: address, phone, opening sessions and in stock / out of stock (no quantities). The vaccine map snapshots this twice a day; this site validates it at build time and splits it into one file per county (v1/vaccine-sites/)."
+    }
+  }
+}
