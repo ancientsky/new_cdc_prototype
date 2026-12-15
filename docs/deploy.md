@@ -43,6 +43,7 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 | `PAGEFIND_RECALL_MIN` | `0.98` | 自我檢查的召回下限；低於它時 `--check`／CI 建置失敗（§12.5） |
 | `ASK_DATA_BUDGET_KB` | `460`（2026-12-15 由 445 調高，見 §15.3 調整紀錄） | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
 | `INTL_FEED_URL` | 空 | **只給 `npm run fetch`（CI 從 secrets 帶入）**：疫情中心國際疫情資料庫的匯出網址（交換格式 v1 或 CSV）；空＝維持現行官網 `TravelEpidemic/ExportJSON`。可能是內網位址：不寫進快照、不印進 log（第四十三輪，docs/intl-epidemic.md） |
+| `GOOGLE_CHAT_DIGEST_WEBHOOKS` | 空 | 每日待辦彙整（`npm run digest:daily -- --send`）的各單位聊天室：JSON `{"unit.xxx": "https://chat.googleapis.com/…"}`；沒設的單位改送 `GOOGLE_CHAT_WEBHOOK`。等同密碼，放祕密管理（第九十二輪，docs/admin-governance.md §5） |
 | `TRAVEL_LEVEL_SCHEDULER` | （開） | `off` 關閉 `scripts/serve.mjs` 內建的旅遊等級預約檢查（每小時一次）；正式環境改由排程器跑 `npm run travel-levels:due`（第九十一輪，docs/travel-levels-admin.md §3） |
 | `INTL_FEED_TOKEN` | 空 | 兩個用途：(1) `npm run fetch`／`npm run intl:import <URL>` 拉取時當 `Authorization: Bearer`；(2) 閘道的推送端點 `POST /api/intl-epidemic` 驗證中心送來的 Bearer，沒設時端點回 503。CI 放 GitHub secrets（或 GitLab CI 的 masked variable），閘道放主機的祕密管理；拉與推建議用不同的值（正式上線時可拆成兩個變數） |
 

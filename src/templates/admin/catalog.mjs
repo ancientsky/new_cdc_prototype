@@ -30,7 +30,7 @@ ${pageHead({ title: '資料目錄', what: '全站資產一張表（含新聞稿�
     <div class="adm-field"><label for="c-unit">Owner</label><select id="c-unit">${unitOptions(site, { all: true, selected: 'all' })}</select></div>
     <div class="adm-field"><label for="c-wl">AI 白名單</label><select id="c-wl"><option value="">全部</option><option value="1">生效</option><option value="0">不生效</option></select></div>
     <div class="adm-field"><label for="c-flag">警示</label><select id="c-flag"><option value="">全部</option><option value="overdue">更新／審閱逾期</option><option value="license">非標準授權</option></select></div>
-    <button type="button" class="adm-btn adm-btn--ghost" id="c-csv">匯出 CSV</button>
+    <button type="button" class="adm-btn adm-btn--ghost" id="c-csv">匯出 CSV</button> <button type="button" class="adm-btn adm-btn--ghost" id="c-ods">匯出 ODS</button>
     <span class="adm-count-note" id="c-count" aria-live="polite"></span>
   </div>
   <div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table" id="c-table"><caption>目錄本身就是開放資料：<a href="${url('/v1/catalog.json', { noLang: true })}">/v1/catalog.json</a>、<a href="${url('/v1/datasets.json', { noLang: true })}">/v1/datasets.json</a>（OGDL-1.0）</caption>

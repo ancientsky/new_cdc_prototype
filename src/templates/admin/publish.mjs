@@ -250,7 +250,12 @@ ${pageHead({
     </div>
     <div role="tabpanel" id="pp-prev" aria-labelledby="pt-prev" class="adm-result__body adm-result__body--pv">
       <p class="adm-hint adm-pv__help">上線後頁面的即時預覽，左邊一邊打、這裡跟著變。<strong>點預覽裡任一區塊，就跳到左側對應欄位</strong>；游標在哪個欄位，對應區塊會亮起。只是示意版面，正式樣式以建置結果為準。</p>
-      <div id="page-preview" tabindex="-1" aria-live="off"></div>
+      <fieldset class="adm-devices" id="pv-devices"><legend>預覽寬度</legend>
+        <label><input type="radio" name="pv-device" value="desktop" checked> 桌機（跟著面板）</label>
+        <label><input type="radio" name="pv-device" value="tablet"> 平板 768</label>
+        <label><input type="radio" name="pv-device" value="mobile"> 手機 390</label>
+      </fieldset>
+      <div class="adm-pv-frame" id="pv-frame" data-device="desktop" role="region" aria-label="頁面預覽，可左右捲動" tabindex="0"><div id="page-preview" tabindex="-1" aria-live="off"></div></div>
     </div>
     <div role="tabpanel" id="pp-res" aria-labelledby="pt-res" hidden>
       <div class="adm-result__head"><h2 id="pre-h" style="margin:0;font-size:var(--fs-md)">自動預處理結果 · <span id="pre-sec">尚未送出</span> · 全部需人工確認</h2></div>

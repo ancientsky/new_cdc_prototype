@@ -929,6 +929,15 @@ function mountEditor() {
   });
   const pvRoot = $('#page-preview');
   if (pvRoot) PV = initPagePreview({ root: pvRoot, form, getState: readForm, helpers: pvHelpers, onFocusField: () => { /* 聚焦後預覽區塊由 focusin 亮起 */ } });
+  // 第九十二輪：預覽寬度（桌機／平板 768／手機 390）。只改外框寬度，預覽內容不重畫；選擇記在本機，下次打開沿用
+  const pvFrame = document.getElementById('pv-frame');
+  if (pvFrame) {
+    const setDevice = (v) => { pvFrame.dataset.device = v; try { localStorage.setItem('cdc.admin.pvDevice', v); } catch { /* 無痕模式 */ } };
+    let saved = 'desktop'; try { const v = localStorage.getItem('cdc.admin.pvDevice'); if (v === 'tablet' || v === 'mobile') saved = v; } catch { /* 無痕模式 */ }
+    const pick = document.querySelector(`input[name="pv-device"][value="${saved}"]`);
+    if (pick) { /** @type {HTMLInputElement} */ (pick).checked = true; setDevice(saved); }
+    document.querySelectorAll('input[name="pv-device"]').forEach((r) => r.addEventListener('change', () => setDevice(/** @type {HTMLInputElement} */ (r).value)));
+  }
 }
 const repaintResultSoon = debounce(() => { if (A) paintResultKeepFocus(); }, 300);
 (function init() {
