@@ -112,6 +112,17 @@
 
 > 限制：(1) 後台的「送出」是**展示**，原型不能代承辦人開 PR，交件仍是下載 ZIP；(2) GitHub 工作流程**無法在本機驗證**，是否如預期運作以開一個真實測試 PR 的結果為準（見 [docs/publishing-lanes.md](docs/publishing-lanes.md) 附錄 B）；(3) 排程發布受每 2 小時重建限制，延遲最多 2 小時；(4) 開發環境連不到舊站，結核病首批用的是**依既有內容反推的模擬匯出**，真實匯出的版型與品質可能不同，規則要用真實樣本校準。
 
+## 第八十二輪：登革熱地圖跟著「我的縣市」走，在地圖裡換縣市也會回到本站
+
+延續第八十輪。地圖那邊（denguemap PR #21）加了 `postMessage` 訊息，本站接上：方案 [docs/map-integration.md](docs/map-integration.md) §2.2；工程契約 ARCHITECTURE §83。
+
+- **本站 → 地圖**：已開著的地圖面板或專區內嵌地圖，會在讀者於本站換縣市時直接切換，不重新載入。面板網址沒帶縣市時，地圖一載好就跟上讀者已選的縣市。
+- **地圖 → 本站**：讀者在地圖裡換縣市，本站的「我的縣市」、登革熱小卡、地圖連結、接種點清單一起換；地圖選「全國」不會清掉讀者的設定。
+- **安全**：只信任本站自己放的地圖 iframe（比對 `event.source` 與來源網域），送出時指定地圖網域，不用 `'*'`；登革熱地圖 iframe 的 referrer 改成只送網域。
+- 同步程式只在有登革熱地圖的頁面載入，答案引擎頁 JS 預算不變。
+
+> 教訓：地圖回報的病例類別欄位不能叫 `type`（已是訊息類型），雙方改用 `caseType`；跨 repo 的訊息格式要先在兩邊文件寫定欄位名，再各自實作。
+
 ## 第八十輪：登革熱地圖、疫苗地圖不離站——選一次縣市，附近接種點直接列在疫苗頁
 
 Yulun（2026-12-14）：用新的登革熱地圖與疫苗地圖，讓新官網「很絲滑」地介接，並想更好的院所資料更新與來源系統。方案：[docs/map-integration.md](docs/map-integration.md)；工程契約 ARCHITECTURE §81。
@@ -1149,7 +1160,7 @@ docs/                使用說明與治理文件
 | [docs/mcp.md](docs/mcp.md) | **AI 助理（MCP）操作後台**（第七十七輪）：架構（只包閘道）、`X-CDC-Agent` 限制、工具清單、試算確認碼、正式環境（遠端 MCP、OAuth）、採購驗收標準、實測紀錄與教訓 |
 | [docs/shortlinks.md](docs/shortlinks.md) | **短網址 at.cdc.gov.tw**（第七十八輪）：保留 at 網域、302、存內容 id、不用第三方的理由；舊碼匯入 CSV、後台產生、QR code、Front Door＋轉址原站部署、上線前資訊室工作 |
 | [docs/webmcp.md](docs/webmcp.md) | **WebMCP 唯讀工具試行**（第七十九輪）：定位（/ask/ 之外的第二個出口）、和後端 MCP 的差別、六個工具與輸出格式、載入方式與 JS 預算、提示注入與個資、origin trial token、規格改版要改哪個檔、怎麼移除 |
-| [docs/map-integration.md](docs/map-integration.md) | **登革熱地圖、疫苗地圖不離站**（第八十輪）：斷點盤點、我的縣市、附近接種點、地圖滑出面板、縣市小卡、問答縣市、`v1/vaccine-sites` 資料契約、疫苗地圖院所資料的正式來源與管線建議、兩個地圖 repo 的任務 |
+| [docs/map-integration.md](docs/map-integration.md) | **登革熱地圖、疫苗地圖不離站**（第八十輪；第八十二輪 §2.2 登革熱地圖雙向同步縣市）：斷點盤點、我的縣市、附近接種點、地圖滑出面板、縣市小卡、問答縣市、`v1/vaccine-sites` 資料契約、疫苗地圖院所資料的正式來源與管線建議、兩個地圖 repo 的任務 |
 | [docs/intl-epidemic.md](docs/intl-epidemic.md) | **國際重要疫情資訊自動上架**：四種做法比較（表單／拉取／推送／標準 feed）、交換格式 v1（JSON、CSV、舊官網匯出）、三條路一個匯入器、機器把關規則、實作位置、要請疫情中心與資訊室回答的問題、本輪教訓（第四十三輪） |
 | [docs/ci-cd-overview.md](docs/ci-cd-overview.md) | **CI／CD 流程總覽（拿去談的版本）**：原型與正式環境的流程圖、11 道關卡各擋什麼錯、可重跑的基準數字表、與傳統上架的比較、常見質疑與回答、反問 CMS 廠商的題目 |
 | [docs/ci-scaling.md](docs/ci-scaling.md) | **內容越來越多，Git＋CI 會不會慢到爆炸**：Actions 334 次執行的逐步實測（變慢的是測試與無障礙掃描，checkout 一直 2–3 秒）、本機把內容加到 4 倍與 10 倍的建置時間、舊站規模的推估、Anthropic Scion 文章哪些能借用、分三層的對策（內容 PR 與程式 PR 分開、一個 PR 建一次站、增量索引、自架 runner、分倉） |

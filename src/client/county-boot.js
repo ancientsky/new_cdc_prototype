@@ -2,3 +2,5 @@
 // 本檔再依頁面內容載入連結改寫（county-links.js）與登革熱小卡的縣市一行（county-card.js）。
 import './county-links.js';
 if (document.querySelector('[data-dm-county]')) import('./county-card.js').catch(() => { /* 失敗時小卡只顯示全國數字 */ });
+// 第八十二輪：頁面上有登革熱地圖面板或內嵌地圖 ⇒ 與地圖 postMessage 雙向同步縣市（denguemap-sync.js）
+if (document.querySelector('a[data-map-sheet="denguemap"], iframe[data-dm-sync]')) import('./denguemap-sync.js').catch(() => { /* 失敗時地圖只是不跟著換 */ });

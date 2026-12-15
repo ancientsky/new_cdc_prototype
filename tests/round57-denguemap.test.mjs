@@ -454,7 +454,8 @@ test('疾病頁入口：登革熱疫情區塊有小卡、屈公病預防區塊�
   for (const attr of [
     'title="登革熱地圖：病例地圖（嵌入）"',
     'loading="lazy"',
-    'referrerpolicy="no-referrer"',
+    'referrerpolicy="strict-origin"',
+    'data-dm-sync',
     'allow="fullscreen"',
     'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"',
   ])

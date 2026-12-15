@@ -183,7 +183,8 @@ export function denguemapEmbed(ctx, { views = ['map', 'vector', 'imported'], vie
           src="${src(cur)}"
           title="${title(cur)}"
           loading="lazy"
-          referrerpolicy="no-referrer"
+          referrerpolicy="strict-origin"
+          data-dm-sync
           allow="fullscreen"
           allowfullscreen
           sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
