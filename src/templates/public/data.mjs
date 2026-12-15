@@ -45,10 +45,12 @@ export function render(ctx) {
       const ti = pick(ctx, d, 'title');
       const su = pick(ctx, d, 'summary');
       const sn = d.series?.note ? (ctx.lang === 'zh-TW' ? { text: d.series.note, lang: 'zh-TW' } : (pick(ctx, d, 'seriesNote').zhOnly ? { text: d.series.note, lang: 'zh-TW' } : pick(ctx, d, 'seriesNote'))) : null;
+      // 站內路徑（/v1/…）要加 basePath，否則部署在子路徑（GitHub Pages /new_cdc_prototype/）時連到網域根目錄；外部網址原樣
+      const resHref = (u) => (typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') ? url(u, { noLang: true }) : u);
       const resName = (r) => (ctx.lang === 'zh-TW' || !/[㐀-鿿]/.test(r.name ?? '') ? (r.name ?? r.url) : html`${langSpan(ctx, ti)}${r.format ? ` (${r.format})` : ''}`);
       return html`<tr id="${d.id}" data-cat="${d.category}">
       <th scope="row"><span class="c-catalog__name">${zhOnlyBadge(ctx, { r: ti })}${langSpan(ctx, ti)}</span><br><span class="muted">${t(`data.cat.${d.category}`)}${d.formats?.length ? ` · ${d.formats.join('/')}` : ''}</span>
-        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${r.url}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}</li>`)}</ul></details>` : ''}
+        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${resHref(r.url)}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}</li>`)}</ul></details>` : ''}
         ${su.text ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.summary')}</summary>${shownNote(ctx, su)}<p${su.lang !== ctx.lang ? html` lang="${su.lang}"` : ''}>${su.text}</p>${d.series?.note ? html`<p class="muted">${langSpan(ctx, sn)}</p>` : ''}</details>` : ''}
       </th>
       <td>${unitName(ctx, d.owner)}</td>
