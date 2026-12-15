@@ -2435,3 +2435,42 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 **為什麼不讓疾管家自己截標題：** 截短規則若寫在兩邊，標題前綴、字數一改就會不一致；而且「醫師要做什麼」只有承辦人寫得出來，機器截的只能當備案。
 
 `/v1/letters-push.json`：近 30 則通函，新到舊，每筆有 `id`、`letterNo`、`title`（完整標題）、`url`、`diseases`、`push`。外殼與其他 `/v1` 一樣有 `meta.etag`，疾管家輪詢時比對 etag 即可知道有沒有新通函。
+
+## 37. 第八十七輪：每個疾病一個 RSS、英文 RSS、澄清專區頻道、舊 RSS 網址轉址
+
+> 給誰看：資訊室（轉址設定、轉載端通知）、公關室（澄清專區轉載）。對應規格：FE-32、FE-33、INT-06。
+> 程式：`scripts/lib/feeds-extra.mjs`；回歸測試：`tests/round87-feeds.test.mjs`。
+
+### 37.1 新頻道
+
+| 網址 | 內容 | 對應舊站 |
+| --- | --- | --- |
+| `/feeds/diseases/{slug}.xml` | 單一疾病：疾病頁、新聞稿、通函、Q&A、文件新版、澄清等，最新 30 筆 | 無（舊站只有一個「傳染病介紹」大頻道） |
+| `/feeds/diseases.xml` | 傳染病介紹：疾病頁每次審閱一筆 | 傳染病介紹 |
+| `/feeds/clarifications.xml` | 澄清專區最新 20 則，description 為 HTML | 澄清專區 |
+| `/feeds/en/news.xml` | 英文新聞稿（只收有英文版者） | English: Press Releases |
+| `/feeds/en/diseases.xml` | 英文疾病介紹 | English: Health Topics |
+
+**為什麼每個疾病一個頻道不用承辦人多做事：** 每筆內容本來就必填（或可填）`diseases[]`，頻道只是依這個欄位篩選。新疾病頁上線、或任何內容掛上新疾病，頻道自動出現；訂閱頁「更多頻道」與疾病頁側欄的「訂閱這個疾病的更新（RSS）」連結也自動跟上。
+
+**為什麼不放進 Email 訂閱主題：** 疾病頻道有幾十個，放進 Email 主題勾選會讓表單太長；而且 Email 寄送服務還沒定案（§11）。先只給 RSS，零個資。
+
+### 37.2 澄清專區給衛福部轉載的格式
+
+規格 INT-06 要求澄清專區以衛福部 XML 格式提供最新 20 筆。原型照**現行官網公開的澄清專區 RSS**（2026-12-15 讀取）的結構輸出：RSS 2.0，channel 有 `generator`、`docs`，item 有 `guid`、`link`、`title`、`description`（HTML，CDATA）、`pubDate`。轉載端只要換網址就能接。
+
+和舊站不同的一點：舊站每一則的 `link` 都指到官網首頁，新站指到每則澄清的實際位置（`/factcheck/#clar.…` 或新聞頁），轉載端可以直接連回原文。
+
+**待資訊室確認：** 衛福部端若另有指定欄位或編碼，只改 `clarificationFeed()` 一個函式。
+
+### 37.3 舊 RSS 網址的轉址
+
+現行官網 `/RSS` 與 `/En/RSS` 頁面列出 6 個頻道網址（2026-12-15 讀取），加上說明頁本身共 7 筆，已加進 `content/migration/legacy-services.json`，和其他舊網址一樣進伺服器轉址檔（nginx map、IIS rewrite、`_redirects`）：
+
+- 新聞稿、致醫界通函 → `/feeds/news.xml`（新站一個頻道兩者都收，`category` 分 press／letter）
+- 傳染病介紹 → `/feeds/diseases.xml`；澄清專區 → `/feeds/clarifications.xml`
+- 英文兩個 → `/feeds/en/news.xml`、`/feeds/en/diseases.xml`；`/RSS` → `/subscribe/`
+
+舊網址帶 `?type=1` 這類參數，轉址比對已含 query string（`legacyKey()` 會保留 `page` 以外的參數）。這 7 筆的舊網址是**實際讀到的**，不是推測；仍標 `verified: false`，等資訊室確認舊站沒有其他 RSS 網址（例如各疾病頁內嵌的頻道）再改。
+
+> 教訓：RSS 閱讀器與轉載網站不會跟著改網址，舊網址一旦 404，訂閱者只會看到「這個頻道不再更新」，不會知道新站有新頻道。RSS 網址要和網頁網址一樣列進移轉清單、一樣 301。

@@ -44,12 +44,13 @@ test('頁尾「關於與政策」欄有四個新連結，「開放資料與開�
   }
 });
 
-test('移轉清單：institutional 對到兩頁、legacy-services 四項（電子報、抗蛇毒血清、核心教材、進階搜尋）', () => {
+test('移轉清單：institutional 對到兩頁、legacy-services 四項服務（電子報、抗蛇毒血清、核心教材、進階搜尋）＋第八十七輪 7 筆舊 RSS', () => {
   const inst = site.migrationLists.find((m) => m.id === 'migration.institutional');
   assert.deepEqual(inst.items.map((i) => i.target), ['page.legal', 'page.foia']);
   assert.ok(inst.items[0].oldUrl.endsWith('3UATgJ9_kkHimGdkBKskPA')); assert.ok(inst.items[1].oldUrl.endsWith('abYRVtgFiTeOpA1lsLeZWg'));
   const svc = site.migrationLists.find((m) => m.id === 'migration.legacy-services');
-  assert.deepEqual(svc.items.map((i) => i.key), ['newsletter', 'antivenom', 'core-curriculum', 'advanced-search']);
+  assert.deepEqual(svc.items.map((i) => i.key).filter((k) => !k.startsWith('rss-')), ['newsletter', 'antivenom', 'core-curriculum', 'advanced-search']);
+  assert.equal(svc.items.filter((i) => i.key.startsWith('rss-')).length, 7);
   assert.ok(svc.items.find((i) => i.key === 'antivenom').oldUrl.endsWith('l_z6ZKErZJ063m6OV_8nXQ'));
   assert.ok(svc.items.find((i) => i.key === 'newsletter').note.includes('已決策'));
   assert.ok(svc.items.find((i) => i.key === 'antivenom').note.includes('必移轉'));

@@ -29,3 +29,7 @@
 .c-sub__mailacts{margin-bottom:var(--sp-3)}
 .c-sub__acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 @media print{.c-sub,[data-sub-app]{display:none!important}}
+
+/* 第八十七輪：依疾病的 RSS 頻道清單（幾十個疾病，分欄排；窄螢幕自然變一欄） */
+.c-sub__dfeeds { columns: 14rem; column-gap: 2rem; }
+.c-sub__dfeeds li { break-inside: avoid; }

@@ -250,6 +250,11 @@ const FEEDS = [
   ['/feeds/notices.xml', '機關公告 RSS 2.0（其他訊息；含截止日）'],
   ['/feeds/careers.xml', '人才招募 RSS 2.0（職缺公告、甄選結果 id#result、遞補 id#waitlist-N 各一筆；名單只在職缺頁）'],
   ['/feeds/procurement.xml', '採購公告 RSS 2.0（招標公告、決標 id#award、流標各一筆）'],
+  ['/feeds/diseases.xml', '傳染病介紹 RSS 2.0（疾病頁審閱更新；guid＝id@審閱日）'],
+  ['/feeds/diseases/{slug}.xml', '單一疾病 RSS 2.0（第八十七輪）：疾病頁、新聞稿、通函、Q&A、文件等掛該疾病的內容，最新 30 筆；slug 同疾病主檔'],
+  ['/feeds/clarifications.xml', '澄清專區 RSS 2.0（最新 20 則；description 為 HTML，結構比照現行官網澄清專區頻道，供衛福部轉載）'],
+  ['/feeds/en/news.xml', 'Press releases in English, RSS 2.0（只收有英文版者；機器翻譯標 category Machine translation）'],
+  ['/feeds/en/diseases.xml', 'Health topics in English, RSS 2.0'],
 ];
 
 export function buildOpenApi(site) {
