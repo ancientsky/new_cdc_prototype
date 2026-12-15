@@ -13,6 +13,9 @@ export function meta(ctx) {
 
 export function render(ctx) {
   const { site, t, url, fmtDate } = ctx;
+  // 資源網址以 / 開頭＝本站檔案（例如 /v1/vaccine-sites/summary.json）：補上 basePath、不加語言前綴。
+  // 第八十三輪教訓：第八十輪直接輸出 r.url，本機 BASE_PATH='' 建置看不出來，部署到 /new_cdc_prototype 子路徑時連結檢查擋下 7 個 missing-basepath，主站部署連續失敗。
+  const resHref = (u) => (typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') ? url(u, { noLang: true }) : u);
   const ds = publishedOf(site, 'datasets');
   const cats = CATS.filter((c) => ds.some((d) => d.category === c));
   const origin = `${config.siteUrl}${config.basePath}`;
@@ -48,7 +51,7 @@ export function render(ctx) {
       const resName = (r) => (ctx.lang === 'zh-TW' || !/[㐀-鿿]/.test(r.name ?? '') ? (r.name ?? r.url) : html`${langSpan(ctx, ti)}${r.format ? ` (${r.format})` : ''}`);
       return html`<tr id="${d.id}" data-cat="${d.category}">
       <th scope="row"><span class="c-catalog__name">${zhOnlyBadge(ctx, { r: ti })}${langSpan(ctx, ti)}</span><br><span class="muted">${t(`data.cat.${d.category}`)}${d.formats?.length ? ` · ${d.formats.join('/')}` : ''}</span>
-        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${r.url}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}</li>`)}</ul></details>` : ''}
+        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${resHref(r.url)}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}</li>`)}</ul></details>` : ''}
         ${su.text ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.summary')}</summary>${shownNote(ctx, su)}<p${su.lang !== ctx.lang ? html` lang="${su.lang}"` : ''}>${su.text}</p>${d.series?.note ? html`<p class="muted">${langSpan(ctx, sn)}</p>` : ''}</details>` : ''}
       </th>
       <td>${unitName(ctx, d.owner)}</td>
