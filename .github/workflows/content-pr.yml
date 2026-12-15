@@ -171,7 +171,7 @@ jobs:
       - name: Build check (schema + governance + eval gate)
         id: check
         continue-on-error: true
-        run: BUILD_TODAY=2026-10-01 node scripts/build.mjs --check
+        run: BUILD_TODAY=demo node scripts/build.mjs --check
 
       # 個人帳號的 repo 沒有 team；組織的 team 清單需要 read:org，GITHUB_TOKEN 給不了，查不到就留空（與拆分前行為相同）。
       # 這一步只跑 gh 指令，不執行 repo 內任何東西，所以權杖只放在這一步的 env。
@@ -206,7 +206,8 @@ jobs:
         continue-on-error: true
         env:
           BASE_PATH: /${{ github.event.repository.name }}/preview/pr-${{ github.event.pull_request.number }}
-          BUILD_TODAY: 2026-10-01
+          # 示範時鐘（scripts/lib/demo-clock.mjs）；與主站同一個日期
+          BUILD_TODAY: demo
           SITE_URL: https://${{ github.repository_owner }}.github.io
           # 預覽不因連結檢查卡住（主站建置仍是 error 閘門）
           LINK_CHECK: warn

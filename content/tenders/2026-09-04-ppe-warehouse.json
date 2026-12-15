@@ -4,8 +4,8 @@
   "title": "防疫物資儲備倉儲管理及配送勞務採購案",
   "owner": "unit.secretariat",
   "steward": "秘書室採購承辦人",
-  "publishedAt": "2026-09-04",
-  "reviewedAt": "2026-09-04",
+  "publishedAt": "2026-11-17",
+  "reviewedAt": "2026-11-17",
   "reviewPeriodMonths": 0,
   "status": "published",
   "audience": [
@@ -16,7 +16,7 @@
   "aiWhitelist": {
     "requested": true,
     "approvedBy": "unit.oasis",
-    "approvedAt": "2026-09-04"
+    "approvedAt": "2026-11-17"
   },
   "languages": {
     "zh-TW": {
@@ -41,7 +41,7 @@
       "status": "none"
     }
   },
-  "summary": "防疫物資儲備倉儲管理及配送勞務採購，含溫溼度監控、效期管理與緊急配送，預算約 420 萬元；已於 9 月 26 日截止投標，預定 10 月 5 日開標。",
+  "summary": "防疫物資儲備倉儲管理及配送勞務採購，含溫溼度監控、效期管理與緊急配送，預算約 420 萬元；已於 12 月 9 日截止投標，預定 12 月 18 日開標。",
   "keywords": [
     "採購公告",
     "防疫物資",
@@ -56,9 +56,9 @@
   "awardRule": "最低標",
   "budgetNtd": 4200000,
   "category": "勞務",
-  "announcedAt": "2026-09-04",
-  "deadlineAt": "2026-09-26",
-  "openingAt": "2026-10-05",
+  "announcedAt": "2026-11-17",
+  "deadlineAt": "2026-12-09",
+  "openingAt": "2026-12-18",
   "scope": [
     "防疫物資（口罩、防護衣、抗病毒藥劑）倉儲與溫溼度監控",
     "效期管理與輪替出貨",
@@ -71,9 +71,15 @@
   "i18n": {
     "en": {
       "title": "Procurement of warehouse management and delivery services for stockpiled epidemic prevention supplies",
-      "summary": "Procurement of warehouse management and delivery services for stockpiled epidemic prevention supplies, including temperature and humidity monitoring, expiry date management and emergency delivery, with a budget of about NT$4.2 million; the bidding deadline was 26 September, and bids are scheduled to be opened on 5 October.",
+      "summary": "Procurement of warehouse management and delivery services for stockpiled epidemic prevention supplies, including temperature and humidity monitoring, expiry date management and emergency delivery, with a budget of about NT$4.2 million; the bidding deadline was 9 December, and bids are scheduled to be opened on 18 December.",
       "machineTranslated": true,
-      "machineTranslatedAt": "2026-10-14"
+      "machineTranslatedAt": "2026-12-14"
     }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-17",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘換日時這筆的日期整段往後搬，見 docs/demo-clock.md；比照節慶主題、互動模組示範檔），正式環境由公關室在 24 小時內實際複核"
   }
 }

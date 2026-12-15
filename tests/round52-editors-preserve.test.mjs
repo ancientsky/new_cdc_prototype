@@ -5,7 +5,7 @@
 // 疫情報導的舊分類代號被換掉、圖檔替代文字被換成圖表的替代文字；接種時程整份重新排序，點過的那一筆鍵順序也變了，
 // 畫面卻說「與目前上線版本相同」。
 // 這裡先用模板產生的資料島（頁面拿到的就是這一份）在 Node 裡照頁面流程做一次，再用 Playwright 在真的頁面上驗一次。
-import { govern, distBasePath, distEnv } from './helpers.mjs';
+import { govern, distBasePath, distEnv, DEMO_TODAY } from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +27,8 @@ import * as vaxTpl from '../src/templates/admin/vaccine-schedule.mjs';
 import { makeSession, DEMO_ACCOUNTS } from '../src/client/admin/auth-rules.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TODAY = '2026-10-14';
+// 編輯當天＝示範日：端到端用 BUILD_TODAY=demo 建置的 dist（與 CI、示範站同一天，docs/demo-clock.md）
+const TODAY = DEMO_TODAY;
 const site = govern(TODAY);
 const rawText = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const fileOf = (item) => JSON.parse(rawText(item.__file));

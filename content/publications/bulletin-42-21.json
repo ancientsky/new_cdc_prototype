@@ -1,0 +1,119 @@
+{
+  "id": "publication.bulletin-42-21",
+  "type": "publication",
+  "title": "疫情報導 第 42 卷第 21 期",
+  "owner": "unit.epidemic-intelligence",
+  "publishedAt": "2026-11-10",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "data"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.tuberculosis"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-14"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "疫情報導第 42 卷第 21 期（2026-11-10 出刊）收錄：疫情調查「2024年屏東縣某長照機構潛伏結核感染治療後之結核病聚集事件」。",
+  "keywords": [
+    "疫情報導",
+    "第 42 卷",
+    "疫情調查"
+  ],
+  "sources": [
+    {
+      "title": "疾管署全球資訊網 疫情報導 疫情調查：2024年屏東縣某長照機構潛伏結核感染治療後之結核病聚集事件",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/wRe2wQO2JCW83hbs2HNztA?archiveId=P_aH9sEd73uVfsa59rygWQ",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疫情報導卷期清單（各期 PDF 下載）",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/List/RUqPpi3fECzMjWFhcl-u_Q",
+      "accessedAt": "2026-12-14"
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "卷期、出刊日與篇目、作者、DOI、摘要取自疾管署全球資訊網各篇文章頁（2026-12-14 擷取）；全文未匯入，本期其他欄目篇目可能未列。",
+    "pendingItems": [
+      "本期其他欄目篇目",
+      "頁碼",
+      "整期 PDF 網址",
+      "ISSN"
+    ],
+    "sources": [
+      {
+        "label": "2024年屏東縣某長照機構潛伏結核感染治療後之結核病聚集事件（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/wRe2wQO2JCW83hbs2HNztA?archiveId=P_aH9sEd73uVfsa59rygWQ",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "note": "2026-12 資料更新：依官網欄目列表與文章頁建立卷期與篇目；只有篇名、作者、DOI 與摘要，未匯入全文（docs/data-refresh-2026-12.md）。",
+  "pubType": "bulletin",
+  "series": "疫情報導",
+  "seriesEn": "Taiwan Epidemiology Bulletin",
+  "volume": 42,
+  "issue": 21,
+  "authors": [
+    "疾病管制署"
+  ],
+  "articles": [
+    {
+      "title": "2024年屏東縣某長照機構潛伏結核感染治療後之結核病聚集事件",
+      "authors": [
+        "陳雅玲",
+        "吳培甄",
+        "趙佩娟",
+        "林靜麗"
+      ],
+      "doi": "10.6524/EB.202611_42(21).0001",
+      "abstract": "2023年4月屏東縣某長照機構參與高風險族群潛伏結核感染(latent tuberculosis infection, LTBI)篩檢計畫，同年11月有2名住民先後出現呼吸道症狀，並於2024年3月確診結核病。2人皆曾於2023年經丙型干擾素釋放檢驗(interferon-γrelease assay, IGRA)結果陽性並接受LTBI 治療，在結束治療後3個月內發病。雖住在同一樓層不同房間，無直接接觸，但菌株比對顯示為同一型別，確定為結核病聚集事件。回溯勾稽該機構住民及工作人員進行胸部X 光複判，未發現其他病例。\n事件發生後，進行全面環境評估和感染源追查，並召開專家會議，建議改善排風系統以防止氣流混合、擴大接觸者範圍，並制定後續檢查和治療計畫。機構同時加強感控措施，包括定期X 光檢查及訪客管理。本案指出完成LTBI 治療者仍有結核病發病風險，建議若有症狀出現，仍應就醫評估是否為結核病。",
+      "diseases": [
+        "disease.tuberculosis"
+      ]
+    }
+  ],
+  "pdfUrl": "/pending/?ref=publication.bulletin-42-21&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2021%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89",
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-11",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

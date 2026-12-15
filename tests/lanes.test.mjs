@@ -318,8 +318,10 @@ test('治理：post-publish-review 待辦（快車道／緊急發布已上線未
   assert.deepEqual(todosOf(site, 'news.2026-09-30-legacy').filter((t) => t.kind === 'post-publish-review'), [], '車道上線前的舊內容不追溯');
   assert.deepEqual(todosOf(site, 'faq.test-standard-lane').filter((t) => t.kind === 'post-publish-review'), [], '一般車道上線前已審，不需上線後複核');
   // 既有內容（publishedAt 早於車道上線日）不產生任何上線後複核待辦
+  // 資料更新輪（2026-12-14）：車道上線日之後才發布的真實新聞稿／通函摘述走快車道，本來就該有上線後複核待辦，這裡只檢查上線日之前的
+  const since = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/governance/lanes.json'), 'utf8')).rules.postPublishReviewSince;
   const base = govern(TODAY);
-  assert.deepEqual(base.gov.todos.filter((t) => t.kind === 'post-publish-review').map((t) => t.itemId), []);
+  assert.deepEqual(base.gov.todos.filter((t) => t.kind === 'post-publish-review' && (base.byId.get(t.itemId)?.publishedAt ?? '') < since).map((t) => t.itemId), []);
 });
 
 test('排程中不輸出：publicView、API（news／catalog／tasks／whitelist／todos）、sitemap、llms.txt、RSS、答案索引、模板 pages()', async () => {
@@ -422,11 +424,12 @@ test('content-pr.yml：觸發、權限、併發、檢查、車道、預覽、留
     // 第四十輪（#81）：test／lane 兩個 job 之間用 artifact 傳遞，兩個 action 一樣釘 commit SHA
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2', 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2',
     'npm run format:check', 'npm run typecheck',
-    'BUILD_TODAY=2026-10-01 node scripts/build.mjs --check',
+    // 第八十一輪：凍結日期改由示範時鐘決定（scripts/lib/demo-clock.mjs），工作流程只寫 demo
+    'BUILD_TODAY=demo node scripts/build.mjs --check',
     'node scripts/lane.mjs', 'git diff --name-only --no-renames origin/main...HEAD', '--files-from="$RUNNER_TEMP/changed.txt"',
     // 第五十六輪：純內容分流、內容測試子集、一次建置、Chromium 快取（只還原）、合併只合檢查過的 head
     'id: scope', 'npm run test:content', 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0', '--match-head-commit "$HEAD_SHA"',
-    'preview/pr-${{ github.event.pull_request.number }}', 'BUILD_TODAY: 2026-10-01', 'SITE_URL: https://', 'LINK_CHECK: warn', 'npm run build',
+    'preview/pr-${{ github.event.pull_request.number }}', 'BUILD_TODAY: demo', 'SITE_URL: https://', 'LINK_CHECK: warn', 'npm run build',
     'previews', '--orphan', '--force-with-lease', 'github-actions[bot]', 'for attempt in',
     'gh workflow run pages.yml --ref main',
     '<!-- lane-bot -->', 'gh api', '-X PATCH', 'gh pr comment',

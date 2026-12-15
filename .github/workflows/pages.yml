@@ -218,10 +218,11 @@ jobs:
       - name: Build (schema gate + eval gate + static site + full-text index)
         env:
           BASE_PATH: /${{ github.event.repository.name }}
-          # 原型凍結「今天」在 2026-10-01：示意內容的審閱日與態勢資料日以此為基準，
-          # 讓治理案例（逾期、失效、依據已修訂）維持可展示；移除此行即以真實日期計算。
+          # 原型凍結「今天」在示範時鐘（scripts/lib/demo-clock.mjs 的 DEMO_TODAY，docs/demo-clock.md）：
+          # 示意內容的審閱日與態勢資料日以此為基準，讓治理案例（逾期、失效、依據已修訂）維持可展示。
+          # demo ＝ 讀 DEMO_TODAY（換日只改那一處）；repo variable BUILD_TODAY 可覆寫成某個日期；移除此行即以真實日期計算。
           # publishAt 排程發布不受此影響，一律以建置當下的真實時間判斷。
-          BUILD_TODAY: ${{ vars.BUILD_TODAY || '2026-10-01' }}
+          BUILD_TODAY: ${{ vars.BUILD_TODAY || 'demo' }}
           SITE_URL: https://${{ github.repository_owner }}.github.io
           # 建置在站內連結檢查之後，把 PREVIEWS_DIR 的 pr-N/ 複製到 dist/preview/
         run: npm run build

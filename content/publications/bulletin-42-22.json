@@ -1,0 +1,147 @@
+{
+  "id": "publication.bulletin-42-22",
+  "type": "publication",
+  "title": "疫情報導 第 42 卷第 22 期",
+  "owner": "unit.epidemic-intelligence",
+  "publishedAt": "2026-11-24",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "data"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.mdr-tb",
+    "disease.tuberculosis"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-14"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "疫情報導第 42 卷第 22 期（2026-11-24 出刊）收錄：原著文章「MIRU‑VNTR 與全基因組定序對多重抗藥性結核病聚集判定的影響」；焦點特寫「2026世界抗生素週—防疫一體，共同行動：立即預防抗藥性」。",
+  "keywords": [
+    "疫情報導",
+    "第 42 卷",
+    "原著文章",
+    "焦點特寫"
+  ],
+  "sources": [
+    {
+      "title": "疾管署全球資訊網 疫情報導 原著文章：MIRU‑VNTR 與全基因組定序對多重抗藥性結核病聚集判定的影響",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/zKNFqsVWxUoUqE6fyhmBNA?archiveId=yOr6GyV-zoJYE30K0hvCKQ",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疾管署全球資訊網 疫情報導 焦點特寫：2026世界抗生素週—防疫一體，共同行動：立即預防抗藥性",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=3SJxpTs3cmEaX5djmhy-qw",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "title": "疫情報導卷期清單（各期 PDF 下載）",
+      "url": "https://www.cdc.gov.tw/EpidemicTheme/List/RUqPpi3fECzMjWFhcl-u_Q",
+      "accessedAt": "2026-12-14"
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "卷期、出刊日與篇目、作者、DOI、摘要取自疾管署全球資訊網各篇文章頁（2026-12-14 擷取）；全文未匯入，本期其他欄目篇目可能未列。",
+    "pendingItems": [
+      "本期其他欄目篇目",
+      "頁碼",
+      "整期 PDF 網址",
+      "ISSN"
+    ],
+    "sources": [
+      {
+        "label": "MIRU‑VNTR 與全基因組定序對多重抗藥性結核病聚集判定的影響（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/zKNFqsVWxUoUqE6fyhmBNA?archiveId=yOr6GyV-zoJYE30K0hvCKQ",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "2026世界抗生素週—防疫一體，共同行動：立即預防抗藥性（文章頁）",
+        "url": "https://www.cdc.gov.tw/EpidemicTheme/Detail/HN_bvfRk6F9P3-V-G4NJxQ?archiveId=3SJxpTs3cmEaX5djmhy-qw",
+        "accessedAt": "2026-12-14",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "note": "2026-12 資料更新：依官網欄目列表與文章頁建立卷期與篇目；只有篇名、作者、DOI 與摘要，未匯入全文（docs/data-refresh-2026-12.md）。",
+  "pubType": "bulletin",
+  "series": "疫情報導",
+  "seriesEn": "Taiwan Epidemiology Bulletin",
+  "volume": 42,
+  "issue": 22,
+  "authors": [
+    "疾病管制署"
+  ],
+  "articles": [
+    {
+      "title": "MIRU‑VNTR 與全基因組定序對多重抗藥性結核病聚集判定的影響",
+      "authors": [
+        "黃聖愉",
+        "劉廣宏",
+        "蕭聿昕",
+        "李雅萍",
+        "慕蓉蓉"
+      ],
+      "doi": "10.6524/EB.202611_42(22).0001",
+      "abstract": "多重抗藥性結核分枝桿菌(multidrug‑resistant tuberculosis, MDR‑TB)對公共衛生威脅甚鉅，精準掌握傳播鏈是控管關鍵。我國現行以mycobacterial interspersed repetitive unit‑variable number tandem repeat (MIRU‑VNTR)進行初級分型，對聚集菌株輔以全基因體定序(whole‑genome sequencing, WGS)。然而MIRU‑VNTR 解析度有限，部分基因座穩定性差，恐影響判讀準確性。本研究比較兩者分型差異，評估WGS 對聚集判定的提升效果。\n研究分析2017至2024年間臺灣604株MDR‑TB 分離株，結果顯示WGS校正了130例(21.5%)的歸類：其中103株(17.1%)自MIRU‑VNTR 聚集中排除；另27株(4.5%)則由獨立株或原聚集重新納入新聚集。以最大聚集M00001(北京型)為例，WGS 額外鑑定出4株關聯株，其中3株具明確地緣重疊且基因差異≤ 5 single nucleotide polymorphisms (SNPs)，證實具分子流病關聯性。\n重新歸類的27株菌株差異源於MIRU‑VNTR 位點突變，涉及9個基因座，以VNTR3820最常見。年齡≥65歲患者相較<25歲組別突變風險較低（勝算比［odds ratio, OR］=0.27，95%信賴區間：0.08–0.88）。在菌株背景方面，北京型(lineage 2)與較高突變風險顯著相關(OR=4.67, 95% CI:1.76–12.37)，而lineage 4菌株則呈現較高位點穩定性(OR=0.196, 95% CI:0.05–0.84)。此外，高濃度異菸肼(isoniazid, INH)抗藥菌株之突變風險亦較低(OR=0.28, 95% CI:0.13–0.61)。\n本研究顯示MIRU‑VNTR於MDR‑TB監測上存在解析度不足與位點突變誤判之限制。將WGS 納入常規監測可顯著提升鑑定準確性。未來宜擴大樣本數，並透過多變項分析，進一步釐清MIRU‑VNTR 突變、宿主因素與菌株遺傳背景間之交互關係。\n結核菌群最佳化散置重複單元(mycobacterial interspersed repetitive unit‑variable number tandem repeat,MIRU‑VNTR；全基因體定序(whole‑genome sequencing, WGS)；分子流行病學；聚集分析*",
+      "diseases": [
+        "disease.mdr-tb",
+        "disease.tuberculosis"
+      ]
+    },
+    {
+      "title": "2026世界抗生素週—防疫一體，共同行動：立即預防抗藥性",
+      "authors": [
+        "袁郁璿",
+        "周偉惠",
+        "蘇秋霞",
+        "簡麗蓉",
+        "陳婉青"
+      ],
+      "doi": "10.6524/EB.202611_42(22).0002",
+      "diseases": []
+    }
+  ],
+  "pdfUrl": "/pending/?ref=publication.bulletin-42-22&doc=%E7%96%AB%E6%83%85%E5%A0%B1%E5%B0%8E%20%E7%AC%AC%2042%20%E5%8D%B7%E7%AC%AC%2022%20%E6%9C%9F%EF%BC%88PDF%EF%BC%89",
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-25",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

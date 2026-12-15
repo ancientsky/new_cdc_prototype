@@ -1,0 +1,92 @@
+{
+  "id": "news.2026-11-25-letter-620-flu-antiviral-expansion-ends",
+  "type": "letter",
+  "newsType": "letter",
+  "title": "致醫界通函第 620 號：公費流感抗病毒藥劑擴大使用條件適用期間將於 11 月 30 日截止",
+  "effectiveAt": "2026-12-01",
+  "letterNo": 620,
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-25",
+  "reviewedAt": "2026-11-25",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "tasks": [],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-25"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "流感疫情趨緩，公費流感抗病毒藥劑擴大使用條件「有類流感症狀，且具流感高傳播族群身分」於 2026 年 11 月 30 日截止；12 月 1 日起恢復為流感併發重症通報病例、未滿 5 歲及 65 歲以上類流感患者等 10 類對象，符合者無須快篩即可開立。",
+  "keywords": [
+    "致醫界通函",
+    "第 620 號",
+    "公費抗病毒藥劑",
+    "截止",
+    "12 月 1 日",
+    "使用對象"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/Us36ybBpnN9v2IE4-c4PXA?typeid=48"
+  ],
+  "bodyMarkdown": "一、鑑於目前流感疫情趨緩，原於疫情高峰期放寬之公費流感抗病毒藥劑使用條件「有類流感症狀，且具下列身分之流感高傳播族群」，**將於 2026 年 11 月 30 日截止**。第 46 週（11/15–11/21）類流感門急診 89,403 人次，較前一週略降 1.5%。\n二、**自 12 月 1 日起**，公費藥劑使用條件恢復為重症個案及感染後易併發重症之高風險群：（1）「流感併發重症」通報病例；（2）「新型 A 型流感」通報病例；（3）孕婦及產後兩週內之婦女經評估需及時用藥者；（4）未滿 5 歲及 65 歲以上之類流感患者；（5）確診或疑似罹患流感住院（含急診待床）之病患；（6）具重大傷病、免疫不全（含使用免疫抑制劑者）或流感高風險慢性疾病之類流感患者；（7）肥胖之類流感患者（BMI ≧ 30 或未滿 18 歲兒童青少年 BMI 超過同齡第 95 百分位）；（8）類流感等群聚事件經各區管制中心防疫醫師認定需用藥者；（9）「新型 A 型流感」極可能／確定病例之密切接觸者；（10）動物流感發生場所撲殺清場工作人員。\n三、經醫師判定符合上開任一條件者，**無須快篩檢驗**即可開立公費藥劑；用藥後請儘速至 SMIS 流感抗病毒藥劑子系統回報。非合約醫療機構請轉介病患或聯繫當地衛生局。\n四、公費藥劑配置於全國約 4 千家合約醫療機構，藥劑包括克流感及易剋冒。\n\n（本文摘述自疾管署 2026 年 11 月 25 日 發布之致醫界通函，完整內容以疾管署官網原文為準。）",
+  "attachments": [
+    {
+      "label": "附件-公費流感抗病毒藥劑使用對象一覽表.pdf",
+      "url": "https://www.cdc.gov.tw/File/Get/-S5dfQvM_oSm__tBrD5--w",
+      "machineReadable": false
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Letter to the Medical Community No. 620: expanded eligibility for government-funded influenza antivirals ends on 30 November",
+      "summary": "With influenza easing, the expanded eligibility of people with influenza-like symptoms in high-transmission groups for government-funded antivirals ends on 30 November 2026. From 1 December eligibility returns to 10 groups, including reported severe influenza cases and people with influenza-like illness aged under 5 or 65 and over; no rapid test is needed for eligible patients.",
+      "bodyMarkdown": "1. As influenza is easing, the eligibility of \"people with influenza-like symptoms who belong to the following high-transmission groups\" for government-funded influenza antivirals, introduced during the epidemic peak, **ends on 30 November 2026**. In week 46 (15–21 Nov) there were 89,403 outpatient and emergency visits for influenza-like illness, down 1.5% on the previous week.\n\n2. **From 1 December**, eligibility returns to severe cases and high-risk groups: (1) reported severe influenza cases; (2) reported novel influenza A cases; (3) pregnant women and women within two weeks after delivery assessed as needing prompt treatment; (4) people with influenza-like illness aged under 5 or 65 and over; (5) patients hospitalised (including awaiting admission in emergency) with confirmed or suspected influenza; (6) people with influenza-like illness who have a catastrophic illness, are immunocompromised (including those on immunosuppressants) or have a chronic disease that raises influenza risk; (7) people with influenza-like illness who are obese (BMI ≥ 30, or above the 95th percentile for age in those under 18); (8) people in clusters of influenza-like illness judged by a regional centre physician to need treatment; (9) close contacts of probable or confirmed novel influenza A cases; (10) culling workers at sites of animal influenza outbreaks.\n\n3. Patients a physician judges to meet any of these conditions can be prescribed the antiviral **without a rapid test**; please report use promptly in the SMIS antiviral module. Non-contracted facilities should refer patients or contact the local health bureau.\n\n4. Government-funded antivirals (oseltamivir and baloxavir) are stocked at about 4,000 contracted medical institutions nationwide.\n\n(This text summarises the Taiwan CDC Letter to the Medical Community of 25 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14",
+      "attachments": [
+        {
+          "label": "List of eligibility for government-funded influenza antivirals (PDF, Chinese)",
+          "url": "https://www.cdc.gov.tw/File/Get/-S5dfQvM_oSm__tBrD5--w",
+          "machineReadable": false
+        }
+      ]
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-26",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

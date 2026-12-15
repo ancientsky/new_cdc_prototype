@@ -164,7 +164,7 @@ function paint() {
     : '<div class="adm-box adm-box--ok"><strong>檢核全過</strong>可以匯出開 PR；CI 用的是同一份規則。</div>';
   // 匯出：改了哪些欄位（與現行版逐欄比較；已下架的甄選名單另外明說）
   const ch = base && live ? changedFields(job, live) : null;
-  const gone = base && (D.resultTakenDown ?? []).includes(base.id) ? `　甄選結果已於 ${base.result?.unpublishAt ?? ''} 下架：這一頁沒有名單（網站已不輸出），匯出的檔案不含正取、備取與遞補名單；這正是下架後要從檔案刪除名單的做法，覆蓋原檔前請確認。` : '';
+  const gone = base && (D.resultTakenDown ?? []).includes(base.id) ? `　甄選結果已於 ${base.result?.unpublishAt ?? ''} 下架：這一頁沒有名單（網站已不輸出），匯出的檔案不含正取、備取與遞補名單（只放人事系統連結的，連結與結果備註也一併拿掉）；這正是下架後要從檔案刪除名單的做法，覆蓋原檔前請確認。` : '';
   $('#jf-changed').textContent = ch ? `${changedText(ch)}${gone}` : '';
   $('#jf-changed').dataset.changed = ch ? ch.fields.join(' ') : '';
   $('#jf-file').textContent = exportFilename(job);

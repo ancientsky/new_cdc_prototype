@@ -16,7 +16,7 @@ import path from 'node:path';
 import net from 'node:net';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { govern, distBasePath, distEnv } from './helpers.mjs';
+import { govern, distBasePath, distEnv, DEMO_TODAY } from './helpers.mjs';
 import { makeCtx } from '../scripts/lib/pages.mjs';
 import { adGroupsOf, makeSession, DEMO_ACCOUNTS, canAccess } from '../src/client/admin/auth-rules.js';
 import { principalFrom, normAccount } from '../scripts/lib/gateway/auth.mjs';
@@ -559,8 +559,9 @@ test('閘道：職缺送審（人事室）走一般車道、公關室核准；�
   const changed = {
     ...job,
     title: `${job.title}（延長報名）`,
-    deadlineAt: '2026-10-30',
-    amendments: [...(job.amendments ?? []), { date: TODAY, kind: 'extend', text: '報名截止延至 10 月 30 日。' }],
+    // 示範職缺的日期跟著示範時鐘（docs/demo-clock.md）：展延到原截止日之後、異動日用示範日
+    deadlineAt: '2027-01-20',
+    amendments: [...(job.amendments ?? []), { date: DEMO_TODAY, kind: 'extend', text: '報名截止延至 1 月 20 日。' }],
   };
   // 秘書室不能改人事室的職缺
   await assert.rejects(W.saveDraft(P('demo-008'), { item: changed, baseHash: contentVersion(job) }), (e) => e.status === 403);
@@ -577,7 +578,7 @@ test('閘道：職缺送審（人事室）走一般車道、公關室核准；�
   assert.equal(by.amendments.type, 'rows');
   assert.deepEqual(
     by.amendments.rows.map((r) => [r.kind, r.text]),
-    [['added', `${TODAY} 展延：報名截止延至 10 月 30 日。`]],
+    [['added', `${DEMO_TODAY} 展延：報名截止延至 1 月 20 日。`]],
   );
   assert.equal(by.deadlineAt.label, '截止日');
   assert.doesNotMatch(JSON.stringify(d), GIT_WORDS);
@@ -585,7 +586,7 @@ test('閘道：職缺送審（人事室）走一般車道、公關室核准；�
   await assert.rejects(W.approve(P('demo-007'), { submissionId: s.id }, {}), (e) => e.status === 403);
   assert.equal((await W.approve(P('demo-004'), { submissionId: s.id }, {})).status, 'published');
   const m = JSON.parse(show(repo, 'main', JOB2_REL));
-  assert.equal(m.deadlineAt, '2026-10-30');
+  assert.equal(m.deadlineAt, '2027-01-20');
   assert.equal(m.amendments.at(-1).kind, 'extend');
 });
 

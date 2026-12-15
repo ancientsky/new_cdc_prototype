@@ -13,10 +13,12 @@ import { makeCtx } from '../scripts/lib/pages.mjs';
 import * as adminEdit from '../src/templates/admin/jobs-edit.mjs';
 import * as adminJobs from '../src/templates/admin/jobs.mjs';
 import * as careers from '../src/templates/public/careers.mjs';
-import { govern, addItem, config } from './helpers.mjs';
+import { govern, addItem, config, DEMO_TODAY } from './helpers.mjs';
 
+// TODAY：合成職缺（filledState）用的固定日期；SITE_DAY：示範站內容的「今天」（示範時鐘，docs/demo-clock.md）
 const TODAY = '2026-10-01';
-const site = govern(TODAY);
+const SITE_DAY = DEMO_TODAY;
+const site = govern(SITE_DAY);
 const str = (r) => String(r);
 const DEMO_ID = 'job.2026-09-24-research-assistant-epi';
 
@@ -154,7 +156,7 @@ test('個資檢核：表單與 CI 用同一份 jobPiiErrors／jobResultProblems�
 
 // ── 匯出 JSON 通過 schema 與跨檔檢查 ──
 test('匯出的 JSON（新增、展延、取消、公布結果）加進 site 後通過 validateSite', () => {
-  const fresh = () => { const s = loadSite(config); s.today = TODAY; return s; };
+  const fresh = () => { const s = loadSite(config); s.today = SITE_DAY; return s; };
   const errsOf = (s, id) => validateSite(s).filter((e) => e.includes(id.replace(/^job\./, '')));
   // 新增
   const created = buildJob(filledState(), { today: TODAY });
@@ -163,17 +165,17 @@ test('匯出的 JSON（新增、展延、取消、公布結果）加進 site 後
   // 既有職缺：展延＋取消＋結果（分開驗）
   const base = site.byId.get('job.2026-09-28-lab-technician-respiratory');
   const st = stateFromJob(stripBuild(base));
-  const ext = { ...st, deadlineAt: '2026-10-19', examPlan: st.examPlan.map((e) => ({ ...e, date: e.date && e.date < '2026-10-19' ? '2026-10-20' : e.date })) };
-  const am = amendmentFor(base, buildJob(ext, { today: TODAY, base }), '', TODAY).amendment;
-  const extended = buildJob({ ...ext, amendments: [...ext.amendments, am] }, { today: TODAY, base });
+  const ext = { ...st, deadlineAt: '2027-01-01', examPlan: st.examPlan.map((e) => ({ ...e, date: e.date && e.date < '2027-01-01' ? '2027-01-04' : e.date })) };
+  const am = amendmentFor(base, buildJob(ext, { today: SITE_DAY, base }), '', SITE_DAY).amendment;
+  const extended = buildJob({ ...ext, amendments: [...ext.amendments, am] }, { today: SITE_DAY, base });
   assert.equal(extended.amendments.at(-1).kind, 'extend');
   s = fresh(); s.all = s.all.filter((x) => x.id !== base.id); s.collections.jobs = s.collections.jobs.filter((x) => x.id !== base.id); s.byId.delete(base.id); addItem(s, extended);
   assert.deepEqual(errsOf(s, base.id), []);
-  const cancelled = buildJob({ ...st, manualStatus: 'cancelled', manualStatusNote: '員額調整', amendments: [cancelAmendment('cancelled', '員額調整', TODAY)] }, { today: TODAY, base });
-  assert.deepEqual(problemsOf(cancelled, TODAY, []), []);
+  const cancelled = buildJob({ ...st, manualStatus: 'cancelled', manualStatusNote: '員額調整', amendments: [cancelAmendment('cancelled', '員額調整', SITE_DAY)] }, { today: SITE_DAY, base });
+  assert.deepEqual(problemsOf(cancelled, SITE_DAY, []), []);
   s = fresh(); s.all = s.all.filter((x) => x.id !== base.id); s.collections.jobs = s.collections.jobs.filter((x) => x.id !== base.id); s.byId.delete(base.id); addItem(s, cancelled);
   assert.deepEqual(errsOf(s, base.id), []);
-  const resulted = buildJob({ ...st, hasResult: true, result: { publishedAt: '2026-10-30', unpublishAt: '2027-05-01', refNo: '疾管人字第 2 號', note: '請於 11 月 5 日前報到。', admitted: [{ seq: '1', candidateNo: '1150928-004' }], waitlist: [{ rank: '1', candidateNo: '1150928-009', validUntil: '2027-04-30' }] } }, { today: TODAY, base });
+  const resulted = buildJob({ ...st, hasResult: true, result: { publishedAt: '2027-01-12', unpublishAt: '2027-07-12', refNo: '疾管人字第 2 號', note: '請於 1 月 19 日前報到。', admitted: [{ seq: '1', candidateNo: '1150928-004' }], waitlist: [{ rank: '1', candidateNo: '1150928-009', validUntil: '2027-07-11' }] } }, { today: SITE_DAY, base });
   s = fresh(); s.all = s.all.filter((x) => x.id !== base.id); s.collections.jobs = s.collections.jobs.filter((x) => x.id !== base.id); s.byId.delete(base.id); addItem(s, resulted);
   assert.deepEqual(errsOf(s, base.id), []);
   // 反例：schema 擋下錯的 amendments kind
@@ -195,7 +197,7 @@ test('/admin/jobs/edit/：頁面登錄、表單四區塊與欄位 id、資料島
   const island = h.match(/<script type="application\/json" id="adm-jobs-data">([\s\S]*?)<\/script>/);
   assert.ok(island, '資料島');
   const data = JSON.parse(island[1]);
-  assert.equal(data.today, TODAY);
+  assert.equal(data.today, SITE_DAY);
   assert.equal(data.jobs.length, site.collections.jobs.length);
   assert.equal(data.jobTypes.length, 8);
   assert.equal(data.stages.open, '報名中');
@@ -212,9 +214,9 @@ test('/admin/jobs/：有按鈕連到上架表單，每列有「異動」連結',
 
 // ── 前台 ──
 test('前台詳情：「公告異動」區在時間軸之後、依日期倒序、kind pill 與字號；14 天內有頁首提示', () => {
-  const s = govern(TODAY, (x) => {
+  const s = govern(SITE_DAY, (x) => {
     const d = x.byId.get(DEMO_ID);
-    d.amendments = [...d.amendments, { date: '2026-09-25', kind: 'correction', text: '更正聯絡分機' }];
+    d.amendments = [...d.amendments, { date: '2026-12-08', kind: 'correction', text: '更正聯絡分機' }];
   });
   const j = s.byId.get(DEMO_ID);
   const ctx = (lang = 'zh-TW') => makeCtx(s, lang, { path: '/careers/research-assistant-epi/', alternates: ['zh-TW', 'en'] });
@@ -223,15 +225,15 @@ test('前台詳情：「公告異動」區在時間軸之後、依日期倒序�
   assert.ok(sec, '公告異動區');
   assert.ok(h.indexOf('id="timeline"') < h.indexOf('id="amendments"'));
   assert.match(sec, /<h2 id="h-amend">公告異動<\/h2>/);
-  assert.ok(sec.indexOf('2026-09-30') < sec.indexOf('2026-09-25'), '新到舊');
+  assert.ok(sec.indexOf('2026-12-13') < sec.indexOf('2026-12-08'), '新到舊');
   assert.match(sec, /<span class="c-pill c-pill--info">展延<\/span>/);
   assert.match(sec, /<span class="c-pill c-pill--neutral">更正<\/span>/);
   assert.match(sec, /疾管人字第 1150100262 號/);
-  assert.match(h, /data-amend-recent>本公告 2026-09-30 有異動：報名截止日由 2026-10-20 展延至 2026-10-27/);
+  assert.match(h, /data-amend-recent>本公告 2026-12-13 有異動：報名截止日由 2027-01-02 展延至 2027-01-09/);
   const en = str(careers.render(ctx('en'), { item: j }));
   assert.match(en, /Notice amendments/); assert.match(en, /This notice was amended on/); assert.match(en, />Extended</);
   // 超過 14 天不提示，但異動區仍在
-  const later = govern('2026-10-20');
+  const later = govern('2027-01-02');
   const hl = str(careers.render(makeCtx(later, 'zh-TW', { path: '/careers/research-assistant-epi/', alternates: ['zh-TW'] }), { item: later.byId.get(DEMO_ID) }));
   assert.ok(!hl.includes('data-amend-recent')); assert.ok(hl.includes('id="amendments"'));
   // 沒有異動的職缺沒有這一區
@@ -239,12 +241,12 @@ test('前台詳情：「公告異動」區在時間軸之後、依日期倒序�
   assert.ok(!plain.includes('id="amendments"') && !plain.includes('data-amend-recent'));
   // .md 機讀版
   const md = careers.markdown(ctx(), { item: j });
-  assert.match(md, /## 公告異動\n\n- 2026-09-30［展延］報名截止日由 2026-10-20 展延至 2026-10-27/);
+  assert.match(md, /## 公告異動\n\n- 2026-12-13［展延］報名截止日由 2027-01-02 展延至 2027-01-09/);
   assert.ok(md.indexOf('［展延］') < md.indexOf('［更正］'));
 });
 
 test('前台列表：有異動且非歷史的職缺卡加「有異動」；歷史（已取消）不加', () => {
-  const s = govern(TODAY, (x) => { x.byId.get('job.2026-09-21-intl-affairs-assistant').amendments = [{ date: '2026-09-28', kind: 'cancel', text: '停止甄選' }]; });
+  const s = govern(SITE_DAY, (x) => { x.byId.get('job.2026-09-21-intl-affairs-assistant').amendments = [{ date: '2026-09-28', kind: 'cancel', text: '停止甄選' }]; });
   const h = str(careers.render(makeCtx(s, 'zh-TW', { path: '/careers/', alternates: ['zh-TW', 'en'] })));
   const cards = h.split('<li class="c-job"').slice(1);
   const card = (slug) => cards.find((c) => c.includes(`/careers/${slug}/"`)) ?? '';
@@ -256,9 +258,9 @@ test('前台列表：有異動且非歷史的職缺卡加「有異動」；歷�
 test('示範資料：一筆報名中的職缺有 extend 異動（截止日延一週），且整站通過驗證', () => {
   const j = site.byId.get(DEMO_ID);
   assert.equal(j.gov.jobStage, 'open');
-  assert.equal(j.deadlineAt, '2026-10-27');
+  assert.equal(j.deadlineAt, '2027-01-09');
   assert.deepEqual(j.amendments.map((a) => a.kind), ['extend']);
-  assert.match(j.amendments[0].text, /2026-10-20.*2026-10-27/);
-  const s = loadSite(config); s.today = TODAY;
+  assert.match(j.amendments[0].text, /2027-01-02.*2027-01-09/);
+  const s = loadSite(config); s.today = SITE_DAY;
   assert.deepEqual(validateSite(s).filter((e) => /content\/jobs/.test(e)), []);
 });

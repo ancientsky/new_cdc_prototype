@@ -1,6 +1,7 @@
 // 首頁疫情卡四種樣版（cardStyle）：前台渲染、退回規則、schema、疫情發布表單的選擇器與預覽。
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { makeCtx } from '../scripts/lib/pages.mjs';
 import { sitCard, CARD_STYLES, cardStyleOf } from '../src/templates/public/_partials.mjs';
 import * as home from '../src/templates/public/home.mjs';
@@ -10,7 +11,9 @@ import { govern } from './helpers.mjs';
 
 const site = govern();
 const ctx = (lang = 'zh-TW') => makeCtx(site, lang, { path: '/', alternates: ['zh-TW', 'en'] });
-const flu = site.situation.items.find((i) => i.disease === 'disease.influenza');
+// 資料更新輪（2026-12-14）：current.json 改為真實資料，樣版測試改用封存的態勢（history/2026-09-21.json）當固定輸入，數字與週標才不會每週變
+const FIXTURE = JSON.parse(fs.readFileSync(new URL('../content/situation/history/2026-09-21.json', import.meta.url), 'utf8'));
+const flu = FIXTURE.items.find((i) => i.disease === 'disease.influenza');
 const str = (r) => String(r);
 
 test('四種樣版都有標籤與說明；沒填或填錯退回 standard', () => {

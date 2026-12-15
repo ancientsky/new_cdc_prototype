@@ -1,0 +1,91 @@
+{
+  "id": "news.2026-11-25-flu-antiviral-expansion-ends",
+  "type": "news",
+  "newsType": "press",
+  "title": "公費流感抗病毒藥劑擴大使用條件措施 將於115年11月30日截止",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-25",
+  "reviewedAt": "2026-11-25",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-25"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "第 46 週類流感門急診 89,403 人次、較前一週略降 1.5%，疫情緩降，公費流感抗病毒藥劑擴大使用條件「有類流感症狀，且具流感高傳播族群身分」於 2026 年 11 月 30 日截止；12 月 1 日起恢復為重症通報病例、高風險慢性病之類流感等病人可使用。",
+  "keywords": [
+    "公費抗病毒藥劑",
+    "擴大使用條件",
+    "截止",
+    "11 月 30 日",
+    "高風險族群"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/UJ-XBiGAKejUCA3OUvYpVQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，第 46 週（11/15–11/21）類流感門急診 89,403 人次，較前一週略降 1.5%，近期疫情緩降，因此公費流感抗病毒藥劑擴大使用條件「有類流感症狀，且具下列身分之流感高傳播族群」**適用期限至 2026 年 11 月 30 日截止**，之後恢復為流感併發重症通報病例、具流感高風險慢性病之類流感等病人（如附件）仍可使用公費藥劑，經醫師判斷符合條件者不需流感快篩即可開立。\n\n公費藥劑配置於全國約 4 千家合約醫療機構，藥劑包括克流感及易剋冒。出現危險徵兆應儘速就醫。流感抗病毒藥劑未列入健保給付，用藥時機及必要性由醫師依臨床專業決定。\n\n疾管署提醒，有類流感症狀應就近就醫並充分休息，待痊癒後再上班、上學。\n\n（本文摘述自疾管署 2026 年 11 月 25 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "attachments": [
+    {
+      "label": "附件-公費流感抗病毒藥劑使用對象一覽表.pdf",
+      "url": "https://www.cdc.gov.tw/File/Get/61Cf78NzIX6sMaKonbueRA",
+      "machineReadable": false
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Expanded eligibility for government-funded influenza antivirals to end on 30 November 2026",
+      "summary": "With week 46 influenza-like illness visits at 89,403, down 1.5%, and activity easing, the expanded eligibility for government-funded antivirals for people with influenza-like symptoms in high-transmission groups ends on 30 November 2026; from 1 December eligibility returns to reported severe cases, people with high-risk chronic conditions and other standard groups.",
+      "bodyMarkdown": "Taiwan CDC said that in week 46 (15–21 Nov) there were 89,403 outpatient and emergency visits for influenza-like illness, down 1.5% on the previous week, and activity is easing. The expanded eligibility for government-funded influenza antivirals covering \"people with influenza-like symptoms who belong to the following high-transmission groups\" therefore **ends on 30 November 2026**. After that, reported severe influenza cases, people with influenza-like illness who have high-risk chronic conditions, and the other standard groups (see attachment) remain eligible; if a physician judges a patient eligible, the antiviral can be prescribed without a rapid influenza test.\n\nThe antivirals (oseltamivir and baloxavir) are stocked at about 4,000 contracted medical institutions. People with danger signs should seek care promptly. Influenza antivirals are not covered by National Health Insurance, and the physician decides on timing and need based on clinical judgement.\n\nPeople with influenza-like symptoms should see a doctor nearby, rest, and return to work or school only after recovering.\n\n(This text summarises the Taiwan CDC press release of 25 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14",
+      "attachments": [
+        {
+          "label": "List of eligibility for government-funded influenza antivirals (PDF, Chinese)",
+          "url": "https://www.cdc.gov.tw/File/Get/61Cf78NzIX6sMaKonbueRA",
+          "machineReadable": false
+        }
+      ]
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-26",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

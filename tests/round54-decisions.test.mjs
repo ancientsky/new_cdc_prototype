@@ -24,6 +24,7 @@ import { verifyAudit } from '../scripts/lib/gateway/store.mjs';
 import { baseHashReadiness, readinessText, isMissing, isPageWrite, taipeiDay } from '../scripts/lib/gateway/basehash-report.mjs';
 import { parseEml } from '../scripts/lib/mail-outbox.mjs';
 import { contentVersion } from '../src/client/admin/content-version.js';
+import { DEMO_TODAY } from '../scripts/lib/demo-clock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmpDir = (p = 'r54-') => fs.mkdtempSync(path.join(os.tmpdir(), p));
@@ -141,15 +142,16 @@ test('閘道：人事室承辦人送出職缺 ⇒ 不經審核直接上線（快
   const job = fileItem(JOB_REL);
   const changed = {
     ...job,
-    deadlineAt: '2026-10-30',
-    amendments: [...(job.amendments ?? []), { date: '2026-10-15', kind: 'extend', text: '報名截止延至 10 月 30 日。' }],
+    // 示範職缺的日期跟著示範時鐘（docs/demo-clock.md）：展延到原截止日之後
+    deadlineAt: '2027-01-20',
+    amendments: [...(job.amendments ?? []), { date: DEMO_TODAY, kind: 'extend', text: '報名截止延至 1 月 20 日。' }],
   };
   const s = await W.submit(P('demo-007'), { item: changed, baseHash: contentVersion(job) }, {});
   assert.equal(s.status, 'published');
   assert.equal(s.laneLabel, '快車道');
   assert.match(s.laneNotes.join('｜'), /檢查通過即上線/);
   const m = JSON.parse(gitShow(repo, JOB_REL));
-  assert.equal(m.deadlineAt, '2026-10-30');
+  assert.equal(m.deadlineAt, '2027-01-20');
   const mails = outbox();
   assert.ok(
     mails.some((x) => /上線後複核/.test(JSON.stringify(x)) && /24 小時/.test(JSON.stringify(x))),
@@ -329,8 +331,8 @@ function governed(today) {
   return s;
 }
 
-test('兩則 Q&A：審閱日 2026-10-15（決定日），下次 2027-04-15；BUILD_TODAY=2026-10-01 與 2026-10-15 都不逾期、在 AI 白名單、機器翻譯不進答案索引', () => {
-  for (const today of ['2026-10-01', '2026-10-15']) {
+test('兩則 Q&A：審閱日 2026-10-15（決定日），下次 2027-04-15；BUILD_TODAY=2026-10-01、2026-10-15 與示範日（DEMO_TODAY）都不逾期、在 AI 白名單、機器翻譯不進答案索引', () => {
+  for (const today of ['2026-10-01', '2026-10-15', DEMO_TODAY]) {
     const s = governed(today);
     for (const id of FAQS) {
       const item = s.byId.get(id);

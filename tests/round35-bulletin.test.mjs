@@ -284,7 +284,9 @@ test('splitManuscript 吃 PDF 版面：去頁首頁尾、抓篇名／作者上�
 });
 
 test('applyManuscript 套 PDF 貼文：填齊作者、服務單位、DOI、日期、關鍵字、分類、頁碼，並選到／新建卷期；DOI 建議與抓到的一致', () => {
-  const r = applyManuscript(emptyState({ today: TODAY, categories: CATS }), PDF_LIKE, { issues: site.collections.publications });
+  // 資料更新輪（2026-12-14）：42(20) 已收錄；這題測「新建卷期」，以收錄 42(20) 之前的卷期清單為準
+  const ISSUES = site.collections.publications.filter((p) => p.id !== 'publication.bulletin-42-20');
+  const r = applyManuscript(emptyState({ today: TODAY, categories: CATS }), PDF_LIKE, { issues: ISSUES });
   const st = r.state;
   assert.equal(st.title, '2026 年某市登革熱群聚事件調查報告');
   assert.equal(st.authors, '王大明 | 1 | * | test@cdc.gov.tw\n李小華 | 1\n陳美玲 | 2');
@@ -294,7 +296,7 @@ test('applyManuscript 套 PDF 貼文：填齊作者、服務單位、DOI、日�
   assert.equal(st.issueMode, 'new'); assert.equal(st.newVolume, '42'); assert.equal(st.newIssue, '20'); assert.equal(st.newDate, '2026-10-20');
   assert.deepEqual(r.issueHint, { volume: 42, issue: 20, date: '2026-10-20', existing: null });
   assert.ok(r.report.includes('3 位作者（含通訊作者）')); assert.ok(r.report.includes('2 個服務單位')); assert.ok(r.report.includes('DOI')); assert.ok(r.report.some((x) => /分類「疫情調查」/.test(x)));
-  const issue = resolveIssue({ ...st, articleNo: '3' }, site.collections.publications, { today: TODAY });
+  const issue = resolveIssue({ ...st, articleNo: '3' }, ISSUES, { today: TODAY });
   assert.equal(issue.id, 'publication.bulletin-42-20'); assert.equal(suggestDoi(issue, 3), st.doi);
   const a = buildArticle({ ...st, articleNo: '3' }, { today: TODAY, issue });
   assert.deepEqual(a.affiliations, [{ no: 1, name: '衛生福利部疾病管制署南區管制中心' }, { no: 2, name: '某市政府衛生局' }]);
