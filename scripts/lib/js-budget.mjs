@@ -36,7 +36,9 @@ import { proDeltaShardNames } from '../../src/client/answer/index-delta.js';
 export const DEFAULT_PUBLIC_KB = 120;
 export const DEFAULT_ENGINE_KB = 240;
 /** 答案頁提問時下載的 JSON（gzip 後）：第四十輪實測最大是英文頁 387 KB（英文分片＋中文分片；zh-TW 350 KB），×1.15 ≈ 445 KB（見 docs/deploy.md §15） */
-export const DEFAULT_ASK_DATA_KB = 445;
+// 2026-12-15（第八十五輪，加強型流感疫苗）：445 → 460。主線已到 en 442 KB（99%），加 3 則 Q&A、1 則新聞稿、疫苗頁一段就到 450 KB；
+//   增加的是正常內容（中文索引分片 +3.7 KB、answer/faq +2.5 KB），不是異常檔案。只放寬到能再收約 2 輪同量內容，依主題分片（docs/deploy.md §17）是下一步，不是再放寬。
+export const DEFAULT_ASK_DATA_KB = 460;
 /** 專業版（search-index-pro＋同一組引擎資料）：第四十八輪實測 489 KB，×1.15 ≈ 563 KB，取 565（Issue #103；見 docs/deploy.md §15.3）。ASK_DATA_PRO_BUDGET_KB 可覆寫，0 ＝ 只回報 */
 export const DEFAULT_ASK_DATA_PRO_KB = 565;
 const SRC_RE = /<script\b[^>]*\bsrc="([^"]+\.js)"/g;

@@ -1,4 +1,4 @@
-// 疫苗接種時程地圖（/vaccines/schedule/）：渲染、42 筆標記、頁籤、待確認徽章、.md 表格、入口連結，以及前端純函式（年齡解析、狀態判斷）。
+// 疫苗接種時程地圖（/vaccines/schedule/）：渲染、43 筆標記、頁籤、待確認徽章、.md 表格、入口連結，以及前端純函式（年齡解析、狀態判斷）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeCtx } from '../scripts/lib/pages.mjs';
@@ -53,13 +53,13 @@ test('每個語言的 vxs 字串 zh-TW／en 齊備、沒有空值', () => {
   for (const k of keys) { assert.ok(STRINGS['zh-TW'][k], `zh-TW ${k}`); assert.ok(STRINGS.en[k], `en ${k}`); }
 });
 
-test('42 筆時程各有一個標記（連到表格列錨點）與一列表格', () => {
-  assert.equal(ITEMS.length, 42);
+test('43 筆時程各有一個標記（連到表格列錨點）與一列表格', () => {
+  assert.equal(ITEMS.length, 43);
   for (const lang of ['zh-TW', 'en']) {
     const h = body(lang);
     const marks = [...h.matchAll(/<a class="vxs-mk [^"]*" href="#(sched\.[\w.-]+)" data-id="([^"]+)" data-stage="(\w+)"><title>([^<]+)<\/title>/g)];
-    assert.equal(marks.length, 42, `${lang} 標記數`);
-    assert.equal(new Set(marks.map((m) => m[1])).size, 42, '標記不重複');
+    assert.equal(marks.length, 43, `${lang} 標記數`);
+    assert.equal(new Set(marks.map((m) => m[1])).size, 43, '標記不重複');
     for (const it of ITEMS) {
       assert.ok(marks.some((m) => m[1] === it.id && m[2] === it.id && m[3] === it.stage), `${lang} 缺標記 ${it.id}`);
       assert.ok(h.includes(`<tr id="${it.id}" data-sched="${it.id}"`), `${lang} 表格缺列 ${it.id}`);
@@ -68,10 +68,10 @@ test('42 筆時程各有一個標記（連到表格列錨點）與一列表格',
   }
 });
 
-test('內嵌 JSON：42 筆、每筆疫苗都有 vaccines 項；站內來源網址已加 basePath／語言前綴', () => {
+test('內嵌 JSON：43 筆、每筆疫苗都有 vaccines 項；站內來源網址已加 basePath／語言前綴', () => {
   const h = body('en');
   const json = JSON.parse(/<script type="application\/json" id="vxs-data">([\s\S]*?)<\/script>/.exec(h)[1]);
-  assert.equal(json.items.length, 42);
+  assert.equal(json.items.length, 43);
   assert.equal(json.lang, 'en');
   for (const i of json.items) assert.ok(json.vaccines[i.v], i.v);
   assert.match(json.vaccines['vaccine.influenza'].href, /\/vaccines\/influenza\//);
@@ -126,7 +126,7 @@ test('表格：欄位、公費徽章、來源連結（站內不開新視窗、�
   assert.match(h, /\/vaccines\/schedule\.md/);
 });
 
-test('.md 機讀版：標題、表格表頭、42 筆資料列、待確認提示', () => {
+test('.md 機讀版：標題、表格表頭、43 筆資料列、待確認提示', () => {
   for (const lang of ['zh-TW', 'en']) {
     const m = mdOf(lang);
     assert.match(m, /^# /);
@@ -134,7 +134,7 @@ test('.md 機讀版：標題、表格表頭、42 筆資料列、待確認提示'
     const sep = lines.findIndex((l) => /^\| --- /.test(l));
     assert.ok(sep > 1, '有表格分隔列');
     const dataRows = lines.slice(sep + 1).filter((l) => l.startsWith('| '));
-    assert.equal(dataRows.length, 42, lang);
+    assert.equal(dataRows.length, 43, lang);
     for (const it of ITEMS) assert.ok(m.includes(`| ${it.id} |`), `${lang} ${it.id}`);
     assert.match(m, /⚠/);
     assert.ok(!/undefined|null|\[object/.test(m));

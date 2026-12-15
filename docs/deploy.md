@@ -41,7 +41,7 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 | `BUILD_TODAY` | 今天 | 以指定日期當「今天」重算逾期與白名單，用來模擬時間前進，例：`BUILD_TODAY=2027-08-01 npm run build`。`demo`＝示範時鐘 `DEMO_TODAY`（`scripts/lib/demo-clock.mjs`，CI 與 Pages 都用它；第八十一輪起換日見 [demo-clock.md](demo-clock.md)）；其他寫法（例 `2026/12/14`）建置直接報錯 |
 | `PAGEFIND_VERIFY` | （開） | `off` 略過建置後的全文索引召回自我檢查（第四十輪，§12.5） |
 | `PAGEFIND_RECALL_MIN` | `0.98` | 自我檢查的召回下限；低於它時 `--check`／CI 建置失敗（§12.5） |
-| `ASK_DATA_BUDGET_KB` | `445` | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
+| `ASK_DATA_BUDGET_KB` | `460`（2026-12-15 由 445 調高，見 §15.3 調整紀錄） | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
 | `INTL_FEED_URL` | 空 | **只給 `npm run fetch`（CI 從 secrets 帶入）**：疫情中心國際疫情資料庫的匯出網址（交換格式 v1 或 CSV）；空＝維持現行官網 `TravelEpidemic/ExportJSON`。可能是內網位址：不寫進快照、不印進 log（第四十三輪，docs/intl-epidemic.md） |
 | `INTL_FEED_TOKEN` | 空 | 兩個用途：(1) `npm run fetch`／`npm run intl:import <URL>` 拉取時當 `Authorization: Bearer`；(2) 閘道的推送端點 `POST /api/intl-epidemic` 驗證中心送來的 Bearer，沒設時端點回 503。CI 放 GitHub secrets（或 GitLab CI 的 masked variable），閘道放主機的祕密管理；拉與推建議用不同的值（正式上線時可拆成兩個變數） |
 
@@ -891,6 +891,8 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 
 設了 ×1.15 的餘裕之後，往後每增加約 15% 才會失敗；真的撞到時，先看錯誤訊息列出的最大三個檔，通常是索引分片，處理方式見 17 節。**不要**為了讓建置過關就直接調高數字而不寫原因；調高時在這裡補一行「日期、舊值、新值、為什麼」。
 
+> **調整紀錄：** 2026-12-15（第八十五輪）445 → 460 KB。主線英文答案頁已到 442 KB（99%），加入加強型流感疫苗的 3 則 Q&A、1 則新聞稿與疫苗頁一段後到 450 KB；增加的是正常內容（中文索引分片 +3.7 KB、`answer/faq` +2.5 KB）。只放寬約 3%，大約夠再收兩輪同量內容；**下一次撞到就該做 17 節的依主題分片**，不再放寬。
+
 **`npm run perf:ask`：** 等於 `node scripts/perf-ask.mjs`（原本只能直接呼叫腳本）。可選門檻 `PERF_MAX_TBT_MS=…`：`/ask/?q=登革熱` 的 TBT 中位數超過就 exit 1，不設只回報。**刻意不放進 CI 必要檢查**，也不進 `content-pr.yml` 的 lane：這個量測要真的開 Chromium 並把 CPU 降速 4 倍，GitHub 代管 runner 的 CPU 忙閒差很多（同一份程式 TBT 可跳 ±30%），放進必要檢查會讓無關的 PR 隨機紅燈，大家學到的是「紅燈重跑就好」，真的退步時反而被忽略。建議的用法是：改答案頁或引擎的 PR 在本機跑一次，把數字貼在 PR 說明；要做成 CI，請另開手動觸發（`workflow_dispatch`）或夜間排程的獨立 workflow，並把 `PERF_MAX_TBT_MS` 設成實測中位數的 2 倍左右（見下表，約 1100 ms）。
 
 2026-10-14 本機實測（`BASE_PATH='' BUILD_TODAY=2026-10-14 npm run build && npm run perf:ask`，每情境 3 次中位數，4 倍 CPU 降速、412×823）：
@@ -1483,7 +1485,7 @@ Yulun 問：「萬一兩個同事同時提交，審查的科長會看到兩份�
 - 建置：`BASE_PATH='' BUILD_TODAY=2026-10-14 npm run build`；伺服器 `GATEWAY=off`，網址加 `?gateway=off`。
 - 用 Playwright 開真的頁面，**每一筆既有內容都開**（沒有抽樣）：
   - 職缺 `/admin/jobs/edit/?id={id}`（11 筆）、採購 `/admin/tenders/edit/?id={id}`（8 筆）、疫情報導 `/admin/bulletin/edit/?edit={id}`（4 篇）。
-  - 接種時程 `/admin/vaccines/schedule/`（一份主檔 42 筆）：載入後先取一次，再把左側清單每一筆都點過（每一筆都會經過表單一次）再取一次。
+  - 接種時程 `/admin/vaccines/schedule/`（一份主檔 43 筆）：載入後先取一次，再把左側清單每一筆都點過（每一筆都會經過表單一次）再取一次。
 - **什麼都不改**，取「複製、下載、上架包、送審」實際用的那一份（`#jf-out`、`#tf-out`、`#te-out`、`#vx-out`；疫情報導送審用的 `exportObj` 與 `#te-out` 是同一個函式），與 `content/` 的原檔比較。
 
 結果：沒有一筆逐位元組相同。
@@ -1689,7 +1691,7 @@ Yulun 問：「萬一兩個同事同時提交，審查的科長會看到兩份�
 
 ### 25.2 接種時程：主檔，以列合併
 
-接種時程表是一整份陣列（`content/master/immunization-schedule.json`，42 筆），不是一筆內容。做法與疫情報導分類主檔（§24.7）同一個契約：
+接種時程表是一整份陣列（`content/master/immunization-schedule.json`，43 筆），不是一筆內容。做法與疫情報導分類主檔（§24.7）同一個契約：
 
 - **契約。** `/drafts`、`/submit` 收 `master: { name: 'immunization-schedule', items, start }`：`items` 是頁面的整份主檔（已以現行版為底，§24.3），`start` 是同事開始改時的主檔（頁面載入時的；從送審件開啟、或載入最新版之後，是那時的那一份）。`baseHash` 是 `contentVersion(start)`，閘道核對兩者一致（不一致 400 `bad_master`，避免頁面帶錯起點）。同一個請求不能同時帶 `item`（400）。
 - **路徑與可送的主檔寫死**（`validate-item.mjs` 的 `MASTER_FILES`）。只有這一份，其他主檔（單位、疫苗、疾病）與治理設定仍不走閘道。不收也不看前端送的路徑；`name` 不在清單內 422；列數上限 400、每列要是物件，否則 400。

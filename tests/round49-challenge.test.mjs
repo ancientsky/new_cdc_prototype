@@ -70,7 +70,7 @@ test('挑戰集引用的每個 id（mustCite／mustCiteAny／mustNotCite）都�
   assert.ok(validateChallenge({ ...SET, questions: [{ ...SET.questions[0], expect: { mustCiteAny: ['faq.no-such-faq'] } }] }, { knownId }).length > 0);
 });
 
-test('涵蓋：67 則 FAQ、16 個申請服務、16 個疾病頁（症狀／預防／疫苗／就醫）都有題目；五種外語都有', () => {
+test('涵蓋：70 則 FAQ、16 個申請服務、16 個疾病頁（症狀／預防／疫苗／就醫）都有題目；五種外語都有', () => {
   const sources = new Set(SET.questions.map((q) => q.source));
   const s = site();
   const published = (type) => s.all.filter((it) => it.type === type && it.status === 'published').map((it) => it.id);

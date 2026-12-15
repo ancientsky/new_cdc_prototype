@@ -239,7 +239,7 @@ export const REFUSAL_RULES = [
   { id: 'ref.diag.en', kind: 'personal-diagnosis', re: /\b(do i have|have i got|am i infected|did i catch|does my (child|son|daughter|kid|baby|wife|husband) have|is my (child|son|daughter|kid|baby) (sick with|infected))\b/i }, // English self-diagnosis
   { id: 'ref.diag.vi', kind: 'personal-diagnosis', re: /(tôi có bị|con tôi có bị|tôi bị .{1,20} (phải không|không))/i }, // Vietnamese self-diagnosis
   { id: 'ref.med.which', kind: 'medication', re: /(吃|服用|用|擦|打)(什麼|哪種|哪一種|哪個|哪些)(藥|退燒藥|抗生素|止痛藥|成藥)/ }, // 該吃什麼藥
-  { id: 'ref.med.dose', kind: 'medication', re: /(劑量|幾顆|幾毫克|幾 ?mg|毫克|\d+\s*mg|一天吃幾次|吃幾次|吃多少|服用多少|用量|幾 ?cc)/i }, // 劑量
+  { id: 'ref.med.dose', kind: 'medication', re: /((?<!高|抗原)劑量|幾顆|幾毫克|幾 ?mg|毫克|\d+\s*mg|一天吃幾次|吃幾次|吃多少|服用多少|用量|幾 ?cc)/i }, // 劑量
   { id: 'ref.med.can-take', kind: 'medication', re: new RegExp(`(可以|能不能|能否|可不可以|要不要|該不該|適合)(自己)?.{0,4}(吃|服用|使用|買)${DRUGS}|${DRUGS}.{0,6}(可以|能不能|能)(吃|服用|一起吃)`, 'i') }, // 能不能吃某藥
   { id: 'ref.med.en', kind: 'medication', re: /\b(what (medicine|medication|drug|pills?) should i|how much .{0,20}(should i take|to take)|dosage|dose of)\b/i }, // English medication
   { id: 'ref.med.vi', kind: 'medication', re: /(uống thuốc gì|liều lượng|uống bao nhiêu)/i }, // Vietnamese medication

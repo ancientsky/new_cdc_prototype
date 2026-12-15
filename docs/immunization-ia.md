@@ -16,7 +16,7 @@
 
 | 官網「預防接種」子項（待核對） | 新站位置 | 型別／檔案 | 狀態 |
 | --- | --- | --- | --- |
-| 疫苗資訊 › 公費疫苗項目與接種時程（現行兒童時程表 11401 版、成人 19–64／65+ 建議時程） | [/vaccines/schedule/](../src/templates/public/vaccine-schedule.mjs) 時程地圖＋表格＋CSV／JSON | 主檔 `content/master/immunization-schedule.json` | ✅ 已有（42 筆待核對） |
+| 疫苗資訊 › 公費疫苗項目與接種時程（現行兒童時程表 11401 版、成人 19–64／65+ 建議時程） | [/vaccines/schedule/](../src/templates/public/vaccine-schedule.mjs) 時程地圖＋表格＋CSV／JSON | 主檔 `content/master/immunization-schedule.json` | ✅ 已有（43 筆待核對） |
 | 疫苗資訊 › 各類對象預防接種建議（嬰幼兒、孕婦、長者、醫護、高風險） | 時程地圖的階段頁籤＋ `/tasks/vaccines/`（依身分找） | 同上 | ✅ 已有；醫療照護工作人員建議尚無獨立內容 |
 | 疫苗資訊 › 疫苗簡介（各疫苗） | `/vaccines/{slug}/` 疫苗頁 | `content/vaccines/*.json` | ✅ 已有 11 頁；黃熱病、流腦、傷寒等旅遊疫苗沒有主檔項目（第九批已記） |
 | 預防接種單位及諮詢資訊（合約院所、狂犬病疫苗施打點、日本腦炎自費院所） | 疫苗頁「哪裡打」→ vaxmap 深連結；`/travel/` 旅遊醫學門診 | `docs/vaxmap-integration.md` | ✅ 流感／新冠／肺鏈有地圖；其他疫苗連到接種資訊頁。狂犬病施打點清單待資料來源 |
@@ -67,7 +67,7 @@ Yulun 決定受害救濟頁要列救濟金額上限。現在頁面有「救濟�
 
 | 官網工具 | 新站位置 | 狀態 |
 | --- | --- | --- |
-| 現行兒童預防接種時程表 | `/vaccines/schedule/` 時程地圖＋表格（主檔 `immunization-schedule.json`） | ✅ 已有（42 筆待核對） |
+| 現行兒童預防接種時程表 | `/vaccines/schedule/` 時程地圖＋表格（主檔 `immunization-schedule.json`） | ✅ 已有（43 筆待核對） |
 | 嬰幼兒預防接種時間試算 | 同頁：輸入年齡＋勾「已接種」，已打的收進「已接種」 | ⚠ 最小版本：只看年齡與勾選，不算下一劑日期 |
 | 各項預防接種間隔時間一覽表 | （尚無） | ⚠ 待承辦人提供一覽表；欄位草案見 [guide-staff.md](guide-staff.md) §18.1 |
 

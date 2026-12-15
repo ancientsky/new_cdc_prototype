@@ -29,10 +29,10 @@ test('rowsOf：依疫苗主檔順序、只列有時程的疫苗、每列依年�
   assert.equal(extra.at(-1).name, 'vaccine.nope');
 });
 
-test('renderMapSvg：字串版與建置頁的 SVG 一致（42 標記、列 id、刻度）；注入字元被跳脫', () => {
+test('renderMapSvg：字串版與建置頁的 SVG 一致（43 標記、列 id、刻度）；注入字元被跳脫', () => {
   const rows = rowsOf(ITEMS, VAX);
   const svg = renderMapSvg(rows, { t: zh });
-  assert.equal((svg.match(/<a class="vxs-mk /g) ?? []).length, 42);
+  assert.equal((svg.match(/<a class="vxs-mk /g) ?? []).length, 43);
   assert.ok(svg.includes(`viewBox="0 0 ${150 + xOf(END_MONTHS)} `));
   assert.match(svg, /<text class="vxs-tick" x="2" y="22" text-anchor="start">0 月<\/text>/, '首刻度靠左');
   assert.match(svg, /text-anchor="end">80 歲<\/text>/, '末刻度靠右');
@@ -44,10 +44,10 @@ test('renderMapSvg：字串版與建置頁的 SVG 一致（42 標記、列 id、
   assert.ok(evil.includes('&lt;img onerror=1&gt;'));
 });
 
-test('renderTableHtml：42 列、費用徽章、待確認徽章、來源 sourceOf 決定連結；非中文加 lang="zh-TW"', () => {
+test('renderTableHtml：43 列、費用徽章、待確認徽章、來源 sourceOf 決定連結；非中文加 lang="zh-TW"', () => {
   const rows = rowsOf(ITEMS, VAX, { lang: 'en' });
   const h = renderTableHtml(rows, { t: (k, v) => T('en', k, v), lang: 'en', sourceOf: (i) => (i.source ? { href: `/x${i.source.url}`, ext: false } : null), scrollLabel: 'scroll' });
-  assert.equal((h.match(/<tr id="sched\./g) ?? []).length, 42);
+  assert.equal((h.match(/<tr id="sched\./g) ?? []).length, 43);
   assert.match(h, /c-pill--ok">Publicly funded/);
   assert.match(h, /c-pill--warn">Pending staff verification/);
   assert.match(h, /<a href="\/xhttps:\/\/[^"]+" lang="zh-TW">/);
@@ -57,11 +57,11 @@ test('renderTableHtml：42 列、費用徽章、待確認徽章、來源 sourceO
   assert.doesNotMatch(zhH, /lang="zh-TW"/);
 });
 
-test('scheduleCsv：BOM、表頭、42 列、逗號與引號跳脫、verified 字串、空上限為空白', () => {
+test('scheduleCsv：BOM、表頭、43 列、逗號與引號跳脫、verified 字串、空上限為空白', () => {
   const csv = scheduleCsv(ITEMS, (id) => VAX.find((v) => v.id === id)?.name ?? id, zh);
   assert.ok(csv.startsWith('﻿'));
   const lines = csv.replace(/^﻿/, '').split('\r\n').filter(Boolean);
-  assert.equal(lines.length, 43);
+  assert.equal(lines.length, 44);
   assert.equal(lines[0].split(',').length, CSV_COLS.length);
   assert.match(lines[0], /^編號,vaccine id,疫苗,劑次／項目/);
   const quoted = scheduleCsv([{ id: 'sched.q', vaccine: 'v', label: 'a,b', note: 'say "hi"', ageMinMonths: 0, ageMaxMonths: null, stage: 'infant', funded: 'self', verified: false }], () => 'V');
@@ -98,7 +98,7 @@ test('月齡換算：splitMonths／joinMonths／monthsText', () => {
   assert.equal(monthsText(0), '出生'); assert.equal(monthsText(15), '15 個月'); assert.equal(monthsText(60), '5 歲'); assert.equal(monthsText(83), '6 歲 11 個月');
 });
 
-test('stateFromItem → buildItem 往返：42 筆都等於原資料（欄位順序不計）', () => {
+test('stateFromItem → buildItem 往返：43 筆都等於原資料（欄位順序不計）', () => {
   for (const i of ITEMS) {
     const back = buildItem(stateFromItem(i));
     const norm = (o) => JSON.stringify(Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined).sort()));
@@ -138,7 +138,7 @@ test('nextId／sortedForExport／diffSummary', () => {
 });
 
 /* ───────── 後台模板 ───────── */
-test('後台 /admin/vaccines/schedule/：登錄、導覽、表單欄位、內嵌資料含 42 筆與 vxs 字串', () => {
+test('後台 /admin/vaccines/schedule/：登錄、導覽、表單欄位、內嵌資料含 43 筆與 vxs 字串', () => {
   assert.deepEqual(adminVx.pages().map((p) => p.path), ['/admin/vaccines/schedule/']);
   assert.ok(NAV.some((n) => n.key === 'vaxschedule' && n.href === '/admin/vaccines/schedule/'));
   assert.equal(adminVx.meta().adminKey, 'vaxschedule');
@@ -147,7 +147,7 @@ test('後台 /admin/vaccines/schedule/：登錄、導覽、表單欄位、內嵌
   for (const f of ['vaccine', 'id', 'label', 'dose', 'ageY', 'ageM', 'maxY', 'maxM', 'noMax', 'ageLabel', 'stage', 'funded', 'recurring', 'group', 'interval', 'note', 'startAt', 'endAt', 'sourceTitle', 'sourceUrl', 'verified']) assert.ok(h.includes(`data-f="${f}"`), f);
   for (const id of ['vx-list', 'vx-map', 'vx-table', 'vx-check', 'vx-out', 'vx-dl', 'vx-csv', 'vx-copydiff', 'vx-add', 'vx-del']) assert.ok(h.includes(`id="${id}"`), id);
   const json = JSON.parse(/<script type="application\/json" id="adm-vxs-data">([\s\S]*?)<\/script>/.exec(h)[1]);
-  assert.equal(json.items.length, 42);
+  assert.equal(json.items.length, 43);
   assert.equal(json.vaccines.length, VAX.length);
   assert.equal(json.strings['vxs.funded.public'], '公費');
   assert.ok(!/<\/script>/.test(JSON.stringify(json)), '內嵌 JSON 不含 </script>');

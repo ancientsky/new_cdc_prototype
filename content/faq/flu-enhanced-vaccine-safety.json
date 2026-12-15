@@ -1,0 +1,85 @@
+{
+  "id": "faq.flu-enhanced-vaccine-safety",
+  "type": "faq",
+  "title": "加強型流感疫苗副作用比較多嗎？可以和新冠或其他疫苗同時打嗎？",
+  "question": "加強型流感疫苗副作用比較多嗎？可以和新冠或其他疫苗同時打嗎？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "doc.flu-vaccine-schedule"
+  ],
+  "diseases": [
+    "disease.influenza"
+  ],
+  "vaccines": [
+    "vaccine.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "加強型疫苗注射部位疼痛、疲倦、肌肉痛等輕微短暫反應可能略多於標準型，但未發現嚴重不良事件增加；截至 2026-12-14 國內無嚴重不良事件通報。可和其他疫苗同時或間隔任何時間接種，同時接種時打在不同肢體。",
+  "keywords": [
+    "加強型流感疫苗",
+    "加強型 副作用",
+    "不良反應",
+    "高劑量",
+    "佐劑",
+    "同時接種",
+    "比較痛"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+    "https://www.cdc.gov.tw/Category/QAPage/D1uGZc4_eZUpZogGNQxEzA"
+  ],
+  "answerMarkdown": "**副作用**：依國際研究，接種加強型流感疫苗後，注射部位疼痛、疲倦及肌肉疼痛等**輕微且短暫**的反應可能略多於標準型疫苗，但**未發現嚴重不良事件風險增加**。國內今年 10 月 1 日開打以來，截至 2026 年 12 月 14 日，尚無嚴重不良事件通報（含死亡、危及生命、住院或其他嚴重不良事件）。\n\n**同時接種**：高劑量及含佐劑流感疫苗都可以和其他疫苗（例如新冠疫苗、肺炎鏈球菌疫苗）**同時接種**，或間隔任何時間接種；同時接種另一種注射疫苗時，應打在**不同肢體**。\n\n接種後如出現呼吸困難、全身起疹等嚴重過敏症狀，請立即就醫。",
+  "structured": {
+    "seriousAdverseEventsReportedAsOf": "2026-12-14",
+    "seriousAdverseEventsReported": 0,
+    "coadministration": "any interval; different limbs",
+    "basisVersion": "2026-27"
+  },
+  "i18n": {
+    "en": {
+      "question": "Does the enhanced flu vaccine cause more side effects? Can it be given with COVID-19 or other vaccines?",
+      "answerMarkdown": "International studies show mild, short-lived reactions such as injection-site pain, tiredness and muscle aches may be slightly more common than with standard vaccines, with no increase in serious adverse events. As of 14 December 2026 no serious adverse events had been reported in Taiwan this season.\n\nHigh-dose and adjuvanted flu vaccines can be given at the same visit as other vaccines (such as COVID-19 or pneumococcal) or at any interval; use a different limb for each injection. Seek care immediately for signs of a severe allergic reaction.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-15"
+    }
+  }
+}

@@ -196,6 +196,38 @@
     ]
   },
   {
+    "id": "term.enhanced-flu-vaccine",
+    "zh-TW": "加強型流感疫苗",
+    "aliases": [
+      "免疫加強型流感疫苗",
+      "高劑量流感疫苗",
+      "含佐劑流感疫苗",
+      "佐劑流感疫苗",
+      "加強版流感疫苗",
+      "加強型疫苗",
+      "高劑量疫苗"
+    ],
+    "en": "Enhanced influenza vaccine (high-dose or adjuvanted)",
+    "ja": "高用量・アジュバント添加インフルエンザワクチン",
+    "tl": "Pinahusay na bakuna sa trangkaso",
+    "vi": "Vắc-xin cúm tăng cường",
+    "id_": "Vaksin influenza yang ditingkatkan",
+    "th": "วัคซีนไข้หวัดใหญ่ชนิดเสริมภูมิ",
+    "domain": "vaccine",
+    "locked": false,
+    "refs": [
+      "vaccine.influenza"
+    ],
+    "machineTranslated": [
+      "ja",
+      "tl",
+      "vi",
+      "id",
+      "th"
+    ],
+    "note": "2026-12-15 新增：加強型＝高劑量（抗原 4 倍）或含佐劑兩類，官網新聞稿與 Q&A 用詞；問「高劑量／佐劑」導到同一組內容。各語言譯名為 Claude 草擬，待核對。"
+  },
+  {
     "id": "term.cdc",
     "zh-TW": "疾病管制署",
     "aliases": [
