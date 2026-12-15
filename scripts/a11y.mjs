@@ -39,10 +39,13 @@ export const PAGES = [
   '/play/hiv-myths/', // 第六十四輪：一般民眾衛教測驗（quiz 種類，真的／假的兩選項）
   // 第八十三輪：疫苗地圖院所資訊有誤回報（表單＋?code= 預填後查院所的狀態列；英文版另掃一次，七語共用同一模板）
   '/vaccines/sites/report/?code=0102020011', '/en/vaccines/sites/report/',
+  '/facilities/', '/facilities/travel-medicine/', '/facilities/travel-medicine/?county=%E8%87%BA%E5%8C%97%E5%B8%82&q=%E9%86%AB%E9%99%A2', '/admin/facilities/', // 第八十八輪：院所名單（篩選後的狀態另掃一次）、後台上傳頁
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 // 第四十八輪（#98）：新增「文字 200%／390」——390 px 寬、根字級放大到 200%（WCAG 1.4.4 放大文字＋1.4.10 Reflow 的實際合併情境）；
 // 這個模式與 320 px 一樣要檢查橫向捲動，並列為阻擋項。
+// 第八十八輪：A11Y_ONLY=子字串 只掃網址含該字串的頁（改一個模板時本機快速重跑；CI 不設，照樣全掃）
+const PAGES_RUN = process.env.A11Y_ONLY ? PAGES.filter((p) => p.includes(process.env.A11Y_ONLY)) : PAGES;
 export const VIEWPORTS = [{ name: '桌機 1280', width: 1280, height: 900 }, { name: '手機 320', width: 320, height: 700 }, { name: '文字 200%／390', width: 390, height: 700, fontScale: 200 }];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const BLOCKING = new Set(['serious', 'critical']);
@@ -152,7 +155,7 @@ async function main() {
   try {
     for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-      for (const p of PAGES) {
+      for (const p of PAGES_RUN) {
         // 全文搜尋的「有結果」畫面要 Pagefind 索引；用 PAGEFIND=off 建置的 dist（本機快速檢查）沒有索引，列為略過而不是逾時失敗。CI 的 dist 一定有索引。
         const noIndex = p.includes('/search/?q=') && !fs.existsSync(path.join(DIST, 'pagefind'));
         if (noIndex || !exists(p)) { if (!skipped.includes(p)) skipped.push(p); continue; }
@@ -195,7 +198,7 @@ async function main() {
   const nWarn = warn.length;
   const md = [];
   md.push('## 無障礙檢測（axe-core）', '');
-  md.push(`- 掃描：${runs} 次（${PAGES.length - skipped.length} 頁 × ${VIEWPORTS.map((v) => v.name).join('、')}）；規則集：${TAGS.join(', ')}`);
+  md.push(`- 掃描：${runs} 次（${PAGES_RUN.length - skipped.length} 頁 × ${VIEWPORTS.map((v) => v.name).join('、')}）；規則集：${TAGS.join(', ')}`);
   if (skipped.length) md.push(`- 略過（dist 內沒有）：${skipped.join('、')}`);
   md.push(`- 焦點遮蔽走查（WCAG 2.4.11 AA＋2.4.12 AAA 選做）：每頁每視窗 Tab 最多 ${FOCUS_TABS} 下、從頁尾 Shift+Tab 最多 ${FOCUS_BACK_TABS} 下；完全遮蔽 ${focusFull.length}、部分遮蔽 ${focusPart.length}（兩者都擋）`);
   md.push(`- 結果：**${nBlock} 項阻擋**（serious／critical${overflow.length ? '＋橫向捲動' : ''}${missing.length ? '＋同站資源 404' : ''}${focusFull.length ? '＋焦點被完全遮蔽' : ''}${focusPart.length ? '＋焦點部分遮蔽' : ''}）、${nWarn} 項警告（moderate／minor）`);

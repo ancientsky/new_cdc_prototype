@@ -297,6 +297,7 @@ export function pathOf(item) {
     case 'job': return `/careers/${item.slug ?? slugOf(item).replace(/^\d{4}-\d{2}-\d{2}-/, '')}/`;
     case 'tender': return `/procurement/${item.slug ?? slugOf(item).replace(/^\d{4}-\d{2}-\d{2}-/, '')}/`;
     case 'interactive': return item.kind === 'easter-egg' ? '/' : `/play/${slugOf(item)}/`;
+    case 'facilitylist': return `/facilities/${item.slug ?? slugOf(item)}/`;
     default: return '/';
   }
 }

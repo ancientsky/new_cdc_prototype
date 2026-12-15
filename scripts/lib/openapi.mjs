@@ -175,6 +175,8 @@ export const ENDPOINTS = [
   ['/v1/faq.json', 'content', 'Q&A（每題含 reviewedAt、owner、whitelist）', arr(withApi('Faq'))],
   ['/v1/news.json', 'content', '新聞稿／通函（近 200 則；annotations 為自動加註）', arr(withApi('News'))],
   ['/v1/letters-push.json', 'content', '致醫界通函推播清單（第八十六輪，給 LINE 疾管家）：近 30 則；push 為承辦人寫的短版，未填時自動截短並標 pushSource: auto', arr({ type: 'object', required: ['id', 'title', 'url', 'push'], properties: { id: { type: 'string' }, letterNo: { type: ['integer', 'string', 'null'] }, title: { type: 'string' }, publishedAt: { type: 'string' }, effectiveAt: { type: ['string', 'null'] }, diseases: arr({ type: 'string' }), owner: { type: 'string' }, url: { type: 'string' }, push: { type: 'object', required: ['title', 'body', 'pushSource'], properties: { title: { type: 'string', maxLength: 40 }, body: { type: 'string', maxLength: 200 }, sendAt: { type: ['string', 'null'] }, pushSource: { enum: ['editor', 'auto'] } } } } })],
+  ['/v1/facilities.json', 'content', '院所名單目錄（第八十八輪）：每份名單的種類、筆數、資料日、待核對狀態與 JSON／CSV 連結', arr({ type: 'object', required: ['id', 'slug', 'title', 'count'], properties: { id: { type: 'string' }, slug: { type: 'string' }, kind: { type: 'string' }, kindLabel: { type: 'string' }, title: { type: 'string' }, owner: { type: 'string' }, dataDate: { type: 'string' }, count: { type: 'integer' }, verification: { type: ['string', 'null'] }, url: { type: 'string' }, api: { type: 'string' }, csv: { type: 'string' } } })],
+  ['/v1/facilities/{slug}.json', 'content', '單一院所名單（全部列：name、county、district、department、phone、address、services、nhiCode、note；services 代碼的顯示名稱在 services 物件）', free],
   ['/v1/documents.json', 'content', '文件全部版本；families 為版本鏈與現行版', arr(withApi('Document')), { families: arr(ref('DocumentFamily')) }],
   ['/v1/clarifications.json', 'content', '謠言澄清', arr(withApi('Clarification'))],
   ['/v1/situation.json', 'situation', '疫情態勢層（疫情中心人工發布，status 四級）', ref('Situation')],
@@ -263,6 +265,7 @@ export function buildOpenApi(site) {
   for (const [p, tag, summary, data, top] of ENDPOINTS) {
     const params = [];
     if (p.startsWith('/v1/migration/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.migration?.lists ?? []).map((l) => l.slug) }, description: '移轉清單 slug（見 /v1/migration/index.json）' });
+    else if (p.startsWith('/v1/facilities/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.facilities ?? []).map((f) => f.slug) }, description: '院所名單 slug（見 /v1/facilities.json）' });
     else if (p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.diseases ?? []).map((d) => d.slug) }, description: '疾病頁 slug（見 /v1/diseases.json 的 api 欄位）' });
     if (p.includes('{county}')) params.push({ name: 'county', in: 'path', required: true, schema: { type: 'string', enum: (site?.counties ?? []).map((c) => c.code) }, description: '內政部 5 碼縣市代碼（content/master/counties.json）' });
     if (p.includes('{task}')) params.push({ name: 'task', in: 'path', required: true, schema: { type: 'string', enum: config.tasks.map((t) => t.key) } });

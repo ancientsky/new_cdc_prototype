@@ -21,6 +21,7 @@ import { addLateTodos } from './governance.mjs';
 import { buildSiteOutputs } from './vaxmap.mjs';
 import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
 import { letterPush } from './letter-push.mjs';
+import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -444,6 +445,13 @@ export function emitApi(fullSite, write) {
   put('v1/letters-push.json', [...published(c.news)].filter((n) => n.newsType === 'letter').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 30)
     .map((n) => ({ id: n.id, letterNo: n.letterNo ?? null, title: n.title, publishedAt: n.publishedAt, effectiveAt: n.effectiveAt ?? null, diseases: n.diseases ?? [], owner: n.owner, url: absUrl(pathOf(n)), push: letterPush(n) })),
   {}, {}, '致醫界通函推播清單（近 30 則；push.title ≤ 40 字、push.body ≤ 200 字，pushSource：editor／auto）');
+  // 第八十八輪（FE-31、FE-36）：院所名單。清單一支、每份名單一支（含全部列），CSV 與後台上傳同格式（下載、改、再上傳）
+  const facs = published(c.facilities).sort((a, b) => a.id.localeCompare(b.id));
+  put('v1/facilities.json', facs.map((f) => ({ id: f.id, slug: f.slug, kind: f.kind, kindLabel: FACILITY_KINDS[f.kind] ?? f.kind, title: f.title, owner: f.owner, dataDate: f.dataDate, count: f.rows.length, verification: f.verification?.status ?? null, url: absUrl(pathOf(f)), api: absUrl(`/v1/facilities/${f.slug}.json`), csv: absUrl(`/facilities/${f.slug}.csv`) })), {}, {}, '院所名單目錄（旅遊醫學門診、愛滋指定醫事機構等；每份名單另有完整 JSON 與 CSV）');
+  for (const f of facs) {
+    put(`v1/facilities/${f.slug}.json`, { ...strip(f), kindLabel: FACILITY_KINDS[f.kind] ?? f.kind, csv: absUrl(`/facilities/${f.slug}.csv`) }, {}, {}, `院所名單：${f.title}`);
+    write(`facilities/${f.slug}.csv`, facilityCsv(f));
+  }
   put('v1/documents.json', [...published(c.documents)].sort((a, b) => (a.family ?? '').localeCompare(b.family ?? '') || (a.effectiveAt ?? '').localeCompare(b.effectiveAt ?? '')).map(strip), {}, { families: site.gov.families }, '文件全部版本（isCurrent、supersedes、supersededBy）；families 為版本鏈');
   put('v1/clarifications.json', published(c.clarifications).map(strip), {}, {}, '謠言澄清');
 

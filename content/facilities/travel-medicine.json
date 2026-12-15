@@ -1,0 +1,321 @@
+{
+  "id": "facilities.travel-medicine",
+  "type": "facilitylist",
+  "slug": "travel-medicine",
+  "kind": "travel-medicine",
+  "title": "旅遊醫學門診合約醫院",
+  "owner": "unit.quarantine",
+  "publishedAt": "2026-03-04",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "summary": "全國 33 家旅遊醫學門診合約醫院：出國前評估、旅遊疫苗與預防用藥諮詢；其中 8 家提供 M 痘疫苗自費接種。可依縣市篩選，看診時間請先電話確認。",
+  "keywords": [
+    "旅遊醫學門診",
+    "出國前",
+    "旅遊疫苗",
+    "合約醫院",
+    "M痘疫苗"
+  ],
+  "dataDate": "2026-03-04",
+  "sourceUrl": "https://www.cdc.gov.tw/Category/Page/ucmuQnzcJPue77qHt0IXeg",
+  "verification": {
+    "status": "pending",
+    "note": "電話、分機與提供 M 痘疫苗的院所尚待逐家核對，出發前請先電話確認。",
+    "pendingItems": [
+      "逐家核對電話、分機與科別",
+      "確認 M 痘疫苗自費接種服務院所"
+    ],
+    "sources": [
+      {
+        "label": "現行官網：旅遊醫學門診合約醫院據點",
+        "url": "https://www.cdc.gov.tw/Category/Page/ucmuQnzcJPue77qHt0IXeg",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "diseases": [
+    "disease.mpox",
+    "disease.malaria"
+  ],
+  "services": {
+    "mpox-selfpay": "M痘疫苗自費接種服務"
+  },
+  "contactNote": "各院看診時段不同，出發前 4 到 6 週先電話預約；分機以醫院公告為準。",
+  "rows": [
+    {
+      "name": "衛生福利部基隆醫院",
+      "county": "基隆市",
+      "department": "家庭醫學科",
+      "phone": "02-2429-2525 #5610、5618",
+      "address": "基隆市信義區信二路268號"
+    },
+    {
+      "name": "馬偕紀念醫院臺北院區",
+      "county": "臺北市",
+      "department": "家庭醫學科",
+      "phone": "02-2543-3535 #2131",
+      "address": "臺北市中山區中山北路二段92號"
+    },
+    {
+      "name": "臺大醫院",
+      "county": "臺北市",
+      "department": "家庭醫學科第10診(旅遊醫學特別門診)",
+      "phone": "02-2312-3456 #267614",
+      "address": "臺北市中正區常德街1號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "三軍總醫院內湖院區",
+      "county": "臺北市",
+      "department": "旅遊醫學門診",
+      "phone": "02-8792-3311",
+      "address": "臺北市內湖區成功路二段325號"
+    },
+    {
+      "name": "臺北市立萬芳醫院",
+      "county": "臺北市",
+      "department": "家庭醫學科",
+      "phone": "02-2930-7930",
+      "address": "臺北市文山區興隆路三段111號"
+    },
+    {
+      "name": "臺北醫學大學附設醫院",
+      "county": "臺北市",
+      "department": "家庭醫學科",
+      "phone": "02-2737-2181",
+      "address": "臺北市信義區吳興街252號"
+    },
+    {
+      "name": "亞東紀念醫院",
+      "county": "新北市",
+      "department": "家庭醫學科",
+      "phone": "02-8966-7000",
+      "address": "新北市板橋區南雅南路二段21號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "臺北慈濟醫院",
+      "county": "新北市",
+      "department": "家庭醫學科",
+      "phone": "02-6628-9779 #2289",
+      "address": "新北市新店區建國路289號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "羅東聖母醫院",
+      "county": "宜蘭縣",
+      "department": "家庭醫學科",
+      "phone": "03-954-4106",
+      "address": "宜蘭縣羅東鎮中正南路160號"
+    },
+    {
+      "name": "聯新國際醫院桃園國際機場醫療中心",
+      "county": "桃園市",
+      "department": "不分科",
+      "phone": "03-398-3456",
+      "address": "桃園市大園區航站南路15號"
+    },
+    {
+      "name": "衛生福利部桃園醫院",
+      "county": "桃園市",
+      "department": "旅遊醫學科",
+      "phone": "03-369-9721 #8555",
+      "address": "桃園市桃園區中山路1492號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "臺大醫院新竹分院",
+      "county": "新竹市",
+      "department": "家庭醫學科",
+      "phone": "03-532-6151 #3753",
+      "address": "新竹市北區經國路一段442巷25號"
+    },
+    {
+      "name": "東元綜合醫院",
+      "county": "新竹縣",
+      "department": "感染科",
+      "phone": "03-552-7000",
+      "address": "新竹縣竹北市縣政二路69號"
+    },
+    {
+      "name": "衛生福利部苗栗醫院",
+      "county": "苗栗縣",
+      "department": "職業醫學科",
+      "phone": "037-261-920",
+      "address": "苗栗縣苗栗市為公路747號"
+    },
+    {
+      "name": "衛生福利部臺中醫院",
+      "county": "臺中市",
+      "department": "家庭醫學科",
+      "phone": "04-2229-4411",
+      "address": "臺中市西區三民路一段199號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "童綜合醫院梧棲院區",
+      "county": "臺中市",
+      "department": "國際旅遊與留學預防接種門診",
+      "phone": "04-2658-1919 #6122",
+      "address": "臺中市梧棲區臺灣大道八段699號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "臺中榮民總醫院",
+      "county": "臺中市",
+      "department": "家庭醫學科",
+      "phone": "04-2359-2525",
+      "address": "臺中市西屯區臺灣大道四段1650號"
+    },
+    {
+      "name": "彰化基督教醫院",
+      "county": "彰化縣",
+      "department": "旅遊醫學門診",
+      "phone": "04-723-8595",
+      "address": "彰化市南校街135號"
+    },
+    {
+      "name": "埔里基督醫院",
+      "county": "南投縣",
+      "department": "感染科",
+      "phone": "049-291-2151",
+      "address": "南投縣埔里鎮鐵山路1號"
+    },
+    {
+      "name": "衛生福利部南投醫院",
+      "county": "南投縣",
+      "department": "國際旅遊醫學門診",
+      "phone": "049-223-1150",
+      "address": "南投縣南投市復興路478號"
+    },
+    {
+      "name": "臺大醫院雲林分院",
+      "county": "雲林縣",
+      "department": "社區及家庭醫學科",
+      "phone": "05-532-3911",
+      "address": "雲林縣斗六市雲林路二段579號"
+    },
+    {
+      "name": "天主教聖馬爾定醫院",
+      "county": "嘉義市",
+      "department": "健康管理中心",
+      "phone": "05-275-6000 #3302、3303",
+      "address": "嘉義市東區大雅路二段565號"
+    },
+    {
+      "name": "嘉義長庚紀念醫院",
+      "county": "嘉義縣",
+      "department": "旅遊醫學門診",
+      "phone": "05-362-1000",
+      "address": "嘉義縣朴子市嘉朴路西段6號"
+    },
+    {
+      "name": "成大醫院",
+      "county": "臺南市",
+      "department": "家庭醫學科",
+      "phone": "06-235-3535 #2270",
+      "address": "臺南市北區勝利路138號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "高雄市立小港醫院",
+      "county": "高雄市",
+      "department": "家庭醫學科",
+      "phone": "07-803-6783",
+      "address": "高雄市小港區山明路482號"
+    },
+    {
+      "name": "高雄市立聯合醫院",
+      "county": "高雄市",
+      "department": "小兒科",
+      "phone": "07-555-2565",
+      "address": "高雄市鼓山區中華一路976號",
+      "services": [
+        "mpox-selfpay"
+      ]
+    },
+    {
+      "name": "屏東基督教醫院",
+      "county": "屏東縣",
+      "department": "旅遊醫學門診",
+      "phone": "08-736-8686",
+      "address": "屏東縣屏東市大連路60號"
+    },
+    {
+      "name": "衛生福利部花蓮醫院",
+      "county": "花蓮縣",
+      "department": "家庭醫學科",
+      "phone": "03-835-8141",
+      "address": "花蓮縣花蓮市中正路600號"
+    },
+    {
+      "name": "花蓮慈濟醫院",
+      "county": "花蓮縣",
+      "department": "旅遊醫學門診",
+      "phone": "03-856-1825",
+      "address": "花蓮縣花蓮市中央路三段707號"
+    },
+    {
+      "name": "衛生福利部臺東醫院",
+      "county": "臺東縣",
+      "department": "國際旅遊醫學門診",
+      "phone": "089-324-112",
+      "address": "臺東縣臺東市五權街1號"
+    },
+    {
+      "name": "衛生福利部金門醫院",
+      "county": "金門縣",
+      "department": "家庭醫學科",
+      "phone": "082-332-546",
+      "address": "金門縣金湖鎮復興路2號"
+    },
+    {
+      "name": "連江縣立醫院",
+      "county": "連江縣",
+      "department": "健檢門診",
+      "phone": "0836-23995",
+      "address": "連江縣南竿鄉復興村217號"
+    },
+    {
+      "name": "三軍總醫院澎湖分院",
+      "county": "澎湖縣",
+      "department": "旅遊醫學門診",
+      "phone": "06-921-1116",
+      "address": "澎湖縣馬公市前寮里90號"
+    }
+  ]
+}

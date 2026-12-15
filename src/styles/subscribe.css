@@ -33,3 +33,35 @@
 /* 第八十七輪：依疾病的 RSS 頻道清單（幾十個疾病，分欄排；窄螢幕自然變一欄） */
 .c-sub__dfeeds { columns: 14rem; column-gap: 2rem; }
 .c-sub__dfeeds li { break-inside: avoid; }
+
+/* 第八十八輪：院所名單（/facilities/）。放在這支樣式表而不是 components.css：只有訂閱與院所名單頁用得到，components.css 已貼近預算 */
+.c-faclist { list-style: none; padding: 0; display: grid; gap: var(--sp-4); }
+.c-facfilter { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-end; margin: var(--sp-4) 0; }
+.c-facfilter fieldset { border: 0; padding: 0; margin: 0; }
+.c-factable th[scope="row"] { font-weight: 600; text-align: left; }
+@media print {
+  .c-facfilter, .c-facactions, .c-page-data, .c-feedback { display: none !important; }
+  .c-factable tr[hidden] { display: none !important; }
+  .c-tablewrap { overflow: visible !important; }
+}
+.c-facfilter { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft, #f6f8f7); }
+.c-facfilter__q { flex: 1 1 16rem; }
+.c-facfilter__count { flex-basis: 100%; margin: 0; font-weight: 600; }
+.c-facfilter__mine { flex-basis: 100%; margin: 0; }
+.c-factable tbody tr:hover { background: var(--bg-soft, #f6f8f7); }
+.c-facfilter legend { font-weight: 600; font-size: var(--fs-sm, .9rem); margin-bottom: 4px; }
+.c-factable__svc .c-pill { white-space: nowrap; }
+/* 手機：一列一張卡。th／td 有明寫 role，改 display 也不會丟掉表格語意（facilities.mjs 註解） */
+@media (max-width: 40rem) {
+  .c-facwrap { border: 0; overflow: visible; }
+  .c-factable, .c-factable tbody, .c-factable tr, .c-factable td, .c-factable th { display: block; width: auto; }
+  .c-factable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .c-factable tr { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3); background: #fff; }
+  .c-factable tr[hidden] { display: none; }
+  .c-factable td, .c-factable th { border: 0; padding: 2px 0; }
+  .c-factable .c-factable__name { font-size: 1.05rem; order: -1; }
+  .c-factable .c-factable__county { color: var(--ink-2); font-size: var(--fs-sm, .9rem); }
+  .c-factable td[data-label]:not(.c-factable__county):not(.c-factable__svc)::before { content: attr(data-label) "："; color: var(--ink-2); }
+  .c-factable td a[href^="tel:"] { display: inline-block; min-height: 44px; line-height: 44px; }
+  .c-factable .c-factable__none { display: none; }
+}

@@ -60,6 +60,7 @@ export const NAV = [
   { key: 'bulletin', href: '/admin/bulletin/edit/', label: '疫情報導' },
   { key: 'interactives', href: '/admin/interactives/', label: '互動與彩蛋' }, // 第六十二輪（docs/interactives.md）
   { key: 'shortlinks', href: '/admin/shortlinks/', label: '短網址' }, // 第七十八輪（docs/shortlinks.md）
+  { key: 'facilities', href: '/admin/facilities/', label: '院所名單' }, // 第八十八輪（docs/facilities.md）
   { key: 'todos', href: '/admin/todos/', label: '連動待辦', count: 'todos' },
   { key: 'ai-status', href: '/admin/ai-status/', label: 'AI 開關' },
   { key: 'reports', href: '/admin/reports/', label: '回報' },

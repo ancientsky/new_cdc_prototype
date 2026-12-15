@@ -259,6 +259,7 @@ export const DIR_TYPE = {
   research: 'research', jobs: 'job', tenders: 'tender', migration: 'migration', situation: 'situation', articles: 'article',
   themes: 'theme', // 第六十輪（Issue #127）：節慶主題，公關室快車道
   interactives: 'interactive', // 第六十二輪：互動模組（彩蛋等），快車道、各權責單位
+  facilities: 'facilitylist', // 第八十八輪：院所名單（一般車道、各權責單位）
   shortlinks: 'shortlink', // 第七十八輪：短網址（只是指向已上線內容），快車道；退役清單 _retired.json 例外走一般車道（classifyFile）
 };
 

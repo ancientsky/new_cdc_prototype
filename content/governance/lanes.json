@@ -71,7 +71,8 @@
         "dataset",
         "media",
         "migration",
-        "article"
+        "article",
+        "facilitylist"
       ],
       "autoMerge": false,
       "requiredApprovals": 1,

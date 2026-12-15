@@ -35,6 +35,7 @@ export function itemPath(item) {
     case 'tender': return `/procurement/${item.slug ?? slugOf(item)}/`;
     case 'banner': return `/campaigns/#${item.id}`;
     case 'interactive': return item.kind === 'easter-egg' ? '/' : `/play/${slugOf(item)}/`;
+    case 'facilitylist': return `/facilities/${item.slug ?? slugOf(item)}/`;
     default: return '/';
   }
 }
