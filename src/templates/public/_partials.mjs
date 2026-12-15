@@ -336,6 +336,13 @@ export const CARD_STYLES = {
 };
 export const cardStyleOf = (it) => (it?.cardStyle in CARD_STYLES ? it.cardStyle : 'standard');
 
+/** 第八十四輪：把「282 例（境外移入 250 例）」拆成主數字「282 例」與補充「（境外移入 250 例）」；
+ *  外語（樣板組出的「282 cases (250 imported)」）同樣適用。沒有結尾括號就原樣回傳。 */
+export function splitMetricValue(v) {
+  const m = /^(.+?)\s*([（(][^（()）]+[）)])$/.exec(String(v ?? ''));
+  return m ? [m[1], m[2]] : [String(v ?? ''), ''];
+}
+
 export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   const { site, t } = ctx;
   const dm = site.diseaseMasterById.get(it.disease);
@@ -347,10 +354,14 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   const demo = it.illustrative ? html`<span class="c-sit-card__demo">${t('illustrative')}</span>` : '';
   const arrow = html`<span class="c-sit-card__arrow c-sit-card__arrow--${it.trend}" aria-hidden="true">${trendArrow(it.trend)}</span>`;
   const trendSr = html`<span class="sr-only">${t(`trend.${it.trend}`)}</span>`;
-  const metric = html`<p class="c-sit-card__metric">${arrow}<span class="c-sit-card__num">${sitField(ctx, it, 'metricValue')}</span>${trendSr}${demo}</p>`;
-  const desc = html`<p class="c-sit-card__desc">${sitField(ctx, it, 'metricLabel')}${sitField(ctx, it, 'deltaText') ? html`<br><span class="c-sit-card__delta">${sitField(ctx, it, 'deltaText')}</span>` : ''}</p>`;
+  // 第八十四輪：大數字只放主數字。metricValue 結尾的括號補充（如「282 例（境外移入 250 例）」）移到指標名稱後面，
+  // 否則長字串在四欄卡片裡換成三行、箭頭被擠到獨占一行，四張卡高低不一（docs/guide-staff.md 第 4 節）
+  const [mainValue, valueNote] = splitMetricValue(sitField(ctx, it, 'metricValue'));
+  const metric = html`<p class="c-sit-card__metric">${arrow}<span class="c-sit-card__num">${mainValue}</span>${trendSr}${demo}</p>`;
+  const desc = html`<p class="c-sit-card__desc">${sitField(ctx, it, 'metricLabel')}${valueNote}${sitField(ctx, it, 'deltaText') ? html`<br><span class="c-sit-card__delta">${sitField(ctx, it, 'deltaText')}</span>` : ''}</p>`;
   const advice = html`<p class="c-sit-card__advice"><b>${t('sit.advice')}</b>${sitField(ctx, it, 'advice')}</p>`;
-  // 第五十七輪：登革熱等有地圖的疾病，卡片底部加「登革熱地圖 ↗」（開新視窗；docs/denguemap-integration.md 1.2）
+  // 第五十七輪：登革熱等有地圖的疾病加「登革熱地圖 ↗」（開新視窗；docs/denguemap-integration.md 1.2）。
+  // 第八十四輪：標準／趨勢圖樣版改放在「建議」上方，讓「建議」和其他卡一樣貼齊卡片底部、四張卡橫向對齊
   const dmLink = DENGUEMAP_OF_DISEASE[it.disease]?.card && site.config?.denguemapUrl ? html`<p class="c-sit-card__dm">${denguemapButton(ctx, { view: 'map', type: 'local', label: t('denguemap.short'), cls: 'c-sit-card__dmlink' })}</p>` : '';
   const open = () => html`<article class="c-sit-card c-sit-card--${it.status} c-sit-card--${variant} c-sit-card--style-${style}">`;
   if (style === 'minimal') {
@@ -376,16 +387,16 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   ${metric}
   <figure class="c-sit-card__spark">${raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 220, height: 44, title }))}<figcaption>${labels.length ? html`<span>${labels[0]}</span><span>${t('situation.weekly', { n: it.weekly.length })}</span><span>${labels[labels.length - 1]}</span>` : t('situation.weekly', { n: it.weekly.length })}</figcaption></figure>
   ${desc}
-  ${advice}
   ${dmLink}
+  ${advice}
 </article>`;
   }
   return html`${open()}
   ${head}
   ${metric}
   ${desc}
-  ${advice}
   ${dmLink}
+  ${advice}
 </article>`;
 }
 
