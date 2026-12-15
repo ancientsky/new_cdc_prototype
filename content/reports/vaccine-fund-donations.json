@@ -1,0 +1,94 @@
+{
+  "id": "reports.vaccine-fund-donations",
+  "type": "reportseries",
+  "slug": "vaccine-fund-donations",
+  "kind": "disclosure",
+  "title": "疫苗基金專戶接受主動捐款徵信",
+  "owner": "unit.accounting",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "audience": [
+    "public"
+  ],
+  "summary": "疫苗基金專戶每季接受各界主動捐款的公開徵信資料（PDF）。",
+  "keywords": [
+    "疫苗基金",
+    "捐款",
+    "公開徵信",
+    "政府資訊公開"
+  ],
+  "frequency": "quarterly",
+  "issueLabelSuffix": "疫苗基金專戶接受主動捐款徵信資料",
+  "sourceUrl": "https://www.cdc.gov.tw/Category/Page/CIy--f_6O0__x-lXRm0JEw",
+  "verification": {
+    "status": "pending",
+    "note": "各期檔案取自現行官網「捐款疫苗基金」頁（2026-12-15）。權責單位暫填主計室，待確認；公開依據待權責單位填寫。",
+    "pendingItems": [
+      "逐期核對期別與檔案（搬遷時改存新站檔案庫）",
+      "確認權責單位與公開依據"
+    ],
+    "sources": [
+      {
+        "label": "現行官網：疫苗基金專戶接受主動捐款徵信",
+        "url": "https://www.cdc.gov.tw/Category/Page/CIy--f_6O0__x-lXRm0JEw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "issues": [
+    {"label": "115年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2026, "periodStart": "2026-07-01", "periodEnd": "2026-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/JsA6NNe7q0ELSGEG9V6hqw", "fileType": "pdf"},
+    {"label": "115年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2026, "periodStart": "2026-04-01", "periodEnd": "2026-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/aNfHiz6WIZpih-WXOngTFQ", "fileType": "pdf"},
+    {"label": "115年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2026, "periodStart": "2026-01-01", "periodEnd": "2026-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/jaUeiAUn1sbOYbCIYdMc5A", "fileType": "pdf"},
+    {"label": "114年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2025, "periodStart": "2025-10-01", "periodEnd": "2025-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/497--FBk5O3yfPPEFtWY4Q", "fileType": "pdf"},
+    {"label": "114年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2025, "periodStart": "2025-07-01", "periodEnd": "2025-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/gpYHI7ZD1ICBGncWEorESw", "fileType": "pdf"},
+    {"label": "114年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2025, "periodStart": "2025-04-01", "periodEnd": "2025-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/Tmek1np5YP3ircnWIR2n4g", "fileType": "pdf"},
+    {"label": "114年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2025, "periodStart": "2025-01-01", "periodEnd": "2025-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/oic7pMY-7q4sTO1i5Ytyag", "fileType": "pdf"},
+    {"label": "113年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2024, "periodStart": "2024-10-01", "periodEnd": "2024-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/uT3-xTsI43_2lKVIvj_wQw", "fileType": "pdf"},
+    {"label": "113年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2024, "periodStart": "2024-07-01", "periodEnd": "2024-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/7whOy8xJp74OPf_BTPOWRQ", "fileType": "pdf"},
+    {"label": "113年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2024, "periodStart": "2024-04-01", "periodEnd": "2024-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/bgKL7mMybyoNmABPsdsMqA", "fileType": "pdf"},
+    {"label": "113年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2024, "periodStart": "2024-01-01", "periodEnd": "2024-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/Uza6GFkrL_vQUm8E6xVR5A", "fileType": "pdf"},
+    {"label": "112年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2023, "periodStart": "2023-10-01", "periodEnd": "2023-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/UA-kZsLsaXQuCCc_w9X9Ag", "fileType": "pdf"},
+    {"label": "112年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2023, "periodStart": "2023-07-01", "periodEnd": "2023-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/epWipYnxML5SFkpNXqn8Eg", "fileType": "pdf"},
+    {"label": "112年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2023, "periodStart": "2023-04-01", "periodEnd": "2023-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/r8L85gDZ6SvAjG4WQaiq7Q", "fileType": "pdf"},
+    {"label": "112年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2023, "periodStart": "2023-01-01", "periodEnd": "2023-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/y2eoEovBxtHP-R7wH8bcrA", "fileType": "pdf"},
+    {"label": "111年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2022, "periodStart": "2022-10-01", "periodEnd": "2022-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/ubhTpgl0B8gVqQ749XdyCg", "fileType": "pdf"},
+    {"label": "111年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2022, "periodStart": "2022-07-01", "periodEnd": "2022-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/ZQbqln-LkbxEIFQituHGtg", "fileType": "pdf"},
+    {"label": "111年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2022, "periodStart": "2022-04-01", "periodEnd": "2022-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/cagN9k3RKhQoE9hAkFmMAg", "fileType": "pdf"},
+    {"label": "111年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2022, "periodStart": "2022-01-01", "periodEnd": "2022-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/WXYkx-rQeazzgpYiwMR4Lw", "fileType": "pdf"},
+    {"label": "110年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2021, "periodStart": "2021-10-01", "periodEnd": "2021-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/bazDuDQpD1TrgnugNTfqMA", "fileType": "pdf"},
+    {"label": "110年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2021, "periodStart": "2021-07-01", "periodEnd": "2021-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/ltGaw3RO1REAJb_hqIe8Gg", "fileType": "pdf"},
+    {"label": "110年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2021, "periodStart": "2021-04-01", "periodEnd": "2021-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/9F1UOxrDcDrM9pJ9oVAJfw", "fileType": "pdf"},
+    {"label": "110年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2021, "periodStart": "2021-01-01", "periodEnd": "2021-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/TxBWn0kq2dUMLPi7EsoRjg", "fileType": "pdf"},
+    {"label": "109年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2020, "periodStart": "2020-10-01", "periodEnd": "2020-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/L6d5sHKC6hh07saXLOI8Zw", "fileType": "pdf"},
+    {"label": "109年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2020, "periodStart": "2020-07-01", "periodEnd": "2020-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/43m3BiL4jt0Uqyc67jBw_A", "fileType": "pdf"},
+    {"label": "109年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2020, "periodStart": "2020-04-01", "periodEnd": "2020-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/C1L0ZQHRYQ2VqXpJSdqQ4Q", "fileType": "pdf"},
+    {"label": "109年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2020, "periodStart": "2020-01-01", "periodEnd": "2020-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/2wHDPX2wyDufy3sI3qfHjg", "fileType": "pdf"},
+    {"label": "108年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2019, "periodStart": "2019-10-01", "periodEnd": "2019-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/gWmio2yACt9e-x6k12S18w", "fileType": "pdf"},
+    {"label": "108年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2019, "periodStart": "2019-07-01", "periodEnd": "2019-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/6Iuktnvx6TturbxH5qN-FQ", "fileType": "pdf"},
+    {"label": "108年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2019, "periodStart": "2019-04-01", "periodEnd": "2019-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/ozz9FwpacMiwg4PeGjIEVQ", "fileType": "pdf"},
+    {"label": "108年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2019, "periodStart": "2019-01-01", "periodEnd": "2019-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/xwFO_WljKqI4cNbR6zWoGw", "fileType": "pdf"},
+    {"label": "107年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2018, "periodStart": "2018-10-01", "periodEnd": "2018-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/iVyDnLgm-4DAtVzM-rHKQw", "fileType": "pdf"},
+    {"label": "107年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2018, "periodStart": "2018-07-01", "periodEnd": "2018-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/ZxcabNWv_imIWaKwuoiNyQ", "fileType": "pdf"},
+    {"label": "107年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2018, "periodStart": "2018-04-01", "periodEnd": "2018-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/O-ba0YtnS0KsIF7VpUr_AA", "fileType": "pdf"},
+    {"label": "107年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2018, "periodStart": "2018-01-01", "periodEnd": "2018-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/P7FTHCyeg_7OqGkz01IqWQ", "fileType": "pdf"},
+    {"label": "106年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2017, "periodStart": "2017-10-01", "periodEnd": "2017-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/_yuXB4KgTx7J_Qq9izMGDQ", "fileType": "pdf"},
+    {"label": "106年7-9月疫苗基金專戶接受主動捐款徵信資料", "year": 2017, "periodStart": "2017-07-01", "periodEnd": "2017-09-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/SfNc2y8znrdw3DpyHx3MaQ", "fileType": "pdf"},
+    {"label": "106年4-6月疫苗基金專戶接受主動捐款徵信資料", "year": 2017, "periodStart": "2017-04-01", "periodEnd": "2017-06-30", "fileUrl": "https://www.cdc.gov.tw/File/Get/6VSNsVKJMPzkP4XO2gA1Sg", "fileType": "pdf"},
+    {"label": "106年1-3月疫苗基金專戶接受主動捐款徵信資料", "year": 2017, "periodStart": "2017-01-01", "periodEnd": "2017-03-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/lZYkNnj4TRNFmmMp6p90ig", "fileType": "pdf"},
+    {"label": "105年10-12月疫苗基金專戶接受主動捐款徵信資料", "year": 2016, "periodStart": "2016-10-01", "periodEnd": "2016-12-31", "fileUrl": "https://www.cdc.gov.tw/File/Get/StezmN-ivbMfnIqd-DybpA", "fileType": "pdf"}
+  ]
+}

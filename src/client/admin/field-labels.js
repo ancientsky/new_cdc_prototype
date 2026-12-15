@@ -9,7 +9,7 @@ export const FIELD_LABELS = {
   keywords: '關鍵字', diseases: '相關疾病', vaccines: '相關疫苗', countries: '相關國家', basedOn: '依據正本', structured: '結構化欄位', assets: '附件與圖片',
   question: '問題', answerMarkdown: '答案內文', bodyMarkdown: '內文', clarificationMarkdown: '澄清說明', claim: '網傳訊息', verdict: '查證結果', shareText: '可轉傳短訊',
   introMarkdown: '簡介', abstractMarkdown: '摘要內文', machineReadableMarkdown: '文件全文', transcriptMarkdown: '逐字稿', blocks: '內容區塊', publishAt: '排程上線時間',
-  urgent: '緊急發布', family: '文件系列', version: '版次', effectiveAt: '生效日', supersedes: '取代的版本', docType: '文件類型', newsType: '新聞類型', letterNo: '通函號',
+  urgent: '緊急發布', family: '文件系列', version: '版次', effectiveAt: '生效日', supersedes: '取代的版本', docType: '文件類型', newsType: '新聞類型', letterNo: '通函號', push: '推播短版',
   i18n: '其他語言譯文', aiWhitelist: 'AI 引用白名單', verification: '內容確認狀態', sourceLang: '來源語言', producedAt: '製作日期', mediaType: '影音類型',
   chapters: '章節', youtubeId: 'YouTube 影片', deadlineAt: '截止日', links: '相關連結', steps: '申請步驟', sections: '章節', authors: '作者', issueId: '卷期', articleNo: '篇次', pages: '頁碼',
 };

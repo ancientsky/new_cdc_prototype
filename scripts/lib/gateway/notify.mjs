@@ -1,7 +1,8 @@
 // @ts-check
 // 寫入閘道的通知（第三十輪）：送審 → 通知審核人；退回／核准上線 → 通知承辦人。
-// 跟第二十八輪電子報一樣「不真的寄」：Email 寫成 .eml 到 .local/outbox/，Teams 寫成 JSON 到 .local/outbox/teams/。
-// 正式環境把這兩個寫檔換成 SMTP（機關郵件主機）與 Teams 的 Incoming Webhook／Power Automate Workflows 即可，內容格式不變。
+// 跟第二十八輪電子報一樣「不真的寄」：Email 寫成 .eml 到 .local/outbox/，Google Chat 訊息寫成 JSON 到 .local/outbox/gchat/。
+// 第八十六輪：署內沒有 Teams，即時通知改走 Google Chat（規格 INT-03）。設了 GOOGLE_CHAT_WEBHOOK 就同時真的送到聊天室；
+// 沒設（原型、測試）只寫檔。Email 正式環境換成 SMTP（機關郵件主機），內容格式不變。
 // 通知內文只用同事的語言（送審、退回、核准上線），不出現任何 Git 用語。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,25 +20,89 @@ const KIND_TEXT = {
 };
 
 /**
- * @param {{ outboxDir: string, now?: () => number }} opts
+ * Google Chat Incoming Webhook 網址檢查：只接受 https://chat.googleapis.com/v1/spaces/{space}/messages?key=…&token=…
+ * 為什麼要檢查：webhook 網址來自環境變數，打錯（或被改成別的主機）時閘道會把審核通知（含內容標題與後台連結）送到別處。
+ * 網址本身含 key 與 token，等同密碼：只放環境變數／祕密管理，不寫進設定檔、不印到 log。
+ * @param {string|undefined|null} url @returns {URL|null}
  */
-export function createNotifier({ outboxDir, now = () => Date.now() }) {
-  const teamsDir = path.join(outboxDir, 'teams');
+export function parseChatWebhook(url) {
+  if (!url) return null;
+  let u;
+  try { u = new URL(url); } catch { throw new Error('GOOGLE_CHAT_WEBHOOK 不是合法網址'); }
+  if (u.protocol !== 'https:' || u.hostname !== 'chat.googleapis.com' || !/^\/v1\/spaces\/[^/]+\/messages$/.test(u.pathname) || !u.searchParams.get('key') || !u.searchParams.get('token')) {
+    throw new Error('GOOGLE_CHAT_WEBHOOK 必須是 https://chat.googleapis.com/v1/spaces/…/messages?key=…&token=… 形式（Google Chat 聊天室「應用程式與整合 → Webhook」產生的網址）');
+  }
+  return u;
+}
+
+/** 從後台連結取出送審編號（?item= 或 ?gw=），當 Google Chat 的 threadKey；取不到就用內容標題 */
+function threadKeyOf(ctx) {
+  const m = /[?&](?:item|gw)=([^&#]+)/.exec(ctx.link ?? '');
+  const raw = ctx.threadKey ?? (m ? decodeURIComponent(m[1]) : ctx.title);
+  return String(raw).replace(/[^\w.-]/g, '_').slice(0, 120) || 'cdc-web';
+}
+
+/**
+ * Google Chat 訊息本體（cardsV2）。text 是通知中心與手機推播看到的那一行；卡片給聊天室裡點開看。
+ * 收件人只列姓名：Incoming Webhook 只能用 Chat 的使用者 ID（users/123…）標註，不能用 Email；
+ * 正式環境若要真的 @ 到人，需由 Workspace 管理員提供 AD 帳號 → Chat 使用者 ID 對照（docs/deploy.md §36）。
+ */
+export function buildChatMessage({ kind, subject, lead, ctx, action }) {
+  const names = ctx.to.map((w) => w.name).join('、');
+  const facts = [ctx.unitName ? `權責單位：${ctx.unitName}` : '', ctx.comment ? `意見：${ctx.comment}` : ''].filter(Boolean);
+  return {
+    threadKey: threadKeyOf(ctx),
+    body: {
+      text: `${subject}（${names}）`,
+      cardsV2: [{
+        cardId: `cdc-web-${kind}`,
+        card: {
+          header: { title: subject, subtitle: `收件人：${names}` },
+          sections: [{
+            widgets: [
+              { textParagraph: { text: esc(lead) } },
+              ...facts.map((f) => ({ textParagraph: { text: esc(f) } })),
+              { buttonList: { buttons: [{ text: action, onClick: { openLink: { url: ctx.link } } }] } },
+            ],
+          }],
+        },
+      }],
+    },
+  };
+}
+
+/** 真的送出（有設定 webhook 才會走到）。不等回應、不讓通知失敗擋住送審；失敗交給 onError（閘道記稽核）。 */
+function postChat(webhook, msg, fetchImpl, onError) {
+  const u = new URL(webhook.href);
+  u.searchParams.set('threadKey', msg.threadKey);
+  u.searchParams.set('messageReplyOption', 'REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD');
+  Promise.resolve()
+    .then(() => fetchImpl(u.href, { method: 'POST', headers: { 'content-type': 'application/json; charset=UTF-8' }, body: JSON.stringify(msg.body), signal: AbortSignal.timeout(10_000) }))
+    .then((r) => { if (!r.ok) onError?.({ channel: 'google-chat', status: r.status }); })
+    .catch((e) => onError?.({ channel: 'google-chat', error: String(e?.name ?? 'error') }));
+}
+
+/**
+ * @param {{ outboxDir: string, now?: () => number, chatWebhook?: string, fetchImpl?: typeof fetch, onError?: (e: any) => void }} opts
+ */
+export function createNotifier({ outboxDir, now = () => Date.now(), chatWebhook = '', fetchImpl = globalThis.fetch, onError }) {
+  const chatDir = path.join(outboxDir, 'gchat');
+  const webhook = parseChatWebhook(chatWebhook);
   /**
    * @param {keyof typeof KIND_TEXT} kind
    * @param {{ to: {account:string,name:string,email?:string|null}[], title: string, link: string, comment?: string, [k: string]: any }} ctx
-   * @returns {{ emails: string[], teams: string[] }}
+   * @returns {{ emails: string[], chat: string[] }}
    */
   function send(kind, ctx) {
     const k = KIND_TEXT[kind];
-    if (!k || !ctx.to?.length) return { emails: [], teams: [] };
+    if (!k || !ctx.to?.length) return { emails: [], chat: [] };
     const subject = k.subject(ctx);
     const lead = k.lead(ctx);
     const lines = [lead, '', `內容：${ctx.title}`, ctx.unitName ? `權責單位：${ctx.unitName}` : '', ctx.comment ? `意見：${ctx.comment}` : '', '', `${k.action}：${ctx.link}`, '', '（本信由疾管署網站內容管理系統自動發出；原型環境只寫入本機資料夾，不會真的寄出。）'].filter((x, i, arr) => x !== '' || arr[i - 1] !== '');
     const text = lines.join('\n');
     const html = `<p>${esc(lead)}</p><p>內容：<strong>${esc(ctx.title)}</strong>${ctx.unitName ? `<br>權責單位：${esc(ctx.unitName)}` : ''}</p>${ctx.comment ? `<blockquote>${esc(ctx.comment)}</blockquote>` : ''}<p><a href="${esc(ctx.link)}">${esc(k.action)}</a></p><p style="color:#666">本信由疾管署網站內容管理系統自動發出。</p>`;
     const emails = [];
-    const teams = [];
+    const chat = [];
     const date = new Date(now());
     for (const who of ctx.to) {
       if (who.email) {
@@ -45,30 +110,17 @@ export function createNotifier({ outboxDir, now = () => Date.now() }) {
         emails.push(writeEml(outboxDir, `gateway-${kind}`, eml, date));
       }
     }
-    // Teams：一則訊息標註所有收件人（Adaptive Card；Incoming Webhook／Workflows 都吃這個形狀）
-    fs.mkdirSync(teamsDir, { recursive: true });
-    const card = {
-      type: 'message',
-      attachments: [{
-        contentType: 'application/vnd.microsoft.card.adaptive',
-        content: {
-          $schema: 'http://adaptivecards.io/schemas/adaptive-card.json', type: 'AdaptiveCard', version: '1.4',
-          body: [
-            { type: 'TextBlock', size: 'Medium', weight: 'Bolder', text: subject, wrap: true },
-            { type: 'TextBlock', text: `${ctx.to.map((w) => `<at>${w.name}</at>`).join(' ')} ${lead}`, wrap: true },
-            ...(ctx.comment ? [{ type: 'TextBlock', text: `意見：${ctx.comment}`, wrap: true, isSubtle: true }] : []),
-          ],
-          actions: [{ type: 'Action.OpenUrl', title: k.action, url: ctx.link }],
-          msteams: { entities: ctx.to.map((w) => ({ type: 'mention', text: `<at>${w.name}</at>`, mentioned: { id: w.email ?? w.account, name: w.name } })) },
-        },
-      }],
-    };
+        // Google Chat（第八十六輪，規格 INT-03）：署內不用 Teams，改發到單位聊天室的 Incoming Webhook。
+    // 一則訊息列出所有收件人；同一件送審（submission）的通知用 threadKey 串在同一個討論串，審核人一眼看完來龍去脈。
+    const msg = buildChatMessage({ kind, subject, lead, ctx, action: k.action });
+    fs.mkdirSync(chatDir, { recursive: true });
     const stamp = date.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-    const n = fs.readdirSync(teamsDir).filter((f) => f.endsWith('.json')).length + 1;
+    const n = fs.readdirSync(chatDir).filter((f) => f.endsWith('.json')).length + 1;
     const name = `${stamp}-${String(n).padStart(4, '0')}-${kind.replace(/[^a-z-]/g, '')}.json`;
-    fs.writeFileSync(path.join(teamsDir, name), `${JSON.stringify(card, null, 2)}\n`);
-    teams.push(`teams/${name}`);
-    return { emails, teams };
+    fs.writeFileSync(path.join(chatDir, name), `${JSON.stringify({ threadKey: msg.threadKey, message: msg.body }, null, 2)}\n`);
+    chat.push(`gchat/${name}`);
+    if (webhook) postChat(webhook, msg, fetchImpl, onError);
+    return { emails, chat };
   }
   return { send, outboxDir };
 }

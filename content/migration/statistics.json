@@ -88,12 +88,13 @@
       "key": "ev-weekly",
       "oldTitle": "腸病毒疫情週報",
       "oldPath": "統計專區／腸病毒疫情週報",
-      "oldUrl": "https://www.cdc.gov.tw/Category/MPage/NYDMC1OCW393ioaTIE_-yc",
+      "oldUrl": "https://www.cdc.gov.tw/Category/MPage/0IaI1fGlb_ZPJ_ER_aJWKg",
       "oldType": "page",
       "verified": false,
-      "status": "pending",
+      "status": "migrated",
+      "target": "reports.ev-weekly",
       "owner": "unit.epidemic-intelligence",
-      "note": "腸病毒疫情週報：每週一期 PDF（民國年標示），建議建成新資料集逐期列檔案，待建立　【匯入 2026-10-03】草稿 dataset.enterovirus-ev-weekly（信心 1）"
+      "note": "腸病毒疫情週報：第八十九輪建成定期報告系列 reports.ev-weekly，517 期（2012–2026）逐期列舊站檔案；舊站網址 2026-12-15 實際讀取更正（原 NYDMC… 為反推）。非流行期暫停出刊，系列狀態 paused　【匯入 2026-10-03】草稿 dataset.enterovirus-ev-weekly（信心 1）"
     },
     {
       "key": "flu-express",
@@ -172,9 +173,10 @@
       "oldUrl": "https://www.cdc.gov.tw/Category/MPage/94JVbJ2BFjR_3MTi-9s9Cg",
       "oldType": "page",
       "verified": false,
-      "status": "pending",
+      "status": "migrated",
+      "target": "reports.surveillance-express",
       "owner": "unit.epidemic-intelligence",
-      "note": "疫情監測速訊：每週一期 PDF（8 期），期別不是版次，建議建成新資料集逐期列檔案，待建立　【匯入 2026-10-03】草稿 dataset.x-surveillance-express（信心 1）"
+      "note": "疫情監測速訊：第八十九輪建成定期報告系列 reports.surveillance-express，918 期（2009–2026，2026-12-15 讀取舊站），期間依疫情週推算待核對　【匯入 2026-10-03】草稿 dataset.x-surveillance-express（信心 1）"
     },
     {
       "key": "vaccine-coverage",

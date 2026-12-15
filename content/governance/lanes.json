@@ -71,7 +71,9 @@
         "dataset",
         "media",
         "migration",
-        "article"
+        "article",
+        "facilitylist",
+        "reportseries"
       ],
       "autoMerge": false,
       "requiredApprovals": 1,

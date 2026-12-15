@@ -1,11 +1,11 @@
 {
   "id": "migration.legacy-services",
   "type": "migration",
-  "title": "舊站既有服務（電子報、抗蛇毒血清、核心教材、進階搜尋）→ 新站",
+  "title": "舊站既有服務（電子報、抗蛇毒血清、核心教材、進階搜尋、RSS）→ 新站",
   "owner": "unit.it",
   "steward": "資訊室承辦人",
   "publishedAt": "2026-10-10",
-  "reviewedAt": "2026-10-10",
+  "reviewedAt": "2026-12-15",
   "reviewPeriodMonths": 3,
   "status": "published",
   "audience": [
@@ -36,7 +36,7 @@
   },
   "legacyRoot": "https://www.cdc.gov.tw/Category/MPage/{id}",
   "showLegacyUntil": "2027-12-31",
-  "sourceNote": "開發環境連不到 www.cdc.gov.tw。只有抗蛇毒血清的網址取自外部審查意見（第二十八輪已移轉，內容待權責單位確認）；電子報、核心教材、進階搜尋的舊網址以 {id} 佔位，待承辦補。標【必移轉】者新站一定要有；標【待決策】者需權責單位先拍板。全部 verified:false。電子報項（第二十八輪）：LINE 官方帳號「疾管家」ID @taiwancdc 與連結 page.line.me/taiwancdc 取自公開報導（2018–2020 年媒體與衛福部說明），無法連到 cdc.gov.tw 核對，標【待確認】，頁面上同步顯示「待確認」標記。",
+  "sourceNote": "開發環境連不到 www.cdc.gov.tw。只有抗蛇毒血清的網址取自外部審查意見（第二十八輪已移轉，內容待權責單位確認）；電子報、核心教材、進階搜尋的舊網址以 {id} 佔位，待承辦補。標【必移轉】者新站一定要有；標【待決策】者需權責單位先拍板。全部 verified:false。電子報項（第二十八輪）：LINE 官方帳號「疾管家」ID @taiwancdc 與連結 page.line.me/taiwancdc 取自公開報導（2018–2020 年媒體與衛福部說明），無法連到 cdc.gov.tw 核對，標【待確認】，頁面上同步顯示「待確認」標記。 第八十七輪：RSS 七筆舊網址取自 2026-12-15 現行官網 /RSS 與 /En/RSS 頁面（開發環境自 2026-12-14 起可連 www.cdc.gov.tw）。",
   "items": [
     {
       "key": "newsletter",
@@ -109,6 +109,111 @@
         "owner",
         "reviewedAt",
         "accessibility"
+      ]
+    },
+    {
+      "key": "rss-press",
+      "oldTitle": "RSS：新聞稿",
+      "oldPath": "首頁／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/news.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。舊站新聞稿與致醫界通函是兩個頻道，新站 feeds/news.xml 兩者都收（category 區分 press／letter）。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-letters",
+      "oldTitle": "RSS：致醫界通函",
+      "oldPath": "首頁／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/RSS/RssXml/khD5i5xbqmYc8zCDhJimNg?type=1",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/news.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。舊站新聞稿與致醫界通函是兩個頻道，新站 feeds/news.xml 兩者都收（category 區分 press／letter）。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-diseases",
+      "oldTitle": "RSS：傳染病介紹",
+      "oldPath": "首頁／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/RSS/RssXml/M8GG46VTKYT2o1VJTKvl7A?type=2",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/diseases.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-clarifications",
+      "oldTitle": "RSS：澄清專區",
+      "oldPath": "首頁／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/RSS/RssXml/VYgwM0EtOqAhCmd0iJrhfg?type=4",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/clarifications.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-en-press",
+      "oldTitle": "RSS (English): Press Releases",
+      "oldPath": "English／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/En/RSS/RssXml/sOn2_m9QgxKqhZ7omgiz1A?type=1",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/en/news.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-en-topics",
+      "oldTitle": "RSS (English): Health Topics",
+      "oldPath": "English／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/En/RSS/RssXml/bg0g_VU_Ysrgkes_KRUDgQ?type=3",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/feeds/en/diseases.xml",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。",
+      "newRequirements": [
+        "machineReadable"
+      ]
+    },
+    {
+      "key": "rss-index",
+      "oldTitle": "RSS 訂閱說明頁",
+      "oldPath": "首頁／RSS",
+      "oldUrl": "https://www.cdc.gov.tw/RSS",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "newPath": "/subscribe/",
+      "owner": "unit.it",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。",
+      "newRequirements": [
+        "machineReadable"
       ]
     }
   ]

@@ -269,7 +269,8 @@ ${breadcrumb(ctx, trailOf(ctx, item))}
     <aside class="c-cols__side" aria-label="${t('disease.related')}">
       <section class="c-aside-card"><h2>${t('disease.news')}</h2>
         ${news.length ? html`<ul class="c-newslist c-newslist--tight">${news.map((n) => dated(ctx, n, { type: false }))}</ul>` : html`<p class="muted">${t('none')}</p>`}
-        <a href="${url('/news/')}">${t('home.news.all')} →</a></section>
+        <a href="${url('/news/')}">${t('home.news.all')} →</a>
+        <p><a href="${url(`/feeds/diseases/${item.slug}.xml`, { absolute: true, noLang: true })}" type="application/rss+xml">${t('disease.rss')}</a></p></section>
       <section class="c-aside-card"><h2>${t('disease.docs')}</h2>
         ${docs.length ? html`<ul class="c-doclist">${docs.map((d) => html`<li class="${d.audience.includes('public') ? '' : 'c-pro-only'}"><a href="${hrefFor(ctx, d)}"${isFallbackLink(ctx, d) ? raw(' lang="zh-TW"') : ''}>${L(ctx, d, 'title')}</a><br><span class="muted">${d.version} · ${t('prov.effective')} ${fmtDate(d.effectiveAt)} · <span class="c-pill c-pill--ok">${t('prov.current')}</span></span></li>`)}</ul>` : html`<p class="muted">${t('none')}</p>`}
         <p class="muted">${t('disease.docs.note')}</p></section>

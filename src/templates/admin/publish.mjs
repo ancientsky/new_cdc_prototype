@@ -138,6 +138,8 @@ ${pageHead({
           <div class="adm-field" data-for="document"><label for="x-effective">生效日</label><input type="date" id="x-effective"></div>
           <div class="adm-field" data-for="document"><label for="x-supersedes">取代哪一版</label><select id="x-supersedes"><option value="">（無，首版）</option></select><span class="adm-hint">新版 published 後，舊版由引擎自動標示失效、noindex、退出 AI 白名單。</span></div>
           <div class="adm-field" data-for="letter"><label for="x-letterno">通函號</label><input type="text" id="x-letterno" placeholder="例：560"></div>
+          <div class="adm-field" data-for="letter"><label for="x-pushtitle">推播標題（選填，40 字內）</label><input type="text" id="x-pushtitle" maxlength="40" placeholder="例：麻疹境外移入增加，請落實詢問 TOCC" aria-describedby="x-push-hint"></div>
+          <div class="adm-field" data-for="letter"><label for="x-pushbody">推播內容（選填，200 字內）</label><textarea id="x-pushbody" rows="3" maxlength="200" aria-describedby="x-push-hint"></textarea><span class="adm-hint" id="x-push-hint">LINE 疾管家等推播通路用的短版。通函標題太長，手機通知只看得到前一兩行；請寫「醫師要做什麼」。兩格都空白時系統用標題與摘要自動截短。</span></div>
           <div class="adm-field" data-for="clarification"><label for="x-claim">網傳訊息原文（去個資）</label><input type="text" id="x-claim"></div>
           <div class="adm-field" data-for="clarification"><label for="x-verdict">查證結果</label><select id="x-verdict">${[['false', '不實'], ['partly-true', '部分屬實'], ['outdated', '已過時'], ['true', '屬實']].map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select></div>
           <div class="adm-field" data-for="clarification"><label for="x-share">可轉傳短訊（≤ 300 字）</label><input type="text" id="x-share" maxlength="300"></div>

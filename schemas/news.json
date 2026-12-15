@@ -18,6 +18,17 @@
     "region": { "type": "string" },
     "effectiveAt": { "type": "string", "format": "date", "description": "通函生效日" },
     "attachments": { "type": "array", "items": { "type": "object", "properties": { "label": { "type": "string" }, "url": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" }, "machineReadable": { "type": "boolean" } } } },
+    "push": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "body"],
+      "description": "第八十六輪（規格 INT-05）：致醫界通函給 LINE 疾管家等推播通路用的短版。通函標題常超過 100 字，手機通知只顯示前一兩行，所以由承辦人另寫。沒填時 /v1/letters-push.json 以標題與摘要自動截短，並標 pushSource: auto",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 40, "description": "推播標題（≤ 40 字；手機通知第一行）" },
+        "body": { "type": "string", "minLength": 10, "maxLength": 200, "description": "推播內容（≤ 200 字；說明醫師要做什麼）" },
+        "sendAt": { "type": "string", "format": "date-time", "description": "預約推播時間（台北時間 ISO 8601，例 2026-12-11T09:00:00+08:00）；空白＝通函上架時" }
+      }
+    },
     "situationDeclaration": {
       "type": "object",
       "description": "新聞稿中的疫情宣告（供態勢層與答案頁引用）",

@@ -3,7 +3,7 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
 import { NAV, counts, DEFAULT_UNIT } from './_partials.mjs';
 
-export function layout(ctx, { title, description, body, scripts = [], adminKey = '', bodyClass = '' }) {
+export function layout(ctx, { title, description, body, scripts = [], styles = [], adminKey = '', bodyClass = '' }) {
   const { site, url } = ctx;
   const c = counts(site);
   const unitName = site.unitById.get(DEFAULT_UNIT)?.name ?? '急性傳染病組';
@@ -21,6 +21,7 @@ export function layout(ctx, { title, description, body, scripts = [], adminKey =
 <link rel="stylesheet" href="${url('/assets/styles/base.css', { noLang: true })}">
 <link rel="stylesheet" href="${url('/assets/styles/components.css', { noLang: true })}">
 <link rel="stylesheet" href="${url('/assets/styles/admin.css', { noLang: true })}">
+${styles.map((h) => html`<link rel="stylesheet" href="${url(h, { noLang: true })}">`)}
 </head>
 <body class="adm ${bodyClass}" data-today="${site.today}" data-admin-page="${adminKey}">
 <a class="skip-link" href="#main">跳到主要內容</a>
