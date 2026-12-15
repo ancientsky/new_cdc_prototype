@@ -133,8 +133,6 @@ export function initAssets(opts) {
   function issueMap() {
     const m = new Map();
     for (const i of P.assetIssues(issuesObj(), limits)) { const k = i.file ?? ''; if (!m.has(k)) m.set(k, []); m.get(k).push(i); }
-    // 第八十六輪：模型建議的替代文字，承辦人改過或按「確認無誤」之前一律提醒（模型可能看錯圖上的字或數字）
-    for (const a of items) if (a.kind === 'image' && a.altAi?.pending && a.alt.trim()) { if (!m.has(a.file)) m.set(a.file, []); m.get(a.file).push({ level: 'warn', file: a.file, msg: '替代文字是模型建議，請對照圖片修改，或按「確認無誤」' }); }
     return m;
   }
   const field = (a, key, label, inner, extra = '') => `<div class="adm-field ${extra}"><label for="as-${a.uid}-${key}">${label}</label>${inner}</div>`;
@@ -180,26 +178,38 @@ export function initAssets(opts) {
   <ul class="adm-asset__issues" role="list" data-issues>${issuesHtml(errs, warns)}</ul>
 </li>`;
   }
-  /** 第八十六輪：「建議替代文字」按鈕與模型建議的說明（類型、圖中文字、複雜圖的長描述）。opts.suggestAlt 沒給就不顯示 */
+  /**
+   * 第八十六輪：「AI 建議替代文字」按鈕與建議卡（docs/media-ai-assist.md §5）。opts.suggestAlt 沒給就不顯示。
+   * 建議先放在卡片裡給承辦人讀，按「採用這段」才填進欄位（不直接覆蓋已寫好的文字）；卡片列出類型、圖中文字、複雜圖的長描述。
+   */
+  const KIND_TXT = { informative: ['一般圖片', 'ok'], complex: ['複雜圖：替代文字只寫結論，細節請貼長描述到圖下方', 'warn'], decorative: ['可能只是裝飾：若真的是，考慮不放這張圖', 'gray'] };
   function altAiHtml(a) {
     if (!opts.suggestAlt || a.missing || /\.svg$/i.test(a.file)) return '';
     const r = a.altAi;
-    const kindTxt = { complex: '複雜圖（圖表、流程、地圖）：替代文字只放結論，細節請寫進內文或圖說', decorative: '模型判斷為裝飾性圖片：若真的只是裝飾，考慮不放這張圖；內容圖片仍要寫替代文字' }[r?.kind] ?? '';
-    return `<div class="adm-actions adm-altai">
-      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt" ${a.altAiBusy ? 'disabled aria-busy="true"' : ''}>${a.altAiBusy ? '產生中…' : r ? '重新建議' : '模型建議替代文字'}</button>
-      ${r?.pending && a.alt.trim() ? '<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt-ok">確認無誤</button>' : ''}</div>
-      ${r ? `<div class="adm-hint adm-altai__note">${r.note ? `${esc(r.note)}。` : `模型建議${r.model ? `（${esc(r.model)}）` : ''}${r.pending ? '，請對照圖片確認' : '，已確認'}。`}${kindTxt ? ` ${esc(kindTxt)}。` : ''}${(r.warnings ?? []).map((w) => ` ${esc(w)}。`).join('')}
-        ${r.textInImage ? `<br>圖中文字：「${esc(r.textInImage)}」` : ''}
-        ${r.longDescription ? `<details><summary>長描述建議（貼到內文圖下方）</summary><div style="white-space:pre-wrap">${esc(r.longDescription)}</div></details>` : ''}</div>` : ''}`;
+    const btn = `<div class="adm-altai"><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm adm-altai__btn" data-act="ai-alt" ${a.altAiBusy ? 'disabled aria-busy="true"' : ''} aria-describedby="as-${a.uid}-alt-hint"><span aria-hidden="true">✨</span> ${a.altAiBusy ? 'AI 看圖中…' : r && !r.adopted ? '重新產生' : 'AI 建議替代文字'}</button><span class="adm-hint" id="as-${a.uid}-alt-hint">${r?.adopted ? '已採用 AI 建議，可再修改。' : 'AI 起稿、你定稿：會參考頁面標題與圖說。'}</span></div>`;
+    if (!r || r.adopted || r.dismissed) return btn;
+    const [kt, kc] = KIND_TXT[r.kind] ?? KIND_TXT.informative;
+    return `${btn}<div class="adm-altcard" role="group" aria-label="AI 建議的替代文字">
+      ${r.alt ? `<div class="adm-altcard__head"><span class="adm-badge adm-badge--${kc}">${esc(kt)}</span>${r.model ? `<span class="adm-muted">${esc(r.model)}</span>` : ''}</div>` : ''}
+      ${r.alt ? `<p class="adm-altcard__text">${esc(r.alt)}</p>` : `<p class="adm-muted">${esc(r.note || '模型沒有給出建議，請自行填寫。')}</p>`}
+      ${(r.warnings ?? []).length ? `<p class="adm-yellow" style="margin:0">${r.warnings.map(esc).join('；')}</p>` : ''}
+      ${r.textInImage ? `<p class="adm-muted" style="margin:0">圖中文字：「${esc(r.textInImage)}」</p>` : ''}
+      ${r.longDescription ? `<details><summary>長描述（貼到內文圖的下方）</summary><div style="white-space:pre-wrap">${esc(r.longDescription)}</div></details>` : ''}
+      <div class="adm-altcard__acts">${r.alt ? `<button type="button" class="adm-btn adm-btn--sm" data-act="ai-alt-use">${a.alt.trim() ? '用這段取代' : '採用這段'}</button>` : ''}<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt-dismiss">${r.alt ? '不採用' : '關閉'}</button></div>
+    </div>`;
   }
   async function aiAlt(a) {
     a.altAiBusy = true; paint(true);
+    say(`AI 正在看 ${a.file}…`);
     try {
       const r = await opts.suggestAlt(a);
-      if (r.alt) a.alt = r.alt;
-      a.altAi = { kind: r.kind, warnings: r.warnings ?? [], textInImage: r.textInImage ?? '', longDescription: r.longDescription ?? '', model: r.model ?? '', note: r.note ?? '', pending: !!r.alt };
-      say(r.alt ? `已填入 ${a.file} 的替代文字建議，請對照圖片修改或按「確認無誤」。` : (r.note || '模型沒有給出建議，請自行填寫。'));
-    } catch (e) { say(`${a.file}：${e?.message ?? e}`); } finally { a.altAiBusy = false; changed(true); $(`li[data-uid="${a.uid}"] [data-act="ai-alt"]`, list)?.focus(); }
+      a.altAi = { kind: r.kind, alt: r.alt ?? '', warnings: r.warnings ?? [], textInImage: r.textInImage ?? '', longDescription: r.longDescription ?? '', model: r.model ?? '', note: r.note ?? '' };
+      say(r.alt ? `${a.file} 的建議替代文字：「${r.alt}」。讀過後按「採用這段」，或自己改寫。` : (r.note || '模型沒有給出建議，請自行填寫。'));
+    } catch (e) { say(`${a.file}：${e?.message ?? e}`); } finally {
+      a.altAiBusy = false; paint(true);
+      const li = $(`li[data-uid="${a.uid}"]`, list);
+      ($('[data-act="ai-alt-use"]', li) ?? $('[data-act="ai-alt"]', li))?.focus();
+    }
   }
   const issuesHtml = (errs, warns) => [...errs.map((i) => `<li class="adm-red">${esc(i.msg)}</li>`), ...warns.map((i) => `<li class="adm-yellow">${esc(i.msg)}</li>`)].join('');
   function paint(structural = true) {
@@ -228,7 +238,6 @@ export function initAssets(opts) {
   list.addEventListener('input', (e) => {
     const a = itemOf(e.target); const f = e.target.dataset.f; if (!a || !f || f === 'file' || f === 'kind' || f === 'machineReadable' || f === 'accessibleAlt') return;
     a[f] = e.target.value;
-    if (f === 'alt' && a.altAi?.pending) { a.altAi.pending = false; } // 承辦人動手改過＝看過了
     changed(false);
   });
   list.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input[type="text"]')) { e.preventDefault(); e.target.blur(); } });
@@ -257,7 +266,8 @@ export function initAssets(opts) {
     const a = itemOf(b); if (!a) return;
     if (b.dataset.act === 'insert') insertImg(a);
     else if (b.dataset.act === 'ai-alt') aiAlt(a);
-    else if (b.dataset.act === 'ai-alt-ok') { if (a.altAi) a.altAi.pending = false; changed(true); say(`${a.file} 的替代文字已確認。`); }
+    else if (b.dataset.act === 'ai-alt-use' && a.altAi) { a.alt = a.altAi.alt; a.altAi.adopted = true; changed(true); say(`已採用：${a.alt}`); $(`#as-${a.uid}-alt`, list)?.focus(); }
+    else if (b.dataset.act === 'ai-alt-dismiss' && a.altAi) { a.altAi.dismissed = true; changed(true); $(`#as-${a.uid}-alt`, list)?.focus(); }
     else if (b.dataset.act === 'cancel-remove') { pendingRemove = null; changed(true); }
     else if (b.dataset.act === 'remove') {
       const refs = P.bodyFileRefs(opts.getBody?.() ?? '').filter((r) => r.id === id() && r.file === a.file).length;

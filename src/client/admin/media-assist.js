@@ -45,99 +45,160 @@ export async function extractAudio(file) {
   return (await oac.startRendering()).getChannelData(0);
 }
 
-// ───────── 影音逐字稿面板 ─────────
+// ───────── 影音逐字稿面板（逐字稿小幫手）─────────
+// 介面（docs/media-ai-assist.md §5.1）：三張來源卡片（也可把檔案拖進框）、三步驟指示、進度條（可取消）、結果卡（開始校對／復原）。
+// 無障礙：卡片是 <button>（鍵盤可操作、焦點框明顯、說明以 aria-describedby 連到描述與可用狀態）；拖放只是捷徑，按鈕一定能完成；
+// 進度與結果放在 role="status" 的文字裡；不用 window.confirm（會打斷報讀與鍵盤），改成可「復原」。
+const SRC_LABEL = { 'captions-file': '字幕檔', 'youtube-captions': 'YouTube 人工字幕', 'youtube-asr': 'YouTube 自動字幕', asr: '影片自動聽寫', manual: '人工輸入' };
+const MACHINE = new Set(['asr', 'youtube-asr']);
+const CAPTION_RE = /\.(srt|vtt|sbv|txt)$/i;
+
 /**
  * opts: { getTitle(), getTerms(), getChapters() → [{t,label}], getTranscript(), setTranscript(md), onChange() }
  */
 export function initMediaAssist(opts) {
   const root = $('#x-txa');
   if (!root) return null;
-  const msg = $('#x-txa-msg'), prog = $('#x-txa-prog'), src = $('#x-txsource'), note = $('#x-txsource-note');
-  const say = (t, tone = '') => { msg.textContent = t; msg.className = `adm-hint${tone ? ` adm-${tone}` : ''}`; };
-  const busy = (on) => { for (const b of root.querySelectorAll('button')) b.disabled = on; prog.hidden = !on; if (!on) prog.value = 0; };
-  function paintSource() {
-    const s = src.value;
-    note.textContent = s ? `逐字稿來源：${{ 'captions-file': '字幕檔', 'youtube-captions': 'YouTube 人工字幕', 'youtube-asr': 'YouTube 自動字幕', asr: '影片自動聽寫', manual: '人工輸入' }[s] ?? s}${s === 'asr' || s === 'youtube-asr' ? '（機器產生，未勾選校對前不能送出）' : ''}` : '';
+  const msg = $('#x-txa-msg'), prog = $('#x-txa-prog'), run = $('#x-txa-run'), runLabel = $('#x-txa-runlabel');
+  const src = $('#x-txsource'), proof = $('#x-proof'), proofCb = $('#x-proofread');
+  const result = $('#x-txa-result');
+  const opts3 = ['#x-txa-cap', '#x-txa-yt', '#x-txa-video'].map((s) => $(s));
+  let undo = null, cancelled = false;
+
+  const say = (t, tone = '') => { msg.textContent = t; msg.className = `adm-txa__msg${tone ? ` is-${tone}` : ''}`; };
+  function busy(label) {
+    for (const b of opts3) b.disabled = !!label;
+    run.hidden = !label;
+    if (label) { runLabel.textContent = label; prog.removeAttribute('value'); cancelled = false; result.hidden = true; }
   }
-  /** 填入逐字稿：原本已有內容就先問；來源記在隱藏欄位 */
-  function apply(md, source, extra = '') {
-    if (!md.trim()) { say('沒有取得任何文字。', 'red'); return false; }
-    const cur = opts.getTranscript().trim();
-    if (cur && !window.confirm('逐字稿欄位已有內容，要用新取得的逐字稿取代嗎？（取消＝保留原本的）')) { say('已取消，保留原本的逐字稿。'); return false; }
+  const step = (n) => {
+    [1, 2, 3].forEach((i) => { const li = $(`#x-txa-s${i}`); li.classList.toggle('is-done', i < n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  };
+  function paintSource() {
+    const s = src.value, machine = MACHINE.has(s);
+    proof.classList.toggle('is-needed', machine);
+    proof.classList.toggle('is-done', machine && proofCb.checked);
+    $('#x-txsource-note').textContent = s && s !== 'manual'
+      ? `逐字稿來源：${SRC_LABEL[s] ?? s}。${machine ? (proofCb.checked ? '已校對。' : '機器產生，勾選後才能送出；專有名詞與數字最容易聽錯。') : '仍請快速對照一次。'}`
+      : '自動聽寫或 YouTube 自動字幕必勾；專有名詞與數字最容易聽錯。';
+    step(!opts.getTranscript().trim() ? 1 : machine && !proofCb.checked ? 2 : proofCb.checked || (s && !machine) ? 3 : 2);
+  }
+  /** 填入逐字稿：不跳確認視窗，原本的內容留著可「復原」 */
+  function apply(md, source, detail) {
+    if (!md.trim()) { say('沒有取得任何文字。', 'err'); return false; }
+    undo = { md: opts.getTranscript(), source: src.value, proofread: proofCb.checked };
     opts.setTranscript(md);
-    src.value = source;
-    $('#x-proofread').checked = false;
+    src.value = source; proofCb.checked = false;
     paintSource();
     const simp = C.simplifiedChars(md);
-    say(`已填入逐字稿（${md.length} 字）${extra}。${simp.length ? `偵測到簡體字（${simp.slice(0, 8).join('')}），請改成繁體。` : ''}請對照影片校對後勾選「我已逐句校對」。`, simp.length ? 'yellow' : 'green');
+    const machine = MACHINE.has(source);
+    result.hidden = false;
+    result.classList.toggle('is-warn', machine || simp.length > 0);
+    $('#x-txa-restitle').textContent = `已填入逐字稿：${md.length.toLocaleString('en-US')} 字`;
+    $('#x-txa-resdetail').textContent = `${detail}${simp.length ? `。偵測到簡體字「${simp.slice(0, 8).join('')}」，請改成繁體` : ''}${machine ? '。這是機器產生的，校對後請勾選下方「我已逐句校對」' : '。請對照影片快速看一次'}。`;
+    $('#x-txa-undo').hidden = !undo.md.trim();
+    say(`已填入逐字稿 ${md.length} 字。${simp.length ? '有簡體字要改。' : ''}`, '');
     opts.onChange?.();
     return true;
   }
 
+  // ── 可用狀態：一開始就讓同事知道哪張卡片在這個環境能用 ──
+  const chip = (id, text, tone) => { const c = $(id); c.textContent = text; c.className = `adm-txa__chip${tone ? ` adm-txa__chip--${tone}` : ''}`; };
+  aiEnv().then(({ gw, status }) => {
+    const st = (k, okText) => (!gw ? ['示範站不提供・改用字幕檔', 'off'] : status?.[k] === 'off' ? ['資訊室尚未設定', 'off'] : status?.[k] === 'mock' ? ['示範資料', 'warn'] : [okText, 'ok']);
+    chip('#x-txa-yt-st', ...st('youtube', '可用'));
+    chip('#x-txa-video-st', ...st('asr', '可用・需校對'));
+  });
+
   // 1. 字幕檔
-  $('#x-txa-cap').addEventListener('click', () => $('#x-txa-capfile').click());
-  $('#x-txa-capfile').addEventListener('change', async (e) => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) { say('字幕檔超過 5 MB，請確認選的是字幕檔而不是影片。', 'red'); return; }
+  async function fromCaptionFile(f) {
+    if (f.size > 5 * 1024 * 1024) { say('字幕檔超過 5 MB，請確認選的是字幕檔而不是影片。', 'err'); return; }
     const raw = await f.text();
     const r = C.parseCaptions(raw, f.name);
-    if (!r.cues.length) { say('這個檔案讀不到字幕內容（支援 .srt、.vtt、.sbv、純文字）。', 'red'); return; }
-    const md = C.cuesToTranscript(r.cues, { chapters: opts.getChapters() });
+    if (!r.cues.length) { say('這個檔案讀不到字幕內容（支援 .srt、.vtt、.sbv、純文字）。', 'err'); return; }
     const lang = C.captionLangFrom(f.name, raw);
-    if (apply(md, 'captions-file', `，${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}`) && lang) {
+    if (apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${f.name}：${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}${lang ? `，已勾選字幕語言 ${lang}` : ''}`) && lang) {
       const cb = document.querySelector(`input[name="captions"][value="${lang}"]`);
       if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
     }
-  });
+  }
+  $('#x-txa-cap').addEventListener('click', () => $('#x-txa-capfile').click());
+  $('#x-txa-capfile').addEventListener('change', (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) fromCaptionFile(f); });
 
   // 2. YouTube
   $('#x-txa-yt').addEventListener('click', async () => {
     const id = youtubeIdFrom($('#x-ytid').value);
-    if (!id) { say('請先在「YouTube id 或網址」欄填影片網址。', 'red'); $('#x-ytid').focus(); return; }
+    if (!id) { say('請先在「YouTube id 或網址」欄貼上影片網址，再按一次。', 'warn'); $('#x-ytid').focus(); return; }
     const { gw, status } = await aiEnv();
-    if (!gw) { say('從 YouTube 取字幕需要機關系統（閘道）用本署頻道的授權下載；示範站沒有閘道，請改用「上傳字幕檔」：在 YouTube 工作室 → 字幕 → 下載 .srt。', 'yellow'); return; }
-    if (status?.youtube === 'off') { say('資訊室尚未設定 YouTube 頻道授權；請先用 YouTube 工作室下載字幕檔後上傳。', 'yellow'); return; }
-    busy(true); prog.removeAttribute('value'); say('正在向 YouTube 下載字幕…');
+    if (!gw) { say('從 YouTube 取字幕需要機關系統用本署頻道的授權下載；示範站請改用字幕檔：YouTube 工作室 → 字幕 → 下載 .srt。', 'warn'); return; }
+    if (status?.youtube === 'off') { say('資訊室尚未設定 YouTube 頻道授權；請先從 YouTube 工作室下載字幕檔再上傳。', 'warn'); return; }
+    busy('正在向 YouTube 下載字幕…');
     try {
       const res = await gw.post('/ai/youtube-captions', { youtubeId: id });
       if (!res.ok) throw fail(res);
       const r = C.parseCaptions(res.data.text, 'x.vtt');
       const asr = res.data.track?.kind === 'asr';
-      apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), asr ? 'youtube-asr' : 'youtube-captions', `，字幕軌：${res.data.track?.name || res.data.track?.language || '—'}${asr ? '（YouTube 自動字幕）' : ''}${res.data.provider === 'mock' ? '，示範資料' : ''}`);
-    } catch (e) { say(e.message, 'red'); } finally { busy(false); }
+      apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), asr ? 'youtube-asr' : 'youtube-captions', `字幕軌：${res.data.track?.name || res.data.track?.language || '—'}${asr ? '（YouTube 自動字幕）' : ''}${res.data.provider === 'mock' ? '（示範資料）' : ''}`);
+    } catch (e) { say(e.message, 'err'); } finally { busy(''); }
   });
 
   // 3. 影片自動聽寫
-  $('#x-txa-video').addEventListener('click', async () => {
+  /** 這個環境不能聽寫 ⇒ 說明原因並回 true */
+  async function asrUnavailable() {
     const { gw, status } = await aiEnv();
-    if (!gw) { say('影片自動聽寫需要機關系統（閘道）的語音辨識服務；示範站沒有閘道，請改用字幕檔。', 'yellow'); return; }
-    if (status?.asr === 'off') { say('資訊室尚未設定語音辨識服務；請改用字幕檔。', 'yellow'); return; }
-    $('#x-txa-videofile').click();
-  });
-  $('#x-txa-videofile').addEventListener('change', async (e) => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if (!f) return;
+    if (!gw) { say('影片自動聽寫需要機關系統的語音辨識服務；示範站請改用字幕檔。', 'warn'); return true; }
+    if (status?.asr === 'off') { say('資訊室尚未設定語音辨識服務；請改用字幕檔。', 'warn'); return true; }
+    return false;
+  }
+  async function fromVideo(f) {
+    if (await asrUnavailable()) return;
     const { gw } = await aiEnv();
-    busy(true); prog.removeAttribute('value'); say(`正在從「${f.name}」抽出聲音（影片不會上傳）…`);
+    busy(`正在從「${f.name}」抽出聲音（影片不會上傳）…`);
     try {
       const samples = await extractAudio(f);
       const chunks = C.planChunks(samples, 16000);
       const cues = [];
       for (let i = 0; i < chunks.length; i++) {
+        if (cancelled) { say('已取消，逐字稿沒有變動。'); return; }
         const c = chunks[i];
         prog.max = chunks.length; prog.value = i;
-        say(`語音辨識中：第 ${i + 1} / ${chunks.length} 段（每段約 5 分鐘）…`);
+        runLabel.textContent = `語音辨識中：第 ${i + 1} / ${chunks.length} 段（影片長 ${C.fmtTime(samples.length / 16000)}）`;
         const wav = C.encodeWav(samples.subarray(c.start, c.end), 16000);
         const res = await gw.post('/ai/transcribe', { audio: C.bytesToBase64(wav), offsetSec: c.start / 16000, title: opts.getTitle(), terms: opts.getTerms() });
         if (!res.ok) throw fail(res);
         cues.push(...C.segmentsToCues(res.data.segments, c.start / 16000));
       }
-      prog.value = chunks.length;
-      apply(C.cuesToTranscript(cues, { chapters: opts.getChapters() }), 'asr', `，影片長 ${C.fmtTime(samples.length / 16000)}`);
-    } catch (err) { say(err.message, 'red'); } finally { busy(false); }
+      if (cancelled) { say('已取消，逐字稿沒有變動。'); return; }
+      apply(C.cuesToTranscript(cues, { chapters: opts.getChapters() }), 'asr', `${f.name}：影片長 ${C.fmtTime(samples.length / 16000)}，分 ${chunks.length} 段辨識`);
+    } catch (err) { say(err.message, 'err'); } finally { busy(''); }
+  }
+  $('#x-txa-video').addEventListener('click', async () => { if (!(await asrUnavailable())) $('#x-txa-videofile').click(); });
+  $('#x-txa-videofile').addEventListener('change', (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) fromVideo(f); });
+  $('#x-txa-cancel').addEventListener('click', () => { cancelled = true; runLabel.textContent = '取消中（這一段辨識完就停）…'; });
+
+  // 拖放捷徑：字幕檔或影片拖進框就自動判斷（鍵盤使用者用上面的卡片按鈕，功能一樣）
+  ['dragenter', 'dragover'].forEach((t) => root.addEventListener(t, (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); root.classList.add('is-over'); } }));
+  ['dragleave', 'drop'].forEach((t) => root.addEventListener(t, (e) => { if (t === 'dragleave' && root.contains(/** @type {Node} */ (e.relatedTarget))) return; root.classList.remove('is-over'); }));
+  root.addEventListener('drop', (e) => {
+    const f = e.dataTransfer?.files?.[0];
+    if (!f) return;
+    e.preventDefault(); e.stopPropagation();
+    if (CAPTION_RE.test(f.name)) fromCaptionFile(f);
+    else if (/^(video|audio)\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv|m4a|mp3|wav|aac)$/i.test(f.name)) fromVideo(f);
+    else say(`「${f.name}」不是字幕檔或影片。`, 'err');
   });
-  $('#x-proofread').addEventListener('change', () => opts.onChange?.());
+
+  // 結果卡
+  $('#x-txa-goto').addEventListener('click', () => { const x = $('#x-transcript'); x.focus(); x.setSelectionRange?.(0, 0); x.scrollIntoView({ block: 'center' }); });
+  $('#x-txa-undo').addEventListener('click', () => {
+    if (!undo) return;
+    opts.setTranscript(undo.md); src.value = undo.source; proofCb.checked = undo.proofread; undo = null;
+    result.hidden = true; paintSource(); opts.onChange?.();
+    say('已復原成原本的逐字稿。');
+    $('#x-txa-cap').focus();
+  });
+  proofCb.addEventListener('change', () => { paintSource(); opts.onChange?.(); });
+  $('#x-transcript').addEventListener('input', () => paintSource());
   paintSource();
   return { paintSource };
 }
