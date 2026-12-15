@@ -10,6 +10,7 @@
   "scripts": {
     "fetch": "node scripts/fetch-data.mjs",
     "intl:import": "node scripts/intl-epidemic.mjs",
+    "travel-levels:due": "node scripts/travel-levels-due.mjs",
     "build": "node scripts/build.mjs",
     "demo:clock": "node scripts/demo-clock.mjs",
     "check": "node scripts/build.mjs --check",

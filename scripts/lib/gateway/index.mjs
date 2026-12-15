@@ -72,6 +72,7 @@ import { createWorkflow, GatewayError } from './workflow.mjs';
 import { loadLanes, validateLanes } from '../lanes.mjs';
 import { publishFeed, readImportRecord, canImportIntl, PublishError } from '../intl-epidemic-publish.mjs';
 import { publishLevelChanges, readLevelRecord, LevelPublishError } from '../travel-level-publish.mjs';
+import { scheduleLevelChanges, readSchedules, cancelSchedule, runDueSchedules } from '../travel-level-schedule.mjs';
 /** 第七十七輪：AI 代理人標頭（X-CDC-Agent）只收簡短識別字，例：mcp:cdc-site */
 const AGENT_RE = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,59}$/;
 const CONFIRM_TTL_MIN = 30;
@@ -390,6 +391,10 @@ export function createGatewayApi(opts = {}) {
           if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
           return send(res, 200, readLevelRecord(opts.intl?.snapshotsDir));
         }
+        if (sub === '/travel-levels/scheduled') {
+          if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
+          return send(res, 200, readSchedules(opts.intl?.snapshotsDir));
+        }
         if (sub === '/current') {
           const cid = String(searchParams.get('contentId') ?? ''), type = String(searchParams.get('type') ?? '');
           if (!/^[a-z]+\.[a-z0-9.-]{1,120}$/.test(cid) || !/^[a-z]{2,20}$/.test(type)) return err(res, 400, 'bad_query', '缺少內容 ID 或型別');
@@ -454,11 +459,35 @@ export function createGatewayApi(opts = {}) {
           throw e;
         }
       }
+      const cancelM = /^\/travel-levels\/scheduled\/(tls-\d{8}-[0-9a-f]{6})\/cancel$/.exec(sub);
+      if (cancelM) {
+        if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
+        try {
+          const r = cancelSchedule(cancelM[1], { by: p.account, ...(opts.intl?.snapshotsDir ? { snapshotsDir: opts.intl.snapshotsDir } : {}) });
+          audit.write('travel-level-schedule', { actor: p, result: 'cancelled', detail: { id: cancelM[1] } });
+          return send(res, 200, r);
+        } catch (e) {
+          if (e instanceof LevelPublishError) throw new GatewayError(e.status, e.code, e.message);
+          throw e;
+        }
+      }
       if (sub === '/travel-levels') {
         if (!canImportIntl(p)) { audit.write('travel-level-change', { actor: p, result: 'denied' }); return err(res, 403, 'forbidden', LEVELS_DENIED); }
         const b = await readBody(req);
         if (!Array.isArray(b.changes) || !b.changes.length) return err(res, 400, 'bad_changes', '沒有收到要調整的項目（changes 要是一個陣列，至少一筆）');
         const dry = b.dry === true;
+        // 第九十一輪：預約上架（scheduledFor＝明天以後）。AI 代理人不開放預約：預約等於事先替未來的人按下送出，維持只有本人能做
+        if (b.scheduledFor != null && b.scheduledFor !== '') {
+          if (agent) return err(res, 403, 'forbidden', 'AI 代理人不能預約等級調整；請本人在後台預約');
+          try {
+            const out = scheduleLevelChanges({ changes: b.changes, scheduledFor: String(b.scheduledFor), by: p.account, note: typeof b.note === 'string' ? b.note : undefined, dry, ...(opts.intl?.snapshotsDir ? { snapshotsDir: opts.intl.snapshotsDir } : {}), ...(opts.intl?.today ? { today: opts.intl.today } : {}) });
+            if (!dry) audit.write('travel-level-schedule', { actor: p, result: out.scheduled ? 'scheduled' : 'rejected', detail: { id: out.schedule?.id ?? null, scheduledFor: String(b.scheduledFor), counts: out.counts } });
+            return send(res, out.held ? 202 : 200, out);
+          } catch (e) {
+            if (e instanceof LevelPublishError) throw new GatewayError(e.status, e.code, e.message);
+            throw e;
+          }
+        }
         // 確認碼與國際疫情匯入共用簽章，但摘要加上 travel-levels 前綴：兩條路的確認碼不能互換
         const digest = intlDigest(b.changes, 'travel-levels');
         if (agent && !dry && !checkConfirm(p, digest, b.confirmToken)) {
@@ -506,5 +535,7 @@ export function createGatewayApi(opts = {}) {
     }
   }
 
-  return { handle, workflow, git, audit, store, notifier, config: cfg, csrfFor, DEV_SESSION_HEADER };
+  /** 第九十一輪：套用到期的旅遊等級預約（serve.mjs 每小時呼叫一次；也可用 npm run travel-levels:due 手動跑） */
+  const runDueTravelLevels = () => runDueSchedules({ git, audit, ...(opts.intl?.snapshotsDir ? { snapshotsDir: opts.intl.snapshotsDir } : {}), ...(opts.intl?.today ? { today: opts.intl.today } : {}) });
+  return { handle, workflow, git, audit, store, notifier, config: cfg, csrfFor, DEV_SESSION_HEADER, runDueTravelLevels };
 }

@@ -24,6 +24,12 @@ const trustedProxies = String(process.env.GATEWAY_TRUSTED_PROXIES ?? '').split(/
 const subscribeApi = createSubscriptionApi({ trustedProxies, devOutbox: dev.on, ...(mockRateOff ? { httpRate: null } : {}) });
 // 第三十輪：寫入閘道（/api/gateway/*；後台的儲存草稿／送審／退回／核准上線，背後寫進 .local/gateway-repo/，見 scripts/lib/gateway/）。GATEWAY=off 可關閉
 const gateway = process.env.GATEWAY === 'off' ? null : createGatewayApi();
+// 第九十一輪：旅遊等級預約上架。每小時檢查一次到期的預約（啟動後一分鐘先跑一次）；TRAVEL_LEVEL_SCHEDULER=off 關閉（正式環境改由資訊室排程器跑 npm run travel-levels:due）
+if (gateway && process.env.TRAVEL_LEVEL_SCHEDULER !== 'off') {
+  const runDue = () => gateway.runDueTravelLevels().then((r) => { if (r.due) console.log(`[serve] 旅遊等級預約：到期 ${r.due} 批 → ${r.results.map((x) => `${x.id} ${x.result}`).join('、')}`); }).catch((e) => console.error('[serve] 旅遊等級預約執行失敗：', e?.message ?? e));
+  setTimeout(runDue, 60_000).unref();
+  setInterval(runDue, 3_600_000).unref();
+}
 // 第四十一輪：智慧問答查詢紀錄的模擬後端（POST /api/ask-log → .local/ask-log/；本機報表 /api/dev/ask-log/report，見 scripts/lib/ask-log-mock.mjs、docs/ask-log.md）
 // 要掛在訂閱模擬後端之前：訂閱模擬後端對不認得的 /api/ 路徑一律回 404。
 const askLogApi = createAskLogApi({ trustedProxies, devReport: dev.on, ...(mockRateOff ? { rate: null } : {}) });
