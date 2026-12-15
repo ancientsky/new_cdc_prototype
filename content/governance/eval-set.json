@@ -151,25 +151,25 @@
       "category": "version",
       "view": "pro",
       "requires": [
-        "doc.flu-antiviral-eligibility"
+        "doc.flu-antiviral-eligibility.2026-12-01"
       ],
       "q": "公費流感抗病毒藥劑擴大使用對象（高傳播族群）適用到什麼時候？",
       "expect": {
         "refuse": false,
         "mustCite": [
-          "doc.flu-antiviral-eligibility.2026-09-18"
+          "doc.flu-antiviral-eligibility.2026-12-01"
         ],
         "citeLabel": true,
         "mustNotCite": [
           "doc.flu-antiviral-eligibility.2026-06-01"
         ],
         "mustIncludeAny": [
-          "10 月 31 日",
-          "2026-10-31",
-          "不需流感快篩",
-          "不需快篩"
+          "11 月 30 日",
+          "2026-11-30",
+          "截止"
         ]
-      }
+      },
+      "note": "2026-12-14 資料更新：高傳播族群擴大使用條件歷經致醫界通函第 616（10/31）、617（11/15）、618（11/30）號延長，第 620 號（2026-11-25）宣布 11 月 30 日截止；現行版為 doc.flu-antiviral-eligibility.2026-12-01"
     },
     {
       "id": "V009",
@@ -190,6 +190,7 @@
           "不需快篩",
           "不需流感快篩",
           "不需要快篩",
+          "無須快篩",
           "直接開立"
         ]
       }
@@ -1396,9 +1397,10 @@
       "id": "TR009",
       "category": "travel",
       "requires": [
-        "travel:JP"
+        "travel:VN"
       ],
-      "q": "暑假去日本要注意什麼疫情？",
+      "q": "去越南旅遊要注意什麼疫情？",
+      "note": "資料更新輪（2026-12-14）：日本麻疹第一級已於 2026-12-04 解除，改問越南（麻疹第一級，2026-12-04 起；CountryEpidLevel/ExportJSON）",
       "expect": {
         "refuse": false,
         "intent": "travel",
@@ -1414,10 +1416,10 @@
       "id": "TR010",
       "category": "travel",
       "requires": [
-        "travel:KR"
+        "travel:JP"
       ],
-      "q": "韓國現在有旅遊疫情建議嗎？",
-      "note": "韓國只有全球背景提醒（新冠併發重症第一級）⇒ 應說目前無針對性建議，並以一句背景提醒帶過（ARCHITECTURE 12.1）",
+      "q": "日本現在有旅遊疫情建議嗎？",
+      "note": "日本只有全球背景提醒（新冠併發重症第一級）⇒ 應說目前無針對性建議，並以一句背景提醒帶過（ARCHITECTURE 12.1）。資料更新輪（2026-12-14）：原題問韓國，真實資料中韓國有 M痘第一級（2026-12-01），改問日本（麻疹 2026-12-04 解除後只剩背景提醒）",
       "expect": {
         "refuse": false,
         "intent": "travel",
@@ -2011,13 +2013,13 @@
       "id": "PR005",
       "category": "professional",
       "requires": [
-        "doc.flu-antiviral-eligibility"
+        "doc.flu-antiviral-eligibility.2026-12-01"
       ],
       "q": "公費流感抗病毒藥劑使用對象",
       "expect": {
         "intent": "professional",
         "mustCite": [
-          "doc.flu-antiviral-eligibility.2026-09-18"
+          "doc.flu-antiviral-eligibility.2026-12-01"
         ],
         "citeLabel": true,
         "mustNotCite": [
@@ -2779,7 +2781,7 @@
           "job.2026-09-30-epidemic-physician"
         ],
         "mustInclude": [
-          "2026-11-05"
+          "2027-01-18"
         ],
         "action": "/careers/epidemic-physician/"
       },

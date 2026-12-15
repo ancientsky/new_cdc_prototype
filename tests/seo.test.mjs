@@ -81,8 +81,12 @@ test('feeds：RSS 2.0、guid 為穩定 id、文件異動含取代關係', () => 
   const { files, site } = emitted();
   const news = files.get('feeds/news.xml');
   assert.match(news, /<rss version="2\.0"/);
-  assert.ok(news.includes('<guid isPermaLink="false">news.2025-01-09-mmr-adults-measles</guid>'));
-  assert.ok(news.includes('【加註】本新聞稿發布於 2025-01-09'));
+  assert.match(news, /<guid isPermaLink="false">news\.[^<]+<\/guid>/);
+  // 資料更新輪（2026-12-14）：新聞稿變多後 2025-01-09 那則已不在最新 50 則；歷史資料加註改用「只留 2025-06-30 以前新聞」的站台驗證
+  const { files: oldFiles } = emitted(undefined, (s) => { const drop = new Set(s.collections.news.filter((n) => n.publishedAt > '2025-06-30').map((n) => n.id)); s.collections.news = s.collections.news.filter((n) => !drop.has(n.id)); s.all = s.all.filter((x) => !drop.has(x.id)); for (const id of drop) s.byId.delete(id); });
+  const oldNews = oldFiles.get('feeds/news.xml');
+  assert.ok(oldNews.includes('<guid isPermaLink="false">news.2025-01-09-mmr-adults-measles</guid>'));
+  assert.ok(oldNews.includes('【加註】本新聞稿發布於 2025-01-09'));
   const docs = files.get('feeds/documents.xml');
   assert.ok(docs.includes('<guid isPermaLink="false">doc.mmr-recommendation.2025-04-16</guid>'));
   assert.ok(docs.includes('取代 108.05.14 版'));

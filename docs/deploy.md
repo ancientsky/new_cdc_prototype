@@ -38,7 +38,7 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 | `BASE_PATH` | `/new_cdc_prototype` | 網站子路徑。GitHub Pages 專案頁是 `/<repo 名稱>`；自訂網域放根目錄就設空字串 |
 | `SITE_URL` | `https://ancientsky.github.io` | 絕對網址的網域部分（canonical、sitemap、JSON-LD、API `meta.source`） |
 | `DIST_DIR` | `dist` | 輸出資料夾。多人平行開發時各用各的，避免互相清掉 |
-| `BUILD_TODAY` | 今天 | 以指定日期當「今天」重算逾期與白名單，用來模擬時間前進，例：`BUILD_TODAY=2027-08-01 npm run build` |
+| `BUILD_TODAY` | 今天 | 以指定日期當「今天」重算逾期與白名單，用來模擬時間前進，例：`BUILD_TODAY=2027-08-01 npm run build`。`demo`＝示範時鐘 `DEMO_TODAY`（`scripts/lib/demo-clock.mjs`，CI 與 Pages 都用它；第八十一輪起換日見 [demo-clock.md](demo-clock.md)）；其他寫法（例 `2026/12/14`）建置直接報錯 |
 | `PAGEFIND_VERIFY` | （開） | `off` 略過建置後的全文索引召回自我檢查（第四十輪，§12.5） |
 | `PAGEFIND_RECALL_MIN` | `0.98` | 自我檢查的召回下限；低於它時 `--check`／CI 建置失敗（§12.5） |
 | `ASK_DATA_BUDGET_KB` | `445` | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
@@ -78,7 +78,7 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 PR 開啟／更新 ─▶ content-pr.yml
    git diff --name-only --no-renames origin/main...HEAD                  # 全在 content/、data/snapshots/ ⇒ 純內容 PR（§28）
    npm ci → 個資掃描 →（程式 PR）lint、format、typecheck、npm test ／（純內容 PR）npm run test:content
-   → BUILD_TODAY=2026-10-01 node scripts/build.mjs --check
+   → BUILD_TODAY=demo node scripts/build.mjs --check                    # demo＝示範時鐘（demo-clock.md）
    → node scripts/lane.mjs --files-from=<上面的清單>                     # 車道、審核人、SLA（JSON）
    → 建置預覽（BASE_PATH=/new_cdc_prototype/preview/pr-N、LINK_CHECK=warn、PREVIEW_SCHEDULED=1；只建這一次）
    →（程式 PR）還原 Chromium 快取、playwright install、axe 掃同一份預覽 dist
@@ -140,7 +140,7 @@ PR 關閉 ─▶ preview-cleanup.yml：刪 previews/pr-N/ →（只有沒合併�
 - **分支保護與自動合併互相牴觸**：若 `main` 設了原生的「合併前需 N 位核准」，快車道的自動合併會失敗。原型沒有設；正式環境請改用「必要狀態檢查＋禁止直接 push」，把「需要核准幾位」交給車道機器人判斷，或用規則集（ruleset）讓合併機器人帳號繞過並留紀錄。
 - **預覽目錄是公開的**：`previews` 分支與 `…/preview/pr-{N}/` 在 GitHub Pages 上任何人都打得開（只靠主站 `robots.txt` 擋爬蟲，不是存取控制；預覽以 `PREVIEW_SCHEDULED=1` 建置，排程中、禁發的內容在預覽裡看得到）。正式環境的預覽必須放內網或加存取控制。
 - `previews` 分支只保留一個快照提交（孤兒提交），每次推送覆蓋自己的 `pr-{N}/`；大小過大時調整預覽輸出（例如略過 `/v1/` 與 `/files/` 之外的大型資料）。
-- 預覽用 `BUILD_TODAY=2026-10-01` 建置（與主站一致）；連結檢查在預覽為 `warn`，主站仍是 `error` 閘門。
+- 預覽用 `BUILD_TODAY=demo`（示範時鐘，與主站一致）建置；連結檢查在預覽為 `warn`，主站仍是 `error` 閘門。
 
 ### 2.2 content-pr 的信任邊界：test／lane 兩個 job，與格式、型別檢查（第四十輪，#81、#82）
 
@@ -1060,7 +1060,7 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 | 同事實際能走的路 | 只有 `/admin/publish/?edit=` 重新匯出。表單會改掉 `summary`、`keywords`、`languages`（例如英文 `reviewed` 變回 `pending`）、`structured`，而且 `editDiff` 忽略這些欄位，畫面還會顯示「目前與現行版相同」（第五十一輪已修正，實測影響的欄位比這裡多，見 §22） |
 | 慢性傳染病組（`faq.tb-cough-two-weeks`） | 沒有示範帳號，只有跨單位角色能送審與核准 |
 | `npm run dev` 核准之後 | 結果在 `.local/gateway-repo` 的 main。建置讀的是工作目錄的 `content/`，兩邊不會同步，本機站台看不到結果 |
-| CI | `BUILD_TODAY=2026-10-01`，所以 `faq.tb-cough-two-weeks`、`faq.mpox-who-vaccine` 在 CI 不算逾期（見 21.4） |
+| CI | `BUILD_TODAY=2026-10-01`，所以 `faq.tb-cough-two-weeks`、`faq.mpox-who-vaccine` 在 CI 不算逾期（見 21.4；第八十一輪起 CI 改用示範時鐘，見 demo-clock.md） |
 
 結論：後端規則本身可行，但缺一個「內容不改、只確認」的明確動作。實際能用的路徑又會順手改到其他欄位，審核人、稽核和本機站台也都看不出重新審閱這件事。
 
@@ -1125,7 +1125,7 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 
 ### 21.4 BUILD_TODAY 的取捨與建議
 
-`content-pr.yml` 與 `pages.yml` 用 `BUILD_TODAY=2026-10-01` 凍結「今天」。
+`content-pr.yml` 與 `pages.yml` 用 `BUILD_TODAY=2026-10-01` 凍結「今天」。（第八十一輪更新：改為 `BUILD_TODAY=demo`，日期只寫在 `scripts/lib/demo-clock.mjs`，目前是 2026-12-14；換日的做法與理由見 [demo-clock.md](demo-clock.md)。）
 
 **好處：** 示範案例穩定，例如「逾期」「依據已修訂」「態勢資料日」的展示，以及測試的期望值，不會隨真實日期改變。
 
@@ -1930,6 +1930,7 @@ PR 留言的表格多兩列：「變更範圍」（純內容／含程式或文�
 | `a11y-tw-codes.test.mjs` | 第七十五輪：新版網站無障礙規範檢測碼預檢（`scripts/a11y-tw.mjs`）。表格缺 `scope`、表情符號缺 `title`、行內連結缺 `title` 都是從內容（Markdown／JSON）進來的，而純內容 PR 不跑 axe，這裡是唯一會擋下它們的地方。CI 跑 `test:content` 時還沒有 dist，所以本檔在記憶體裡渲染全站再掃（約 20 秒，是本子集最慢的一檔；有 dist 時改掃 dist，約 6 秒）。見 [a11y.md](a11y.md) 第 12 節 |
 | `api.test.mjs` | v1 API 用真實內容輸出：外殼、etag、必要檔案 |
 | `assets.test.mjs` | 檔案資產宣告核對、替代文字、複製到 dist |
+| `demo-clock.test.mjs` | 第八十一輪：示範時鐘（[demo-clock.md](demo-clock.md)）。示範案例（逾期、即將到期、職缺與採購的階段組合、Banner 檔期）在示範日成立、沒有晚於示範日的審閱紀錄；內容 PR 改了職缺截止日或 Banner 檔期時，這裡會擋下「示範站上的案例不見了」 |
 | `governance.test.mjs`、`governance-r2.test.mjs` | 治理規則（白名單、逾期、版本鏈、公告截止…）套在 repo 內容上 |
 | `intl-epidemic.test.mjs` | `data/snapshots/travel-epidemic.json` 的欄位與再匯入 noop |
 | `jobs.test.mjs` | 職缺、採購（快車道內容）的 schema、階段分布、個資閘門 |

@@ -6,7 +6,7 @@ import { pageHead, dataScript, adminMeta, KIND_LABEL, KIND_ORDER, todoList, sitG
 import { config } from '../../../site.config.mjs';
 export { layout } from './_layout.mjs';
 
-// 第七十一輪（2.7）：示範站凍結在 BUILD_TODAY（Pages 為 2026-10-01），資料集更新率、態勢層延遲等 KPI 會一直是紅的；
+// 第七十一輪（2.7）：示範站凍結在 BUILD_TODAY（Pages 為示範時鐘 DEMO_TODAY，scripts/lib/demo-clock.mjs），資料集更新率、態勢層延遲等 KPI 會一直是紅的；
 // 那是治理引擎正確運作的證據，但第一次看到的主管會以為系統壞了。KPI 表上方加一行說明，只在原型模式輸出（正式站的日期就是今天）。
 const freezeNote = (site) => (config.isPrototype ? html`<p class="adm-card__sub" data-freeze-note><strong>示範站凍結於 ${site.today}，以下為當日計算。</strong></p>` : '');
 

@@ -1,0 +1,81 @@
+{
+  "id": "news.2026-12-02-mpox-clade-ib-increase",
+  "type": "news",
+  "newsType": "press",
+  "title": "國內M痘Ib病毒株病例持續增加 11月新增確診19例 呼籲具不安全性行為者儘速完成接種2劑疫苗 保護自己和身邊的人",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-02",
+  "reviewedAt": "2026-12-02",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.mpox"
+  ],
+  "vaccines": [
+    "vaccine.mpox"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-02"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "2026 年截至 12 月 1 日共 77 例 M痘確定病例（63 例本土、14 例境外移入），較 2025 年同期增加約 43%；5 月以來累計 56 例 Ib 型，確診病例 89% 為 Ib 型，已取代 II 型成為國內主要流行株。有感染風險者請儘速完成 2 劑疫苗。",
+  "keywords": [
+    "M痘",
+    "Ib 型",
+    "第 I 分支",
+    "2 劑疫苗",
+    "合作醫療院所"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/dmFV0XO6hWSZITOoWb_6uQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，國內 2026 年截至 12 月 1 日共 77 例 M痘確定病例（63 例本土及 14 例境外移入），相較 2025 年同期（54 例）增加 23 人（約 43%）。自 5 月出現首例境外移入第 I 分支 Ib 子分支（Ib 型）個案迄今，累計 56 例 Ib 型（45 例本土、11 例境外移入），**5 月起確診病例 89% 為 Ib 型，已取代 II 型成為國內主要流行病毒株**。個案多為 20 至 50 歲男性、有不安全性行為，近 8 成未完整接種 2 劑疫苗。\n\n國際資料顯示 Ib 型較 II 型更易於家戶內傳播。完成 2 劑疫苗對 M痘具 9 成保護力，僅接種 1 劑約 4 至 8 成。全國有 328 家合作醫療院所提供公費接種；截至 11 月底 114,538 人接種至少 1 劑，其中 82,427 人完成 2 劑，仍有 32,111 人（28%）待接種第 2 劑。\n\n公費接種對象包括近 1 年有風險性行為者、曾罹患性病者，或性接觸對象有前述情形者。出現皮疹、水泡、膿疱、發燒、淋巴腺腫大等疑似症狀，應戴口罩儘速就醫並告知旅遊與接觸史。\n\n（本文摘述自疾管署 2026 年 12 月 2 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Clade Ib mpox cases continue to rise in Taiwan, with 19 confirmed in November; people with unsafe sex urged to complete two vaccine doses",
+      "summary": "As of 1 December there have been 77 confirmed mpox cases this year (63 local, 14 imported), about 43% more than a year earlier. Since May, 56 clade Ib cases have been confirmed and 89% of cases are clade Ib, which has replaced clade II as the main strain in Taiwan. People at risk should complete two vaccine doses.",
+      "bodyMarkdown": "Taiwan CDC said there have been 77 confirmed mpox cases this year as of 1 December (63 local and 14 imported), 23 more (about 43%) than the 54 in the same period last year. Since the first imported clade Ib case in May, 56 clade Ib cases have been confirmed (45 local and 11 imported), and **89% of cases since May have been clade Ib, which has replaced clade II as the main strain circulating in Taiwan**. Most cases are men aged 20–50 who reported unsafe sex, and nearly 80% had not completed two vaccine doses.\n\nInternational data indicate clade Ib spreads more easily within households than clade II. Two doses of vaccine give about 90% protection, and a single dose about 40%–80%. Government-funded vaccination is available at 328 partner clinics; by the end of November 114,538 people had received at least one dose and 82,427 had completed two, leaving 32,111 (28%) still due a second dose.\n\nGovernment-funded vaccination covers people with risky sexual behaviour in the past year, people who have had a sexually transmitted infection, and people whose sexual contacts fall into these groups. Anyone with rash, blisters, pustules, fever or swollen lymph nodes should wear a mask, see a doctor promptly and mention travel and contact history.\n\n(This text summarises the Taiwan CDC press release of 2 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-03",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "news.2026-12-08-measles-imported-vietnam",
+  "type": "news",
+  "newsType": "press",
+  "title": "國內新增1例越南麻疹境外移入確定病例 請民眾出國若前往流行地區注意加強防護",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel",
+    "vaccines",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.measles"
+  ],
+  "vaccines": [
+    "vaccine.mmr"
+  ],
+  "countries": [
+    "VN"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-08"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "國內新增 1 例越南境外移入麻疹（中部 30 多歲男性），匡列接觸者 120 名，監測至 12 月 19 日。2026 年累計 12 例麻疹（3 例國內感染、9 例境外移入）。1966 年（含）以後出生成人前往流行地區，可於出國前 2–4 週評估接種 MMR。",
+  "keywords": [
+    "麻疹",
+    "境外移入",
+    "越南",
+    "MMR",
+    "TOCC",
+    "1966 年"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/H1wzmulr3Pfo7h1sg3i4bg?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署公布新增 1 例境外移入麻疹確定病例，為中部 30 多歲本國籍男性，11 月中旬前往越南，返國 8 天後出現腹瀉、發燒及咳嗽並多次就醫，11 月 27 日因發燒及出疹再次就醫後確診。衛生單位已**匡列接觸者 120 名，預計監測至 12 月 19 日**。\n\n**我國 2026 年累計 12 例麻疹**，其中 3 例國內感染、9 例境外移入（越南 2 例，馬來西亞、美國、印度、印尼、吉爾吉斯、日本及泰國各 1 例）。全球疫情持續，日本近期疫情趨緩，亞洲近 6 個月以孟加拉、印尼、印度病例較多，美洲以瓜地馬拉及墨西哥為多。接觸者請遵循健康監測通知書，出現疑似症狀戴口罩並聯繫衛生局安排就醫；請醫師落實詢問 TOCC。\n\n建議 **1966 年（含）以後出生的成人**，如需前往麻疹流行地區，可於出國前 2 至 4 週至旅遊醫學門診評估接種 MMR 疫苗；孕婦及未滿 1 歲嬰幼兒應避免前往流行地區。返國 3 週內出現發燒、紅疹等症狀，應戴口罩就醫並告知旅遊史。\n\n（本文摘述自疾管署 2026 年 12 月 8 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "One new imported measles case from Vietnam; travellers to affected areas urged to take extra precautions",
+      "summary": "One new imported measles case from Vietnam was confirmed (a man in his 30s in central Taiwan); 120 contacts are being monitored until 19 December. There have been 12 measles cases this year (3 locally acquired, 9 imported). Adults born in 1966 or later travelling to affected areas can be assessed for MMR 2–4 weeks before departure.",
+      "bodyMarkdown": "Taiwan CDC reported a new imported measles case in a Taiwanese man in his 30s from central Taiwan who travelled to Vietnam in mid-November. Eight days after returning he developed diarrhoea, fever and cough and saw doctors several times; he was diagnosed after seeking care again on 27 November with fever and rash. Health authorities have **identified 120 contacts, to be monitored until 19 December**.\n\n**There have been 12 measles cases in Taiwan this year**: 3 locally acquired and 9 imported (2 from Vietnam and 1 each from Malaysia, the United States, India, Indonesia, Kyrgyzstan, Japan and Thailand). Measles continues worldwide; activity in Japan has recently eased, while in Asia Bangladesh, Indonesia and India reported the most cases over the past six months, and in the Americas Guatemala and Mexico. Contacts should follow their health monitoring notice and, if symptoms appear, wear a mask and contact the health bureau to arrange care; physicians should ask about TOCC (travel, occupation, contact and clustering).\n\n**Adults born in 1966 or later** who need to travel to areas with measles can visit a travel medicine clinic 2–4 weeks before departure to be assessed for MMR vaccination; pregnant women and infants under 1 should avoid affected areas. Anyone who develops fever or rash within 3 weeks of returning should wear a mask, see a doctor and mention their travel history.\n\n(This text summarises the Taiwan CDC press release of 8 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-09",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

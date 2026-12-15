@@ -62,9 +62,10 @@ test('背景提醒（合成）：門檻 50% 含等號；列數太少不判定；
 });
 
 // ── 針對性等級 ──
-test('Targeted*：KR 0（只有背景提醒）、CD 3（伊波拉）、VN 2；既有 LevelCode 不變', () => {
-  const kr = row('KR');
-  assert.ok(kr.LevelCode >= 1, 'KR 含背景提醒的等級仍 ≥ 1（API 相容）');
+// 資料更新輪（2026-12-14）：真實資料中韓國有 M痘第一級（2026-12-01）、日本麻疹已解除（2026-12-04）⇒「只有背景提醒」改用日本
+test('Targeted*：JP 0（只有背景提醒）、CD 3（伊波拉）、VN 2；既有 LevelCode 不變', () => {
+  const kr = row('JP');
+  assert.ok(kr.LevelCode >= 1, 'JP 含背景提醒的等級仍 ≥ 1（API 相容）');
   assert.equal(kr.TargetedLevelCode, 0);
   assert.equal(kr.TargetedLevel, TARGETED_NONE);
   assert.equal(kr.TargetedDisease, null);
@@ -238,11 +239,11 @@ test('API：/v1/country-changes.json、/v1/country-background.json 輸出且列�
 // ── 答案引擎 ──
 test('答案引擎：無針對性建議說「目前無針對性旅遊疫情建議」＋一句全球背景提醒；逐病清單不列背景提醒', () => {
   const e = createEngine({ countries, travel: levels.data, today: '2026-10-01' });
-  const kr = e.answer('韓國現在有旅遊疫情建議嗎？');
+  const kr = e.answer('日本現在有旅遊疫情建議嗎？');
   const kt = kr.sentences.map((s) => s.text).join('');
   assert.equal(kr.refused, false);
   assert.equal(kr.intent, 'travel');
-  assert.match(kt, /韓國目前無針對性旅遊疫情建議，請遵守一般預防措施/);
+  assert.match(kt, /日本目前無針對性旅遊疫情建議，請遵守一般預防措施/);
   assert.match(kt, /全球背景提醒：新冠併發重症第一級/);
   assert.ok(kr.travel[0].entries.every((x) => !x.diseaseNames.includes('新冠併發重症')));
   const cd = e.answer('去剛果民主共和國安全嗎？');

@@ -1,0 +1,80 @@
+{
+  "id": "news.2026-11-24-drc-ebola-border-measures",
+  "type": "news",
+  "newsType": "press",
+  "title": "因應剛果民主共和國伊波拉疫情持續 再延長邊境暫行管制措施90天至116年2月26日",
+  "owner": "unit.quarantine",
+  "publishedAt": "2026-11-24",
+  "reviewedAt": "2026-11-24",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.ebola"
+  ],
+  "countries": [
+    "CD"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-24"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "剛果民主共和國伊波拉疫情持續（WHO 截至 11/17 累計 11,613 例確定、5,678 例死亡），疾管署延長 DRC 邊境暫行管制措施 90 天至 2027 年 2 月 26 日，並維持該國旅遊疫情建議第三級：警告（Warning）。",
+  "keywords": [
+    "伊波拉",
+    "剛果民主共和國",
+    "第三級警告",
+    "邊境管制",
+    "自主健康管理"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/OCxCVOizQZTsvryygPTnVw?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，鑒於剛果民主共和國（DRC）伊波拉疫情持續，延長現行 DRC 邊境暫行管制措施 90 天、**至 2027 年 2 月 26 日**，期間持續暫緩核發 DRC 居民簽證，並強化具 DRC 旅遊史入境者之檢疫措施：入境有症狀者後送診察、無症狀者於機場提供免費自願採檢，入境後自主健康管理 21 天。\n\n依 WHO 截至 11 月 17 日資料，DRC 累計 11,613 例確定病例、5,678 例死亡（致死率 48.9%），疫情擴及 8 省（68 個衛生區）。WHO 11 月 17 日 IHR 委員會議決議 DRC 疫情維持國際關注公共衛生緊急事件（PHEIC）。截至 11 月 18 日，具 DRC 旅遊史之入境旅客累計 7 名，均已完成自主健康管理。\n\n疾管署**維持 DRC 國際旅遊疫情建議等級為第三級：警告（Warning）**，呼籲民眾避免至當地所有非必要旅遊；具 DRC 旅遊史入境者，返國 21 天內應每日透過「民眾主動 E 回報系統」回報健康狀況，出現疑似症狀請撥打防疫專線 1922，不配合者將依傳染病防治法裁罰。\n\n（本文摘述自疾管署 2026 年 11 月 24 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "As the Ebola outbreak in the Democratic Republic of the Congo continues, temporary border measures are extended by 90 days to 26 February 2027",
+      "summary": "With the Ebola outbreak in the Democratic Republic of the Congo continuing (WHO: 11,613 confirmed cases and 5,678 deaths as of 17 November), Taiwan CDC has extended its temporary DRC border measures by 90 days to 26 February 2027 and keeps the country at travel notice Level 3: Warning.",
+      "bodyMarkdown": "Taiwan CDC said that, as the Ebola outbreak in the Democratic Republic of the Congo (DRC) continues, its temporary DRC border measures are extended by 90 days **to 26 February 2027**. Visas for DRC residents remain suspended, and quarantine for arrivals with DRC travel history is strengthened: symptomatic arrivals are referred for medical assessment, asymptomatic arrivals are offered free voluntary testing at the airport, and all practise 21 days of self-health management after entry.\n\nAccording to WHO data as of 17 November, the DRC has reported 11,613 confirmed cases and 5,678 deaths (case fatality 48.9%) across 8 provinces (68 health zones). On 17 November the WHO IHR Emergency Committee decided the DRC outbreak remains a public health emergency of international concern (PHEIC). As of 18 November, 7 travellers with DRC travel history had entered Taiwan, and all completed self-health management.\n\nTaiwan CDC **keeps the DRC at international travel notice Level 3: Warning** and urges people to avoid all non-essential travel there. Arrivals with DRC travel history must report their health daily for 21 days through the online self-reporting system and call the 1922 hotline if symptoms appear; non-compliance is subject to penalties under the Communicable Disease Control Act.\n\n(This text summarises the Taiwan CDC press release of 24 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-25",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

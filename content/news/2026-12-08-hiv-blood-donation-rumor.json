@@ -1,0 +1,78 @@
+{
+  "id": "news.2026-12-08-hiv-blood-donation-rumor",
+  "type": "news",
+  "newsType": "press",
+  "title": "回應網傳人類免疫缺乏病毒感染者捐血貼文 疾病管制署表示相關訊息將依法移送法辦 並澄清我國捐血已具多重安全把關機制",
+  "owner": "unit.chronic-infectious",
+  "publishedAt": "2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "rumor"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.hiv"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-08"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "針對網友自稱感染 HIV 後仍捐血的貼文，疾管署將依法移送刑事警察局查處。我國捐血具多重把關：捐血前健康評估、感染者列永久不得捐血名單、每袋血液均以核酸擴大檢驗（NAT）篩檢；2013 年 2 月全面採用 NAT 後未曾發生輸血感染 HIV。",
+  "keywords": [
+    "HIV",
+    "捐血",
+    "謠言",
+    "NAT",
+    "移送法辦",
+    "愛滋篩檢"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/rDlp6NMoVnwd2lNHa4x8DA?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，有關網友於 Dcard 發文自稱被傳染人類免疫缺乏病毒（HIV）後仍進行捐血一事，將依法移送刑事警察局查處；如屬不實謠言，涉違反社會秩序維護法第 63 條第 1 項第 5 款；如明知自己為感染者而供血致傳染於人，亦涉「人類免疫缺乏病毒傳染防治及感染者權益保障條例」第 21 條。\n\n捐血血品具多重安全把關：依「捐血者健康標準」，捐血前須填寫健康問卷並經醫護人員評估，感染者本不得捐血；疾管署每日將感染者資料傳送血液基金會列為永久不得捐血名單；捐血後每袋血液均以核酸擴大檢驗（NAT）篩檢，僅陰性血品供醫療使用。**我國自 2013 年 2 月血品全面採用 NAT 檢驗後，未曾發生因輸血感染 HIV 之案例。**\n\n疾管署呼籲民眾落實安全性行為並定期篩檢：曾有性行為者至少篩檢 1 次；有不安全性行為者每年至少 1 次；有感染風險行為者每 3 至 6 個月 1 次。可多加利用自我篩檢與匿名篩檢；初篩陽性不代表確診，應至愛滋指定醫療院所確認檢驗。\n\n（本文摘述自疾管署 2026 年 12 月 8 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Responding to an online post about an HIV-positive person donating blood, Taiwan CDC refers the matter for legal action and clarifies that Taiwan's blood supply has multiple safety safeguards",
+      "summary": "Taiwan CDC is referring an online post by a user claiming to have donated blood after acquiring HIV to the Criminal Investigation Bureau. Blood donation has multiple safeguards: pre-donation health screening, a permanent deferral list of people with HIV, and nucleic acid testing (NAT) of every unit; since NAT became universal in February 2013 there has been no case of HIV transmitted by transfusion.",
+      "bodyMarkdown": "Taiwan CDC said it will refer to the Criminal Investigation Bureau a Dcard post in which a user claimed to have donated blood after being infected with human immunodeficiency virus (HIV). If the post is a false rumour, it may violate Article 63(1)(5) of the Social Order Maintenance Act; knowingly donating blood while infected and thereby infecting others may violate Article 21 of the HIV Infection Control and Patient Rights Protection Act.\n\nThe blood supply has multiple safeguards. Under the blood donor health standards, donors complete a health questionnaire and are assessed by medical staff, and people with HIV may not donate; Taiwan CDC sends data on people with HIV to the Blood Services Foundation daily for its permanent deferral list; and every unit of donated blood is screened by nucleic acid testing (NAT), with only negative units used. **Since all blood units began NAT testing in February 2013, there has been no case of HIV transmitted by transfusion in Taiwan.**\n\nTaiwan CDC urges safer sex and regular testing: anyone who has had sex should test at least once; people who have had unprotected sex should test at least yearly; and people with risk behaviours should test every 3–6 months. Self-testing and anonymous testing are available; a positive screening result is not a diagnosis and should be confirmed at a designated HIV hospital.\n\n(This text summarises the Taiwan CDC press release of 8 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-09",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

@@ -4,8 +4,8 @@
   "title": "慢性傳染病組徵求約僱人員 1 名（結核病個案管理）",
   "owner": "unit.personnel",
   "steward": "人事室承辦人",
-  "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-09-29",
+  "publishedAt": "2026-12-12",
+  "reviewedAt": "2026-12-12",
   "reviewPeriodMonths": 0,
   "status": "published",
   "audience": [
@@ -16,7 +16,7 @@
   "aiWhitelist": {
     "requested": true,
     "approvedBy": "unit.oasis",
-    "approvedAt": "2026-09-29"
+    "approvedAt": "2026-12-12"
   },
   "languages": {
     "zh-TW": {
@@ -41,7 +41,7 @@
       "status": "none"
     }
   },
-  "summary": "慢性傳染病組徵求約僱人員 1 名，協助結核病個案管理資料品質與地方衛生局聯繫；2026 年 10 月 12 日開放報名，10 月 26 日截止，以電子郵件報名。",
+  "summary": "慢性傳染病組徵求約僱人員 1 名，協助結核病個案管理資料品質與地方衛生局聯繫；2026 年 12 月 25 日開放報名，2027 年 1 月 8 日截止，以電子郵件報名。",
   "keywords": [
     "人才招募",
     "約僱",
@@ -71,20 +71,20 @@
     "最高學歷畢業證書影本",
     "護理師證書影本（有者檢附）"
   ],
-  "applyStart": "2026-10-12",
-  "deadlineAt": "2026-10-26",
+  "applyStart": "2026-12-25",
+  "deadlineAt": "2027-01-08",
   "applyMethod": "email",
   "examPlan": [
     {
       "stage": "書面審查",
-      "date": "2026-10-29"
+      "date": "2027-01-11"
     },
     {
       "stage": "口試",
-      "date": "2026-11-05"
+      "date": "2027-01-18"
     }
   ],
-  "resultPlannedAt": "2026-11-12",
+  "resultPlannedAt": "2027-01-25",
   "contact": "疾管署人事室：（02）2395-9825 轉人事室分機（示意）；職務內容洽詢：慢性傳染病組（同總機轉接）；報名信箱見甄選簡章",
   "attachments": [
     {
@@ -98,9 +98,15 @@
   "i18n": {
     "en": {
       "title": "Division of Chronic Infectious Diseases: one contract staff member wanted (TB case management)",
-      "summary": "The Division of Chronic Infectious Diseases is recruiting one contract staff member to help with TB case management data quality and liaison with local health bureaus; applications open on 12 October 2026 and close on 26 October, by email.",
+      "summary": "The Division of Chronic Infectious Diseases is recruiting one contract staff member to help with TB case management data quality and liaison with local health bureaus; applications open on 25 December 2026 and close on 8 January 2027, by email.",
       "machineTranslated": true,
-      "machineTranslatedAt": "2026-10-14"
+      "machineTranslatedAt": "2026-12-14"
     }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-12",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘換日時這筆的日期整段往後搬，見 docs/demo-clock.md；比照節慶主題、互動模組示範檔），正式環境由公關室在 24 小時內實際複核"
   }
 }

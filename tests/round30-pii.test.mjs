@@ -242,7 +242,7 @@ test('CSP：只有生效中的 post 端點來源加進 connect-src 與 form-acti
 });
 
 test('頁面：報名、署長信箱、電子報都有收件單位與個資蒐集告知；設了端點就直接 POST（不再顯示模擬）、署長信箱 link 模式連到陳情系統', () => {
-  const s = govern('2026-10-01');
+  const s = govern(); // 示範時鐘（DEMO_TODAY）：示範站上一定有開放中、本站報名的職缺
   const open = s.collections.jobs.find((j) => j.status === 'published' && j.gov?.jobStage === 'open' && j.gov?.applyOnSite);
   assert.ok(open, '有開放中、本站報名的職缺');
   const ctxFor = (site) => makeCtx(site, 'zh-TW', { path: '/' });

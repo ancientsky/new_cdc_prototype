@@ -1,350 +1,97 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2026-11-25T02:11:08.757Z",
+    "at": "2026-12-14T22:15:17.285Z",
     "source": "official-export",
-    "by": "ci",
+    "by": null,
     "shape": "legacy",
     "mode": "full",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "generatedAt": null,
-    "received": 69,
-    "accepted": 69,
+    "received": 72,
+    "accepted": 72,
     "counts": {
-      "new": 69,
+      "new": 72,
       "updated": 0,
-      "withdrawn": 76,
+      "withdrawn": 0,
       "unchanged": 0,
       "rejected": 0,
       "upgraded": 0
     },
-    "total": 76,
-    "held": {
-      "reasons": [
-        "這批會讓現行清單從 76 則變成 69 則（少掉 76 則，一半以上）：請確認是否真的要撤下這麼多"
-      ]
-    },
+    "total": 72,
+    "held": null,
     "rejected": [],
     "unmapped": [
       {
         "kind": "disease",
         "value": "沙門氏菌感染症",
         "ids": [
-          "j7o9oWxJEmdnv31844blrQ",
-          "L7_pDO4KPHNK98c3mZ5Dhg"
+          "gKoLrmqaiQmJ6bvRkjxQbQ"
+        ]
+      },
+      {
+        "kind": "disease",
+        "value": "病毒性腸胃炎",
+        "ids": [
+          "ybWZoREwlyU1yruZwfISqg",
+          "XdqKKcmBmXEOV5yHGp0VGQ"
+        ]
+      },
+      {
+        "kind": "disease",
+        "value": "呼吸道融合病毒",
+        "ids": [
+          "SHl1caDCcsFP3OA-61WL2Q"
+        ]
+      },
+      {
+        "kind": "disease",
+        "value": "克⾥⽶亞-剛果出⾎熱",
+        "ids": [
+          "d6UNmoTsoIKAoTAJBEY4QA"
+        ]
+      },
+      {
+        "kind": "disease",
+        "value": "⾷物中毒",
+        "ids": [
+          "uPPgGr_hQBmu11bSOa2RvQ"
+        ]
+      },
+      {
+        "kind": "disease",
+        "value": "隱胞⼦蟲症",
+        "ids": [
+          "GZoL5L0QpEFUTGOXofWzmA"
         ]
       }
     ],
-    "withdrawn": [
-      {
-        "id": "lQu-5iNul8z5h5Up_56VCQ",
-        "reason": "missing"
-      },
-      {
-        "id": "dXPqHYtwQIWPpv5ovAiLZQ",
-        "reason": "missing"
-      },
-      {
-        "id": "UOzAU0hoIFzQ4fTrDTmsgA",
-        "reason": "missing"
-      },
-      {
-        "id": "pJcqAZS5vsPtIZYEssagKQ",
-        "reason": "missing"
-      },
-      {
-        "id": "2irBI1-wUSwavFrgqpj5_g",
-        "reason": "missing"
-      },
-      {
-        "id": "0cESbNbpYyJtuodHwEBVqA",
-        "reason": "missing"
-      },
-      {
-        "id": "Vr0SYNlkLZUapzZA_Ghn6w",
-        "reason": "missing"
-      },
-      {
-        "id": "vIHr6595karpNpyRi7SO-g",
-        "reason": "missing"
-      },
-      {
-        "id": "hwxNPIlYE0lMcqSs78p8eQ",
-        "reason": "missing"
-      },
-      {
-        "id": "oVG2ymNW-1_iEFfCW4jDuQ",
-        "reason": "missing"
-      },
-      {
-        "id": "ifynwbcjkqJ-AGIl9IpV6w",
-        "reason": "missing"
-      },
-      {
-        "id": "dAT_vx9BRnU-7cTwcLwW-A",
-        "reason": "missing"
-      },
-      {
-        "id": "IUfr-X-q7QH4MZOcAp4cUg",
-        "reason": "missing"
-      },
-      {
-        "id": "yuLXJ8H3-kvzJjJ26Or4aw",
-        "reason": "missing"
-      },
-      {
-        "id": "DAqX4O2HjsfzJesbSDg7Jw",
-        "reason": "missing"
-      },
-      {
-        "id": "sFqMkxpiUWE_5fyFPYyrTw",
-        "reason": "missing"
-      },
-      {
-        "id": "iED63-vUv7KNn5hzPSKZ4w",
-        "reason": "missing"
-      },
-      {
-        "id": "4S8ZzNn3n5OnS1vzzA2WdA",
-        "reason": "missing"
-      },
-      {
-        "id": "jOkzESsmwIgQuN7OXjbyaQ",
-        "reason": "missing"
-      },
-      {
-        "id": "Gzg-DJv5NkZ9ozYHBjINHQ",
-        "reason": "missing"
-      },
-      {
-        "id": "0MvKFXu1kyWbQ2xf8thXcw",
-        "reason": "missing"
-      },
-      {
-        "id": "l5eaNCYVnh2c6_RbaX5JSQ",
-        "reason": "missing"
-      },
-      {
-        "id": "iTifhSV3YPdPp3P4VQcmgg",
-        "reason": "missing"
-      },
-      {
-        "id": "d14HJLgUrMu7aAlZBkLaUA",
-        "reason": "missing"
-      },
-      {
-        "id": "KWa4JGmWbq2uVRtozoAMYg",
-        "reason": "missing"
-      },
-      {
-        "id": "Y1rWSPKbWxuqS0UWdvP1XA",
-        "reason": "missing"
-      },
-      {
-        "id": "j4iuKXFIJjwREzU4OchdxQ",
-        "reason": "missing"
-      },
-      {
-        "id": "52a5DA39mJv_7ng_kfl-mw",
-        "reason": "missing"
-      },
-      {
-        "id": "1uS7eMtPWYzJ7_YScRfZ9w",
-        "reason": "missing"
-      },
-      {
-        "id": "HefhdoFebEJxnvTPJklPoA",
-        "reason": "missing"
-      },
-      {
-        "id": "x71z5bkUYAvBjn_WDGlGPA",
-        "reason": "missing"
-      },
-      {
-        "id": "7rQ64Xuf1U5Sfk5fb55s6Q",
-        "reason": "missing"
-      },
-      {
-        "id": "GJ2pmGbe40GTkGuB9yUZ_w",
-        "reason": "missing"
-      },
-      {
-        "id": "Izt40JwE0k2ay1DjeH1l9g",
-        "reason": "missing"
-      },
-      {
-        "id": "h5BWyHp6unSxLoPpskILog",
-        "reason": "missing"
-      },
-      {
-        "id": "Z3CDVLBOgCwhmH0ZoYQQKw",
-        "reason": "missing"
-      },
-      {
-        "id": "V_taC8E7Ipo9TmVFVGAKNA",
-        "reason": "missing"
-      },
-      {
-        "id": "TdykG3EA33FC2dl-P1a4wg",
-        "reason": "missing"
-      },
-      {
-        "id": "mirHTm2T4qYv2kXJY5zaEw",
-        "reason": "missing"
-      },
-      {
-        "id": "Aa78Szc_xOu9_A7y8rWKIw",
-        "reason": "missing"
-      },
-      {
-        "id": "xDTyh6KXKhAKngDhlHrBsg",
-        "reason": "missing"
-      },
-      {
-        "id": "j_x2zPRkh8cOf741DvK8rA",
-        "reason": "missing"
-      },
-      {
-        "id": "yJt6amxeRZIX2j9dFz75DA",
-        "reason": "missing"
-      },
-      {
-        "id": "qG0UNyp69sqlCZM1_AtArQ",
-        "reason": "missing"
-      },
-      {
-        "id": "9PNGBxUuMmUlyoPgohS5KA",
-        "reason": "missing"
-      },
-      {
-        "id": "iw1z7K0j7F6qPHRAhx-a2A",
-        "reason": "missing"
-      },
-      {
-        "id": "YPNDKRsWCW3Z5DghDGQCZQ",
-        "reason": "missing"
-      },
-      {
-        "id": "kWabf47cUMKQRR4M7JSgUg",
-        "reason": "missing"
-      },
-      {
-        "id": "ScZAGFPo_ySS-pBfp9W2cw",
-        "reason": "missing"
-      },
-      {
-        "id": "B4SFoNS4pCWJvBzAufW9UA",
-        "reason": "missing"
-      },
-      {
-        "id": "a4aZxtvR4nf9XY3uC7aeig",
-        "reason": "missing"
-      },
-      {
-        "id": "9u_kD0dhcYkoEoBa0xIZWw",
-        "reason": "missing"
-      },
-      {
-        "id": "M1TmZZyze8xsupBqN9S2cA",
-        "reason": "missing"
-      },
-      {
-        "id": "238OUg77XvIu1IqF8ETrxQ",
-        "reason": "missing"
-      },
-      {
-        "id": "ZpLo28nUUzvIG9KZjxzTLw",
-        "reason": "missing"
-      },
-      {
-        "id": "8idOITmT_BJiRhpkM540RA",
-        "reason": "missing"
-      },
-      {
-        "id": "97ggNQ2Zg923CL4wNf6COg",
-        "reason": "missing"
-      },
-      {
-        "id": "vrk1a9WOaMByOER4SfBNEw",
-        "reason": "missing"
-      },
-      {
-        "id": "0D0a0Xks_etsZoVfRFRQLw",
-        "reason": "missing"
-      },
-      {
-        "id": "_GZaZMttbdb5rHkT_udkZw",
-        "reason": "missing"
-      },
-      {
-        "id": "IZsSj8HZN75li16hnRULWA",
-        "reason": "missing"
-      },
-      {
-        "id": "wSD_nn6ZbqArLd50cMPytA",
-        "reason": "missing"
-      },
-      {
-        "id": "kSPwMnbJgjQliamvY9cOlQ",
-        "reason": "missing"
-      },
-      {
-        "id": "7yMN-jOd35iTXdFWUmiaMw",
-        "reason": "missing"
-      },
-      {
-        "id": "QkWx_T6ZifDX1nNOfpTTGw",
-        "reason": "missing"
-      },
-      {
-        "id": "BAaH0svth5bz8cMjEeaSfA",
-        "reason": "missing"
-      },
-      {
-        "id": "9xAeGHOJfzumw0CK2bK83g",
-        "reason": "missing"
-      },
-      {
-        "id": "Y4E-BQz4OUIQU10UFCSlrg",
-        "reason": "missing"
-      },
-      {
-        "id": "ua3I0YsyPZq0ug3w3Cf1qg",
-        "reason": "missing"
-      },
-      {
-        "id": "_O23ZrgT4z3_SBc_TIlw-Q",
-        "reason": "missing"
-      },
-      {
-        "id": "pCGtCiCnsZaxzj6-A8LWWA",
-        "reason": "missing"
-      },
-      {
-        "id": "wjhpbjHU_XWySmMUf2wu6A",
-        "reason": "missing"
-      },
-      {
-        "id": "LVVl-jPbZNLNaQuFQXkfuw",
-        "reason": "missing"
-      },
-      {
-        "id": "dFMj7vj2uLjNHpNAdcZ_kg",
-        "reason": "missing"
-      },
-      {
-        "id": "Kr4I6Iy2m7ZWnQCN6LzP-g",
-        "reason": "missing"
-      },
-      {
-        "id": "nhf7qHHvUe4-LhxOp5vd1Q",
-        "reason": "missing"
-      }
-    ],
+    "withdrawn": [],
     "warnings": [],
-    "wroteSnapshot": false
+    "wroteSnapshot": true
   },
   "history": [
+    {
+      "at": "2026-12-14T22:15:17.285Z",
+      "source": "official-export",
+      "producer": "現行官網 TravelEpidemic/ExportJSON",
+      "by": null,
+      "mode": "full",
+      "received": 72,
+      "accepted": 72,
+      "total": 72,
+      "counts": {
+        "new": 72,
+        "updated": 0,
+        "withdrawn": 0,
+        "unchanged": 0,
+        "rejected": 0,
+        "upgraded": 0
+      },
+      "unmapped": 6,
+      "held": null,
+      "wroteSnapshot": true
+    },
     {
       "at": "2026-11-25T02:11:08.757Z",
       "source": "official-export",

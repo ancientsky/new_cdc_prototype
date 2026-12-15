@@ -105,18 +105,18 @@ function makeApi(over = {}) {
   });
   return { api, dir: d, repo: path.join(d, 'repo') };
 }
-/** 一篇疫情報導文章（新卷期 42(20)），圖與 PDF 用真實檔案 */
+/** 一篇疫情報導文章（新卷期 42(24)；資料更新輪已收錄 42(20)–42(23)），圖與 PDF 用真實檔案 */
 function articleWithFiles() {
   const png = fs.readFileSync(REAL_PNG); const pdf = fs.readFileSync(REAL_PDF);
   const site = govern('2026-10-13');
-  const st = { ...emptyState({ today: '2026-10-13', categories: site.master.bulletinCategories }), issueMode: 'new', newVolume: '42', newIssue: '20', newDate: '2026-10-20', articleNo: '1', title: '閘道測試文章', articleType: 'investigation',
-    owner: 'unit.acute-infectious', authors: '甲 | 1 | * | a@cdc.gov.tw', affiliations: '1 | 急性傳染病組', pages: '1-5', doi: '10.6524/EB.202610_42(20).0001', abstract: '摘要。', pdfFile: 'teb-42-20-1.pdf',
+  const st = { ...emptyState({ today: '2026-10-13', categories: site.master.bulletinCategories }), issueMode: 'new', newVolume: '42', newIssue: '24', newDate: '2026-10-20', articleNo: '1', title: '閘道測試文章', articleType: 'investigation',
+    owner: 'unit.acute-infectious', authors: '甲 | 1 | * | a@cdc.gov.tw', affiliations: '1 | 急性傳染病組', pages: '1-5', doi: '10.6524/EB.202610_42(24).0001', abstract: '摘要。', pdfFile: 'teb-42-24-1.pdf',
     sections: [{ key: 'origin', heading: '事件源起', markdown: '經過如圖一。' }], figures: [{ kind: 'figure', no: '1', caption: '時序圖', markdown: '', alt: '時序圖：通報到防治的日期', file: 'fig-1.png' }], diseases: ['disease.botulism'] };
   const issue = resolveIssue(st, site.collections.publications, { today: '2026-10-13' });
   const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-  const item = buildArticle(st, { today: '2026-10-13', issue, files: { 'fig-1.png': { bytes: png.length, sha256: sha(png), width: 1127, height: 531, mime: 'image/png' }, 'teb-42-20-1.pdf': { bytes: pdf.length, sha256: sha(pdf) } } });
+  const item = buildArticle(st, { today: '2026-10-13', issue, files: { 'fig-1.png': { bytes: png.length, sha256: sha(png), width: 1127, height: 531, mime: 'image/png' }, 'teb-42-24-1.pdf': { bytes: pdf.length, sha256: sha(pdf) } } });
   const { _new, ...issueJson } = issue; void _new;
-  return { item, issueJson, files: { 'fig-1.png': png, 'teb-42-20-1.pdf': pdf }, png, pdf };
+  return { item, issueJson, files: { 'fig-1.png': png, 'teb-42-24-1.pdf': pdf }, png, pdf };
 }
 
 test('閘道工作流程：文章＋新卷期＋附件存草稿 → 送審 → 核准上線；附件逐位元進正式庫、卷期一起上線；附件內容與宣告不符會擋', async () => {
@@ -129,25 +129,25 @@ test('閘道工作流程：文章＋新卷期＋附件存草稿 → 送審 → �
   // 附件 sha256 不符 → 擋
   await assert.rejects(W.saveDraft(editor, { item, files: { ...files, 'fig-1.png': Buffer.concat([png, Buffer.from([0])]) }, companions: [issueJson] }), (e) => e.status === 422 && e.fields.some((f) => /sha256|bytes/.test(f.message)));
   // 附件沒上傳也沒在站上 → 擋
-  await assert.rejects(W.saveDraft(editor, { item, files: { 'teb-42-20-1.pdf': pdf }, companions: [issueJson] }), (e) => e.status === 422 && e.fields.some((f) => /不存在/.test(f.message)));
+  await assert.rejects(W.saveDraft(editor, { item, files: { 'teb-42-24-1.pdf': pdf }, companions: [issueJson] }), (e) => e.status === 422 && e.fields.some((f) => /不存在/.test(f.message)));
   const s1 = await W.saveDraft(editor, { item, files, companions: [issueJson] });
-  assert.equal(s1.status, 'draft'); assert.deepEqual(s1.files.sort(), ['fig-1.png', 'teb-42-20-1.pdf']); assert.deepEqual(s1.companions, [{ id: 'publication.bulletin-42-20', title: issueJson.title }]);
+  assert.equal(s1.status, 'draft'); assert.deepEqual(s1.files.sort(), ['fig-1.png', 'teb-42-24-1.pdf']); assert.deepEqual(s1.companions, [{ id: 'publication.bulletin-42-24', title: issueJson.title }]);
   const branch = gitOut(repo, ['branch', '--list', 'cms/*']).trim().replace(/^[* ]+/, '');
-  assert.deepEqual(gitOut(repo, ['ls-tree', '-r', '--name-only', branch]).trim().split('\n').filter((f) => /42-20/.test(f)).sort(), ['content/articles/teb-42-20-1.json', 'content/assets/article.teb-42-20-1/fig-1.png', 'content/assets/article.teb-42-20-1/teb-42-20-1.pdf', 'content/publications/bulletin-42-20.json']);
-  assert.ok(gitBuf(repo, ['cat-file', '-p', `${branch}:content/assets/article.teb-42-20-1/fig-1.png`]).equals(png), '圖檔逐位元相同');
+  assert.deepEqual(gitOut(repo, ['ls-tree', '-r', '--name-only', branch]).trim().split('\n').filter((f) => /42-24/.test(f)).sort(), ['content/articles/teb-42-24-1.json', 'content/assets/article.teb-42-24-1/fig-1.png', 'content/assets/article.teb-42-24-1/teb-42-24-1.pdf', 'content/publications/bulletin-42-24.json']);
+  assert.ok(gitBuf(repo, ['cat-file', '-p', `${branch}:content/assets/article.teb-42-24-1/fig-1.png`]).equals(png), '圖檔逐位元相同');
   // 再存一版不重傳附件：仍通過（附件從分支讀回來檢查）
   const s2 = await W.saveDraft(editor, { item: { ...item, summary: '改了摘要一句' }, submissionId: s1.id, companions: [issueJson] });
-  assert.equal(s2.status, 'draft'); assert.deepEqual(s2.files.sort(), ['fig-1.png', 'teb-42-20-1.pdf']);
+  assert.equal(s2.status, 'draft'); assert.deepEqual(s2.files.sort(), ['fig-1.png', 'teb-42-24-1.pdf']);
   const s3 = await W.submit(editor, { submissionId: s1.id }, { origin: 'http://localhost:4173', basePath: '' });
   assert.equal(s3.status, 'in_review'); assert.equal(s3.companions.length, 1, '送審沿用配套卷期');
   const done = await W.approve(reviewer, { submissionId: s1.id, comment: '可' }, { origin: 'http://localhost:4173', basePath: '' });
   assert.equal(done.status, 'published');
   const main = gitOut(repo, ['ls-tree', '-r', '--name-only', 'main']).trim().split('\n');
-  for (const f of ['content/articles/teb-42-20-1.json', 'content/assets/article.teb-42-20-1/fig-1.png', 'content/assets/article.teb-42-20-1/teb-42-20-1.pdf', 'content/publications/bulletin-42-20.json']) assert.ok(main.includes(f), `main 缺 ${f}`);
-  assert.ok(gitBuf(repo, ['cat-file', '-p', 'main:content/assets/article.teb-42-20-1/teb-42-20-1.pdf']).equals(pdf));
-  const published = JSON.parse(gitOut(repo, ['cat-file', '-p', 'main:content/articles/teb-42-20-1.json']));
+  for (const f of ['content/articles/teb-42-24-1.json', 'content/assets/article.teb-42-24-1/fig-1.png', 'content/assets/article.teb-42-24-1/teb-42-24-1.pdf', 'content/publications/bulletin-42-24.json']) assert.ok(main.includes(f), `main 缺 ${f}`);
+  assert.ok(gitBuf(repo, ['cat-file', '-p', 'main:content/assets/article.teb-42-24-1/teb-42-24-1.pdf']).equals(pdf));
+  const published = JSON.parse(gitOut(repo, ['cat-file', '-p', 'main:content/articles/teb-42-24-1.json']));
   assert.equal(published.status, 'published'); assert.equal(published.assets.length, 2);
-  const pubIssue = JSON.parse(gitOut(repo, ['cat-file', '-p', 'main:content/publications/bulletin-42-20.json']));
+  const pubIssue = JSON.parse(gitOut(repo, ['cat-file', '-p', 'main:content/publications/bulletin-42-24.json']));
   assert.equal(pubIssue.status, 'published'); assert.equal(pubIssue.volume, 42);
   const log = gitOut(repo, ['log', '-1', '--format=%B', 'main']);
   assert.match(log, /Approved-by: /);
@@ -176,7 +176,7 @@ test('HTTP 層：/drafts 可帶 files（base64）與 companions；附件格式�
   assert.equal(fat.status, 413, '內容本身仍限 512 KB'); assert.match(fat.data.message, /512 KB/);
   const comps = await post('/drafts', { item, companions: 'nope', files: [] });
   assert.equal(comps.status, 400); assert.equal(comps.data.error, 'bad_companions');
-  const ok = await post('/drafts', { item, companions: [issueJson], files: [{ name: 'fig-1.png', base64: b64(png) }, { name: 'teb-42-20-1.pdf', base64: b64(pdf) }] });
+  const ok = await post('/drafts', { item, companions: [issueJson], files: [{ name: 'fig-1.png', base64: b64(png) }, { name: 'teb-42-24-1.pdf', base64: b64(pdf) }] });
   assert.equal(ok.status, 200, JSON.stringify(ok.data).slice(0, 300)); assert.equal(ok.data.status, 'draft'); assert.equal(ok.data.files.length, 2);
 });
 

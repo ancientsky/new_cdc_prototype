@@ -786,7 +786,7 @@ manualStatus?: enum[cancelled, failed（流標）], award?: { date, winner, amou
 ```
 - `_common.json` 新增選填 `publishAt`（date-time 或 date；未到 ⇒ 不渲染、不進索引／sitemap／API／RSS，後台列「排程中」）、`urgent`（bool，只有 news／letter／clarification 可用）、`postPublishReview: { status: 'pending'|'done', reviewedBy?, reviewedAt? }`。
 - 治理：`item.gov.lane`（依型別與 urgent）、`item.gov.scheduled`（publishAt > now）、待辦 `post-publish-review`（快車道／緊急發布已上線但尚未複核，owner unit.pr，期限 publishedAt + 24h，中優先；逾期升高）、`lane-sla-breach`（PR 開啟超過 SLA 仍未合併：由 CI 在 PR 上標籤與留言，不是建置待辦）。`scripts/lane.mjs <changed files…>`：由變更檔案推出車道與審核需求（多檔取最嚴格），輸出 JSON 給 CI 用。
-- 時間基準：`BUILD_TODAY` 凍結只影響治理日期，`publishAt` 以真實現在時間（UTC）判斷，讓排程發布在原型上真的會到點上線。
+- 時間基準：`BUILD_TODAY` 凍結只影響治理日期，`publishAt` 以真實現在時間（UTC）判斷，讓排程發布在原型上真的會到點上線。（第八十一輪：CI 與 Pages 的凍結日期改由 `scripts/lib/demo-clock.mjs` 的 `DEMO_TODAY` 決定，工作流程寫 `BUILD_TODAY=demo`；換日見 docs/demo-clock.md。）
 
 ### 17.2 CI：PR 車道、自動合併、預覽網址、排程（Z1 擁有）
 

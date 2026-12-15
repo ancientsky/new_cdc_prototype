@@ -10,10 +10,12 @@ import {
 import * as adminEdit from '../src/templates/admin/tenders-edit.mjs';
 import * as adminTenders from '../src/templates/admin/tenders.mjs';
 import * as proc from '../src/templates/public/procurement.mjs';
-import { govern, addItem, config } from './helpers.mjs';
+import { govern, addItem, config, DEMO_TODAY } from './helpers.mjs';
 
+// TODAY：合成標案（FORM）用的固定日期；SITE_DAY：示範站內容的「今天」（示範時鐘，docs/demo-clock.md）
 const TODAY = '2026-10-01';
-const site = govern(TODAY);
+const SITE_DAY = DEMO_TODAY;
+const site = govern(SITE_DAY);
 const tenders = site.collections.tenders;
 const str = (r) => String(r);
 const ctx = (path, lang = 'zh-TW') => makeCtx(site, lang, { path, alternates: ['zh-TW', 'en'] });
@@ -100,18 +102,19 @@ test('stageInfo 用 careers-rules 的 tenderStageOf：流標覆蓋、決標、�
 
 test('匯出 JSON 經 validateSite 通過 schema 與跨檔檢查（新增、展延、流標、決標四種）', () => {
   const base = tenders.find((x) => x.slug === 'datacenter-ops');
-  const ext = amendmentFor(base, { ...base, deadlineAt: '2026-11-19', openingAt: '2026-11-20' }, '', TODAY, '疾管秘字第 1150001001 號（示意）');
+  const ext = amendmentFor(base, { ...base, deadlineAt: '2027-02-01', openingAt: '2027-02-02' }, '', SITE_DAY, '疾管秘字第 1150001001 號（示意）');
+  // [匯出的標案, 編輯當天]：新增用合成表單的日期；既有標案在示範日編輯
   const variants = [
-    buildTender(FORM, { today: TODAY }),
-    buildTender({ ...base, slug: 'mask-x', deadlineAt: '2026-11-19', openingAt: '2026-11-20', amendments: [...(base.amendments ?? []), ext] }, { today: TODAY, base }),
+    [buildTender(FORM, { today: TODAY }), TODAY],
+    [buildTender({ ...base, slug: 'mask-x', deadlineAt: '2027-02-01', openingAt: '2027-02-02', amendments: [...(base.amendments ?? []), ext] }, { today: SITE_DAY, base }), SITE_DAY],
   ];
   const failedBase = tenders.find((x) => x.slug === 'surveillance-system-expansion');
-  variants.push(buildTender({ ...failedBase, manualStatus: 'failed', manualStatusNote: '無廠商投標', amendments: [cancelAmendment('failed', '無廠商投標', TODAY)] }, { today: TODAY, base: failedBase }));
+  variants.push([buildTender({ ...failedBase, manualStatus: 'failed', manualStatusNote: '無廠商投標', amendments: [cancelAmendment('failed', '無廠商投標', SITE_DAY)] }, { today: SITE_DAY, base: failedBase }), SITE_DAY]);
   const ppe = tenders.find((x) => x.slug === 'ppe-warehouse');
-  variants.push(buildTender({ ...ppe, award: { date: '2026-10-05', winner: '丙物流股份有限公司（示意）', amountNtd: '3,100,000' } }, { today: TODAY, base: ppe }));
-  for (const t of variants) {
-    assert.deepEqual(problemsOf(t, TODAY, ids.filter((id) => id !== t.id)).filter((p) => p.level === 'error'), [], t.id);
-    const s = loadSite(config); s.today = TODAY;
+  variants.push([buildTender({ ...ppe, award: { date: '2026-12-18', winner: '丙物流股份有限公司（示意）', amountNtd: '3,100,000' } }, { today: SITE_DAY, base: ppe }), SITE_DAY]);
+  for (const [t, day] of variants) {
+    assert.deepEqual(problemsOf(t, day, ids.filter((id) => id !== t.id)).filter((p) => p.level === 'error'), [], t.id);
+    const s = loadSite(config); s.today = day;
     const json = JSON.parse(JSON.stringify(t));
     const i = s.all.findIndex((x) => x.id === json.id);
     json.__file = exportFilename(json);
@@ -119,7 +122,7 @@ test('匯出 JSON 經 validateSite 通過 schema 與跨檔檢查（新增、展�
     const errs = validateSite(s).filter((e) => e.includes(json.__file) || e.includes(json.id));
     assert.deepEqual(errs, [], json.id);
   }
-  assert.equal(variants[1].amendments.at(-1).kind, 'extend');
+  assert.equal(variants[1][0].amendments.at(-1).kind, 'extend');
 });
 
 test('後台 /admin/tenders/edit/：表單四區、預覽與匯出、資料島含標案（不含 gov）、單位與列舉', () => {
@@ -132,7 +135,7 @@ test('後台 /admin/tenders/edit/：表單四區、預覽與匯出、資料島�
   const m2 = h.match(/<script type="application\/json" id="adm-tenders-data">([\s\S]*?)<\/script>/);
   assert.ok(m2, '資料島');
   const data = JSON.parse(m2[1]);
-  assert.equal(data.today, TODAY);
+  assert.equal(data.today, SITE_DAY);
   assert.equal(data.tenders.length, tenders.length);
   assert.ok(data.tenders.every((x) => !('gov' in x) && !('__file' in x) && !('sourceHash' in x)));
   assert.ok(data.units.some((u) => u.id === 'unit.secretariat' && u.name));
@@ -149,7 +152,7 @@ test('後台 /admin/tenders/：flow 提到表單、表格上方有按鈕連到 /
 test('前台詳情：示範標案有「公告異動」區（時程之後、倒序、kind pill、字號），14 天內頁首提示；.md 也列出', () => {
   const x = tenders.find((t) => t.slug === 'campaign-video');
   assert.ok(x.amendments?.some((a) => a.kind === 'extend'), '示範資料要有展延紀錄');
-  assert.equal(x.deadlineAt, '2026-10-22');
+  assert.equal(x.deadlineAt, '2027-01-04');
   const h = str(proc.render(ctx('/procurement/campaign-video/'), { item: x }));
   assert.ok(h.includes('id="amendments"'));
   assert.ok(h.indexOf('id="timeline"') < h.indexOf('id="amendments"'), '放在時程之後');
@@ -161,7 +164,7 @@ test('前台詳情：示範標案有「公告異動」區（時程之後、倒�
   const en = str(proc.render(ctx('/en/procurement/campaign-video/', 'en'), { item: x }));
   assert.match(en, /Notice amendments/); assert.match(en, />Extended</);
   const md = proc.markdown(ctx('/procurement/campaign-video/'), { item: x });
-  assert.match(md, /## 公告異動\n\n- 2026-09-30［展延］投標截止日由 2026-10-15 展延至 2026-10-22/);
+  assert.match(md, /## 公告異動\n\n- 2026-12-13［展延］投標截止日由 2026-12-28 展延至 2027-01-04/);
   // 倒序、超過 14 天不提示、沒有 amendments 就沒有區塊
   const two = { ...x, amendments: [{ date: '2026-08-01', kind: 'correction', text: '舊的更正' }, { date: '2026-09-10', kind: 'reschedule', text: '新的改期' }] };
   const h2 = str(proc.render(ctx('/procurement/campaign-video/'), { item: two }));
@@ -176,7 +179,7 @@ test('前台列表：有異動且階段為 open／closed／opened 的卡片加�
   const card = h.match(/<li class="c-job c-tender" data-stage="open">(?:(?!<\/li>)[\s\S])*?campaign-video[\s\S]*?<\/li>/);
   assert.ok(card, '找到 campaign-video 卡片');
   assert.match(card[0], /c-pill c-pill--warn">有異動<\/span>/);
-  const s2 = govern(TODAY, (s) => {
+  const s2 = govern(SITE_DAY, (s) => {
     const base = s.collections.tenders.find((t) => t.slug === 'lab-reagents-115');
     base.amendments = [{ date: '2026-07-01', kind: 'extend', text: '展延' }];
   });

@@ -1,6 +1,7 @@
 // 答案引擎測試：PII 遮蔽、注入偵測、中文數字、同義詞展開、拒答、統計加總、謠言比對、失效版不被引用、暫停模式、LLM 後檢。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { config } from '../site.config.mjs';
 import { loadSite } from '../scripts/lib/load.mjs';
 import { applyGovernance } from '../scripts/lib/governance.mjs';
@@ -174,14 +175,19 @@ test('謠言 outdated：澄清依據的正本已修訂（治理引擎 stale／an
 
 // ───────── 態勢、多語、暫停、稽核 ─────────
 test('態勢：只讀結構化欄位；疫情意圖無疾病時列出 pinned 全部；高峰導向 1922', () => {
-  const e = engine();
+  // 資料更新輪（2026-12-14）：current.json 改為真實資料後流感已非高峰；「高峰導向 1922」改用封存的高峰期態勢（history/2026-09-21.json）當固定輸入
+  const peakSit = JSON.parse(fs.readFileSync(new URL('../content/situation/history/2026-09-21.json', import.meta.url), 'utf8'));
+  const e = engineFromSite({ ...site(), situation: peakSit });
   const r = e.answer('現在流感嚴重嗎？');
   assert.equal(r.intent, 'situation'); assert.equal(r.disease, 'disease.influenza');
   const it = r.situation.items[0];
   assert.ok(r.sentences[0].text.includes(it.metricValue), '數字來自態勢層');
   assert.ok(r.actions.some((a) => a.href === 'tel:1922'));
   const all = e.answer('現在的疫情怎麼樣？');
-  assert.equal(all.situation.items.length, site().situation.items.filter((i) => i.pinned).length || Math.min(4, site().situation.items.length));
+  assert.equal(all.situation.items.length, peakSit.items.filter((i) => i.pinned).length || Math.min(4, peakSit.items.length));
+  // 真實態勢（current.json）一樣只讀結構化欄位
+  const cur = engine().answer('現在流感嚴重嗎？');
+  assert.ok(cur.sentences[0].text.includes(cur.situation.items[0].metricValue), '數字來自態勢層（真實資料）');
 });
 
 test('多語：同語言 reviewed chunk 優先；沒有時退回中文並標 translationNote', () => {

@@ -13,10 +13,11 @@ import { buildOpenApi } from '../scripts/lib/openapi.mjs';
 import { makeUrl } from '../scripts/lib/render.mjs';
 import { engineFromSite, runEval } from '../eval/run-eval.mjs';
 import { classifyIntent } from '../src/client/answer/core.js';
-import { govern, addItem, memWriter, config } from './helpers.mjs';
+import { govern, addItem, memWriter, config, DEMO_TODAY } from './helpers.mjs';
 import { loadSite } from '../scripts/lib/load.mjs';
 
-const TODAY = '2026-10-01';
+// 示範內容的階段分布依示範時鐘（scripts/lib/demo-clock.mjs、docs/demo-clock.md）；合成職缺的測試各自寫明日期
+const TODAY = DEMO_TODAY;
 const site = govern(TODAY);
 site.searchIndex = buildSearchIndex(site);
 const jobs = site.collections.jobs;
@@ -65,7 +66,7 @@ test('schema：職缺 ≥ 8、採購 ≥ 7，全部通過 schema 與跨檔檢查
   assert.ok(bad.some((e) => /jobType/.test(e)) && bad.some((e) => /owner/.test(e)), bad.join('\n'));
 });
 
-test('內容階段分布（today 2026-10-01）：職缺 upcoming、open×3（含外部 applyUrl）、closed、screening、result×2（含備取與遞補）、cancelled；採購 open、closed、opened、awarded×2、failed', () => {
+test('內容階段分布（today＝示範日）：職缺 upcoming、open×3（含外部 applyUrl）、closed、screening、result×2（含備取與遞補）、cancelled；採購 open、closed、opened、awarded×2、failed', () => {
   const st = (k) => jobs.filter((j) => j.gov.jobStage === k);
   assert.ok(st('upcoming').length >= 1); assert.ok(st('open').length >= 3); assert.ok(st('open').some((j) => j.applyUrl));
   assert.ok(st('open').some((j) => j.gov.applyOnSite), '至少一則本站報名（模擬報名頁）');

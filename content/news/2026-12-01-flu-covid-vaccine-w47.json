@@ -1,0 +1,89 @@
+{
+  "id": "news.2026-12-01-flu-covid-vaccine-w47",
+  "type": "news",
+  "newsType": "press",
+  "title": "年末社交聚會活動多 呼籲民眾及早完成流感及新冠疫苗接種 提升保護力",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-01",
+  "reviewedAt": "2026-12-01",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "situation",
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-01"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "國內流感疫情緩降，研判脫離流行期：第 47 週（11/22–11/28）類流感門急診 88,986 人次，較前一週略降 2.0%；新冠門急診 1,244 人次，下降 11.8%。年滿 18 歲完成流感及新冠疫苗可累積 1,350 健康幣，兌換措施 12 月 1 日上路。",
+  "keywords": [
+    "第 47 週",
+    "脫離流行期",
+    "類流感門急診",
+    "新冠",
+    "健康幣",
+    "年末聚會"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/SBOKjAkpHH3YJrda12d7fw?typeid=9"
+  ],
+  "situationDeclaration": {
+    "disease": "disease.influenza",
+    "text": "國內流感疫情緩降，研判脫離流行期"
+  },
+  "bodyMarkdown": "疾管署表示，年末聖誕、跨年及探親旅遊活動增加，提醒符合公費資格且尚未接種本季流感及新冠疫苗者儘快接種，尤其長者及慢性病患者。年滿 18 歲且具我國健保身分者完成二種疫苗可累積 1,350 健康幣，**兌換措施已於 12 月 1 日上路**。\n\n**國內流感疫情緩降，研判脫離流行期**：第 47 週（11/22–11/28）類流感門急診就診 88,986 人次，較前一週略降 2.0%；11/24–11/30 新增 75 例流感併發重症及 24 例死亡。本季（2026/10/1–2027/9/30）累計 866 例重症及 202 例死亡，重症以 65 歲以上長者（70.2%）及具慢性病史者（85.6%）為多，未接種本季流感疫苗占 93.2%；社區流感病毒以 H1N1（94.7%）為主。新冠疫情持續下降，第 47 週新冠門急診 1,244 人次，較前一週下降 11.8%；11/24–11/30 新增 5 例本土重症及 2 例死亡，本季累計 91 例本土重症、17 例死亡。\n\n截至 11 月 30 日，流感疫苗累計接種 628.7 萬劑，創歷年同期新高；新冠疫苗逾 188.4 萬人次。建議民眾先電洽院所預約，接種院所可透過地方衛生局網頁、「流感新冠肺鏈疫苗及流感藥劑地圖」、LINE@疾管家或 1922 查詢。\n\n（本文摘述自疾管署 2026 年 12 月 1 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "With many year-end gatherings, the public is urged to complete flu and COVID-19 vaccination early",
+      "summary": "Influenza in Taiwan is easing slowly and is assessed to have left the epidemic period: week 47 (22–28 Nov) influenza-like illness visits were 88,986, down 2.0% on the previous week; COVID-19 visits were 1,244, down 11.8%. Adults aged 18+ who complete both vaccines earn 1,350 health coins, redeemable from 1 December.",
+      "bodyMarkdown": "Taiwan CDC said that with Christmas, New Year and family travel ahead, eligible people who have not yet had this season's influenza and COVID-19 vaccines should get them soon, especially older adults and people with chronic conditions. People aged 18 and over with Taiwan National Health Insurance who complete both vaccines earn 1,350 health coins, and **redemption began on 1 December**.\n\n**Influenza activity is easing slowly and is assessed to have left the epidemic period**: in week 47 (22–28 Nov) there were 88,986 outpatient and emergency visits for influenza-like illness, down 2.0% on the previous week, and 75 new severe cases and 24 deaths were reported for 24–30 Nov. This season (1 Oct 2026–30 Sep 2027) there have been 866 severe cases and 202 deaths, mostly in adults 65+ (70.2%) and people with chronic conditions (85.6%); 93.2% had not received this season's flu vaccine, and H1N1 (94.7%) predominates. COVID-19 continues to decline, with 1,244 outpatient and emergency visits in week 47, down 11.8%; 5 new local severe cases and 2 deaths were reported for 24–30 Nov, for a season total of 91 local severe cases and 17 deaths.\n\nBy 30 November, 6.287 million doses of influenza vaccine had been given, a record for this point in the season, and more than 1.884 million COVID-19 vaccinations. People are advised to call clinics to book first; clinics can be found via local health bureau websites, the flu/COVID-19/pneumococcal vaccine and antiviral map, the LINE@ chatbot or the 1922 hotline.\n\n(This text summarises the Taiwan CDC press release of 1 December 2026; the original on the Taiwan CDC website prevails.)",
+      "declText": "Influenza in Taiwan is easing slowly and is assessed to have left the epidemic period",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-02",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

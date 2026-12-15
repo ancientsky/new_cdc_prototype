@@ -17,7 +17,7 @@ import { config } from '../site.config.mjs';
 import { loadSite, ROOT } from './lib/load.mjs';
 import { applyGovernance } from './lib/governance.mjs';
 import { feedCatalog } from './lib/feed-catalog.mjs';
-import { todayISO } from './lib/render.mjs';
+import { resolveToday } from './lib/demo-clock.mjs';
 import { buildEml, writeEml } from './lib/mail-outbox.mjs';
 import { readSubscriptions, linksFor, listHeaders, DEFAULT_OUTBOX } from './lib/subscribe-mock.mjs';
 import { composeDigest, mailText, TOPIC_IDS } from '../src/client/subscribe-rules.js';
@@ -54,7 +54,7 @@ function parseArgs(argv) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const today = typeof args.today === 'string' ? args.today : (process.env.BUILD_TODAY || todayISO());
+  const today = resolveToday(args.today);
   const days = Math.min(31, Math.max(1, Number(args.days) || 7));
   const lang = args.lang === 'en' ? 'en' : 'zh-TW';
   const topics = typeof args.topics === 'string' ? args.topics.split(',').filter((x) => TOPIC_IDS.includes(x)) : TOPIC_IDS;
