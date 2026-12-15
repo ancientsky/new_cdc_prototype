@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { makeCtx } from '../scripts/lib/pages.mjs';
-import { sitCard, CARD_STYLES, cardStyleOf } from '../src/templates/public/_partials.mjs';
+import { sitCard, CARD_STYLES, cardStyleOf, splitMetricValue } from '../src/templates/public/_partials.mjs';
 import * as home from '../src/templates/public/home.mjs';
 import * as adminSit from '../src/templates/admin/situation.mjs';
 import { validateSite } from '../scripts/lib/validate.mjs';
@@ -87,4 +87,20 @@ test('疫情發布表單：頁名已改、四個樣版單選、預覽與並排�
   for (const k of Object.keys(CARD_STYLES)) assert.match(h, new RegExp(`name="s-style" value="${k}"`));
   for (const k of ['id="s-preview"', 'id="s-compare"', 'id="s-style-now"', '<th scope="col">樣版</th>']) assert.ok(h.includes(k), k);
   assert.match(h, /<td>標準<\/td>/);
+});
+
+// 第八十四輪：登革熱卡主數字「282 例（境外移入 250 例）」換成三行、箭頭獨占一行，四張卡對不齊
+test('第八十四輪：主數字結尾括號移到指標名稱後；地圖連結在「建議」上方，「建議」維持最後一個元素', () => {
+  assert.deepEqual(splitMetricValue('282 例（境外移入 250 例）'), ['282 例', '（境外移入 250 例）']);
+  assert.deepEqual(splitMetricValue('282 cases (250 imported)'), ['282 cases', '(250 imported)']);
+  assert.deepEqual(splitMetricValue('88,986 人次'), ['88,986 人次', '']);
+  assert.deepEqual(splitMetricValue(undefined), ['', '']);
+  const dengue = { ...FIXTURE.items.find((i) => i.disease === 'disease.dengue'), metricValue: '282 例（境外移入 250 例）', metricLabel: '2026 年累計登革熱確定病例', cardStyle: 'standard' };
+  for (const style of ['standard', 'chart']) {
+    const h = str(sitCard(ctx(), { ...dengue, cardStyle: style, weekly: [1, 2, 3] }));
+    assert.match(h, /<span class="c-sit-card__num">282 例<\/span>/, style);
+    assert.match(h, /<p class="c-sit-card__desc">2026 年累計登革熱確定病例（境外移入 250 例）/, style);
+    if (h.includes('c-sit-card__dm')) assert.ok(h.indexOf('c-sit-card__dm') < h.indexOf('c-sit-card__advice'), `${style}：地圖連結要在建議之前`);
+    assert.match(h, /c-sit-card__advice[^]*<\/p>\s*<\/article>$/, `${style}：建議是最後一個元素，才能用 margin-top:auto 貼底對齊`);
+  }
 });

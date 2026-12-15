@@ -1338,7 +1338,7 @@ html:not(.js) .vxs-form,html:not(.js) .vxs-msg,html:not(.js) .vxs-tabs,html:not(
 .c-dmcard__towns{margin:0 0 var(--sp-2);font-size:var(--fs-sm);line-height:1.8}
 .c-dmcard__towns>b{margin-right:var(--sp-2)}
 .c-dmcard__town{font-weight:700;white-space:nowrap}
-.c-sit-card__dm{margin:var(--sp-2) 0 0;font-size:var(--fs-sm)}
+.c-sit-card__dm{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm)}
 .c-sit-card__dmlink{font-weight:700;display:inline-flex;align-items:center;min-height:24px}
 .c-dmcard__kept{margin:0 0 var(--sp-2);padding:var(--sp-1) var(--sp-3);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-sm);font-size:var(--fs-sm)}
 
