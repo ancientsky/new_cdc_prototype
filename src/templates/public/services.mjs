@@ -16,6 +16,9 @@ ${servicesGrid(ctx)}
   ${live.length ? html`<ul class="c-topicrow">${live.map((x) => topicCard(ctx, x))}</ul>` : html`<p class="c-empty">${t('none')}</p>`}
   ${ended.length ? html`<details class="c-source-card"><summary>${t('topic.endedlist', { n: ended.length })}</summary><ul class="c-topicrow">${ended.map((x) => topicCard(ctx, x))}</ul></details>` : ''}
 </section>
+<section class="c-block" aria-labelledby="svc-tools"><h2 id="svc-tools">${t('services.more.tools')}</h2>
+  <ul class="c-linklist c-linklist--inline"><li><a href="${url('/foreign-workers/health-check/')}">${t('fhc.title')}</a></li><li><a href="${url('/facilities/')}">${t('services.link.facilities')}</a></li><li><a href="${url('/reports/')}">${t('services.link.reports')}</a></li></ul>
+</section>
 <section class="c-block" aria-labelledby="svc-more"><h2 id="svc-more">${t('services.more')}</h2>
   <ul class="c-linklist c-linklist--inline"><li><a href="${url('/campaigns/')}">${t('campaigns.title')}</a></li><li><a href="${url('/notices/')}">${t('notices.title')}</a></li><li><a href="${url('/contact/')}">${t('contact.title')}</a></li><li><a href="${url('/about/')}">${t('footer.about')}</a></li><li><a href="${url('/developers/')}">${t('footer.api')}</a></li></ul>
 </section>`;
