@@ -47,12 +47,35 @@
 
 時效：元件以**瀏覽器的真實時間**比對 `generatedAt`，超過 36 小時收起清單、只留地圖按鈕（建置時的 `state` 只供參考——靜態檔可能被 CDN 快取很久）。資料目錄 `twice-daily`＝1.5 天，`lastUpdated` 只到日，所以治理待辦是「落後 2 個日曆日」。
 
+### 2.2 嵌入的登革熱地圖與「我的縣市」雙向同步（第八十二輪）
+
+地圖那邊（denguemap PR #21，`docs/embedding.md` §3）提供 `postMessage` 訊息，本站由 `src/client/denguemap-sync.js` 接上。地圖面板（`map-sheet.js`）與登革熱地圖專區的內嵌地圖都會同步。
+
+| 方向 | 訊息 | 本站怎麼處理 |
+| --- | --- | --- |
+| 本站 → 地圖 | `{ type: 'denguemap:set', county: '64000' \| null }` | 讀者在本站換縣市（頁首選單、小卡、別的分頁）時，對已回報過、且正在看有縣市篩選視圖（map／vector／trends）的地圖送出；地圖不重載就切換 |
+| 地圖 → 本站 | `{ type: 'denguemap:state', view, county, caseType }` | 地圖載入後的第一則：iframe 網址沒帶縣市、而讀者已選縣市 ⇒ 送 `set` 讓地圖跟上。之後的：讀者在地圖裡換縣市 ⇒ 寫入「我的縣市」，本頁小卡、連結、接種點清單一起更新 |
+| 地圖 → 本站 | `{ type: 'denguemap:height', px }` | 忽略（面板全螢幕、內嵌高度由 CSS 決定） |
+
+病例類別欄位叫 `caseType`（`type` 已是訊息類型）。
+
+為什麼這樣定：
+
+- **只信任自己放的 iframe**：只認標了 `data-dm-sync` 的 iframe，訊息必須 `event.source` 是該 iframe、`event.origin` 是該 iframe 網址的來源；送出時 `targetOrigin` 也指定該來源，不用 `'*'`。別的網站或頁面上其他 iframe 改不了讀者的偏好，也收不到讀者選的縣市。
+- **等地圖說「好了」才送**：地圖載入完成前收到的訊息會被丟掉，所以每個 iframe 都等第一則 `state` 才送 `set`。
+- **iframe 網址本來就指定縣市就不覆蓋**：例如指向某鄉鎮的連結，尊重連結的意圖。
+- **地圖選「全國」不清除偏好**：「我的縣市」是讀者在本站設定的，看一下全國不代表要取消；同理，在本站清除偏好也不把地圖拉回全國。
+- **referrer 只送來源**：登革熱地圖 iframe 改用 `referrerpolicy="strict-origin"`（只送 `https://ancientsky.github.io`，不含路徑）。Firefox 沒有 `location.ancestorOrigins`，地圖要靠 referrer 才知道父頁是誰、能不能回報。疫苗地圖維持 `no-referrer`。
+- **防迴圈**：與地圖最後回報的縣市相同就不送，與目前偏好相同就不寫。
+
+載入：`county-boot.js` 只在頁面有登革熱地圖面板連結或 `iframe[data-dm-sync]` 時才動態載入 `denguemap-sync.js`，不進 `ui.js`，答案引擎頁 JS 預算不變。測試：`tests/round82-denguemap-sync.test.mjs`（端到端用 Playwright 攔截真實地圖網域、放一個照協定運作的假地圖）。
+
 ## 3. 兩個地圖 repo 要做的事（已開 issue：vaxmap-next #14、#15、#16，denguemap #20）
 
 詳見各 repo 的 issue；摘要：
 
 - **vaxmap-next**：嵌入模式 `?embed=1`（比照 denguemap）、`postMessage` 回報所選院所與高度、發布 `summary.json` 與每縣市小檔（格式與本站 `v1/vaccine-sites/` 相同，日後本站改讀它）、反向連結回本站疫苗頁、資料來源改為第 4 節的正式管線。
-- **denguemap**：接受 `county` 由宿主以 `postMessage` 切換（不重載 iframe）、回報目前縣市與篩選讓本站同步、`summary.json` 增加縣市近 14／30 天與鄉鎮名，方便本站縣市小卡。
+- **denguemap**：接受 `county` 由宿主以 `postMessage` 切換（不重載 iframe）、回報目前縣市與篩選讓本站同步、`summary.json` 增加縣市近 14／30 天與鄉鎮名，方便本站縣市小卡。已由 denguemap PR #21 實作，本站接收端見 §2.2；`byCounty[code].last14／last30` 待該 PR 合併、快照更新後，縣市小卡可改說「近 14 天」。
 
 ## 4. 疫苗地圖院所資料：建議的正式來源與管線
 

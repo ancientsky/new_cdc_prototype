@@ -3019,3 +3019,18 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 測試 | `round80-vaccine-sites.test.mjs`（含 e2e：375 px 無橫向捲動、面板開關）、`round80-county.test.mjs` |
 
 教訓：引擎頁預算已滿，兩位實作者各自量都過、合併後超出 0.2 KB；之後並行開發碰到共用預算，要以合併後的產物為準。
+
+## 83. 第八十二輪：嵌入的登革熱地圖雙向同步縣市（2026-12-15）
+
+設計與理由在 `docs/map-integration.md` §2.2；地圖端協定在 denguemap `docs/embedding.md` §3（PR #21）。
+
+| 項目 | 契約 |
+| --- | --- |
+| 訊息 | 收 `{ type: 'denguemap:state', view, county(5 碼\|null), caseType(local\|imported\|all\|null) }`（`parseState` 驗證，多餘欄位忽略）；送 `{ type: 'denguemap:set', county }`；`denguemap:height` 忽略 |
+| 信任 | 只認 `iframe[data-dm-sync]`；`event.source === iframe.contentWindow` 且 `event.origin === new URL(iframe.src).origin`；`postMessage(msg, 該 origin)`，不用 `'*'` |
+| 決策 | `decide(state, { first, srcCounty, pref })`：視圖不在 map／vector／trends／forecast ⇒ 不動作；第一則且 iframe 網址沒帶 county 且有偏好且不同 ⇒ 送偏好；之後地圖回報非 null 縣市且與偏好不同 ⇒ `setCounty`；null 不清偏好 |
+| 本站變更 | `onCountyChange`：對已回報、在有縣市視圖、最後回報縣市不同的 iframe 送 `set`；清除偏好不送 |
+| iframe | `map-sheet.js` 登革熱面板與 `_denguemap.mjs` 專區內嵌：`data-dm-sync`、`referrerpolicy="strict-origin"`（疫苗地圖仍 `no-referrer`） |
+| 載入 | `county-boot.js`：有 `a[data-map-sheet="denguemap"]` 或 `iframe[data-dm-sync]` 才 `import('./denguemap-sync.js')`；不進 `ui.js`／`answer/` |
+| 測試 | `round82-denguemap-sync.test.mjs`：純函式、模板屬性、e2e（`ctx.route` 攔截 `https://ancientsky.github.io/denguemap/**` 放假地圖：開面板推偏好、地圖內換縣市寫回、全國不清、本站換縣市送 set、非 iframe 來源不採用） |
+
