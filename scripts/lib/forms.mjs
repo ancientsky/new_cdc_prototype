@@ -9,8 +9,9 @@
 //   - mode：mock（原型模擬，預設）｜post（直接 POST 到 endpoint）｜link（只限署長信箱：連到 petitionUrl 的既有陳情系統）。
 //   - 實際生效：post 要有 endpoint；link 要有 petitionUrl；否則一律 mock。設定矛盾（post 沒 endpoint 等）在建置時報錯，不默默退回。
 //   - CSP：只有「生效中的 post 端點」的來源會加進 connect-src 與 form-action（formOrigins）；不會多開任何來源。
-export const FORM_KEYS = ['careersApply', 'directorMailbox', 'newsletter'];
-const MODES = { careersApply: ['mock', 'post'], directorMailbox: ['mock', 'post', 'link'], newsletter: ['mock', 'post'] };
+// siteReport（第八十三輪）：疫苗地圖院所資訊有誤回報。不收個資，但仍走同一套端點設定——收件系統由資訊室決定、CSP 一樣只開生效中的來源。
+export const FORM_KEYS = ['careersApply', 'directorMailbox', 'newsletter', 'siteReport'];
+const MODES = { careersApply: ['mock', 'post'], directorMailbox: ['mock', 'post', 'link'], newsletter: ['mock', 'post'], siteReport: ['mock', 'post'] };
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/;
 
 function urlOk(u) {

@@ -516,6 +516,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 線上報名 | `forms.careersApply` | `FORM_CAREERS_APPLY_ENDPOINT`、`FORM_CAREERS_APPLY_MODE` | `mock`｜`post` |
 | 署長信箱 | `forms.directorMailbox` | `FORM_DIRECTOR_MAILBOX_ENDPOINT`、`_MODE`、`FORM_DIRECTOR_MAILBOX_PETITION_URL` | `mock`｜`post`｜`link`（建議） |
 | 電子報 | `forms.newsletter` | `FORM_NEWSLETTER_ENDPOINT`、`FORM_NEWSLETTER_MODE` | `mock`｜`post` |
+| 疫苗地圖院所資訊有誤回報（第八十三輪） | `forms.siteReport`（收件 `unit.it` 資訊室，Yulun 2026-12-15 決定；改收件單位只改 `receiver`） | `FORM_SITE_REPORT_ENDPOINT`、`FORM_SITE_REPORT_MODE` | `mock`｜`post`。**不收個資**（只有院所代碼、錯誤類型、說明），告知區塊不列個資法權利；見 [map-integration.md](map-integration.md) §2.3 |
 
 - 只給 `ENDPOINT`、不給 `MODE` ⇒ 自動為 `post`。端點必須是 `https://`（本機測試可用 `http://localhost`）。設定矛盾（`post` 沒端點、`link` 沒陳情系統網址、有端點卻設 `mock`）會讓建置失敗，不會默默退回模擬。
 - 例：`FORM_DIRECTOR_MAILBOX_MODE=link FORM_DIRECTOR_MAILBOX_PETITION_URL=https://（陳情系統） npm run build`。
@@ -528,7 +529,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 項目 | 內容 |
 | --- | --- |
 | 方法 | `POST {endpoint}`，`Accept: application/json` |
-| 本文（沒有附件） | `Content-Type: application/json`：`{ form, submissionId, submittedAt, lang, page, fields: { 欄位名: 值 } }`，報名另有 `jobId`、`jobTitle`。`form` 為 `careers-apply` 或 `director-mailbox` |
+| 本文（沒有附件） | `Content-Type: application/json`：`{ form, submissionId, submittedAt, lang, page, fields: { 欄位名: 值 } }`，報名另有 `jobId`、`jobTitle`。`form` 為 `careers-apply`、`director-mailbox` 或 `site-report`（院所資訊有誤回報，`fields` 只有 `code`、`type`、`note`） |
 | 本文（有附件） | `multipart/form-data`：表單原欄位與檔案，另有 `_meta` 欄位放上面的 JSON |
 | 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者 |
 | 驗證失敗 | `4xx` ＋ `{ ok: false, message }`；頁面顯示訊息、保留填寫內容，**不會自動重送** |
@@ -567,6 +568,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 人事室 | 報名資料保存期限；報名系統能否提供結果查詢頁（`result.externalUrl`）；甄選結果下架期間（預設公告日＋3 個月，見 guide-staff §33）；個資告知事項正式文字 |
 | 秘書室 | 署長信箱是否直接連既有陳情系統（建議）及其網址；若要表單 `post`，收件系統與保存期限 |
 | 公關室 | 電子報寄信服務（第 11 節）與訂閱資料保存期限 |
+| 資訊室（院所資訊有誤回報） | 收件端點（`FORM_SITE_REPORT_ENDPOINT`）、回報轉給誰處理（轄區衛生局或急性傳染病組）、回報保存期限；收件單位日後要換就改 `forms.siteReport.receiver` |
 | 個資窗口、法務 | 各表單的蒐集目的（特定目的代號）、告知事項文字（`form.notice.*` i18n 字串）、隱私權政策對應段落 |
 
 ### 13.6 個資掃描（CI 與建置）
