@@ -3049,7 +3049,7 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 測試 | `round83-vaxmap-sync.test.mjs`：純函式、面板屬性、e2e（攔截 `https://ancientsky.github.io/vaxmap-next/**` 放假疫苗地圖：embed=1、本站換縣市送 set、地圖內換縣市寫回、全部縣市不清、非 iframe 來源不採用） |
 | 院所資訊有誤回報 | `/vaccines/sites/report/`（`lang:'*'`，模板 `vaccine-site-report.mjs`）；`forms.siteReport`（`receiver: 'unit.it'`，Yulun 2026-12-15「先由資訊室收」；`FORM_SITE_REPORT_ENDPOINT`）；欄位只有 `code`／`type`／`note`，不收個資（`formNotice(..., { pii: false })` 不列個資法權利）；`site-report-rules.js`：`CODE_RE` 與 vaxmap 相同、`validate`（擋說明裡的 email／身分證號）、`buildPrefixMap`（前 4 碼 → 縣市，衝突不放）；`site-report.js` 只在本頁載入，mock 不連網只顯示預覽、post 走 `sendToEndpoint`（`form: 'site-report'`）；測試 `round83-site-report.test.mjs`（含 mock／post 端到端）；`scripts/a11y.mjs` 代表頁加本頁 zh（帶 `?code=`）與 en |
 
-## 85. 第八十六輪：影音逐字稿（字幕檔、YouTube、影片聽寫）→ 摘要；圖片模型建議替代文字（2026-12-15）
+## 85. 第九十輪：影音逐字稿（字幕檔、YouTube、影片聽寫）→ 摘要；圖片模型建議替代文字（2026-12-15）
 
 設計與理由在 `docs/media-ai-assist.md`。
 
@@ -3062,4 +3062,4 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 外部服務 | YouTube Data API v3 `captions.list`＋`captions.download?tfmt=vtt`（OAuth refresh token：`YOUTUBE_CLIENT_ID`／`_SECRET`／`_REFRESH_TOKEN`）；OpenAI 相容 `/v1/audio/transcriptions` `verbose_json`（`ASR_URL`／`ASR_KEY`／`ASR_MODEL`／`ASR_LANGUAGE`）；Messages API（`AI_LLM_URL`／`AI_LLM_KEY`／`AI_LLM_MODEL`） |
 | 資料模型 | `schemas/media.json` 新增 `transcriptSource`（manual／captions-file／youtube-captions／youtube-asr／asr）、`transcriptProofread`；`buildExport` 人工輸入不寫來源；`mediaChecks` 機器來源未校對＝error；`validate.mjs` 已發布＋機器來源＋未校對 ⇒ 建置失敗 |
 | 摘要 | publish 預處理：影音沒有內文時 `summary0` 改用 `summarizeTranscript`；摘要區 `#sum-llm`（只在影音）→ `modelSummary` |
-| 測試 | `tests/round86-media-ai-assist.test.mjs`（16 項：格式、去重、逐字稿、摘要、數字檢查、替代文字、WAV／切段、治理、建置驗證、YouTube／ASR／模型路徑以假 fetch、HTTP 層） |
+| 測試 | `tests/round90-media-ai-assist.test.mjs`（16 項：格式、去重、逐字稿、摘要、數字檢查、替代文字、WAV／切段、治理、建置驗證、YouTube／ASR／模型路徑以假 fetch、HTTP 層） |

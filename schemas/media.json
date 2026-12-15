@@ -14,7 +14,7 @@
     "producedAt": { "type": "string", "format": "date", "description": "製作日期；與 basedOn 現行版 effectiveAt 比對" },
     "basedOnVersionLabel": { "type": "string", "description": "畫面上印的「依 114.04.16 建議製作」" },
     "transcriptMarkdown": { "type": "string", "description": "逐字稿（機讀；進索引與反向稽核）" },
-    "transcriptSource": { "enum": ["manual", "captions-file", "youtube-captions", "youtube-asr", "asr"], "description": "第八十六輪：逐字稿來源（docs/media-ai-assist.md）；youtube-asr／asr 為機器產生，須 transcriptProofread" },
+    "transcriptSource": { "enum": ["manual", "captions-file", "youtube-captions", "youtube-asr", "asr"], "description": "第九十輪：逐字稿來源（docs/media-ai-assist.md）；youtube-asr／asr 為機器產生，須 transcriptProofread" },
     "transcriptProofread": { "type": "boolean", "description": "承辦人已對照影片逐句校對機器產生的逐字稿" },
     "chapters": { "type": "array", "items": { "type": "object", "required": ["t", "label"], "properties": { "t": { "type": "integer" }, "label": { "type": "string" } } } },
     "captions": { "type": "array", "items": { "type": "string" }, "description": "有字幕的語言代碼" },

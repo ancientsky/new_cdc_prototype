@@ -1,7 +1,7 @@
-# 影音上架自動取得逐字稿與摘要、上傳圖片的模型建議替代文字（第八十六輪）
+# 影音上架自動取得逐字稿與摘要、上傳圖片的模型建議替代文字（第九十輪）
 
 > 讀者：資訊室（部署與服務設定）、公關室與各組承辦人（操作見 [guide-staff.md](guide-staff.md) §64）。
-> 程式：`src/client/admin/media-assist-core.js`（純規則，瀏覽器與閘道共用）、`src/client/admin/media-assist.js`（後台畫面）、`scripts/lib/gateway/ai-assist.mjs`（閘道端點）。測試：`tests/round86-media-ai-assist.test.mjs`。
+> 程式：`src/client/admin/media-assist-core.js`（純規則，瀏覽器與閘道共用）、`src/client/admin/media-assist.js`（後台畫面）、`scripts/lib/gateway/ai-assist.mjs`（閘道端點）。測試：`tests/round90-media-ai-assist.test.mjs`。
 
 ## 1. 要解決什麼
 

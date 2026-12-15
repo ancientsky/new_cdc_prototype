@@ -29,7 +29,7 @@ let sel = { chips: {}, manual: [], summary: '', st: {}, ack: false, stage: 'edit
 let llmDrafts = {};
 let ED = null; // 內文編輯器（editor.js）
 let ASSETS = null; // 附件與圖片面板（assets-panel.js）
-let MA = null; // 影音逐字稿輔助（media-assist.js，第八十六輪）
+let MA = null; // 影音逐字稿輔助（media-assist.js，第九十輪）
 let PV = null; // 右側「頁面預覽」（page-preview.js，第二十二輪）
 let lastId = ''; // 內容 ID 變動時，內文裡的 /files/{舊id}/ 引用跟著改
 const LIMITS = P.normalizeLimits(window.CDC_ASSETS_LIMITS ?? D.assetsLimits);
@@ -364,7 +364,7 @@ async function runPreprocess({ silent = false } = {}) {
   const lex = P.buildLexicon(M);
   const entities = P.extractEntities(text, lex);
   const structured = P.extractStructured(spoken);
-  // 第八十六輪：影音用多句抽取式摘要（口語逐字稿一句太短，見 media-assist-core.js summarizeTranscript）
+  // 第九十輪：影音用多句抽取式摘要（口語逐字稿一句太短，見 media-assist-core.js summarizeTranscript）
   const mediaSum = isMedia && !st.body && st.extra.transcript ? summarizeTranscript(st.extra.transcript, { title: st.title }).summary : '';
   const summary0 = mediaSum || P.suggestSummary(isMedia ? (st.body || st.extra.transcript || st.title) : (st.body || st.title), entities);
   // 疾病頁（取主要疾病的 v1/diseases/<slug>.json）
@@ -920,7 +920,7 @@ async function llmOne(lang) {
   paintResultKeepFocus();
 }
 
-// 第八十六輪：影片摘要以模型改寫（閘道或 BYOK；數字必須出現在逐字稿，否則退回抽取式）。結果只是草稿，承辦人在摘要欄修改
+// 第九十輪：影片摘要以模型改寫（閘道或 BYOK；數字必須出現在逐字稿，否則退回抽取式）。結果只是草稿，承辦人在摘要欄修改
 async function llmSummary(btn) {
   const note = () => $('#sum-llm-note');
   const transcript = val('#x-transcript');
@@ -959,7 +959,7 @@ function mountEditor() {
     onChange: ({ structural } = {}) => { markDirty(); autosave(); if (structural) ED?.repaint(); repaintResultSoon(); PV?.repaintSoon(); },
     insertImage: (im) => ED?.insertImage(im),
     renameRefs: (from, to) => rewriteBody((b) => b.split(from).join(to)),
-    // 第八十六輪：模型建議替代文字（頁面標題、圖說與內文開頭當脈絡；docs/media-ai-assist.md §5）
+    // 第九十輪：模型建議替代文字（頁面標題、圖說與內文開頭當脈絡；docs/media-ai-assist.md §5）
     suggestAlt: async (a) => {
       const av = await altAvailability();
       if (!av.ok) throw new Error(av.why);

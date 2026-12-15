@@ -1,5 +1,5 @@
 // @ts-check
-// 第八十六輪：影音上架「自動取得逐字稿 → 摘要」與上傳圖片「模型建議替代文字」的純規則（docs/media-ai-assist.md）。
+// 第九十輪：影音上架「自動取得逐字稿 → 摘要」與上傳圖片「模型建議替代文字」的純規則（docs/media-ai-assist.md）。
 //
 // 這個檔不碰 DOM、不連網：瀏覽器（media-assist.js）與閘道（scripts/lib/gateway/ai-assist.mjs）共用，Node 測試直接 import。
 // 三條取得逐字稿的路，最後都變成同一種「字幕段」cues：[{ start, end, text }]（秒）：

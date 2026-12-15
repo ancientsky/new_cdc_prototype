@@ -1,5 +1,5 @@
 // @ts-check
-// 第八十六輪：寫入閘道的「AI 輔助」端點（docs/media-ai-assist.md）。掛在 /api/gateway/ai/*，與存草稿、送審同一套身分、CSRF、限流與稽核。
+// 第九十輪：寫入閘道的「AI 輔助」端點（docs/media-ai-assist.md）。掛在 /api/gateway/ai/*，與存草稿、送審同一套身分、CSRF、限流與稽核。
 //
 // 為什麼放在閘道、不讓瀏覽器直接打模型服務：
 //   1. 金鑰只在伺服器（同 docs/ask-search-llm.md §7 的代理設計）；同事不用自己申請 key，也不會把 key 留在瀏覽器。

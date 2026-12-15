@@ -526,14 +526,14 @@ export function mediaChecks(st, families = []) {
   else if (yt === '') out.push({ level: 'info', title: '未填 YouTube id', message: '前台將顯示示意海報與頻道連結（原型無法驗證影片存在）。' });
   const ch = parseChapters(st.chapters);
   for (const e of ch.errors) out.push({ level: 'warn', title: '章節格式', message: e });
-  // 第八十六輪：機器產生的逐字稿（影片自動聽寫、YouTube 自動字幕）一定要有人對照影片逐句校對過才能上架：
+  // 第九十輪：機器產生的逐字稿（影片自動聽寫、YouTube 自動字幕）一定要有人對照影片逐句校對過才能上架：
   // 逐字稿會進 AI 索引被引用，辨識錯一個藥名或數字，就是本署網站「說」錯了
   if (MACHINE_TRANSCRIPT.has(st.transcriptSource) && !st.transcriptProofread) out.push({ level: 'error', title: '自動逐字稿尚未校對', message: `逐字稿來自${TRANSCRIPT_SOURCE_LABEL[st.transcriptSource]}，可能有錯字、專有名詞或數字聽錯。請對照影片逐句校對後勾選「我已逐句校對」。` });
   if (!(st.captions ?? []).length) out.push({ level: 'warn', title: '尚無字幕', message: '未勾選任何字幕語言：聽障與外語民眾無法使用；逐字稿可作為字幕檔來源。' });
   return out;
 }
 
-/** 第八十六輪：逐字稿來源（content JSON transcriptSource）；機器產生的要人校對 */
+/** 第九十輪：逐字稿來源（content JSON transcriptSource）；機器產生的要人校對 */
 export const TRANSCRIPT_SOURCE_LABEL = { manual: '人工輸入', 'captions-file': '字幕檔', 'youtube-captions': 'YouTube 人工字幕', 'youtube-asr': 'YouTube 自動字幕', asr: '影片自動聽寫' };
 export const MACHINE_TRANSCRIPT = new Set(['youtube-asr', 'asr']);
 
@@ -710,7 +710,7 @@ export function buildExport(st) {
       out.transcriptMarkdown = ex.transcript ?? '';
       put('chapters', parseChapters(ex.chapters).items);
       put('captions', ex.captions);
-      // 第八十六輪：逐字稿怎麼來的（自動聽寫、YouTube 自動字幕要人逐句校對；docs/media-ai-assist.md §4）
+      // 第九十輪：逐字稿怎麼來的（自動聽寫、YouTube 自動字幕要人逐句校對；docs/media-ai-assist.md §4）
       if (ex.transcriptSource && ex.transcriptSource !== 'manual') { out.transcriptSource = ex.transcriptSource; if (ex.transcriptProofread) out.transcriptProofread = true; }
       break;
     }

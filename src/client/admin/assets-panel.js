@@ -22,7 +22,7 @@ const TYPE_BADGE = { pdf: 'PDF', png: 'PNG', jpg: 'JPG', jpeg: 'JPG', webp: 'WEB
  * opts: {
  *   root, limits, licenses[], getContentId(), getBody(),
  *   onChange({structural}), insertImage({path,alt,blobUrl}), renameRefs(from,to), announce(msg),
- *   suggestAlt?(asset) → Promise<{alt, kind, warnings, textInImage, longDescription, model, note}>（第八十六輪，模型建議替代文字）
+ *   suggestAlt?(asset) → Promise<{alt, kind, warnings, textInImage, longDescription, model, note}>（第九十輪，模型建議替代文字）
  * }
  */
 export function initAssets(opts) {
@@ -179,7 +179,7 @@ export function initAssets(opts) {
 </li>`;
   }
   /**
-   * 第八十六輪：「AI 建議替代文字」按鈕與建議卡（docs/media-ai-assist.md §5）。opts.suggestAlt 沒給就不顯示。
+   * 第九十輪：「AI 建議替代文字」按鈕與建議卡（docs/media-ai-assist.md §5）。opts.suggestAlt 沒給就不顯示。
    * 建議先放在卡片裡給承辦人讀，按「採用這段」才填進欄位（不直接覆蓋已寫好的文字）；卡片列出類型、圖中文字、複雜圖的長描述。
    */
   const KIND_TXT = { informative: ['一般圖片', 'ok'], complex: ['複雜圖：替代文字只寫結論，細節請貼長描述到圖下方', 'warn'], decorative: ['可能只是裝飾：若真的是，考慮不放這張圖', 'gray'] };

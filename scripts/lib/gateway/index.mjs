@@ -39,7 +39,7 @@
 //   第七十七輪（AI 代理人／MCP，docs/mcp.md）：請求帶 X-CDC-Agent（例：mcp:cdc-site）＝由 AI 代理人代本人操作
 //        ⇒ 存檔／送審一律走一般車道並標「AI 協助」；審核、退回、交接、重新審閱一律拒絕（只有本人能在後台按）；
 //        國際疫情匯入要先 dry-run 拿 confirmToken，正式匯入必須帶回同一份資料的 confirmToken（30 分鐘內）
-//   第八十六輪（docs/media-ai-assist.md）：/api/gateway/ai/status、/ai/youtube-captions、/ai/transcribe、/ai/summarize、/ai/alt-text
+//   第九十輪（docs/media-ai-assist.md）：/api/gateway/ai/status、/ai/youtube-captions、/ai/transcribe、/ai/summarize、/ai/alt-text
 //        影音逐字稿（YouTube 字幕、影片自動聽寫）、摘要改寫、圖片替代文字建議；本體上限 16 MB（聲音檔分段送）。細節見 ai-assist.mjs 檔首
 //   GET  /api/gateway/intl-epidemic/status   → { lastRun, history }   國際疫情匯入紀錄（第四十三輪；docs/intl-epidemic.md）
 //   POST /api/gateway/intl-epidemic/import   { feed, mode?, dry? }    後台手動匯入（feed：v1 物件、舊官網匯出列或 CSV 字串；本體 ≤ 2 MB）
@@ -202,7 +202,7 @@ export function createGatewayApi(opts = {}) {
   const rl = cfg.rateLimit ? { ...DEFAULT_RATE_LIMIT, ...cfg.rateLimit } : null;
   const limiters = rl ? { ip: createRateLimiter({ ...rl.ip, now }), auth: createRateLimiter({ ...rl.auth, now }), write: createRateLimiter({ ...rl.write, now }) } : null;
   const trustedProxy = ipMatcher(cfg.auth?.header?.trustedProxies ?? []);
-  // 第八十六輪：AI 輔助（逐字稿、摘要、圖片替代文字；ai-assist.mjs）。本機開發身分沒接外部服務時用示範回應
+  // 第九十輪：AI 輔助（逐字稿、摘要、圖片替代文字；ai-assist.mjs）。本機開發身分沒接外部服務時用示範回應
   const ai = createAiAssist(opts.aiAssist ?? aiAssistFromEnv(process.env, { dev: auth.mode === 'dev' }), { audit, now, ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}) });
   /** 記一次；超過就寫稽核（只在「剛開始被擋」那一次，避免被灌時稽核檔跟著被灌）並回 429。回傳 true＝已回應 */
   function limited(scope, key, ip, req, res, sub, actor) {

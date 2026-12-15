@@ -1,4 +1,4 @@
-// 第八十六輪：影音逐字稿（字幕檔、YouTube 字幕、影片自動聽寫）→ 摘要，與上傳圖片的模型建議替代文字（docs/media-ai-assist.md）。
+// 第九十輪：影音逐字稿（字幕檔、YouTube 字幕、影片自動聽寫）→ 摘要，與上傳圖片的模型建議替代文字（docs/media-ai-assist.md）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

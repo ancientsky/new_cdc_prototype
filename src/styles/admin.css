@@ -617,7 +617,7 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-te-pdfextra { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .adm-te-pdfextra figure { margin: 0; width: 160px; font-size: var(--fs-sm); }
 .adm-te-pdfextra img { width: 160px; height: 90px; object-fit: contain; border: 1px solid var(--border, #ccc); background: #fff; }
-/* 第八十六輪：逐字稿小幫手、模型建議替代文字（docs/media-ai-assist.md §5.1 介面與無障礙） */
+/* 第九十輪：逐字稿小幫手、模型建議替代文字（docs/media-ai-assist.md §5.1 介面與無障礙） */
 .adm-txa { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--sp-3); background: linear-gradient(180deg, var(--green-50), #fff 70%); }
 .adm-txa.is-over { outline: 3px dashed var(--green-700); outline-offset: -3px; background: var(--green-50); }
 .adm-txa__top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; justify-content: space-between; }
