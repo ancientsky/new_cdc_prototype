@@ -21,7 +21,8 @@ const TYPE_BADGE = { pdf: 'PDF', png: 'PNG', jpg: 'JPG', jpeg: 'JPG', webp: 'WEB
 /**
  * opts: {
  *   root, limits, licenses[], getContentId(), getBody(),
- *   onChange({structural}), insertImage({path,alt,blobUrl}), renameRefs(from,to), announce(msg)
+ *   onChange({structural}), insertImage({path,alt,blobUrl}), renameRefs(from,to), announce(msg),
+ *   suggestAlt?(asset) → Promise<{alt, kind, warnings, textInImage, longDescription, model, note}>（第九十輪，模型建議替代文字）
  * }
  */
 export function initAssets(opts) {
@@ -164,7 +165,7 @@ export function initAssets(opts) {
     ${field(a, 'file', '檔名（小寫英數、連字號、底線、點）', `<input type="text" id="as-${a.uid}-file" data-f="file" value="${esc(a.file)}" spellcheck="false" autocomplete="off">`)}
     ${field(a, 'kind', '種類', `<select id="as-${a.uid}-kind" data-f="kind">${P.ASSET_KINDS.map(([v, l]) => `<option value="${v}" ${a.kind === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`)}
     ${isImg
-    ? field(a, 'alt', '替代文字 alt<span class="adm-req"> · 必填（≤ 150 字）</span>', `<input type="text" id="as-${a.uid}-alt" data-f="alt" value="${esc(a.alt)}" maxlength="150" aria-required="true" placeholder="描述圖片內容，給看不到圖的人">`, 'adm-field--wide')
+    ? field(a, 'alt', '替代文字 alt<span class="adm-req"> · 必填（≤ 150 字）</span>', `<input type="text" id="as-${a.uid}-alt" data-f="alt" value="${esc(a.alt)}" maxlength="150" aria-required="true" placeholder="描述圖片內容，給看不到圖的人">${altAiHtml(a)}`, 'adm-field--wide')
     : field(a, 'label', '顯示名稱 label<span class="adm-req"> · 必填</span>', `<input type="text" id="as-${a.uid}-label" data-f="label" value="${esc(a.label)}" aria-required="true" placeholder="例：新聞稿全文（PDF）">`, 'adm-field--wide')}
     ${isImg ? `${field(a, 'license', '授權 license<span class="adm-req"> · 必填</span>', `<input type="text" id="as-${a.uid}-license" data-f="license" list="as-licenses" value="${esc(a.license)}" aria-required="true" placeholder="例：OGDL-1.0">`)}
     ${field(a, 'source', '來源 source（非本署素材必填）', `<input type="text" id="as-${a.uid}-source" data-f="source" value="${esc(a.source)}" placeholder="例：示意圖，本署自製">`)}
@@ -176,6 +177,39 @@ export function initAssets(opts) {
   ${a.notes?.length ? `<p class="adm-hint adm-asset__notes">${a.notes.map(esc).join('；')}。</p>` : ''}
   <ul class="adm-asset__issues" role="list" data-issues>${issuesHtml(errs, warns)}</ul>
 </li>`;
+  }
+  /**
+   * 第九十輪：「AI 建議替代文字」按鈕與建議卡（docs/media-ai-assist.md §5）。opts.suggestAlt 沒給就不顯示。
+   * 建議先放在卡片裡給承辦人讀，按「採用這段」才填進欄位（不直接覆蓋已寫好的文字）；卡片列出類型、圖中文字、複雜圖的長描述。
+   */
+  const KIND_TXT = { informative: ['一般圖片', 'ok'], complex: ['複雜圖：替代文字只寫結論，細節請貼長描述到圖下方', 'warn'], decorative: ['可能只是裝飾：若真的是，考慮不放這張圖', 'gray'] };
+  function altAiHtml(a) {
+    if (!opts.suggestAlt || a.missing || /\.svg$/i.test(a.file)) return '';
+    const r = a.altAi;
+    const btn = `<div class="adm-altai"><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm adm-altai__btn" data-act="ai-alt" ${a.altAiBusy ? 'disabled aria-busy="true"' : ''} aria-describedby="as-${a.uid}-alt-hint"><span aria-hidden="true">✨</span> ${a.altAiBusy ? 'AI 看圖中…' : r && !r.adopted ? '重新產生' : 'AI 建議替代文字'}</button><span class="adm-hint" id="as-${a.uid}-alt-hint">${r?.adopted ? '已採用 AI 建議，可再修改。' : 'AI 起稿、你定稿：會參考頁面標題與圖說。'}</span></div>`;
+    if (!r || r.adopted || r.dismissed) return btn;
+    const [kt, kc] = KIND_TXT[r.kind] ?? KIND_TXT.informative;
+    return `${btn}<div class="adm-altcard" role="group" aria-label="AI 建議的替代文字">
+      ${r.alt ? `<div class="adm-altcard__head"><span class="adm-badge adm-badge--${kc}">${esc(kt)}</span>${r.model ? `<span class="adm-muted">${esc(r.model)}</span>` : ''}</div>` : ''}
+      ${r.alt ? `<p class="adm-altcard__text">${esc(r.alt)}</p>` : `<p class="adm-muted">${esc(r.note || '模型沒有給出建議，請自行填寫。')}</p>`}
+      ${(r.warnings ?? []).length ? `<p class="adm-yellow" style="margin:0">${r.warnings.map(esc).join('；')}</p>` : ''}
+      ${r.textInImage ? `<p class="adm-muted" style="margin:0">圖中文字：「${esc(r.textInImage)}」</p>` : ''}
+      ${r.longDescription ? `<details><summary>長描述（貼到內文圖的下方）</summary><div style="white-space:pre-wrap">${esc(r.longDescription)}</div></details>` : ''}
+      <div class="adm-altcard__acts">${r.alt ? `<button type="button" class="adm-btn adm-btn--sm" data-act="ai-alt-use">${a.alt.trim() ? '用這段取代' : '採用這段'}</button>` : ''}<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-act="ai-alt-dismiss">${r.alt ? '不採用' : '關閉'}</button></div>
+    </div>`;
+  }
+  async function aiAlt(a) {
+    a.altAiBusy = true; paint(true);
+    say(`AI 正在看 ${a.file}…`);
+    try {
+      const r = await opts.suggestAlt(a);
+      a.altAi = { kind: r.kind, alt: r.alt ?? '', warnings: r.warnings ?? [], textInImage: r.textInImage ?? '', longDescription: r.longDescription ?? '', model: r.model ?? '', note: r.note ?? '' };
+      say(r.alt ? `${a.file} 的建議替代文字：「${r.alt}」。讀過後按「採用這段」，或自己改寫。` : (r.note || '模型沒有給出建議，請自行填寫。'));
+    } catch (e) { say(`${a.file}：${e?.message ?? e}`); } finally {
+      a.altAiBusy = false; paint(true);
+      const li = $(`li[data-uid="${a.uid}"]`, list);
+      ($('[data-act="ai-alt-use"]', li) ?? $('[data-act="ai-alt"]', li))?.focus();
+    }
   }
   const issuesHtml = (errs, warns) => [...errs.map((i) => `<li class="adm-red">${esc(i.msg)}</li>`), ...warns.map((i) => `<li class="adm-yellow">${esc(i.msg)}</li>`)].join('');
   function paint(structural = true) {
@@ -231,6 +265,9 @@ export function initAssets(opts) {
     const b = e.target.closest('button[data-act]'); if (!b) return;
     const a = itemOf(b); if (!a) return;
     if (b.dataset.act === 'insert') insertImg(a);
+    else if (b.dataset.act === 'ai-alt') aiAlt(a);
+    else if (b.dataset.act === 'ai-alt-use' && a.altAi) { a.alt = a.altAi.alt; a.altAi.adopted = true; changed(true); say(`已採用：${a.alt}`); $(`#as-${a.uid}-alt`, list)?.focus(); }
+    else if (b.dataset.act === 'ai-alt-dismiss' && a.altAi) { a.altAi.dismissed = true; changed(true); $(`#as-${a.uid}-alt`, list)?.focus(); }
     else if (b.dataset.act === 'cancel-remove') { pendingRemove = null; changed(true); }
     else if (b.dataset.act === 'remove') {
       const refs = P.bodyFileRefs(opts.getBody?.() ?? '').filter((r) => r.id === id() && r.file === a.file).length;

@@ -150,7 +150,52 @@ ${pageHead({
           <div class="adm-field" data-for="media"><label for="x-produced">製作日期（必填）</label><input type="date" id="x-produced"><span class="adm-hint">與依據正本現行版的生效日比對；早於生效日＝紅框。</span></div>
           <div class="adm-field" data-for="media"><label for="x-vlabel">依據版本標示</label><input type="text" id="x-vlabel" placeholder="例：114.04.16 建議"><span class="adm-hint">畫面與說明欄印出的「依 … 版製作」。</span></div>
           <div class="adm-field adm-field--wide" data-for="media"><label for="x-chapters">章節（每行「秒數 標題」，也可寫 1:30）</label><textarea id="x-chapters" class="adm-ta-sm" placeholder="0 開場&#10;45 誰需要評估接種&#10;130 怎麼接種"></textarea></div>
+          <section class="adm-field--wide adm-txa" data-for="media" id="x-txa" aria-labelledby="x-txa-h">
+            <div class="adm-txa__top">
+              <h3 class="adm-txa__h" id="x-txa-h"><span aria-hidden="true">🎬</span> 逐字稿小幫手</h3>
+              <ol class="adm-txa__steps" aria-label="步驟">
+                <li id="x-txa-s1" aria-current="step"><span class="adm-txa__n" aria-hidden="true">1</span>選來源</li>
+                <li id="x-txa-s2"><span class="adm-txa__n" aria-hidden="true">2</span>對照影片校對</li>
+                <li id="x-txa-s3"><span class="adm-txa__n" aria-hidden="true">3</span>產生摘要</li>
+              </ol>
+            </div>
+            <p class="adm-txa__lead" id="x-txa-lead">選一種來源，系統自動填好逐字稿。也可以把字幕檔或影片直接拖進這個框。</p>
+            <div class="adm-txa__opts" id="x-txa-drop">
+              <button type="button" class="adm-txa__opt" id="x-txa-cap" aria-describedby="x-txa-cap-d x-txa-cap-st">
+                <span class="adm-txa__ico" aria-hidden="true">📄</span>
+                <span class="adm-txa__t">上傳字幕檔</span>
+                <span class="adm-txa__d" id="x-txa-cap-d">.srt、.vtt、.sbv。廠商交片附的字幕，最準。</span>
+                <span class="adm-txa__chip adm-txa__chip--ok" id="x-txa-cap-st">推薦・不用 AI</span>
+              </button>
+              <button type="button" class="adm-txa__opt" id="x-txa-yt" aria-describedby="x-txa-yt-d x-txa-yt-st">
+                <span class="adm-txa__ico" aria-hidden="true">▶️</span>
+                <span class="adm-txa__t">從 YouTube 取字幕</span>
+                <span class="adm-txa__d" id="x-txa-yt-d">先在上方填本署頻道的影片網址。</span>
+                <span class="adm-txa__chip" id="x-txa-yt-st">檢查中…</span>
+              </button>
+              <button type="button" class="adm-txa__opt" id="x-txa-video" aria-describedby="x-txa-video-d x-txa-video-st">
+                <span class="adm-txa__ico" aria-hidden="true">🎙️</span>
+                <span class="adm-txa__t">上傳影片自動聽寫</span>
+                <span class="adm-txa__d" id="x-txa-video-d">只抽出聲音送辨識，影片不會上傳。</span>
+                <span class="adm-txa__chip" id="x-txa-video-st">檢查中…</span>
+              </button>
+            </div>
+            <label for="x-txa-capfile" class="sr-only">選擇字幕檔</label><input type="file" id="x-txa-capfile" accept=".srt,.vtt,.sbv,.txt,text/vtt,text/plain" hidden>
+            <label for="x-txa-videofile" class="sr-only">選擇影片或聲音檔</label><input type="file" id="x-txa-videofile" accept="video/*,audio/*" hidden>
+            <div class="adm-txa__run" id="x-txa-run" hidden>
+              <div class="adm-txa__runhead"><span id="x-txa-runlabel">處理中…</span><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-cancel">取消</button></div>
+              <progress id="x-txa-prog" max="1" aria-labelledby="x-txa-runlabel"></progress>
+            </div>
+            <div class="adm-txa__result" id="x-txa-result" hidden>
+              <span class="adm-txa__resico" aria-hidden="true">✓</span>
+              <div class="adm-txa__resbody"><strong id="x-txa-restitle">已填入逐字稿</strong><span id="x-txa-resdetail"></span></div>
+              <div class="adm-txa__resacts"><button type="button" class="adm-btn adm-btn--sm" id="x-txa-goto">開始校對</button><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-undo">復原成原本的逐字稿</button></div>
+            </div>
+            <p class="adm-txa__msg" id="x-txa-msg" role="status"></p>
+            <input type="hidden" id="x-txsource">
+          </section>
           <div class="adm-field adm-field--wide" data-for="media"><label for="x-transcript">逐字稿（必填，進索引與反向稽核）</label><textarea id="x-transcript" placeholder="貼上完整逐字稿，每行一段。系統會對逐字稿做實體抽取、反向稽核、數字一致性。"></textarea><span class="adm-counter" id="x-transcript-count" aria-live="off">0 字</span></div>
+          <div class="adm-field adm-field--wide adm-proof" data-for="media" id="x-proof"><label class="adm-check"><input type="checkbox" id="x-proofread"> 我已對照影片逐句校對逐字稿</label><span class="adm-hint" id="x-txsource-note">自動聽寫或 YouTube 自動字幕必勾；專有名詞與數字最容易聽錯。</span></div>
           <fieldset class="adm-fieldset adm-field--wide" data-for="media"><legend>字幕語言（有字幕者勾選）</legend><div class="adm-pills" id="x-captions">${CAPTION_LANGS.map((l) => html`<label class="adm-pill"><input type="checkbox" name="captions" value="${l.code}"><span>${l.label}</span></label>`)}</div></fieldset>
 
           <div class="adm-field" data-for="topic"><label for="x-topickind">專區類型</label><select id="x-topickind">${[['campaign', '宣導專題'], ['resource-hub', '資源彙整'], ['program', '計畫方案'], ['emergency', '緊急防災']].map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select></div>

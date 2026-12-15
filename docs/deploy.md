@@ -2476,3 +2476,19 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 舊網址帶 `?type=1` 這類參數，轉址比對已含 query string（`legacyKey()` 會保留 `page` 以外的參數）。這 7 筆的舊網址是**實際讀到的**，不是推測；仍標 `verified: false`，等資訊室確認舊站沒有其他 RSS 網址（例如各疾病頁內嵌的頻道）再改。
 
 > 教訓：RSS 閱讀器與轉載網站不會跟著改網址，舊網址一旦 404，訂閱者只會看到「這個頻道不再更新」，不會知道新站有新頻道。RSS 網址要和網頁網址一樣列進移轉清單、一樣 301。
+
+## 40. AI 輔助端點：影音逐字稿、摘要、圖片替代文字（第九十輪）
+
+寫入閘道新增 `/api/gateway/ai/*`。沒設任何服務時全部為 `off`（後台按鈕會引導改用字幕檔或手動填寫），所以**不設也能上線**；要啟用時設下列環境變數（祕密放金鑰保管服務，不進 Git）：
+
+| 功能 | 環境變數 |
+| --- | --- |
+| YouTube 字幕 | `YOUTUBE_CLIENT_ID`、`YOUTUBE_CLIENT_SECRET`、`YOUTUBE_REFRESH_TOKEN`（本署頻道擁有者授權 `youtube.force-ssl`） |
+| 影片自動聽寫 | `ASR_URL`（OpenAI 相容 `/v1/audio/transcriptions`）、`ASR_KEY`、`ASR_MODEL`、`ASR_LANGUAGE`（預設 `zh`） |
+| 摘要改寫、圖片說明 | `AI_LLM_URL`（預設 Anthropic Messages API，建議改機關代理）、`AI_LLM_KEY`、`AI_LLM_MODEL` |
+| 總開關 | `AI_ASSIST=off`（全關）或 `mock`（示範回應）；本機開發身分 `dev` 沒設服務時預設 `mock` |
+
+- AI 端點本體上限 16 MB（聲音每段 ≤ 12 MB，前端自動切 5 分鐘一段）；反向代理的本體上限沿用 §14.9 的 ≥ 24 MB 即可。
+- 閘道主機要能連出：`oauth2.googleapis.com`、`www.googleapis.com`（YouTube）、`ASR_URL` 與 `AI_LLM_URL` 的主機。
+- 稽核事件 `ai-assist`：op、provider、bytes、ms，不記內容。
+- 為什麼這樣設計、建議自架語音辨識的理由、上線前實測清單：見 [media-ai-assist.md](media-ai-assist.md) §6、§7。
