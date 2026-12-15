@@ -184,13 +184,13 @@ test('schema：hardLimit* 欄位——主檔通過；有上限必須有來源與
   assert.ok(!v({ ...base, hardLimitMonths: 8, hardLimitSource: { title: 'x' }, hardLimitVerified: false }), '來源要有網址');
 });
 
-test('主檔輪狀病毒：上限標未核對、來源是官網時程表頁、整筆仍 verified:false；全部 42 筆維持待確認', () => {
+test('主檔輪狀病毒：上限標未核對、來源是官網時程表頁、整筆仍 verified:false；全部 43 筆維持待確認', () => {
   const r = byId('sched.rotavirus');
   assert.equal(r.hardLimitMonths, 8);
   assert.equal(r.hardLimitVerified, false);
   assert.equal(r.hardLimitSource.url, 'https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA');
   assert.match(r.hardLimitNote, /請承辦人/);
-  assert.equal(ITEMS.length, 42);
+  assert.equal(ITEMS.length, 43);
   assert.ok(ITEMS.every((i) => i.verified === false));
 });
 

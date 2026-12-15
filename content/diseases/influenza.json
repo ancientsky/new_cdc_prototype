@@ -151,7 +151,7 @@
     {
       "key": "vaccine",
       "heading": "疫苗",
-      "markdown": "公費流感疫苗每年 10 月 1 日起分階段開打，對象包括 65 歲以上長者、6 個月以上至國小入學前幼兒、孕婦、高風險慢性病人、醫事及防疫人員、國小至高中職學生等，50–64 歲成人於第二階段開放。\n\n8 歲（含）以下兒童若是第一次接種，需接種 2 劑，間隔 4 週以上。完整對象與時程請見「流感疫苗」頁。"
+      "markdown": "公費流感疫苗每年 10 月 1 日起分階段開打，對象包括 65 歲以上長者、6 個月以上至國小入學前幼兒、孕婦、高風險慢性病人、醫事及防疫人員、國小至高中職學生等，50–64 歲成人於第二階段開放。65 歲以上長者可接種**加強型流感疫苗**（高劑量或含佐劑），2027 年 1 月 5 日起全國 65 歲以上尚未接種本季流感疫苗者皆可公費接種。\n\n8 歲（含）以下兒童若是第一次接種，需接種 2 劑，間隔 4 週以上。完整對象與時程請見「流感疫苗」頁。"
     },
     {
       "key": "situation",
@@ -302,7 +302,7 @@
         {
           "key": "vaccine",
           "heading": "Vaccine",
-          "markdown": "Government-funded flu vaccination starts in phases from 1 October each year for people aged 65 and over, children from 6 months to school entry, pregnant women, high-risk chronic patients, health and public health workers, and primary to senior high school students; adults aged 50–64 are included in the second phase.\n\nChildren aged 8 and under receiving flu vaccine for the first time need 2 doses at least 4 weeks apart. See the Influenza vaccine page for details."
+          "markdown": "Government-funded flu vaccination starts in phases from 1 October each year for people aged 65 and over, children from 6 months to school entry, pregnant women, high-risk chronic patients, health and public health workers, and primary to senior high school students; adults aged 50–64 are included in the second phase. People aged 65+ can get an **enhanced flu vaccine** (high-dose or adjuvanted); from 5 January 2027 it is free for everyone aged 65+ who has not yet had this season's flu vaccine.\n\nChildren aged 8 and under receiving flu vaccine for the first time need 2 doses at least 4 weeks apart. See the Influenza vaccine page for details."
         },
         {
           "key": "situation",

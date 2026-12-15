@@ -664,7 +664,28 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "note": "可改打加強型流感疫苗，見下一列"
+  },
+  {
+    "id": "sched.influenza-older-enhanced",
+    "vaccine": "vaccine.influenza",
+    "label": "加強型流感疫苗 每季 1 劑（65 歲以上）",
+    "ageMinMonths": 780,
+    "ageMaxMonths": null,
+    "stage": "older",
+    "funded": "public",
+    "dose": "每季 1 劑（高劑量或含佐劑）",
+    "ageLabel": "65 歲以上",
+    "group": "全國 65 歲以上尚未接種本季流感疫苗者（民國 51 年 12 月 31 日以前出生）",
+    "recurring": "yearly",
+    "startAt": "2027-01-05",
+    "source": {
+      "title": "疾管署新聞稿（2026-12-15）：2027年1月5日起擴大加強型流感疫苗公費對象",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9"
+    },
+    "verified": false,
+    "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國 65 歲以上尚未接種本季流感疫苗者。與標準型擇一，不必兩種都打"
   },
   {
     "id": "sched.pcv-older",

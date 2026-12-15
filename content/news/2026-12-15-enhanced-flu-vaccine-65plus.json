@@ -1,0 +1,79 @@
+{
+  "id": "news.2026-12-15-enhanced-flu-vaccine-65plus",
+  "type": "news",
+  "newsType": "press",
+  "title": "2027年1月5日起擴大加強型流感疫苗公費對象至全國 65 歲以上尚未接種本季流感疫苗之長者",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "2027 年 1 月 5 日起，公費加強型流感疫苗由安養、長照機構 65 歲以上長者擴大為全國 65 歲以上（民國 51 年 12 月 31 日以前出生）尚未接種本季流感疫苗者。加強型疫苗預防重症保護力較標準型提升約 25%～30%，截至 12/14 無嚴重不良事件通報。",
+  "keywords": [
+    "加強型流感疫苗",
+    "高劑量",
+    "佐劑",
+    "65 歲以上",
+    "1 月 5 日",
+    "擴大公費",
+    "健康幣"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，每年 12 月至隔年 3 月常為流感流行高峰，近期氣溫下降，為強化高風險族群保護力，**自 2027 年 1 月 5 日起放寬公費加強型流感疫苗接種資格**，由原訂「安養、長期照顧（服務）等機構之 65 歲以上長者」擴大為「**全國 65 歲以上尚未接種流感疫苗之長者**」，即**民國 51 年 12 月 31 日（含）以前出生者**均可接種。其他符合流感、新冠疫苗接種資格者，亦請儘速接種；年滿 18 歲完成 2 種疫苗可累積 1,350 健康幣。\n\n**加強型流感疫苗**係透過增加抗原含量至標準型疫苗的 4 倍，或添加佐劑，誘發更強的免疫反應，提供較持久的保護，**預防重症的保護力較標準型提升約 25% 至 30%**。今年度優先提供機構內 65 歲以上長者接種，截至 12 月 14 日尚無嚴重不良事件通報。國際研究顯示，注射部位疼痛、疲倦及肌肉疼痛等輕微短暫反應可能略多於標準型，但未發現嚴重不良事件風險增加。\n\n新聞稿另報告第 49 週流感、新冠疫情（流感緩降，重症仍以 65 歲以上長者為多、九成以上未接種本季疫苗），請見原文。日本、韓國流感已提早進入流行季，出國請提早至少 2 星期接種流感疫苗。\n\n（本文摘述自疾管署 2026 年 12 月 15 日發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "From 5 January 2027, the government-funded enhanced flu vaccine is extended to all adults aged 65+ who have not yet had this season's flu vaccine",
+      "summary": "From 5 January 2027 the free enhanced (high-dose or adjuvanted) flu vaccine, previously for people aged 65+ in care homes, is open to everyone aged 65 and over born on or before 31 December 1962 who has not yet had this season's flu vaccine. Enhanced vaccines give about 25–30% better protection against severe illness; no serious adverse events had been reported as of 14 December.",
+      "bodyMarkdown": "Taiwan CDC said flu activity usually peaks between December and March. To better protect high-risk groups, **from 5 January 2027 the government-funded enhanced flu vaccine is extended from older residents of care homes to all adults aged 65 and over (born on or before 31 December 1962) who have not yet had this season's flu vaccine**.\n\nEnhanced vaccines contain four times the antigen of a standard vaccine or add an adjuvant, giving a stronger immune response and about 25–30% better protection against severe illness. Mild, short-lived reactions may be slightly more common than with standard vaccines, with no increase in serious adverse events.\n\n(Summary of the Taiwan CDC press release of 15 December 2026; the original Chinese text prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-15"
+    }
+  }
+}

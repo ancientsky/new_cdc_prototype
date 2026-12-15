@@ -7,11 +7,14 @@
   "aliases": [
     "公費流感疫苗",
     "流感疫苗",
-    "Flu vaccine"
+    "Flu vaccine",
+    "加強型流感疫苗",
+    "高劑量流感疫苗",
+    "含佐劑流感疫苗"
   ],
   "owner": "unit.acute-infectious",
   "publishedAt": "2017-09-01",
-  "reviewedAt": "2026-09-18",
+  "reviewedAt": "2026-12-15",
   "reviewPeriodMonths": 6,
   "status": "published",
   "audience": [
@@ -32,7 +35,7 @@
   "aiWhitelist": {
     "requested": true,
     "approvedBy": "unit.oasis",
-    "approvedAt": "2026-09-18"
+    "approvedAt": "2026-12-15"
   },
   "languages": {
     "zh-TW": {
@@ -61,24 +64,37 @@
       "status": "machine"
     }
   },
-  "summary": "2026–2027 年度公費流感疫苗 10 月 1 日開打，第一階段長者、幼兒、孕婦、高風險者與學生等；11 月 2 日起 50–64 歲成人。每年都需接種。",
+  "summary": "2026–2027 年度公費流感疫苗 10 月 1 日開打，第一階段長者、幼兒、孕婦、高風險者與學生等；11 月 2 日起 50–64 歲成人。2027 年 1 月 5 日起，全國 65 歲以上尚未接種本季流感疫苗者可公費接種加強型流感疫苗。每年都需接種。",
   "keywords": [
     "流感疫苗",
     "公費",
     "公費流感疫苗",
     "接種對象",
     "10 月 1 日",
-    "每年接種"
+    "每年接種",
+    "加強型流感疫苗",
+    "高劑量",
+    "佐劑",
+    "1 月 5 日"
   ],
   "legacyUrls": [
-    "https://www.cdc.gov.tw/Category/List/V6unXI5CVl2Fjoap4WVQLw"
+    "https://www.cdc.gov.tw/Category/List/V6unXI5CVl2Fjoap4WVQLw",
+    "https://www.cdc.gov.tw/Category/MPage/S_ZLz0yyc2lAQ9TStMB0uA"
   ],
   "publicFunded": [
     {
       "group": "65 歲以上長者",
       "ageMin": 65,
       "schedule": "每年 1 劑",
-      "startAt": "2026-10-01"
+      "startAt": "2026-10-01",
+      "note": "可選加強型（高劑量或含佐劑）疫苗，見下一列"
+    },
+    {
+      "group": "加強型流感疫苗：全國 65 歲以上尚未接種本季流感疫苗者（民國 51 年 12 月 31 日以前出生）",
+      "ageMin": 65,
+      "schedule": "每季 1 劑",
+      "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國。供貨視各縣市配送情形，請先電洽院所",
+      "startAt": "2027-01-05"
     },
     {
       "group": "55 歲以上原住民",
@@ -125,14 +141,14 @@
       "startAt": "2026-11-02"
     }
   ],
-  "bodyMarkdown": "流感病毒每年變異，世界衛生組織每年更新疫苗株，因此**每年都要接種**。本年度採購三價不活化疫苗，接種後約 2 週產生保護力，保護力約可維持 6 個月。\n\n公費疫苗自 **2026 年 10 月 1 日**起分階段開打，可至衛生所與合約院所接種；學生以校園集中接種為主。流感疫苗可與新冠疫苗、肺炎鏈球菌疫苗同時分開部位接種。",
+  "bodyMarkdown": "流感病毒每年變異，世界衛生組織每年更新疫苗株，因此**每年都要接種**。本年度採購三價不活化疫苗，接種後約 2 週產生保護力，保護力約可維持 6 個月。\n\n公費疫苗自 **2026 年 10 月 1 日**起分階段開打，可至衛生所與合約院所接種；學生以校園集中接種為主。流感疫苗可與新冠疫苗、肺炎鏈球菌疫苗同時分開部位接種。\n\n## 加強型流感疫苗（65 歲以上）\n\n**2027 年 1 月 5 日起，全國 65 歲以上（民國 51 年 12 月 31 日以前出生）尚未接種本季流感疫苗的長者，都可公費接種加強型流感疫苗**；在此之前優先提供安養、長期照顧（服務）等機構的 65 歲以上住民及工作人員。\n\n加強型疫苗專為免疫反應較弱的長者設計：**高劑量**疫苗的抗原含量約為標準型的 4 倍，**含佐劑**疫苗則加入佐劑放大免疫反應。預防重症的保護力比標準型更高；注射部位紅腫疼痛、疲倦等輕微反應可能略多，但未發現嚴重不良事件增加。\n\n| 類型 | 廠牌（115 年度公費） | 適用年齡 |\n| --- | --- | --- |\n| 標準型 | 國光「安定伏」、高端「福喜健」 | 3 歲以上 |\n| 標準型 | 賽諾菲「菲流達」、葛蘭素史克「伏流感」、台灣東洋「輔流威護」 | 6 個月以上 |\n| 加強型（含佐劑） | 台灣東洋「輔流禦」 | 65 歲以上 |\n| 加強型（高劑量） | 賽諾菲「菲優達高劑量三價」 | 65 歲以上 |\n\n加強型疫苗供貨種類及數量視各縣市配送情形而定，請先電洽合約院所確認。",
   "precautions": "對疫苗成分過敏或過去接種曾發生嚴重過敏反應者不可接種；發燒或急性疾病者宜延後接種。常見反應為注射部位疼痛紅腫，少數輕微發燒、倦怠，1–2 天內緩解。",
   "whereUrl": "https://ancientsky.github.io/vaxmap-next/#g=flu",
   "i18n": {
     "en": {
       "title": "Influenza vaccine",
-      "summary": "Government-funded flu vaccination for 2026–27 starts on 1 October for older adults, young children, pregnant women, high-risk groups and students; adults aged 50–64 from 2 November. Get vaccinated every year.",
-      "bodyMarkdown": "Influenza viruses change every year and the WHO updates vaccine strains annually, so **annual vaccination is needed**. This season uses a trivalent inactivated vaccine; protection develops about 2 weeks after vaccination and lasts about 6 months.\n\nGovernment-funded vaccination starts in phases from **1 October 2026** at health centres and contracted clinics; students are vaccinated at school. Flu vaccine can be given with COVID-19 or pneumococcal vaccines at the same visit in different sites."
+      "summary": "Government-funded flu vaccination for 2026–27 starts on 1 October for older adults, young children, pregnant women, high-risk groups and students; adults aged 50–64 from 2 November. From 5 January 2027, everyone aged 65+ who has not yet had this season's flu vaccine can get the enhanced (high-dose or adjuvanted) vaccine free. Get vaccinated every year.",
+      "bodyMarkdown": "Influenza viruses change every year and the WHO updates vaccine strains annually, so **annual vaccination is needed**. This season uses a trivalent inactivated vaccine; protection develops about 2 weeks after vaccination and lasts about 6 months.\n\nGovernment-funded vaccination starts in phases from **1 October 2026** at health centres and contracted clinics; students are vaccinated at school. Flu vaccine can be given with COVID-19 or pneumococcal vaccines at the same visit in different sites.\n\n## Enhanced flu vaccine (65+)\n\n**From 5 January 2027, all adults aged 65 and over (born on or before 31 December 1962) who have not yet had this season's flu vaccine can get the enhanced flu vaccine free**; before that it was offered first to residents aged 65+ and staff of care homes.\n\nHigh-dose vaccines contain about 4 times the antigen of a standard vaccine; adjuvanted vaccines add an ingredient that boosts the immune response. They protect better against severe illness; mild injection-site reactions may be slightly more common. Supply varies by county, so call the clinic first."
     },
     "vi": {
       "title": "Vắc-xin cúm",

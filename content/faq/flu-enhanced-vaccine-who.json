@@ -1,0 +1,85 @@
+{
+  "id": "faq.flu-enhanced-vaccine-who",
+  "type": "faq",
+  "title": "加強型流感疫苗誰能打？公費對象是誰、什麼時候開始？",
+  "question": "加強型流感疫苗誰能打？公費對象是誰、什麼時候開始？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "doc.flu-vaccine-schedule"
+  ],
+  "diseases": [
+    "disease.influenza"
+  ],
+  "vaccines": [
+    "vaccine.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "2027 年 1 月 5 日起，全國 65 歲以上（民國 51 年 12 月 31 日以前出生）尚未接種本季流感疫苗的長者都可公費接種加強型流感疫苗；在此之前優先提供安養、長照機構 65 歲以上住民及工作人員。",
+  "keywords": [
+    "加強型流感疫苗",
+    "加強型 公費對象",
+    "1 月 5 日",
+    "民國 51 年",
+    "擴大"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+    "https://www.cdc.gov.tw/Category/MPage/S_ZLz0yyc2lAQ9TStMB0uA"
+  ],
+  "answerMarkdown": "- **2026 年 10 月 1 日起**：優先提供安養、長期照顧（服務）等機構內 65 歲以上受照顧者及機構所屬工作人員接種。\n- **2027 年 1 月 5 日起**：擴大為**全國 65 歲以上尚未接種本季流感疫苗的長者**，也就是**民國 51 年 12 月 31 日（含）以前出生**者都可公費接種。\n\n對象是「尚未接種本季流感疫苗」的長者；本季已經接種過流感疫苗的人，不在這次擴大的公費對象內，不需要再打一劑。\n\n加強型疫苗供貨種類及數量視各縣市配送情形而定，建議先電話向合約院所確認有疫苗再前往，可用「流感新冠肺鏈疫苗及流感藥劑地圖」、LINE@疾管家或撥 1922 查詢。年滿 18 歲完成流感及新冠疫苗可累積 1,350 健康幣。",
+  "structured": {
+    "phase1Start": "2026-10-01",
+    "phase1Group": "安養、長照機構 65 歲以上受照顧者及工作人員",
+    "expandStart": "2027-01-05",
+    "expandGroup": "全國 65 歲以上尚未接種本季流感疫苗者",
+    "bornOnOrBefore": "1962-12-31",
+    "basisVersion": "2026-27"
+  },
+  "i18n": {
+    "en": {
+      "question": "Who can get the government-funded enhanced flu vaccine, and from when?",
+      "answerMarkdown": "- **From 1 October 2026**: residents aged 65+ and staff of care homes and long-term care institutions were given priority.\n- **From 5 January 2027**: all adults aged 65 and over (born on or before 31 December 1962) who **have not yet had this season's flu vaccine** can get it free.\n\nIf you have already had a flu vaccine this season, you are not included and do not need another dose. Supply varies by county, so call the clinic first; use the vaccine map, LINE@疾管家 or the 1922 hotline to find one.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-15"
+    }
+  }
+}

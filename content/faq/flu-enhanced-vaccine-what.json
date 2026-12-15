@@ -1,0 +1,83 @@
+{
+  "id": "faq.flu-enhanced-vaccine-what",
+  "type": "faq",
+  "title": "什麼是加強型（高劑量、含佐劑）流感疫苗？和一般流感疫苗差在哪？",
+  "question": "什麼是加強型（高劑量、含佐劑）流感疫苗？和一般流感疫苗差在哪？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "doc.flu-vaccine-schedule"
+  ],
+  "diseases": [
+    "disease.influenza"
+  ],
+  "vaccines": [
+    "vaccine.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "加強型流感疫苗是為免疫力較弱的 65 歲以上長者設計，分為高劑量（抗原約標準型 4 倍）與含佐劑兩類，預防重症的保護力比標準型更高，注射部位紅腫疼痛可能較明顯。",
+  "keywords": [
+    "加強型流感疫苗",
+    "高劑量流感疫苗",
+    "含佐劑流感疫苗",
+    "佐劑",
+    "標準型"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/D1uGZc4_eZUpZogGNQxEzA"
+  ],
+  "answerMarkdown": "含標準抗原劑量（每一病毒株 15μg）且不含佐劑的流感疫苗，統稱**標準型**，6 個月以上都適用。**加強型流感疫苗**（又稱免疫加強型）是專為免疫力較弱的高齡族群設計，分為兩類：**高劑量流感疫苗**的抗原含量約為標準型的 **4 倍**；**含佐劑流感疫苗**加入佐劑（如 MF59）放大免疫反應。\n\n| 比較項目 | 加強型（高劑量／含佐劑） | 標準型 |\n| --- | --- | --- |\n| 適用對象 | 65 歲（含）以上 | 滿 6 個月以上 |\n| 成分 | 4 倍抗原或添加佐劑 | 標準抗原量 |\n| 保護效果 | 重症保護力較標準劑量提升 24.2% | 成人保護力 48%、重症保護力 82% |\n| 局部反應 | 較明顯（紅腫、疼痛） | 輕微（紅腫、疼痛） |\n\n今年（115 年度）公費加強型疫苗有兩個廠牌：台灣東洋「輔流禦流感疫苗」（含佐劑）與賽諾菲「菲優達高劑量三價流感疫苗」（高劑量）。供貨種類及數量視各縣市配送情形而定，以現場為準。",
+  "structured": {
+    "highDoseAntigenMultiple": 4,
+    "adjuvantExample": "MF59",
+    "ageMin": 65,
+    "severeProtectionGainPct": 24.2,
+    "basisVersion": "2026-27"
+  },
+  "i18n": {
+    "en": {
+      "question": "What is an enhanced influenza vaccine, and how is it different from the standard flu vaccine?",
+      "answerMarkdown": "Flu vaccines with the standard antigen dose (15 μg per strain) and no adjuvant are called **standard** vaccines and are suitable for everyone aged 6 months and over. **Enhanced influenza vaccines** are designed for older adults, whose immune response is weaker. There are two kinds:\n\n- **High-dose**: about **4 times** the antigen of a standard vaccine.\n- **Adjuvanted**: contains an adjuvant (such as MF59) that boosts the immune response.\n\nCompared with standard vaccines, enhanced vaccines are for people aged 65 and over, give about 24.2% better protection against severe illness, and may cause more redness and soreness at the injection site. This season's government-funded enhanced vaccines are an adjuvanted vaccine (TTY) and a high-dose trivalent vaccine (Sanofi); supply varies by county.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-15"
+    }
+  }
+}

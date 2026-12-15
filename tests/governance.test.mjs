@@ -302,7 +302,9 @@ test('待辦：id 穩定唯一、欄位齊全、href 依型別', () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const t of a.gov.todos) {
     for (const k of ['id', 'kind', 'itemId', 'itemTitle', 'owner', 'ownerName', 'dueAt', 'overdue', 'text', 'href', 'severity']) assert.ok(t[k] !== undefined, `${t.id} 缺 ${k}`);
-    assert.equal(t.overdue, t.dueAt < a.today);
+    // 上線後複核以真實時間判斷（不受示範時鐘影響，docs/demo-clock.md §1）：剛上線、24 小時還沒到的那一則在模擬的未來日期也不算逾期
+    if (t.kind === 'post-publish-review') assert.equal(t.overdue, Date.parse(t.dueAtTime) < Date.now());
+    else assert.equal(t.overdue, t.dueAt < a.today);
     assert.ok(['high', 'medium', 'low'].includes(t.severity));
   }
   assert.equal(pathOf({ type: 'faq', id: 'faq.abc' }), '/faq/abc/');

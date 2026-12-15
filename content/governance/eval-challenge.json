@@ -1,6 +1,6 @@
 {
   "version": "2026.10-c1",
-  "updatedAt": "2026-10-14",
+  "updatedAt": "2026-12-15",
   "owner": "unit.oasis",
   "gating": false,
   "note": "換句話說挑戰集（第四十九輪）：民眾實際會怎麼問（口語、俗稱、錯字簡寫、否定句、短句、長輩與家長說法、情境問法）。不擋建置、不進 CI；用來量測答案引擎的「類化能力」。split=dev 可用來找引擎問題；split=holdout 只看分數、不拿來調引擎。說明見 docs/eval-challenge.md。",
@@ -7900,6 +7900,198 @@
           "media.migrant-worker-health-check",
           "topic.new-residents-migrant-health",
           "topic.visiting-taiwan"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-what-1",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-what",
+      "style": "口語",
+      "split": "dev",
+      "q": "加強型的流感疫苗是什麼東西",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-what",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-what-2",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-what",
+      "style": "長輩",
+      "split": "holdout",
+      "q": "我媽問醫生說要打加強版的，跟普通的有差嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-what",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-what-3",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-what",
+      "style": "短句",
+      "split": "dev",
+      "q": "佐劑疫苗",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-what",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-what-4",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-what",
+      "style": "錯字",
+      "split": "holdout",
+      "q": "高劑亮流感疫苗是什麼",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-what",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-who-1",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-who",
+      "style": "口語",
+      "split": "dev",
+      "q": "加強型流感疫苗現在誰能打",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-who",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-who-2",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-who",
+      "style": "長輩",
+      "split": "holdout",
+      "q": "阿公八十歲住家裡，可以打那個加強型的嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-who",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-who-3",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-who",
+      "style": "短句",
+      "split": "dev",
+      "q": "加強型 公費 對象",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-who",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-who-4",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-who",
+      "style": "錯字",
+      "split": "holdout",
+      "q": "加強型流感疫笛幾月開放",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-who",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-safety-1",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-safety",
+      "style": "口語",
+      "split": "dev",
+      "q": "加強型流感疫苗會不會比較痛",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-safety",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-safety-2",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-safety",
+      "style": "長輩",
+      "split": "holdout",
+      "q": "老人打高劑量的會不會不舒服很久",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-safety",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-safety-3",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-safety",
+      "style": "短句",
+      "split": "dev",
+      "q": "加強型 副作用",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-safety",
+          "vaccine.influenza"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-flu-enhanced-vaccine-safety-4",
+      "category": "faq",
+      "source": "faq.flu-enhanced-vaccine-safety",
+      "style": "錯字",
+      "split": "holdout",
+      "q": "加強型流感疫苗可以跟肺炎鏈球菌一起打媽",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.flu-enhanced-vaccine-safety",
+          "vaccine.influenza"
         ],
         "lowRelevance": false
       }
