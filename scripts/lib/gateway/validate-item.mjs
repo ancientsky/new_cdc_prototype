@@ -24,6 +24,7 @@ export const TYPE_DIR = {
   labtest: 'labtests', research: 'research', job: 'jobs', tender: 'tenders', article: 'articles',
   interactive: 'interactives', // 第六十二輪：互動模組（後台 /admin/interactives/ 的開關經閘道送審）
   facilitylist: 'facilities', // 第八十八輪：院所名單（後台 /admin/facilities/ 上傳 CSV 經閘道送審）
+  reportseries: 'reports', // 第八十九輪：定期報告與公開揭露（後台 /admin/periodic-reports/ 新增一期經閘道送審）
   shortlink: 'shortlinks', // 第七十八輪：短網址（後台 /admin/shortlinks/ 產生後經閘道送出；不是頁面，不在 collections，見 validate() 的分支）
 };
 const COLLECTION_OF = { ...TYPE_DIR, letter: 'news' };

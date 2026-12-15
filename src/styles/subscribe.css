@@ -65,3 +65,51 @@
   .c-factable td a[href^="tel:"] { display: inline-block; min-height: 44px; line-height: 44px; }
   .c-factable .c-factable__none { display: none; }
 }
+
+/* 第八十九輪：定期報告與公開揭露（/reports/）。同上，放這支表不放 components.css */
+.c-rep-jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.c-rep-kind { margin-top: var(--sp-6, 2rem); }
+.c-rep-cards { list-style: none; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.c-rep-card { display: flex; flex-direction: column; gap: var(--sp-2); }
+.c-rep-card > p { margin: 0; }
+.c-rep-card__meta { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; color: var(--ink-2); font-size: var(--fs-sm); }
+.c-rep-card__last { margin-top: auto !important; padding-top: var(--sp-2); border-top: 1px dashed var(--line); }
+.c-rep-ft { display: inline-block; margin-left: .4em; padding: 0 .4em; border: 1px solid currentColor; border-radius: var(--radius-sm); font-size: var(--fs-xs); line-height: 1.5; vertical-align: .1em; }
+/* 最新一期：大卡片＋主要按鈕 */
+.c-rep-latest { margin: var(--sp-4) 0; padding: var(--sp-4) var(--sp-5, 1.5rem); border-radius: var(--radius-lg); background: var(--info-bg); border-left: 6px solid var(--info); }
+.c-rep-latest > * { margin: 0 0 var(--sp-2); }
+.c-rep-latest__k { font-size: var(--fs-sm); font-weight: 600; color: var(--info); letter-spacing: .05em; }
+.c-rep-latest__t { font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; }
+.c-rep-latest__note { font-weight: 600; }
+.c-rep-latest__next { margin-bottom: 0; }
+/* 找某一天 */
+.c-rep-find { margin: var(--sp-4) 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.c-rep-find__h { font-size: var(--fs-md); margin: 0 0 var(--sp-2); }
+.c-rep-find__row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-start; }
+.c-rep-find__row .c-btn { margin-top: 1.6rem; min-height: 44px; }
+.c-rep-find__out { margin: var(--sp-2) 0 0; font-weight: 600; }
+.c-rep-find__out:empty { display: none; }
+/* 年份跳轉列 */
+.c-rep-years { padding: var(--sp-2) 0; margin: var(--sp-4) 0 var(--sp-2); border-bottom: 1px solid var(--line); }
+.c-rep-years ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.c-rep-years a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 .75rem; border: 1px solid var(--line); border-radius: var(--radius-pill); text-decoration: none; font-variant-numeric: tabular-nums; }
+.c-rep-years a:hover { background: var(--info-bg); }
+.c-rep-year { margin: var(--sp-4) 0; scroll-margin-top: 4.5rem; }
+.c-rep-year__h, .c-rep-year__h2 { font-size: var(--fs-lg); margin: 0 0 var(--sp-2); display: inline; }
+section.c-rep-year > .c-rep-year__h { display: block; }
+details.c-rep-year > summary { cursor: pointer; padding: var(--sp-2) 0; min-height: 44px; display: list-item; }
+details.c-rep-year > summary:hover .c-rep-year__h2 { text-decoration: underline; }
+.c-rep-yearcount { margin-left: .5em; font-size: var(--fs-sm); font-weight: 400; color: var(--ink-2); }
+/* 週格子：一格一週，最小 44px 觸控目標；有附註（例：下期暫停）的格子加虛線框，螢幕閱讀器另念附註 */
+.c-rep-weeks { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
+.c-rep-week { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: var(--radius-sm); text-decoration: none; background: var(--white, #fff); line-height: 1.25; }
+.c-rep-week:hover { background: var(--info-bg); border-color: var(--info); }
+.c-rep-week__n { font-weight: 600; }
+.c-rep-week__d { font-size: var(--fs-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.c-rep-week--gap { background: var(--paper); color: var(--ink-2); border-style: dotted; }
+.c-rep-week--gap .c-rep-week__n { font-weight: 400; }
+.c-rep-week--note { border-style: dashed; border-color: var(--warn); }
+.c-rep-week.is-hit, .c-rep-list a.is-hit { outline: 3px solid var(--warn); outline-offset: 2px; background: var(--warn-bg); }
+.c-rep-list { padding-left: 1.2rem; }
+.c-rep-list li { margin: .35rem 0; }
+@media print { .c-rep-find, .c-rep-years { display: none !important; } details.c-rep-year > :not(summary) { display: block; } }

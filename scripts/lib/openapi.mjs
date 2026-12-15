@@ -176,6 +176,8 @@ export const ENDPOINTS = [
   ['/v1/news.json', 'content', '新聞稿／通函（近 200 則；annotations 為自動加註）', arr(withApi('News'))],
   ['/v1/letters-push.json', 'content', '致醫界通函推播清單（第八十六輪，給 LINE 疾管家）：近 30 則；push 為承辦人寫的短版，未填時自動截短並標 pushSource: auto', arr({ type: 'object', required: ['id', 'title', 'url', 'push'], properties: { id: { type: 'string' }, letterNo: { type: ['integer', 'string', 'null'] }, title: { type: 'string' }, publishedAt: { type: 'string' }, effectiveAt: { type: ['string', 'null'] }, diseases: arr({ type: 'string' }), owner: { type: 'string' }, url: { type: 'string' }, push: { type: 'object', required: ['title', 'body', 'pushSource'], properties: { title: { type: 'string', maxLength: 40 }, body: { type: 'string', maxLength: 200 }, sendAt: { type: ['string', 'null'] }, pushSource: { enum: ['editor', 'auto'] } } } } })],
   ['/v1/facilities.json', 'content', '院所名單目錄（第八十八輪）：每份名單的種類、筆數、資料日、待核對狀態與 JSON／CSV 連結', arr({ type: 'object', required: ['id', 'slug', 'title', 'count'], properties: { id: { type: 'string' }, slug: { type: 'string' }, kind: { type: 'string' }, kindLabel: { type: 'string' }, title: { type: 'string' }, owner: { type: 'string' }, dataDate: { type: 'string' }, count: { type: 'integer' }, verification: { type: ['string', 'null'] }, url: { type: 'string' }, api: { type: 'string' }, csv: { type: 'string' } } })],
+  ['/v1/reports.json', 'content', '定期報告與公開揭露目錄（第八十九輪）：每個系列的種類、頻率、出刊狀態、期數與最新一期', arr({ type: 'object', required: ['id', 'slug', 'title', 'count'], properties: { id: { type: 'string' }, slug: { type: 'string' }, kind: { type: 'string', enum: ['periodic-report', 'disclosure'] }, kindLabel: { type: 'string' }, title: { type: 'string' }, owner: { type: 'string' }, frequency: { type: 'string' }, frequencyLabel: { type: 'string' }, seriesState: { type: 'string', enum: ['active', 'paused', 'ended'] }, count: { type: 'integer' }, latest: { type: ['object', 'null'] }, url: { type: 'string' }, api: { type: 'string' }, feed: { type: 'string' } } })],
+  ['/v1/reports/{slug}.json', 'content', '單一系列全部期別（issues 新到舊：label、year、week、periodStart、periodEnd、periodComputed、fileUrl、fileType、note）', free],
   ['/v1/facilities/{slug}.json', 'content', '單一院所名單（全部列：name、county、district、department、phone、address、services、nhiCode、note；services 代碼的顯示名稱在 services 物件）', free],
   ['/v1/documents.json', 'content', '文件全部版本；families 為版本鏈與現行版', arr(withApi('Document')), { families: arr(ref('DocumentFamily')) }],
   ['/v1/clarifications.json', 'content', '謠言澄清', arr(withApi('Clarification'))],
@@ -254,6 +256,7 @@ const FEEDS = [
   ['/feeds/procurement.xml', '採購公告 RSS 2.0（招標公告、決標 id#award、流標各一筆）'],
   ['/feeds/diseases.xml', '傳染病介紹 RSS 2.0（疾病頁審閱更新；guid＝id@審閱日）'],
   ['/feeds/diseases/{slug}.xml', '單一疾病 RSS 2.0（第八十七輪）：疾病頁、新聞稿、通函、Q&A、文件等掛該疾病的內容，最新 30 筆；slug 同疾病主檔'],
+  ['/feeds/reports/{slug}.xml', '定期報告／公開揭露單一系列 RSS 2.0（第八十九輪）：最新 20 期，link 為該期檔案，guid＝系列 id#期別；slug 見 /v1/reports.json'],
   ['/feeds/clarifications.xml', '澄清專區 RSS 2.0（最新 20 則；description 為 HTML，結構比照現行官網澄清專區頻道，供衛福部轉載）'],
   ['/feeds/en/news.xml', 'Press releases in English, RSS 2.0（只收有英文版者；機器翻譯標 category Machine translation）'],
   ['/feeds/en/diseases.xml', 'Health topics in English, RSS 2.0'],
@@ -265,6 +268,7 @@ export function buildOpenApi(site) {
   for (const [p, tag, summary, data, top] of ENDPOINTS) {
     const params = [];
     if (p.startsWith('/v1/migration/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.migration?.lists ?? []).map((l) => l.slug) }, description: '移轉清單 slug（見 /v1/migration/index.json）' });
+    else if (p.startsWith('/v1/reports/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.reports ?? []).map((r) => r.slug) }, description: '系列 slug（見 /v1/reports.json）' });
     else if (p.startsWith('/v1/facilities/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.facilities ?? []).map((f) => f.slug) }, description: '院所名單 slug（見 /v1/facilities.json）' });
     else if (p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.diseases ?? []).map((d) => d.slug) }, description: '疾病頁 slug（見 /v1/diseases.json 的 api 欄位）' });
     if (p.includes('{county}')) params.push({ name: 'county', in: 'path', required: true, schema: { type: 'string', enum: (site?.counties ?? []).map((c) => c.code) }, description: '內政部 5 碼縣市代碼（content/master/counties.json）' });
@@ -285,7 +289,7 @@ export function buildOpenApi(site) {
     if (!params.length) delete paths[p].get.parameters;
   }
   for (const [p, summary] of FEEDS) {
-    paths[p] = { get: { operationId: `feed${p.split('/').pop().replace('.xml', '').replace(/^./, (c) => c.toUpperCase())}`, tags: ['feeds'], summary, responses: { 200: { description: 'RSS 2.0', content: { 'application/rss+xml': { schema: { type: 'string' } } } } } } };
+    paths[p] = { get: { operationId: p.includes('{') ? `feed${p.replace(/\.xml$/, '').split(/[/{}.-]+/).filter((x) => x && x !== 'feeds').map((x) => x[0].toUpperCase() + x.slice(1)).join('')}` : `feed${p.split('/').pop().replace('.xml', '').replace(/^./, (c) => c.toUpperCase())}`, tags: ['feeds'], summary, responses: { 200: { description: 'RSS 2.0', content: { 'application/rss+xml': { schema: { type: 'string' } } } } } } };
   }
   return {
     openapi: '3.1.0',

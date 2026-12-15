@@ -17,9 +17,12 @@ import { isPublic, nowOf, publicView } from './lanes.mjs';
 import { rss, absUrl, xmlEsc } from './emit-seo.mjs';
 import { toRfc822 } from './dates.mjs';
 import { md } from './markdown.mjs';
+import { sortIssues, periodText, REPORT_KINDS } from '../../src/client/report-rules.js';
 
 export const DISEASE_FEED_LIMIT = 30;
 export const CLARIFICATION_FEED_LIMIT = 20;
+export const REPORT_FEED_LIMIT = 20;
+export const reportFeedPath = (slug) => `/feeds/reports/${slug}.xml`;
 const TYPE_LABEL = { disease: '疾病頁', news: '新聞稿', letter: '致醫界通函', faq: 'Q&A', document: '文件', clarification: '澄清', vaccine: '疫苗', media: '影音', dataset: '資料集', topic: '專區', publication: '出版品', labtest: '檢驗', service: '申請服務' };
 const maxDate = (arr) => arr.filter(Boolean).sort().at(-1) ?? null;
 
@@ -141,6 +144,18 @@ export function buildExtraFeeds(fullSite) {
   });
   // 4. 澄清專區
   out['feeds/clarifications.xml'] = clarificationFeed(fullSite);
+  // 5. 第八十九輪：每個定期報告／公開揭露系列一個頻道（最新 20 期）。link 直接指向該期檔案，guid＝系列 id#期別；
+  //    舊站沒有這類頻道，醫師想追「疫情監測速訊」只能每週回來看，這是新站新增的便利。
+  for (const r of (site.collections.reports ?? []).filter(live)) {
+    const issues = sortIssues(r.issues).slice(0, REPORT_FEED_LIMIT);
+    const dateOfIssue = (i) => i.publishedAt ?? i.periodEnd ?? `${i.year}-12-31`;
+    out[reportFeedPath(r.slug).slice(1)] = rss({
+      title: `${config.name}｜${r.title}`, link: absUrl(pathOf(r)), self: absUrl(reportFeedPath(r.slug)),
+      description: `${r.summary}（最新 ${REPORT_FEED_LIMIT} 期）`,
+      lastBuild: maxDate(issues.map(dateOfIssue)) ?? site.today,
+      items: issues.map((i) => ({ title: `${r.title} ${i.label}`, link: /^https?:/.test(i.fileUrl) ? i.fileUrl : absUrl(i.fileUrl), guid: `${r.id}#${i.label}`, date: dateOfIssue(i), categories: [REPORT_KINDS[r.kind] ?? r.kind], description: [periodText(i) && `涵蓋 ${periodText(i)}`, i.note].filter(Boolean).join('；') || r.title })),
+    });
+  }
   return out;
 }
 

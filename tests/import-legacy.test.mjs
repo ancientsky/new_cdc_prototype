@@ -1675,7 +1675,7 @@ test('已提交的第十一批輸出（data/legacy-import/statistics）：15 頁
   const manifest = readJSON(path.join(CONTENT, 'migration/statistics.json'));
   assert.equal(manifest.items.length, 13); assert.equal(manifest.scope.kind, 'category'); assert.ok(manifest.items.every((i) => i.verified === false));
   assert.ok(manifest.items.every((i) => /【匯入 /.test(i.note ?? '')));
-  assert.equal(manifest.items.filter((i) => i.newPath).length, 3); assert.equal(manifest.items.filter((i) => i.status === 'pending').length, 5);
+  assert.equal(manifest.items.filter((i) => i.newPath).length, 3); assert.equal(manifest.items.filter((i) => i.status === 'pending').length, 3); // 第八十九輪：腸病毒疫情週報、疫情監測速訊建成定期報告系列（reports.*），5 → 3
   assert.ok(manifest.items.every((i) => !(i.newPath && i.target)), 'newPath 與 target 互斥');
   const tmpDir = tmp('exp11');
   generateStatistics(tmpDir);

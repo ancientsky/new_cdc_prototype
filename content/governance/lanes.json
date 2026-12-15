@@ -72,7 +72,8 @@
         "media",
         "migration",
         "article",
-        "facilitylist"
+        "facilitylist",
+        "reportseries"
       ],
       "autoMerge": false,
       "requiredApprovals": 1,

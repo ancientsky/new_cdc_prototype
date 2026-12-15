@@ -81,6 +81,7 @@ export function loadSite(config) {
     interactives: readDirJSON(path.join(CONTENT, 'interactives')),
     // 第八十八輪：院所名單（一份名單一筆；後台上傳 CSV。src/client/facility-rules.js）
     facilities: readDirJSON(path.join(CONTENT, 'facilities')),
+    reports: readDirJSON(path.join(CONTENT, 'reports')), // 第八十九輪：定期報告與公開揭露系列
   };
   for (const list of Object.values(collections)) for (const item of list) item.sourceHash = sourceHashOf(item);
 

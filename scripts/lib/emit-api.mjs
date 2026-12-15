@@ -22,6 +22,7 @@ import { buildSiteOutputs } from './vaxmap.mjs';
 import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
 import { letterPush } from './letter-push.mjs';
 import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js';
+import { REPORT_KINDS, FREQUENCIES, latestIssue, sortIssues } from '../../src/client/report-rules.js';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -452,6 +453,10 @@ export function emitApi(fullSite, write) {
     put(`v1/facilities/${f.slug}.json`, { ...strip(f), kindLabel: FACILITY_KINDS[f.kind] ?? f.kind, csv: absUrl(`/facilities/${f.slug}.csv`) }, {}, {}, `院所名單：${f.title}`);
     write(`facilities/${f.slug}.csv`, facilityCsv(f));
   }
+  // 第八十九輪（FE-35、FE-37）：定期報告與公開揭露。目錄一支（含最新一期）、每個系列一支（全部期別，新到舊）
+  const reps = published(c.reports).sort((a, b) => a.id.localeCompare(b.id));
+  put('v1/reports.json', reps.map((r) => ({ id: r.id, slug: r.slug, kind: r.kind, kindLabel: REPORT_KINDS[r.kind] ?? r.kind, title: r.title, owner: r.owner, frequency: r.frequency, frequencyLabel: FREQUENCIES[r.frequency] ?? r.frequency, seriesState: r.seriesState ?? 'active', count: r.issues.length, latest: latestIssue(r), url: absUrl(pathOf(r)), api: absUrl(`/v1/reports/${r.slug}.json`), feed: absUrl(`/feeds/reports/${r.slug}.xml`) })), {}, {}, '定期報告與公開揭露目錄（腸病毒疫情週報、疫情監測速訊、捐款徵信、基金出國計畫執行情形等；latest 為最新一期）');
+  for (const r of reps) put(`v1/reports/${r.slug}.json`, { ...strip(r), issues: sortIssues(r.issues), kindLabel: REPORT_KINDS[r.kind] ?? r.kind, feed: absUrl(`/feeds/reports/${r.slug}.xml`) }, {}, {}, `定期報告：${r.title}`);
   put('v1/documents.json', [...published(c.documents)].sort((a, b) => (a.family ?? '').localeCompare(b.family ?? '') || (a.effectiveAt ?? '').localeCompare(b.effectiveAt ?? '')).map(strip), {}, { families: site.gov.families }, '文件全部版本（isCurrent、supersedes、supersededBy）；families 為版本鏈');
   put('v1/clarifications.json', published(c.clarifications).map(strip), {}, {}, '謠言澄清');
 
