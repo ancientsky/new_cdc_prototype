@@ -101,3 +101,5 @@
 態勢卡的 `source` 改成真實來源後，文字裡含一整段沒有斷點的網址（`https://www.cdc.gov.tw/Bulletin/List/...`），在首頁與 /situation/ 的手機 320 px、文字放大 200% 檢測撐出橫向捲動（WCAG 1.4.10），無障礙閘門擋下。修法是在 `.c-sechead__note` 與 `.c-number-source` 加 `overflow-wrap:anywhere`，而不是把網址從內容拿掉。
 
 為什麼這樣比較好：來源網址是可追溯性的一部分，不該為了版面刪掉；示意資料多半是短中文，真實資料才會帶進長網址、DOI、英文檔名，所以凡是顯示「來源」的樣式都應預設可以在任意位置斷行。
+
+第二輪 CI 又在 `/en/`、`/vi/` 的「文字 200%／390」擋下 7–12 px 的橫捲，本機字型量不到（CI 用 Ubuntu 字型，字寬較大）。在本機把視窗縮到 330 px 才重現：首頁疫情狀態列的「COVID-19 with severe complications＋Declining」整項不換行，以及新聞列表新加入的「致醫界通函」標籤在越南文是長字串又 `nowrap`。修法：`.c-statusstrip li` 允許換行、`.c-newslist .c-pill` 改 `white-space:normal`（同 components.css 既有的 `.c-deflist .c-pill` 做法）。教訓：本機無障礙通過但 CI 只差幾 px 時，把視窗再縮 30–60 px 就能看出是哪個元素，不必猜字型。
