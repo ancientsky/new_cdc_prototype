@@ -607,7 +607,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
     });
   }
 
-  async function submit(p, { item, submissionId, files = null, companions = [], reReview = false, baseHash = undefined, categories = null, master = null, agent = null }, ctx = {}) {
+  async function submit(p, { item, submissionId, files = null, companions = [], reReview = false, baseHash = undefined, categories = null, master = null, agent = null, note = null }, ctx = {}) {
     await ensureReady();
     return queue(async () => {
       try {
@@ -637,6 +637,8 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
         }
         // 第五十輪：承辦人在上架頁修改到期內容時可勾「這也是重新審閱」；之後退回再送審，種類沿用
         if (reReview === true && !sub.isNew) sub.kind = 'rereview';
+        // 第九十二輪：送審附註（例：批次封存的原因），審核人在審核畫面的意見串看得到
+        if (typeof note === 'string' && note.trim()) (sub.comments ??= []).push({ at: iso(), kind: 'note', account: p.account, name: p.name, text: note.replace(/[\r\n]+/g, ' ').trim().slice(0, 200) });
         const out = await enterReview(p, sub, commit, ctx, sub.kind === 'rereview' ? 'rereview' : 'submit', { ...versionAudit(w), ...(agent ? { agent } : {}) });
         return { ...out, contentHash: w.contentHash, ...(w.rows ? { rows: w.rows } : {}) };
       } catch (e) { auditFail('submit', p, e, { submission: submissionId, contentId: item?.id ?? (master ? MASTER_FILES[master.name]?.contentId : undefined) }); throw e; }

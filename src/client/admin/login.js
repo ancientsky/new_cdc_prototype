@@ -1,6 +1,7 @@
 // /admin/login/：示範登入（第十八輪）。選示範帳號＝模擬機關 SSO 回傳身分；自訂身分給測試用。登入後導回 ?next=（限站內 /admin/ 路徑）。
-import { $, $$, esc, url, base, readEmbedded, login, getSession, getAudit, store, fmtDT, unitLabel } from './common.js';
-import { sessionProblem, roleLabels } from './auth-rules.js';
+import { $, $$, esc, url, base, readEmbedded, login, logout, audit, getSession, getAudit, store, fmtDT, unitLabel } from './common.js';
+import { sessionProblem, roleLabels, hasConsent, CONSENT_VERSION } from './auth-rules.js';
+import { detectGateway } from './gateway-client.js';
 
 const accounts = readEmbedded('lg-accounts', []);
 const unitNames = readEmbedded('lg-units', {});
@@ -27,9 +28,45 @@ if (cur && !sessionProblem(cur)) {
   box.innerHTML = `你已以 <strong>${esc(cur.name)}</strong> 登入。<a class="adm-btn adm-btn--ghost" href="${url(next)}">繼續到後台</a> <button type="button" class="adm-btn adm-btn--ghost" id="lg-switch">改用其他身分（先登出）</button>`;
   $('.adm-pagehead')?.after(box);
   $('#lg-switch')?.addEventListener('click', () => { import('./common.js').then((m) => m.logout('改用其他身分')); });
+  if (needConsent(cur)) go(cur);
 }
 
-function go(s) {
+/* 第九十二輪（BE-05）：第一次登入（或規範改版後）先同意使用規範才進後台。
+ * 原生 <dialog> showModal：焦點自動留在對話框內、Esc 等同不同意；同意紀錄存本機並寫稽核，有閘道時同時送 POST /consent 寫進正式稽核。 */
+const CONSENT_KEY = 'cdc.admin.consent';
+function askConsent(s) {
+  return new Promise((resolve) => {
+    const dlg = /** @type {HTMLDialogElement|null} */ ($('#lg-consent'));
+    if (!dlg || typeof dlg.showModal !== 'function') { resolve(true); return; }
+    const ok = /** @type {HTMLInputElement} */ ($('#lg-consent-ok'));
+    const err = $('#lg-consent-err');
+    ok.checked = false; err.hidden = true;
+    const form = $('#lg-consent-form');
+    const onSubmit = (e) => {
+      const v = e.submitter?.value;
+      if (v === 'agree' && !ok.checked) { e.preventDefault(); err.hidden = false; ok.focus(); return; }
+    };
+    form.addEventListener('submit', onSubmit);
+    dlg.addEventListener('close', function done() {
+      dlg.removeEventListener('close', done); form.removeEventListener('submit', onSubmit);
+      const agreed = dlg.returnValue === 'agree' && ok.checked;
+      if (agreed) {
+        const all = store.get(CONSENT_KEY, {}) ?? {};
+        all[s.sub] = { version: CONSENT_VERSION, at: new Date().toISOString() };
+        store.set(CONSENT_KEY, all);
+        audit('consent', s, `使用規範 ${CONSENT_VERSION}`);
+        detectGateway().then((g) => g?.user && g.post('/consent', { version: CONSENT_VERSION, agree: true })).catch(() => {});
+      }
+      resolve(agreed);
+    });
+    dlg.returnValue = '';
+    dlg.showModal();
+  });
+}
+const needConsent = (s) => !hasConsent(store.get(CONSENT_KEY, {}), s?.sub);
+
+async function go(s) {
+  if (needConsent(s) && !(await askConsent(s))) { logout('未同意後台使用規範'); return; }
   const btn = $('#lg-sso-btn');
   if (btn) { btn.disabled = true; btn.textContent = `已登入：${s.name}，前往後台…`; }
   setTimeout(() => { location.href = url(next); }, 250);

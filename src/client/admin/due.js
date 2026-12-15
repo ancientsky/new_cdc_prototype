@@ -5,7 +5,7 @@
 //   沒有閘道（GitHub Pages 靜態示範站）：維持「標記已審閱（示範）」，只記在這台電腦（localStorage cdc.admin.reviewed），
 //     頁首的提醒框（data-gw-hide）說明它不會改變任何內容，並指出真正的做法（guide-staff §51）。
 // 畫面文字一律 textContent（el()），不把送審件資料塞進 innerHTML。
-import { $, $$, store, followUnit, today, url } from './common.js';
+import { $, $$, store, followUnit, today, url, downloadText } from './common.js';
 import { detectGateway, el, clear, fmtTime, errorText, STATUS_TONE } from './gateway-client.js';
 
 const rows = $$('tbody tr[data-id]');
@@ -87,6 +87,77 @@ document.addEventListener('click', async (e) => {
   subs.set(tr.dataset.id, r.data);
   paintGw(tr); apply();
   say(r.data.status === 'published' ? `「${r.data.title}」已重新審閱。` : `已送出「${r.data.title}」重新審閱（${fmtTime(r.data.submittedAt)}），已通知審核人；需要 ${r.data.requiredApprovals} 位核准，核准後最後審閱日才會更新。`, 'green');
+});
+
+/* ───────── 第九十二輪（BE-02）：批次重新審閱、批次封存 ─────────
+ * 一次勾很多筆，逐筆走與單筆相同的閘道 API（每筆各自送審、各自稽核），不另開「批次核准」的捷徑：
+ * 審核人仍一筆一筆看。進度與結果寫在 role=status；示範站重新審閱只記本機、封存下載清單。 */
+const selected = () => $$('.adm-sel:checked').filter((c) => !c.closest('tr').hidden).map((c) => c.closest('tr'));
+function syncBatch() {
+  const n = selected().length;
+  $('#d-batch').hidden = n === 0;
+  $('#d-batch-n').textContent = `已選 ${n} 筆`;
+}
+document.addEventListener('change', (e) => { if (e.target.classList?.contains('adm-sel')) syncBatch(); });
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-selgroup]');
+  if (!g) return;
+  const boxes = $$(`[data-group="${g.dataset.selgroup}"] tbody tr[data-id]:not([hidden]) .adm-sel`);
+  const all = boxes.every((b) => b.checked);
+  for (const b of boxes) b.checked = !all;
+  syncBatch();
+});
+$('#d-batch-clear').addEventListener('click', () => { for (const b of $$('.adm-sel')) b.checked = false; syncBatch(); });
+function batchResult(title, lines) {
+  const box = clear($('#d-batch-res'));
+  box.append(el('div', { class: 'adm-box adm-box--note' }, el('strong', { text: title }), lines.length ? el('ul', {}, lines.map((l) => el('li', { text: l }))) : null));
+}
+async function runBatch(trs, fn, label) {
+  const btns = $$('#d-batch button'); btns.forEach((b) => { b.disabled = true; });
+  const ok = [], bad = [];
+  try {
+    for (const [i, tr] of trs.entries()) {
+      $('#d-batch-n').textContent = `${label}中… ${i + 1}／${trs.length}`;
+      const r = await fn(tr);
+      if (r.ok) ok.push(titleOf(tr)); else bad.push(`${titleOf(tr)}：${errorText(r)}`);
+    }
+  } finally { btns.forEach((b) => { b.disabled = false; }); }
+  batchResult(`${label}：成功 ${ok.length} 筆${bad.length ? `、失敗 ${bad.length} 筆` : ''}`, bad);
+  for (const b of $$('.adm-sel')) b.checked = false;
+  syncBatch();
+}
+$('#d-batch-rr').addEventListener('click', async () => {
+  const trs = selected();
+  if (!trs.length) return;
+  if (!gw) {
+    const m = marks();
+    for (const tr of trs) m[tr.dataset.id] = { date: today(), at: new Date().toISOString() };
+    store.set('cdc.admin.reviewed', m); paint(); apply();
+    batchResult(`已標記 ${trs.length} 筆（示範，只記在這台電腦）`, []);
+    for (const b of $$('.adm-sel')) b.checked = false; syncBatch();
+    return;
+  }
+  await runBatch(trs, async (tr) => { const r = await gw.post('/rereview', { contentId: tr.dataset.id, type: tr.dataset.type }); if (r.ok) { subs.set(tr.dataset.id, r.data); paintGw(tr); } return r; }, '送出重新審閱');
+  apply();
+});
+$('#d-batch-arc').addEventListener('click', async () => {
+  const trs = selected();
+  const why = /** @type {HTMLInputElement} */ ($('#d-batch-why')).value.trim();
+  if (!trs.length) return;
+  if (!why) { batchResult('封存要寫原因', ['請在「封存原因」填寫為什麼下架（例：活動已結束、已由新版取代），審核人與稽核紀錄都會看到。']); $('#d-batch-why').focus(); return; }
+  if (!gw) {
+    downloadText(`archive-request-${today()}.json`, `${JSON.stringify({ action: 'archive', reason: why, requestedAt: new Date().toISOString(), items: trs.map((tr) => ({ id: tr.dataset.id, type: tr.dataset.type, title: titleOf(tr) })) }, null, 2)}\n`);
+    batchResult(`已下載 ${trs.length} 筆的封存清單（示範站）`, ['正式環境會逐筆送審「改為封存」，核准後才生效。']);
+    return;
+  }
+  await runBatch(trs, async (tr) => {
+    const cur = await gw.get(`/current?contentId=${encodeURIComponent(tr.dataset.id)}&type=${encodeURIComponent(tr.dataset.type)}`);
+    if (!cur.ok) return cur;
+    if (!cur.data.item) return { ok: false, status: 404, data: { message: '讀不到現行內容（可能不在你的單位）' } };
+    if (cur.data.open) return { ok: false, status: 409, data: { message: '這筆已有進行中的送審，請先處理' } };
+    const item = { ...cur.data.item }; delete item.sourceHash;
+    return gw.post('/submit', { item: { ...item, status: 'archived' }, baseHash: cur.data.contentHash, note: `封存原因：${why}` });
+  }, '送審封存');
 });
 
 paint();

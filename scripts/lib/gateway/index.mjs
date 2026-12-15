@@ -66,7 +66,8 @@ import { createAuth, DEV_SESSION_HEADER } from './auth.mjs';
 import { createLocalGit } from './git-local.mjs';
 import { createGitLab } from './git-gitlab.mjs';
 import { createValidator, MASTER_FILES } from './validate-item.mjs';
-import { createStateStore, createAuditLog } from './store.mjs';
+import { createStateStore, createAuditLog, verifyAudit } from './store.mjs';
+import { normalizeEntry, filterAudit, canQueryAudit, AUDIT_RETENTION_DAYS, AUDIT_PAGE_MAX } from '../../../src/client/admin/audit-rules.js';
 import { createNotifier } from './notify.mjs';
 import { createWorkflow, GatewayError } from './workflow.mjs';
 import { loadLanes, validateLanes } from '../lanes.mjs';
@@ -387,6 +388,19 @@ export function createGatewayApi(opts = {}) {
           if (!canImportIntl(p)) return err(res, 403, 'forbidden', INTL_DENIED);
           return send(res, 200, readImportRecord(opts.intl?.snapshotsDir));
         }
+        // 第九十二輪（SEC-20）：稽核紀錄查詢。只限平台管理／治理幕僚；查詢本身也記一筆（誰在什麼時候查了什麼條件）
+        if (sub === '/audit') {
+          if (!canQueryAudit(p.adminRoles)) { audit.write('audit-query', { actor: p, result: 'denied' }); return err(res, 403, 'forbidden', '稽核紀錄只有平台管理與治理幕僚可以查詢'); }
+          const day = (k) => { const v = String(searchParams.get(k) ?? ''); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined; };
+          const word = (k, n = 60) => String(searchParams.get(k) ?? '').slice(0, n);
+          const f = { from: day('from'), to: day('to'), action: /^[a-z_-]{1,40}$/.test(word('action')) ? word('action') : undefined, result: /^[a-z]{1,20}$/.test(word('result')) ? word('result') : undefined, actor: word('actor'), q: word('q', 100) };
+          const raw = audit.read();
+          const list = filterAudit(raw.map(normalizeEntry), f);
+          const limit = Math.min(AUDIT_PAGE_MAX, Math.max(1, Number(searchParams.get('limit')) || 50));
+          const offset = Math.max(0, Number(searchParams.get('offset')) || 0);
+          audit.write('audit-query', { actor: p, detail: { filter: Object.fromEntries(Object.entries(f).filter(([, v]) => v)), total: list.length } });
+          return send(res, 200, { total: list.length, offset, limit, entries: list.slice(offset, offset + limit), chain: verifyAudit(raw), firstAt: raw[0]?.at ?? null, retentionDays: AUDIT_RETENTION_DAYS });
+        }
         if (sub === '/travel-levels/status') {
           if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
           return send(res, 200, readLevelRecord(opts.intl?.snapshotsDir));
@@ -459,6 +473,15 @@ export function createGatewayApi(opts = {}) {
           throw e;
         }
       }
+      // 第九十二輪（BE-05）：首次登入同意使用規範。版本號由後台送來（規範改版就要重新同意），只記稽核，不另存狀態
+      if (sub === '/consent') {
+        if (agent) return err(res, 403, 'forbidden', '使用規範要由本人同意，AI 代理人不能代為同意');
+        const b = await readBody(req);
+        const version = typeof b.version === 'string' && /^[0-9A-Za-z.-]{1,20}$/.test(b.version) ? b.version : null;
+        if (!version || b.agree !== true) return err(res, 400, 'bad_consent', '要帶規範版本（version）並同意（agree: true）');
+        audit.write('consent', { actor: p, detail: { version } });
+        return send(res, 200, { ok: true, version });
+      }
       const cancelM = /^\/travel-levels\/scheduled\/(tls-\d{8}-[0-9a-f]{6})\/cancel$/.exec(sub);
       if (cancelM) {
         if (!canImportIntl(p)) return err(res, 403, 'forbidden', LEVELS_DENIED);
@@ -515,7 +538,7 @@ export function createGatewayApi(opts = {}) {
         const companions = decodeCompanions(body.companions);
         const master = decodeMaster(body.master);
         if (master && body.item != null) throw new GatewayError(400, 'bad_master', '主檔要單獨送，不能跟內容一起送');
-        const args = { item: body.item, submissionId: typeof body.submissionId === 'string' ? body.submissionId : undefined, files: decoded, companions, reReview: body.reReview === true, baseHash: baseOf(body.baseHash), categories: decodeCategories(body.categories), master, agent };
+        const args = { item: body.item, submissionId: typeof body.submissionId === 'string' ? body.submissionId : undefined, files: decoded, companions, reReview: body.reReview === true, baseHash: baseOf(body.baseHash), categories: decodeCategories(body.categories), master, agent, note: typeof body.note === 'string' ? body.note : null };
         if (sub === '/drafts') return send(res, 200, await workflow.saveDraft(p, args));
         return send(res, 200, await workflow.submit(p, args, ctx));
       }
