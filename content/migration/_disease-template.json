@@ -4,7 +4,7 @@
   "title": "舊站疾病頁標準子頁樹（推導移轉清單用）",
   "summary": "舊站每個疾病頁的子頁結構相同：疾病介紹七個分頁、預防接種、Q&A、衛教宣導、法規與指引、統計、檢驗、通報定義、新聞稿列表與相關連結。治理引擎依本模板對主檔每一種疾病推導移轉清單，人工清單只寫例外。",
   "owner": "unit.oasis",
-  "reviewedAt": "2026-10-01",
+  "reviewedAt": "2026-12-14",
   "reviewPeriodMonths": 6,
   "appliesTo": "disease",
   "legacyRoot": "https://www.cdc.gov.tw/Disease/SubIndex/{id}",

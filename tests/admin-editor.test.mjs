@@ -481,7 +481,7 @@ function tinyPdf() {
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 test('端到端：所見即所得 → Markdown → 預覽 → 加 PNG 與 PDF → 插圖 → 產生上架包', async (t) => {
-  if (!fs.existsSync(path.join(DIST, 'admin/publish/index.html'))) return t.skip('dist 尚未建置（BUILD_TODAY=2026-10-01 npm run build）');
+  if (!fs.existsSync(path.join(DIST, 'admin/publish/index.html'))) return t.skip('dist 尚未建置（BUILD_TODAY=demo npm run build）');
   if (!fs.existsSync(PW) || !fs.existsSync(CHROME)) return t.skip('沒有 Playwright／Chromium');
   const { chromium } = await import(pathToFileURL(PW).href);
   const port = await freePort();

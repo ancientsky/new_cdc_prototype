@@ -1,0 +1,72 @@
+{
+  "id": "news.2026-12-11-letter-622-measles-imported",
+  "type": "letter",
+  "newsType": "letter",
+  "title": "致醫界通函第 622 號：國際麻疹疫情持續，國內新增麻疹境外移入病例，籲請醫師提高警覺，落實詢問 TOCC 並加強疑似個案通報及採行必要之感染管制措施",
+  "effectiveAt": "2026-12-11",
+  "letterNo": 622,
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-11",
+  "reviewedAt": "2026-12-11",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "tasks": [],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.measles"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-11"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "國內 2026 年累計 9 例境外移入麻疹（越南 2 例，馬來西亞、美國、印度、印尼、吉爾吉斯、日本及泰國各 1 例）。突破性感染症狀常不典型，請醫師勿僅以典型症狀診斷、落實詢問 TOCC，發現疑似個案立即通報採檢並落實院內感染管制。",
+  "keywords": [
+    "致醫界通函",
+    "第 622 號",
+    "麻疹",
+    "境外移入",
+    "突破性感染",
+    "TOCC"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/vNeFJtEDxISUrJQdVB528g?typeid=48"
+  ],
+  "bodyMarkdown": "一、國內 2026 年迄今累計 **9 例境外移入麻疹確定病例**，感染國家分別為越南 2 例，馬來西亞、美國、印度、印尼、吉爾吉斯、日本及泰國各 1 例。國際疫情持續，鄰近東南亞國家及美洲區多國持續出現疫情。\n二、請醫師針對出現麻疹疑似症狀就醫者，務必落實詢問 TOCC（旅遊史、職業別、接觸史及是否群聚）。疫苗保護力可能隨時間衰退致發生突破性感染，**突破性感染者症狀常不典型**，可能只有發燒或出疹，或無「3C」症狀（咳嗽、鼻炎或流鼻水、結膜炎）且疹子不明顯，切勿僅以典型症狀作為臨床診斷標準。\n三、發現疑似個案應立即通報採檢送驗，並落實院內感染管制，避免個案於可傳染期多次就醫造成群聚。請協助宣導家長按時帶幼兒接種，避免帶未滿 1 歲或未完成 MMR 接種的幼兒前往流行地區；1966 年（含）以後出生的成人如計畫前往流行地區，可於出國前 2 至 4 週至旅遊醫學門診評估自費接種。\n\n（本文摘述自疾管署 2026 年 12 月 11 日 發布之致醫界通函，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Letter to the Medical Community No. 622: measles continues internationally and new imported cases have been reported — physicians urged to stay alert, ask about TOCC, report suspected cases and apply infection control",
+      "summary": "Taiwan has had 9 imported measles cases this year (2 from Vietnam and 1 each from Malaysia, the United States, India, Indonesia, Kyrgyzstan, Japan and Thailand). Breakthrough infections are often atypical, so physicians should not rely on classic symptoms alone, should ask about TOCC, and should report and test suspected cases immediately with in-hospital infection control.",
+      "bodyMarkdown": "1. Taiwan has had **9 confirmed imported measles cases** so far in 2026: 2 from Vietnam and 1 each from Malaysia, the United States, India, Indonesia, Kyrgyzstan, Japan and Thailand. Measles continues internationally, including in nearby Southeast Asian countries and many countries in the Americas.\n\n2. For patients presenting with suspected measles, physicians must ask about TOCC (travel, occupation, contact and clustering). Vaccine-induced protection may wane, leading to breakthrough infections, and **breakthrough cases are often atypical**: they may have only fever or rash, or lack the \"3 Cs\" (cough, coryza and conjunctivitis) with an indistinct rash, so classic symptoms should not be the only diagnostic criterion.\n\n3. Suspected cases should be reported and tested immediately, with in-hospital infection control to prevent clusters arising from repeated visits during the infectious period. Please encourage parents to vaccinate children on schedule and avoid taking infants under 1 or children who have not completed MMR to affected areas; adults born in 1966 or later planning travel to affected areas can be assessed for self-paid vaccination at a travel medicine clinic 2–4 weeks before departure.\n\n(This text summarises the Taiwan CDC Letter to the Medical Community of 11 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

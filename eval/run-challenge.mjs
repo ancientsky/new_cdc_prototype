@@ -283,9 +283,9 @@ if (isMain) {
   const { applyGovernance } = await import('../scripts/lib/governance.mjs');
   const { buildSearchIndex } = await import('../scripts/lib/index-builder.mjs');
   const { applyConsistency } = await import('../scripts/lib/consistency.mjs');
-  const { todayISO } = await import('../scripts/lib/render.mjs');
+  const { resolveToday } = await import('../scripts/lib/demo-clock.mjs');
   const site = loadSite(config);
-  site.today = typeof args.today === 'string' ? args.today : process.env.BUILD_TODAY || todayISO();
+  site.today = resolveToday(args.today);
   applyGovernance(site);
   site.searchIndex = buildSearchIndex(site);
   applyConsistency(site); // 與 build.mjs、run-eval.mjs 同順序

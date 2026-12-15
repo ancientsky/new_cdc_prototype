@@ -35,7 +35,8 @@ function snapshotContent() {
   const d = path.join(tmp('snapshot'), 'content');
   fs.cpSync(CONTENT, d, { recursive: true });
   fs.cpSync(path.join(ROOT, 'data/legacy-export/_retired'), d, { recursive: true });
-  for (const f of fs.readdirSync(path.join(d, 'documents'))) if (JSON.parse(fs.readFileSync(path.join(d, 'documents', f), 'utf8')).derivedFrom) fs.rmSync(path.join(d, 'documents', f));
+  // 資料更新輪（2026-12-14）：舊站快照（2026-10-03）之後才發布的文件版次當時不在舊站上，一併移除
+  for (const f of fs.readdirSync(path.join(d, 'documents'))) { const j = JSON.parse(fs.readFileSync(path.join(d, 'documents', f), 'utf8')); if (j.derivedFrom || String(j.publishedAt ?? '').slice(0, 10) > '2026-10-03') fs.rmSync(path.join(d, 'documents', f)); }
   return (SNAPSHOT = d);
 }
 const rules = loadRules();
@@ -658,7 +659,8 @@ test('流感批次：欄目內頁依清單目標建成 document；例外涵蓋�
   const mf = path.join(dir, 'influenza.json');
   fs.copyFileSync(path.join(CONTENT, 'migration/influenza.json'), mf);
   const out = path.join(dir, 'out');
-  const { report, patch, drafts } = runImport({ exportDir: EXPORT_FLU, outDir: out, manifestPath: mf, slug: 'influenza', now: NOW });
+  // 資料更新輪（2026-12-14）：比對對象用舊站快照當時的內容（snapshotContent：去掉快照後才發布的文件版次），12 月新版不會讓 9 月版被建議封存而記成衝突
+  const { report, patch, drafts } = runImport({ exportDir: EXPORT_FLU, outDir: out, manifestPath: mf, slug: 'influenza', now: NOW, contentDir: snapshotContent() });
   const s = report.summary;
   assert.equal(s.pages, 31); assert.equal(s.pagesWithoutOutput, 0); assert.equal(s.schemaInvalid, 0);
   const env = { units: new Set(readJSON(path.join(CONTENT, 'master/units.json')).map((u) => u.id)), diseaseIds: new Set(master.map((d) => d.id)), assetsDir: path.join(out, 'content/assets'), licenses: ['OGDL-1.0', 'CC0-1.0', 'CC-BY-4.0'] };
@@ -759,7 +761,7 @@ test('模板展開：同型別多筆取現行最新；人工例外已指向同�
   assert.deepEqual(flu.filter((d) => d.coveredBy).map((d) => [d.key, d.coveredBy]), [['manual', 'flu-vaccine-manual'], ['guideline', 'flu-antiviral-eligibility']], '作業手冊與抗病毒藥劑使用對象已由例外指向 ⇒ 保留但標 coveredBy，匯入與模擬器都不處理');
   const bare = expandTemplateItems({ manifest: { extends: 'migration-template.disease', scope: { kind: 'disease', disease: 'disease.influenza' }, items: [] }, contentDir: CONTENT, index: idx, diseaseById: dmap });
   assert.equal(bare.length, 20);
-  assert.equal(bare.find((d) => d.key === 'guideline').target, 'doc.flu-antiviral-eligibility.2026-09-18', '兩個版次取現行最新的，不是字母序第一個（6 月版）');
+  assert.equal(bare.find((d) => d.key === 'guideline').target, 'doc.flu-antiviral-eligibility.2026-12-01', '多個版次取現行最新的（資料更新輪新增 12 月版），不是字母序第一個（6 月版）');
   // 麵包屑位置對應：流感模擬匯出沒有治療指引頁了，用麻疹的病例定義頁驗證（標題是正式名稱，最後一層麵包屑是模板的「病例定義」）
   const r = runImport({ exportDir: EXPORT_MEASLES, outDir: tmp('m-out'), manifestPath: path.join(CONTENT, 'migration/measles.json'), slug: 'measles', now: NOW }).report;
   const cd = r.pages.find((p) => p.manifestKey === 'case-definition');

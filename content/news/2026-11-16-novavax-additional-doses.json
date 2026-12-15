@@ -1,0 +1,80 @@
+{
+  "id": "news.2026-11-16-novavax-additional-doses",
+  "type": "news",
+  "newsType": "press",
+  "title": "因應公費新冠疫苗接種情形踴躍 疾管署已增購16.9萬劑Novavax新冠疫苗 已在封緘程序 最快於本週五（2026 年 11 月 20 日）撥配衛生局轉發合約醫療院所供接種使用",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-16",
+  "reviewedAt": "2026-11-16",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-16"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "公費新冠疫苗截至 11 月 15 日已接種逾 174 萬人次，較 2025 年同期增加 3 成。增購之 16.9 萬劑 Novavax 疫苗已到貨進行封緘，最快本週五（2026 年 11 月 20 日）撥配；12 月中旬至 2027 年 1 月將再到貨 20 萬劑莫德納及 5 萬劑 Novavax。",
+  "keywords": [
+    "Novavax",
+    "莫德納",
+    "新冠疫苗",
+    "增購",
+    "庫存"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/IaMe_xKw1Jn8wsW76UTJeQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，115 年度公費新冠疫苗自 10 月 1 日開打，截至 11 月 15 日已接種逾 174 萬人次，較 2025 年同期增加 3 成。第二階段開打後需求持續增加，各縣市新冠疫苗庫存約剩 29.2 萬劑（莫德納約 22.4 萬劑、Novavax 約 6.8 萬劑）；12 月中旬至 2027 年 1 月將再有 20 萬劑莫德納及 5 萬劑 Novavax 陸續到貨。\n\n10 月已宣布增購之 16.9 萬劑 Novavax 新冠疫苗已到貨並由食藥署進行封緘，預計最快於本週五（2026 年 11 月 20 日）撥配各縣市衛生局轉發合約醫療院所，並請地方衛生局以集中接種點方式提供服務；民眾接種前可先致電合約院所確認疫苗供應。\n\n為因應 2027 年夏季防疫所需，疾管署將再增購 15 萬劑莫德納及 10 萬劑 Novavax 新冠疫苗，於 2027 年春季到貨。\n\n（本文摘述自疾管署 2026 年 11 月 16 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "With strong uptake of government-funded COVID-19 vaccine, Taiwan CDC has bought 169,000 more Novavax doses, now in lot release and to be distributed from this Friday (20 November 2026) at the earliest",
+      "summary": "More than 1.74 million government-funded COVID-19 vaccinations had been given by 15 November, 30% more than a year earlier. The additional 169,000 Novavax doses have arrived and are in lot release, for distribution from Friday 20 November at the earliest; 200,000 Moderna and 50,000 Novavax doses are due between mid-December and January 2027.",
+      "bodyMarkdown": "Taiwan CDC said more than 1.74 million government-funded COVID-19 vaccinations had been given between 1 October and 15 November, 30% more than the same period last year. Demand has kept rising since phase 2 began, and about 292,000 doses remain in county and city stocks (about 224,000 Moderna and 68,000 Novavax); a further 200,000 Moderna and 50,000 Novavax doses will arrive between mid-December and January 2027.\n\nThe 169,000 additional Novavax doses announced in October have arrived and are undergoing lot release by the Taiwan FDA. They are expected to be distributed to local health bureaus, and on to contracted clinics, from this Friday (20 November) at the earliest; health bureaus have been asked to offer vaccination at central vaccination points. People are advised to call contracted clinics before going to confirm vaccine supply.\n\nTo prepare for next summer, Taiwan CDC will buy a further 150,000 Moderna and 100,000 Novavax COVID-19 doses for delivery next spring.\n\n(This text summarises the Taiwan CDC press release of 16 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-17",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

@@ -56,7 +56,7 @@
 .c-pagehead__actions{display:flex;gap:var(--sp-2);flex:none}
 .c-sechead{display:flex;align-items:baseline;gap:var(--sp-3) var(--sp-4);flex-wrap:wrap;margin:var(--sp-6) 0 var(--sp-4)}
 .c-sechead h2{margin:0}
-.c-sechead__note{color:var(--ink-3);font-size:var(--fs-sm)}
+.c-sechead__note{color:var(--ink-3);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .c-sechead__more{margin-left:auto;font-weight:700;font-size:var(--fs-sm)}
 .c-sechead__more+.c-sechead__more{margin-left:0}
 .c-deflist{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:6px var(--sp-4);margin:0 0 var(--sp-3)}
@@ -88,7 +88,7 @@
 .c-hero__ask h1{font-size:var(--fs-3xl);margin-bottom:var(--sp-4)}
 .c-hero__grid>*{min-width:0}
 .c-statusstrip{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);font-size:var(--fs-sm)}
-.c-statusstrip li{display:flex;align-items:center;gap:6px}
+.c-statusstrip li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
 .c-statusstrip a{color:var(--ink);text-decoration:none;font-weight:700}
 .c-hero--situational{background:linear-gradient(135deg,#d7ebdf 0%,#e9f4ee 60%,#f4f9f6 100%);padding:var(--sp-6) 0;position:relative;overflow:hidden}
 .c-hero--situational.c-hero--peak{background:linear-gradient(135deg,#cfe5d8 0%,#e3f1e9 55%,#f1f8f4 100%)}
@@ -195,7 +195,7 @@
 .c-prozone .c-btn{white-space:nowrap;flex:none}
 .c-prozone h2{font-size:var(--fs-lg);margin-bottom:4px} .c-prozone p{margin:0;color:var(--ink-2);font-size:var(--fs-sm)}
 .c-newslist{list-style:none;padding:0;margin:0}
-.c-newslist li{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.c-newslist li{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)} .c-newslist .c-pill{white-space:normal}
 .c-newslist time{color:var(--ink-3);margin-right:var(--sp-3);font-size:var(--fs-sm);white-space:nowrap}
 .c-newslist--tight li{padding:var(--sp-2) 0;font-size:var(--fs-sm)} .c-newslist--tight time{display:block}
 .c-clar{border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);background:#fff}
@@ -449,7 +449,7 @@ html[data-q] .c-answer[aria-busy="true"],html[data-q] #search-results:empty{min-
 .c-status__pop-note{color:#c9ced4;margin-top:6px;border-top:1px solid #4a5159;padding-top:6px}
 .c-status:hover .c-status__pop,.c-status:focus-within .c-status__pop,.c-status.is-open .c-status__pop{display:block}
 /* 9 數字的來源卡 */
-.c-number-source{font-size:var(--fs-xs);color:var(--ink-3)} .c-number-source a{color:var(--ink-2)}
+.c-number-source{font-size:var(--fs-xs);color:var(--ink-3);overflow-wrap:anywhere} .c-number-source a{color:var(--ink-2)}
 .c-source-card{margin:var(--sp-3) 0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:var(--fs-sm)}
 .c-source-card>summary{cursor:pointer;padding:var(--sp-2) var(--sp-4);font-weight:700;color:var(--green-900)}
 .c-source-card>dl{margin:0;padding:var(--sp-2) var(--sp-4) var(--sp-3);display:grid;grid-template-columns:max-content 1fr;gap:6px var(--sp-4)}

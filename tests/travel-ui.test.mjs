@@ -52,10 +52,15 @@ test('/travel/：近 30 天事件清單最多 10 則，其餘收合；無事件�
 
 test('adaptiveChanges：30 天事件不足 10 則即改看 90 天，days 隨之改變且標題同步', () => {
   const s = govern();
-  const cd30 = travel.changeData(s, '2026-10-01', { days: 30 });
-  const ad = travel.adaptiveChanges(s, '2026-10-01');
-  const total30 = Object.values(cd30.counts).reduce((a, b) => a + b, 0);
-  assert.equal(ad.days, total30 >= travel.CHANGE_MIN_EVENTS ? 30 : 90);
+  // 頁面用建置日（ctx.today＝site.today，示範時鐘）算變化；這裡用同一天，不寫死日期
+  const total = (days) => Object.values(travel.changeData(s, s.today, { days }).counts).reduce((a, b) => a + b, 0);
+  const ad = travel.adaptiveChanges(s, s.today);
+  // 30 天夠 ⇒ 30；不夠但 90 天夠 ⇒ 90；兩個都不夠（快照比建置日舊很多時）⇒ 回 30 天的結果
+  const expected = total(30) >= travel.CHANGE_MIN_EVENTS ? 30 : total(90) >= travel.CHANGE_MIN_EVENTS ? 90 : 30;
+  assert.equal(ad.days, expected);
+  // 快照日附近（2026-10-01）30 天只有零星事件、90 天有整批調整：走「改看 90 天」那一支
+  const total1001 = (days) => Object.values(travel.changeData(s, '2026-10-01', { days }).counts).reduce((a, b) => a + b, 0);
+  if (total1001(30) < travel.CHANGE_MIN_EVENTS && total1001(90) >= travel.CHANGE_MIN_EVENTS) assert.equal(travel.adaptiveChanges(s, '2026-10-01').days, 90);
   const h = str(travel.render(makeCtx(s, 'zh-TW', { path: '/travel/' }), {}));
   assert.match(h, new RegExp(`近 ${ad.days} 天變化`));
 });
@@ -78,8 +83,9 @@ test('changeData／travelStats：事件快照決定數字；缺快照退回', ()
   assert.ok(cd2 === null || cd2.summaryOnly);
 });
 
-test('KR 目的地頁：無針對性建議、平靜（綠勾，無等級標籤），結構與有建議頁相同', () => {
-  const h = page('zh-TW', 'KR');
+// 資料更新輪（2026-12-14）：真實資料中韓國有 M痘第一級，「無針對性建議」改用日本（日本麻疹 2026-12-04 解除，只剩背景提醒）
+test('JP 目的地頁：無針對性建議、平靜（綠勾，無等級標籤），結構與有建議頁相同', () => {
+  const h = page('zh-TW', 'JP');
   assert.match(h, /目前無針對性旅遊疫情建議/);
   assert.match(h, /tv-card--none/);
   assert.match(h, /勤洗手/);

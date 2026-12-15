@@ -1,0 +1,78 @@
+{
+  "id": "news.2026-12-01-world-aids-day",
+  "type": "news",
+  "newsType": "press",
+  "title": "疾管署響應世界愛滋日「為愛應援，勇往直前」攜手沈玉琳、變裝皇后及宇宙啦啦隊傳遞愛滋防治正確觀念",
+  "owner": "unit.chronic-infectious",
+  "publishedAt": "2026-12-01",
+  "reviewedAt": "2026-12-01",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.hiv"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-01"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "世界愛滋日記者會呼應 UNAIDS 主題「Ending AIDS starts with access」。2026 年截至 11 月底新通報感染 815 人，與 2025 年同期 810 人相比略增 5 人（0.6%），整體仍呈下降趨勢；2025 年防治成效達「93-96-95」。自我篩檢試劑網購至 12 月 31 日免物流費。",
+  "keywords": [
+    "世界愛滋日",
+    "HIV",
+    "PrEP",
+    "篩檢",
+    "U=U",
+    "93-96-95"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/5C64pm8Y7-YsLCff-Lg1nA?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署呼應聯合國愛滋規劃署（UNAIDS）世界愛滋日主題「Ending AIDS starts with access」，於 12 月 1 日舉辦「為愛應援，勇往直前」記者會，以短劇、音樂和舞蹈傳遞正確愛滋防治知識，呼籲以關懷和接納取代偏見。\n\n我國愛滋疫情自 2018 年起整體呈下降趨勢，**2026 年截至 11 月底新通報感染人數為 815 人**，與 2025 年同期 810 人相比略增 5 人（上升 0.6%）。2025 年防治成效達「93-96-95」（93% 感染者知道自身感染狀態、96% 已知感染者接受治療、95% 接受治療者病毒量受抑制），優於全球平均「88-89-95」；推估仍有約 7% 感染者未知自身感染狀態。\n\n預防方面持續提供暴露愛滋病毒前預防性投藥（PrEP），2026 年新增女性長效針劑 PrEP 補助；即日起至 12 月 31 日於疾管署自我篩檢網站購買愛滋自我篩檢試劑可免 45 元物流費（使用免費兌換券者不適用）。感染者及早治療、穩定服藥可達「U=U」（病毒量測不到＝不具性傳染力）。\n\n（本文摘述自疾管署 2026 年 12 月 1 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Taiwan CDC marks World AIDS Day with \"Cheering for love, moving forward\", spreading accurate HIV prevention messages with entertainers and drag performers",
+      "summary": "A World AIDS Day event echoed the UNAIDS theme \"Ending AIDS starts with access\". New HIV notifications to the end of November were 815, up 5 (0.6%) on 810 a year earlier, with the overall trend still downward; last year Taiwan reached \"93-96-95\". HIV self-test kits bought online until 31 December ship free.",
+      "bodyMarkdown": "Taiwan CDC echoed the UNAIDS World AIDS Day theme \"Ending AIDS starts with access\" with a \"Cheering for love, moving forward\" event on 1 December, using sketches, music and dance to share accurate HIV prevention information and urging people to replace prejudice with care and acceptance.\n\nHIV in Taiwan has been on an overall downward trend since 2018. **New notifications to the end of November this year were 815**, 5 more (0.6%) than the 810 in the same period of 2025. Last year Taiwan reached \"93-96-95\" (93% of people with HIV know their status, 96% of those diagnosed are on treatment, and 95% of those on treatment are virally suppressed), better than the global average of \"88-89-95\"; about 7% of people with HIV are estimated not to know their status.\n\nPre-exposure prophylaxis (PrEP) continues to be provided, and this year a subsidy for long-acting injectable PrEP for women was added. Until 31 December, HIV self-test kits bought from the Taiwan CDC self-test website ship free of the NT$45 delivery fee (not applicable to free e-vouchers). Early treatment and steady medication allow people with HIV to reach \"U=U\" (undetectable = untransmittable).\n\n(This text summarises the Taiwan CDC press release of 1 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-02",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

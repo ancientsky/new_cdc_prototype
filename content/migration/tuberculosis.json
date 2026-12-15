@@ -5,7 +5,7 @@
   "owner": "unit.chronic-infectious",
   "steward": "慢性傳染病組承辦人",
   "publishedAt": "2026-09-30",
-  "reviewedAt": "2026-09-30",
+  "reviewedAt": "2026-12-13",
   "reviewPeriodMonths": 3,
   "status": "published",
   "audience": [
@@ -488,7 +488,7 @@
         "machineReadable",
         "license"
       ],
-      "dueAt": "2026-12-31"
+      "dueAt": "2027-03-15"
     },
     {
       "key": "dots",
@@ -578,7 +578,7 @@
         "structuredData",
         "reviewPeriod"
       ],
-      "dueAt": "2026-11-30"
+      "dueAt": "2027-02-12"
     },
     {
       "key": "end-tb-2035",
@@ -685,7 +685,7 @@
         "machineReadable",
         "basedOn"
       ],
-      "dueAt": "2026-12-15"
+      "dueAt": "2027-02-27"
     },
     {
       "key": "links",

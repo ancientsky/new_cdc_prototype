@@ -143,10 +143,10 @@ test('快照：等級分布在合理性閘門內（第三級 ≤5、第二級 �
     else assert.equal(r.LevelCode, Math.max(...r.Diseases.map((d) => d.LevelCode)), `${r.ISO2 ?? r.Country} LevelCode＝各病最高等級`);
     for (const d of r.Diseases) { assert.ok(d.StartDate && d.Summary && d.Url, `${r.ISO2} ${d.Disease}`); assert.equal(normalizeLevel(d.Level), d.LevelCode); }
   }
-  // 長期第一／二級建議（沙國 MERS 自 2015 年）仍在表上；評估集 TR009 需要日本麻疹
+  // 長期第一／二級建議（沙國 MERS 自 2015 年）仍在表上；評估集 TR009 需要越南麻疹（資料更新輪：日本麻疹已於 2026-12-04 解除，改用越南）
   const sa = levels.data.find((r) => r.ISO2 === 'SA');
   assert.ok(sa.LevelCode >= 1 && sa.Diseases.some((d) => /中東呼吸症候群/.test(d.Disease)), 'SA 仍列 MERS');
-  assert.ok(levels.data.find((r) => r.ISO2 === 'JP').Diseases.some((d) => d.Disease === '麻疹'), '評估集 TR009 需要日本麻疹');
+  assert.ok(levels.data.find((r) => r.ISO2 === 'VN').Diseases.some((d) => d.Disease === '麻疹'), '評估集 TR009 需要越南麻疹');
 });
 
 test('快照 meta：levelDefinitions、sourcePage、dataDate、provenance', () => {
@@ -205,8 +205,8 @@ test('travel 模板：目的地頁列出該國（針對性）建議的疾病與�
     assert.ok(h.includes(top.Disease), `${row.ISO2} 頁含 ${top.Disease}`);
     assert.ok(h.includes(`第${'一二三'[n - 1]}級`), `${row.ISO2} 頁含第${n}級`);
   }
-  const jp = site.master.countries.find((c) => c.iso2 === 'JP');
-  const j = str(travel.render(makeCtx(site, 'zh-TW', { path: '/travel/JP/' }), { country: jp }));
+  const jp = site.master.countries.find((c) => c.iso2 === 'VN'); // 資料更新輪：日本麻疹已解除，改看越南（麻疹第一級）
+  const j = str(travel.render(makeCtx(site, 'zh-TW', { path: '/travel/VN/' }), { country: jp }));
   assert.match(j, /麻疹/);
   assert.match(j, /MMR/);
   const en = str(travel.render(makeCtx(site, 'en', { path: '/en/travel/' }), {}));

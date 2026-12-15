@@ -1,0 +1,78 @@
+{
+  "id": "news.2026-12-10-no-new-virus-clarification",
+  "type": "news",
+  "newsType": "press",
+  "title": "網傳「感染新病毒」 疾管署澄清未偵測到新病毒 目前為多種呼吸道病原體同時流行 請民眾勿過度恐慌",
+  "owner": "unit.pr",
+  "publishedAt": "2026-12-10",
+  "reviewedAt": "2026-12-10",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "rumor",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19",
+    "vaccine.pneumococcal"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-10"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "針對網傳「感染新病毒」，疾管署澄清依實驗室監測國內未發現新病毒，而是多種呼吸道病原體同時流行，以流感病毒（A 型 H1N1 為主）為多。PJ.2.1 迄今維持 1 例境外移入、尚無本土病例。請民眾勿過度恐慌並儘速接種疫苗。",
+  "keywords": [
+    "澄清",
+    "新病毒",
+    "呼吸道病原體",
+    "H1N1",
+    "PJ.2.1"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/BQQpLHWTQB_13rCLMndqIw?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，有關媒體報導及社群平臺討論「感染新病毒」一事，**依實驗室監測資料，國內並未發現新病毒，實為多種呼吸道病原體同時流行所致**，請民眾勿過度恐慌。\n\n目前流行之呼吸道病原體以流感病毒為多，其中以 A 型 H1N1 為主，其次為腺病毒、呼吸道細胞融合病毒、副流感病毒、鼻病毒、新冠病毒、人類間質肺炎病毒及黴漿菌。新冠病毒部分，國內迄今維持檢出 1 例 PJ.2.1 境外移入病例，尚未監測到本土病例；WHO 評估該變異株對全球公共衛生額外風險為低。\n\n疾管署呼籲民眾落實手部清潔、適時戴口罩；國內兩種廠牌公費新冠疫苗對目前主流變異株（含 PJ.2.1）均安全有效，符合流感、新冠、肺炎鏈球菌疫苗接種資格者應儘速接種。出現呼吸困難、呼吸急促、發紺、血痰、胸痛、意識改變、低血壓等危險徵兆，務必立即就醫。\n\n（本文摘述自疾管署 2026 年 12 月 10 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Online claims of \"a new virus\": Taiwan CDC clarifies that no new virus has been detected and several respiratory pathogens are circulating at once; public urged not to panic",
+      "summary": "Responding to online claims about \"infection with a new virus\", Taiwan CDC clarified that laboratory surveillance has found no new virus in Taiwan; several respiratory pathogens are circulating at once, mostly influenza (mainly A(H1N1)). PJ.2.1 remains at one imported case with no local cases. People are urged not to panic and to get vaccinated.",
+      "bodyMarkdown": "Taiwan CDC said that, regarding media reports and social media discussion of \"infection with a new virus\", **laboratory surveillance shows no new virus has been found in Taiwan; the illness reflects several respiratory pathogens circulating at the same time**, and the public should not panic.\n\nInfluenza is the most common circulating respiratory pathogen, mainly influenza A(H1N1), followed by adenovirus, respiratory syncytial virus, parainfluenza virus, rhinovirus, SARS-CoV-2, human metapneumovirus and Mycoplasma. For COVID-19, Taiwan has still detected only one imported PJ.2.1 case and no local cases; the WHO assesses the additional global public health risk of this variant as low.\n\nTaiwan CDC urges hand hygiene and wearing a mask when appropriate. Both brands of government-funded COVID-19 vaccine in Taiwan are safe and effective against the current main variants (including PJ.2.1), and people eligible for influenza, COVID-19 or pneumococcal vaccines should get vaccinated promptly. Seek care immediately if danger signs appear (difficulty breathing, rapid breathing, cyanosis, bloody sputum, chest pain, altered consciousness or low blood pressure).\n\n(This text summarises the Taiwan CDC press release of 10 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  }
+}

@@ -1236,13 +1236,17 @@ function composeDiseaseList(site, dm, template, manual) {
   const manualByKey = new Map((manual?.items ?? []).map((it) => [it.key, it]));
   // 人工例外已指向同一份新站內容（例如疫苗專區的作業手冊＝模板「工作手冊」位置）⇒ 推導項標 coveredBy，狀態跟例外走，不再各算一筆
   const manualByTarget = new Map((manual?.items ?? []).filter((it) => it.target && it.target !== page?.id).map((it) => [it.target, it]));
+  // 資料更新輪（2026-12-14）：同一文件家族（版本鏈）也算同一份新站內容（人工例外指向舊版次、模板推導到新版次時不另計）
+  const familyOf = (id) => site.byId.get(id)?.family ?? null;
+  const manualByFamily = new Map();
+  for (const it of manual?.items ?? []) if (it.target && it.target !== page?.id && familyOf(it.target) && !manualByFamily.has(familyOf(it.target))) manualByFamily.set(familyOf(it.target), it); // 同家族多筆時取清單中第一筆（現行版那筆）
   const items = [];
   const seen = new Set();
   for (const t of useTpl?.items ?? []) {
     if (manualByKey.has(t.key)) { items.push({ ...manualByKey.get(t.key), derived: false }); seen.add(t.key); continue; }
     if (omit.has(t.key)) continue;
     const d = deriveItem(site, dm, page, t);
-    const cover = d.target && d.target !== page?.id ? manualByTarget.get(d.target) : null;
+    const cover = d.target && d.target !== page?.id ? manualByTarget.get(d.target) ?? (familyOf(d.target) ? manualByFamily.get(familyOf(d.target)) : null) ?? null : null;
     items.push(cover ? { ...d, status: cover.status, coveredBy: cover.key, note: `模板位置已由人工例外「${cover.oldTitle}」涵蓋（同一份新站內容 ${d.target}），不另計` } : d);
   }
   for (const it of manual?.items ?? []) if (!seen.has(it.key)) items.push({ ...it, derived: false });
@@ -1555,7 +1559,7 @@ function kpiStatus(k) {
 
 /**
  * 第五十輪：以另一個日期（通常是真實的今天）來看，哪些已上線內容會逾審閱期限、但在這次建置（site.today）還沒逾期。
- * 為什麼需要：CI 與 GitHub Pages 用 BUILD_TODAY=2026-10-01 凍結「今天」（讓示範案例穩定），真實日期往後走時，
+ * 為什麼需要：CI 與 GitHub Pages 用 BUILD_TODAY=demo（示範時鐘 DEMO_TODAY）凍結「今天」（讓示範案例穩定），真實日期往後走時，
  * 已逾期的內容在 CI 建出來的站上仍算「未逾期」、仍在 AI 白名單，CI 看不到這個落差。build.mjs 用它印警告（docs/deploy.md §21）。
  * 必須在 applyGovernance(site) 之後呼叫。
  * @returns {{ id: string, title: string, owner: string, nextReviewAt: string, whitelisted: boolean }[]}

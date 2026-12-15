@@ -1,0 +1,157 @@
+{
+  "id": "doc.flu-antiviral-eligibility.2026-12-01",
+  "type": "document",
+  "family": "doc.flu-antiviral-eligibility",
+  "docType": "guideline",
+  "title": "公費流感抗病毒藥劑使用對象（2026 年 12 月版：擴大使用條件 11 月 30 日截止）",
+  "version": "2026-12",
+  "effectiveAt": "2026-12-01",
+  "supersedes": "doc.flu-antiviral-eligibility.2026-09-18",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-25",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 12,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-14"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "2026 年 12 月 1 日起的公費流感抗病毒藥劑使用對象：流感併發重症與新型 A 型流感通報病例、孕婦及產後兩週內婦女、未滿 5 歲及 65 歲以上類流感患者等全年適用對象；高傳播族群擴大使用條件已於 11 月 30 日截止（致醫界通函第 620 號）。經醫師判定符合者一律無須快篩。",
+  "keywords": [
+    "公費抗病毒藥劑",
+    "克流感",
+    "使用對象",
+    "擴大使用條件截止",
+    "11 月 30 日",
+    "12 月 1 日",
+    "不需快篩",
+    "致醫界通函第 620 號"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/Us36ybBpnN9v2IE4-c4PXA?typeid=48"
+  ],
+  "note": "依疾管署致醫界通函第 620 號（2026-11-25，https://www.cdc.gov.tw/Bulletin/Detail/Us36ybBpnN9v2IE4-c4PXA?typeid=48）與同日新聞稿（https://www.cdc.gov.tw/Bulletin/Detail/UJ-XBiGAKejUCA3OUvYpVQ?typeid=9）所列 10 類對象整理；條次為本站編排，正式內容以疾管署官網附件「公費流感抗病毒藥劑使用對象一覽表」為準。",
+  "roles": [
+    "physician",
+    "nurse",
+    "local-health"
+  ],
+  "pdfUrl": "https://www.cdc.gov.tw/File/Get/-S5dfQvM_oSm__tBrD5--w",
+  "sections": [
+    {
+      "key": "art1",
+      "heading": "第 1 條",
+      "markdown": "經通報之「流感併發重症」病例。"
+    },
+    {
+      "key": "art2",
+      "heading": "第 2 條",
+      "markdown": "經通報之「新型 A 型流感」病例。"
+    },
+    {
+      "key": "art3",
+      "heading": "第 3 條",
+      "markdown": "孕婦及產後兩週內之婦女經評估需及時用藥者。"
+    },
+    {
+      "key": "art4",
+      "heading": "第 4 條",
+      "markdown": "未滿 5 歲及 65 歲以上之類流感患者。"
+    },
+    {
+      "key": "art5",
+      "heading": "第 5 條",
+      "markdown": "確診或疑似罹患流感住院（含急診待床）之病患。"
+    },
+    {
+      "key": "art6",
+      "heading": "第 6 條",
+      "markdown": "具重大傷病、免疫不全（含使用免疫抑制劑者）或流感高風險慢性疾病之類流感患者。"
+    },
+    {
+      "key": "art7",
+      "heading": "第 7 條",
+      "markdown": "肥胖之類流感患者（BMI ≥ 30，或未滿 18 歲兒童青少年 BMI 超過同齡第 95 百分位）。"
+    },
+    {
+      "key": "art8",
+      "heading": "第 8 條",
+      "markdown": "預防性用藥：類流感等群聚事件經疾管署各區管制中心防疫醫師認定需用藥者；「新型 A 型流感」極可能或確定病例之密切接觸者；動物流感發生場所之撲殺清場工作人員。"
+    },
+    {
+      "key": "art9",
+      "heading": "第 9 條（已截止）",
+      "markdown": "擴大使用對象「有類流感症狀，且具下列身分之流感高傳播族群」（2026 年 8 月 24 日起，歷經致醫界通函第 616、617、618 號延長）已於 **2026 年 11 月 30 日截止**（致醫界通函第 620 號）。2026 年 12 月 1 日起不再適用。"
+    },
+    {
+      "key": "note",
+      "heading": "說明",
+      "markdown": "以上對象經醫師判定符合任一條件者，**無須快篩檢驗**即可開立公費藥劑；用藥後請儘速至「智慧防疫物資管理資訊系統（SMIS）」流感抗病毒藥劑子系統回報。公費藥劑配置於全國約 4 千家合約醫療機構，藥劑包括克流感及易剋冒；非合約醫療機構請轉介病患至合約醫療機構或聯繫當地衛生局。"
+    }
+  ],
+  "changes": [
+    {
+      "section": "第 9 條",
+      "kind": "removed",
+      "before": "擴大使用對象（高傳播族群）適用期限至 2026 年 10 月 31 日止（致醫界通函第 616 號）",
+      "after": "後經第 617 號延至 11 月 15 日、第 618 號延至 11 月 30 日；第 620 號宣布 11 月 30 日截止，12 月 1 日起恢復全年適用對象"
+    },
+    {
+      "section": "第 3 條、第 7 條",
+      "kind": "changed",
+      "before": "孕婦經評估需及時用藥者；肥胖（BMI ≥ 30）之類流感患者",
+      "after": "依第 620 號原文列示：孕婦及產後兩週內之婦女；肥胖含未滿 18 歲 BMI 超過同齡第 95 百分位"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Eligibility for government-funded influenza antivirals (December 2026: expanded eligibility ended 30 November)",
+      "summary": "From 1 December 2026, government-funded influenza antivirals are for the year-round groups: reported severe influenza and novel influenza A cases, pregnant women and women within two weeks after delivery, people with influenza-like illness aged under 5 or 65 and over, and others. The expanded eligibility for high-transmission groups ended on 30 November (Letter to the Medical Community No. 620). No rapid test is required for anyone a physician judges eligible.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "machineReadableMarkdown": "# 公費流感抗病毒藥劑使用對象（2026 年 12 月版：擴大使用條件 11 月 30 日截止）\n\n## 第 1 條\n經通報之「流感併發重症」病例。\n\n## 第 2 條\n經通報之「新型 A 型流感」病例。\n\n## 第 3 條\n孕婦及產後兩週內之婦女經評估需及時用藥者。\n\n## 第 4 條\n未滿 5 歲及 65 歲以上之類流感患者。\n\n## 第 5 條\n確診或疑似罹患流感住院（含急診待床）之病患。\n\n## 第 6 條\n具重大傷病、免疫不全（含使用免疫抑制劑者）或流感高風險慢性疾病之類流感患者。\n\n## 第 7 條\n肥胖之類流感患者（BMI ≥ 30，或未滿 18 歲兒童青少年 BMI 超過同齡第 95 百分位）。\n\n## 第 8 條\n預防性用藥：類流感等群聚事件經疾管署各區管制中心防疫醫師認定需用藥者；「新型 A 型流感」極可能或確定病例之密切接觸者；動物流感發生場所之撲殺清場工作人員。\n\n## 第 9 條（已截止）\n擴大使用對象「有類流感症狀，且具下列身分之流感高傳播族群」（2026 年 8 月 24 日起，歷經致醫界通函第 616、617、618 號延長）已於 **2026 年 11 月 30 日截止**（致醫界通函第 620 號）。2026 年 12 月 1 日起不再適用。\n\n## 說明\n以上對象經醫師判定符合任一條件者，**無須快篩檢驗**即可開立公費藥劑；用藥後請儘速至「智慧防疫物資管理資訊系統（SMIS）」流感抗病毒藥劑子系統回報。公費藥劑配置於全國約 4 千家合約醫療機構，藥劑包括克流感及易剋冒；非合約醫療機構請轉介病患至合約醫療機構或聯繫當地衛生局。",
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-26",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

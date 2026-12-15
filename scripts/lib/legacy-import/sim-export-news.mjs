@@ -23,7 +23,7 @@ const LABEL = { 9: '新聞稿', 48: '致醫界通函', 8772: '澄清稿', 11: '�
 // 快照之後由 PDF 轉入的文件（有 derivedFrom）不屬於舊站，排除
 const filesOf = (root, dir) => (fs.existsSync(path.join(root, dir)) ? fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.json')).map((f) => [f, path.join(root, dir, f)]) : []);
 const readAll = (dir) => [...filesOf(CONTENT, dir), ...filesOf(path.join(ROOT, 'data/legacy-export/_retired'), dir)]
-  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom);
+  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom && !(String(j.publishedAt ?? '').slice(0, 10) > EXPORTED_AT)); // 資料更新輪：快照日之後才發布的內容當時不在舊站上
 const stripImages = (md) => String(md ?? '').replace(/!\[[^\]]*\]\([^)]*\)\n?/g, '');
 const stripHeadings = (md) => String(md ?? '').replace(/^#{1,2}\s+.*$/gm, '').trim();
 const slugOf = (id) => String(id).replace(/^[a-z]+\./, '');

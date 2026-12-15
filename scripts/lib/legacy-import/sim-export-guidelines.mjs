@@ -21,7 +21,7 @@ export const EXPORTED_AT = '2026-10-03';
 // 快照之後由 PDF 轉入的文件（有 derivedFrom）不屬於舊站，排除
 const filesOf = (root, dir) => (fs.existsSync(path.join(root, dir)) ? fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.json')).map((f) => [f, path.join(root, dir, f)]) : []);
 const readAll = (dir) => [...filesOf(CONTENT, dir), ...filesOf(path.join(ROOT, 'data/legacy-export/_retired'), dir)]
-  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom);
+  .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, p]) => JSON.parse(fs.readFileSync(p, 'utf8'))).filter((j) => !j.derivedFrom && !(String(j.publishedAt ?? '').slice(0, 10) > EXPORTED_AT)); // 資料更新輪：快照日之後才發布的內容當時不在舊站上
 const UNIT_NAME = { 'unit.acute-infectious': '急性傳染病組', 'unit.chronic-infectious': '慢性傳染病組', 'unit.infection-control': '感染管制及生物安全組', 'unit.lab': '檢驗及疫苗研製中心' };
 const pdfName = (s) => `${String(s).replace(/[^a-z0-9.-]+/gi, '-').toLowerCase().replace(/^-+|-+$/g, '')}.pdf`;
 const seed = (s) => parseInt(fakeId(s).replace(/[^0-9]/g, '').slice(0, 6) || '7', 10);

@@ -26,7 +26,7 @@ import { checkJsBudget, checkAskDataBudget } from './lib/js-budget.mjs';
 import { minifyDir, minifyCssDir } from './lib/minify.mjs';
 import { buildPagefindIndex, verifyPagefindRecall } from './lib/pagefind.mjs';
 import { runEval } from '../eval/run-eval.mjs';
-import { todayISO } from './lib/render.mjs';
+import { resolveToday } from './lib/demo-clock.mjs';
 import { checkInternalLinks, summarize as summarizeLinks } from './lib/check-internal-links.mjs';
 import { validateAssets, fixAssets, copyAssets, normalizeFileLinks } from './lib/assets.mjs';
 import { publicView, scheduledItems, taipeiTime, taipeiDate, publishAtMs, personalAccountWarnings } from './lib/lanes.mjs';
@@ -52,7 +52,7 @@ export function writeOut(rel, content) {
 }
 
 async function main() {
-  const today = typeof args.today === 'string' ? args.today : (process.env.BUILD_TODAY || todayISO());
+  const today = resolveToday(args.today); // BUILD_TODAY=demo ⇒ 示範時鐘（scripts/lib/demo-clock.mjs）
   log(`today=${today} basePath=${config.basePath || '/'}`);
   const site = loadSite(config);
   site.today = today;
@@ -89,7 +89,7 @@ async function main() {
   // 第七十八輪：短網址（docs/shortlinks.md）——contentId 換成現行網址、legacy 碼用 legacy-map 換成新路徑；目標失效只開待辦、不擋建置
   const sl = applyShortlinks(site);
   log(`短網址 ${sl.host}：轉址 ${sl.active.length}、目標失效 ${sl.counts.broken}、排程中 ${sl.counts.scheduled}、過期 ${sl.counts.expired}、退役 ${sl.retired.length}${sl.problems.length ? `；待辦 ${sl.problems.length}（${sl.problems.map((r) => r.token).join('、')}）` : ''}`);
-  // 第五十輪：BUILD_TODAY 比真實日期早（CI、GitHub Pages 凍結在 2026-10-01）時，列出「以今天算已逾審閱期限」但這次建置仍當作未逾期的內容。
+  // 第五十輪：BUILD_TODAY 比真實日期早（CI、GitHub Pages 凍結在示範時鐘 DEMO_TODAY，scripts/lib/demo-clock.mjs）時，列出「以今天算已逾審閱期限」但這次建置仍當作未逾期的內容。
   // 只警告、不擋建置：凍結日期是刻意的（示範案例要穩定），但不能讓「真的逾期了」被藏起來沒人知道（docs/deploy.md §21）。
   const realToday = taipeiDate(Date.now());
   const hiddenOverdue = overdueAsOf(site, realToday);

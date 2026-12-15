@@ -1,0 +1,77 @@
+{
+  "id": "news.2026-12-03-rotavirus-vaccine-shortage",
+  "type": "news",
+  "newsType": "press",
+  "title": "因應部分醫療院所自費3劑型輪狀病毒疫苗短缺 疾管署已調度疫苗因應自費接種幼兒銜接接種需求 保障幼兒健康權益",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-03",
+  "reviewedAt": "2026-12-03",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "vaccines": [
+    "vaccine.rotavirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-03"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "部分院所自費 3 劑型輪狀病毒疫苗短缺，疾管署已調度公費疫苗 1,800 劑支應，12 月 3 日起陸續配達；2 劑型供貨充足。幼兒公費輪狀病毒疫苗仍如期於 2027 年 1 月 1 日實施，對象為 2026 年 6 月 1 日（含）後出生之幼兒。",
+  "keywords": [
+    "輪狀病毒疫苗",
+    "短缺",
+    "3 劑型",
+    "公費",
+    "2027 年 1 月 1 日"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/PQSB8Huiq6rq40NEpLD2Xg?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，近日民眾反映自費 3 劑型輪狀病毒疫苗在部分醫療院所短缺，為確保幼兒銜接接種，已協助調度公費疫苗 1,800 劑支應，12 月 2 日由廠商出貨，**12 月 3 日起陸續配達**提供自費接種服務之院所；有 3 劑型接種需求者，建議先與院所聯繫確認供應時間。依廠商資訊，2 劑型疫苗供貨充足，尚無短缺。\n\n公費疫苗庫存充足，**幼兒公費輪狀病毒疫苗仍將如期於 2027 年 1 月 1 日起實施**，公費對象為 2026 年 6 月 1 日（含）後出生之幼兒，2 劑型及 3 劑型擇一完成接種；依 6 月 24 日 ACIP 決議，最大接種年齡為 8 個月。\n\n（本文摘述自疾管署 2026 年 12 月 3 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "With self-paid 3-dose rotavirus vaccine short at some clinics, Taiwan CDC has reallocated vaccine so infants can continue their series",
+      "summary": "Some clinics ran short of self-paid 3-dose rotavirus vaccine, so Taiwan CDC reallocated 1,800 government-funded doses, arriving from 3 December; the 2-dose vaccine is in good supply. Government-funded rotavirus vaccination for infants still starts on 1 January 2027 for babies born on or after 1 June 2026.",
+      "bodyMarkdown": "Taiwan CDC said parents had reported shortages of the self-paid 3-dose rotavirus vaccine at some clinics. To let infants continue their series, it reallocated 1,800 government-funded doses, which the supplier shipped on 2 December; **they arrive at clinics offering self-paid vaccination from 3 December**. Parents needing the 3-dose vaccine are advised to check supply timing with the clinic first. According to the supplier, the 2-dose vaccine is in good supply with no shortage.\n\nGovernment-funded stock is sufficient, and **government-funded rotavirus vaccination for infants will start as planned on 1 January 2027** for babies born on or after 1 June 2026, using either the 2-dose or the 3-dose vaccine; under the ACIP decision of 24 June, the maximum age for vaccination is 8 months.\n\n(This text summarises the Taiwan CDC press release of 3 December 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-04",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "news.2026-11-24-flu-severe-still-high-w46",
+  "type": "news",
+  "newsType": "press",
+  "title": "流感重症數仍高於往年 呼籲民眾落實衛生好習慣 接種疫苗前可先向院所預約避免久候",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-11-24",
+  "reviewedAt": "2026-11-24",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "situation",
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.covid-19"
+  ],
+  "vaccines": [
+    "vaccine.influenza",
+    "vaccine.covid-19"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-11-24"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "第 46 週（11/15–11/21）類流感門急診 89,403 人次，較前一週略降 1.5%，但 11/17–11/23 仍新增 75 例流感併發重症及 23 例死亡，重症數雖下降仍高於往年。本季累計 791 例重症、178 例死亡。接種前建議先向院所預約。",
+  "keywords": [
+    "流感重症",
+    "第 46 週",
+    "類流感門急診",
+    "新冠",
+    "預約接種"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/S-ijwh7wZTLY4Wj_nuO-DQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署表示，流感尚處抗病毒藥物擴大使用期間，重症數雖下降但仍高於往年。第 46 週（11/15–11/21）類流感門急診 89,403 人次，較前一週略降 1.5%，但 11/17–11/23 仍新增 75 例流感併發重症及 23 例死亡；本季（2026/10/1 起）累計 791 例重症及 178 例死亡，重症以 65 歲以上長者（69.9%）及具慢性病史者（85.3%）為多，未接種本季流感疫苗占 94.8%。新冠疫情持續下降，第 46 週新冠門急診 1,398 人次，較前 7 日下降 4.0%。\n\n截至 11 月 23 日，流感疫苗累計約 616.1 萬人次、新冠疫苗逾 183.8 萬人次。增購之 16.9 萬劑 Novavax 新冠疫苗已於 11 月 23 日撥配各地方衛生局。\n\n鑑於接種踴躍，建議民眾先查詢鄰近合約院所並電洽預約，可透過地方衛生局網頁、「流感新冠肺鏈疫苗及流感藥劑地圖」、LINE@疾管家或 1922 查詢。\n\n（本文摘述自疾管署 2026 年 11 月 24 日 發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Severe influenza cases still higher than in previous years; public urged to keep good hygiene and book with clinics before vaccination",
+      "summary": "In week 46 (15–21 Nov) there were 89,403 outpatient/emergency visits for influenza-like illness, down 1.5% on the previous week, but 75 new severe influenza cases and 23 deaths were reported for 17–23 Nov; severe cases are falling but remain above previous years. The season total is 791 severe cases and 178 deaths. People are advised to book before going for vaccination.",
+      "bodyMarkdown": "Taiwan CDC said influenza is still in the period of expanded antiviral eligibility, and although severe cases are falling they remain higher than in previous years. In week 46 (15–21 Nov) there were 89,403 outpatient and emergency visits for influenza-like illness, down 1.5% on the previous week, but 75 new severe influenza cases and 23 deaths were reported for 17–23 Nov. This season (since 1 Oct 2026) there have been 791 severe cases and 178 deaths, mostly in adults 65+ (69.9%) and people with chronic conditions (85.3%); 94.8% had not received this season's flu vaccine. COVID-19 continues to decline, with 1,398 outpatient and emergency visits in week 46, down 4.0% on the previous seven days.\n\nBy 23 November about 6.161 million influenza and more than 1.838 million COVID-19 vaccinations had been given. The additional 169,000 Novavax COVID-19 doses were distributed to local health bureaus on 23 November.\n\nWith demand high, people are advised to look up a nearby contracted clinic and call ahead to book, using local health bureau websites, the flu/COVID-19/pneumococcal vaccine and antiviral map, the LINE@ chatbot or the 1922 hotline.\n\n(This text summarises the Taiwan CDC press release of 24 November 2026; the original on the Taiwan CDC website prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-14"
+    }
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-11-25",
+    "note": "示範假設：上線後複核視為已完成（示範時鐘 2026-12-14 換日時補上；12/10 之後上線的項目保留待複核，讓模擬審查佇列有真實待辦，見 docs/demo-clock.md）"
+  }
+}
