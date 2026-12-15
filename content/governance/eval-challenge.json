@@ -1,6 +1,6 @@
 {
   "version": "2026.10-c1",
-  "updatedAt": "2026-10-14",
+  "updatedAt": "2026-12-15",
   "owner": "unit.oasis",
   "gating": false,
   "note": "換句話說挑戰集（第四十九輪）：民眾實際會怎麼問（口語、俗稱、錯字簡寫、否定句、短句、長輩與家長說法、情境問法）。不擋建置、不進 CI；用來量測答案引擎的「類化能力」。split=dev 可用來找引擎問題；split=holdout 只看分數、不拿來調引擎。說明見 docs/eval-challenge.md。",
