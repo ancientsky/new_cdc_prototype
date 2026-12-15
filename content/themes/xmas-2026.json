@@ -1,0 +1,56 @@
+{
+  "type": "theme",
+  "owner": "unit.pr",
+  "publishedAt": "2026-12-14",
+  "reviewedAt": "2026-12-14",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "id": "theme.xmas-2026",
+  "title": "2026 耶誕節頁首佈置",
+  "occasion": "耶誕節",
+  "summary": "耶誕前十天到 12/26：頁首換淡綠底色、上緣紅綠飾條，站名旁放小耶誕樹。只動裝飾層，12/27 00:00 自動換成新年主題。",
+  "publishAt": "2026-12-15",
+  "unpublishAt": "2026-12-27",
+  "tokens": {
+    "--theme-header-bg": "#f4f9f3",
+    "--theme-accent": "#b3202a",
+    "--theme-accent-2": "#1f6b3a"
+  },
+  "decoration": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M20 7l-7 9h3.5l-6 8h4.5l-7 9h24l-7-9h4.5l-6-8H27z\" fill=\"#1f6b3a\"/><rect x=\"17.5\" y=\"33\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#7a4a24\"/><path d=\"M20 1.5l1.5 3.3 3.6.4-2.7 2.4.8 3.5L20 9.3l-3.2 1.8.8-3.5-2.7-2.4 3.6-.4z\" fill=\"#e0a412\"/><circle cx=\"16\" cy=\"20\" r=\"1.6\" fill=\"#b3202a\"/><circle cx=\"23.5\" cy=\"25\" r=\"1.6\" fill=\"#e0a412\"/><circle cx=\"14\" cy=\"29\" r=\"1.6\" fill=\"#e0a412\"/><circle cx=\"26\" cy=\"30.5\" r=\"1.6\" fill=\"#b3202a\"/><circle cx=\"21\" cy=\"15\" r=\"1.3\" fill=\"#fff\"/></svg>"
+  },
+  "postPublishReview": {
+    "status": "done",
+    "reviewedBy": "公關室承辦人",
+    "reviewedAt": "2026-12-14",
+    "note": "示範假設：預覽確認頁首色與耶誕樹圖示正常、對比通過（正式上線改為上架後 24 小時內複核）"
+  }
+}

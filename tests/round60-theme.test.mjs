@@ -37,7 +37,7 @@ test('contrastRatio：WCAG 2.x 定義（黑白 21:1、同色 1:1、#777 對白�
 test('schema：示範主題通過；theme 型別必須有 publishAt、unpublishAt、tokens，owner 只能是公關室', () => {
   const site = loadSite(config);
   const ids = site.collections.themes.map((t) => t.id).sort();
-  assert.deepEqual(ids, ['theme.halloween-2026', 'theme.lny-2027']);
+  assert.deepEqual(ids, ['theme.halloween-2026', 'theme.lny-2027', 'theme.newyear-2027', 'theme.xmas-2026']);
   assert.deepEqual(validateSite(site).filter((e) => e.includes('content/themes/')), []);
   const bad = addItem(site, mkTheme({ owner: 'unit.acute-infectious', publishAt: undefined, unpublishAt: undefined, tokens: undefined }));
   const errs = validateSite(site).filter((e) => e.startsWith(bad.__file));
