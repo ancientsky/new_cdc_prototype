@@ -20,6 +20,7 @@ import { addLateTodos } from './governance.mjs';
 // 第八十輪：疫苗地圖院所快照 → v1/vaccine-sites/（docs/map-integration.md §2）
 import { buildSiteOutputs } from './vaxmap.mjs';
 import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
+import { letterPush } from './letter-push.mjs';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -439,6 +440,10 @@ export function emitApi(fullSite, write) {
   write('vaccines/schedule.csv', scheduleCsv(site.master.immunizationSchedule ?? [], (id) => site.master.vaccines.find((m) => m.id === id)?.name ?? id, (k) => STRINGS['zh-TW'][k] ?? k));
   put('v1/faq.json', published(c.faq).map(strip), {}, {}, 'Q&A');
   put('v1/news.json', [...published(c.news)].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 200).map(strip), {}, {}, '新聞稿／通函（近 200 則，含自動加註）');
+  // 第八十六輪（INT-05）：致醫界通函推播清單（LINE 疾管家用）。近 30 則、新到舊；push 為承辦人寫的短版或自動截短（pushSource 區分）
+  put('v1/letters-push.json', [...published(c.news)].filter((n) => n.newsType === 'letter').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 30)
+    .map((n) => ({ id: n.id, letterNo: n.letterNo ?? null, title: n.title, publishedAt: n.publishedAt, effectiveAt: n.effectiveAt ?? null, diseases: n.diseases ?? [], owner: n.owner, url: absUrl(pathOf(n)), push: letterPush(n) })),
+  {}, {}, '致醫界通函推播清單（近 30 則；push.title ≤ 40 字、push.body ≤ 200 字，pushSource：editor／auto）');
   put('v1/documents.json', [...published(c.documents)].sort((a, b) => (a.family ?? '').localeCompare(b.family ?? '') || (a.effectiveAt ?? '').localeCompare(b.effectiveAt ?? '')).map(strip), {}, { families: site.gov.families }, '文件全部版本（isCurrent、supersedes、supersededBy）；families 為版本鏈');
   put('v1/clarifications.json', published(c.clarifications).map(strip), {}, {}, '謠言澄清');
 

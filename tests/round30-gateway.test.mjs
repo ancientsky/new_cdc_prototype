@@ -415,7 +415,7 @@ test('工作流程：草稿 → 送審 → 退回（意見必填）→ 修改再
   assert.match(mails[0].headers.subject, /【請審核】登革熱/);
   assert.match(mails[0].text, /http:\/\/localhost:4173\/admin\/review\/\?item=gw-/);
   for (const m of mails) assert.doesNotMatch(`${m.headers.subject}\n${m.text}`, GIT_WORDS, '通知不出現 Git 用語');
-  assert.equal(fs.readdirSync(path.join(outbox, 'teams')).length, 1, 'Teams 通知一則');
+  assert.equal(fs.readdirSync(path.join(outbox, 'gchat')).length, 1, 'Google Chat 通知一則');
   await assert.rejects(W.saveDraft(editor, { item, submissionId: s1.id }), (e) => e.status === 409 && /審核中/.test(e.message));
 
   // 角色與四眼
@@ -695,7 +695,7 @@ test('端到端：承辦人存草稿 → 送審 → 審核人退回 → 承辦�
     assert.match(msg, /Approved-by: 林○慧 \(AD: demo-002\)/);
     const outFiles = fs.readdirSync(path.join(d, 'outbox'));
     assert.ok(outFiles.some((f) => /gateway-returned/.test(f)) && outFiles.some((f) => /gateway-approved/.test(f)), '退回與核准都通知承辦人');
-    assert.ok(fs.readdirSync(path.join(d, 'outbox', 'teams')).length >= 3);
+    assert.ok(fs.readdirSync(path.join(d, 'outbox', 'gchat')).length >= 3);
     assert.equal(verifyAudit(fs.readFileSync(path.join(d, 'audit.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))).ok, true);
     // ⑥ 承辦人頁面也看到已上線
     await ed.reload();

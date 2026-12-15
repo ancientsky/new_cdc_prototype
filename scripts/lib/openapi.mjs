@@ -174,6 +174,7 @@ export const ENDPOINTS = [
   ['/v1/vaccine-master.json', 'content', '疫苗主檔（含尚無疫苗頁的疫苗；名稱、別名、對應疾病）', arr({ type: 'object' })],
   ['/v1/faq.json', 'content', 'Q&A（每題含 reviewedAt、owner、whitelist）', arr(withApi('Faq'))],
   ['/v1/news.json', 'content', '新聞稿／通函（近 200 則；annotations 為自動加註）', arr(withApi('News'))],
+  ['/v1/letters-push.json', 'content', '致醫界通函推播清單（第八十六輪，給 LINE 疾管家）：近 30 則；push 為承辦人寫的短版，未填時自動截短並標 pushSource: auto', arr({ type: 'object', required: ['id', 'title', 'url', 'push'], properties: { id: { type: 'string' }, letterNo: { type: ['integer', 'string', 'null'] }, title: { type: 'string' }, publishedAt: { type: 'string' }, effectiveAt: { type: ['string', 'null'] }, diseases: arr({ type: 'string' }), owner: { type: 'string' }, url: { type: 'string' }, push: { type: 'object', required: ['title', 'body', 'pushSource'], properties: { title: { type: 'string', maxLength: 40 }, body: { type: 'string', maxLength: 200 }, sendAt: { type: ['string', 'null'] }, pushSource: { enum: ['editor', 'auto'] } } } } })],
   ['/v1/documents.json', 'content', '文件全部版本；families 為版本鏈與現行版', arr(withApi('Document')), { families: arr(ref('DocumentFamily')) }],
   ['/v1/clarifications.json', 'content', '謠言澄清', arr(withApi('Clarification'))],
   ['/v1/situation.json', 'situation', '疫情態勢層（疫情中心人工發布，status 四級）', ref('Situation')],

@@ -62,7 +62,7 @@ function readForm() {
     publishAtLocal: val('#f-publish-at'), publishAt: P.toPublishAtIso(val('#f-publish-at')), urgent: $('#f-urgent').checked,
     extra: {
       family: val('#x-family').trim(), docType: val('#x-doctype'), version: val('#x-version').trim(), effectiveAt: val('#x-effective'), supersedes: val('#x-supersedes'),
-      letterNo: val('#x-letterno').trim(), claim: val('#x-claim').trim(), verdict: val('#x-verdict'), shareText: val('#x-share').trim(), disease: val('#x-disease'), vaccine: val('#x-vaccine'),
+      letterNo: val('#x-letterno').trim(), pushTitle: val('#x-pushtitle').trim(), pushBody: val('#x-pushbody').trim(), claim: val('#x-claim').trim(), verdict: val('#x-verdict'), shareText: val('#x-share').trim(), disease: val('#x-disease'), vaccine: val('#x-vaccine'),
       // 影音
       mediaType: val('#x-mediatype'), youtube: val('#x-ytid').trim(), producedAt: val('#x-produced'), versionLabel: val('#x-vlabel').trim(), chapters: val('#x-chapters'), transcript: val('#x-transcript'),
       captions: $$('input[name="captions"]:checked').map((x) => x.value),
@@ -107,7 +107,7 @@ function writeForm(s) {
   const ex = s.extra ?? {};
   $('#x-family').value = ex.family ?? ''; $('#x-doctype').value = ex.docType || 'recommendation'; $('#x-version').value = ex.version ?? ''; $('#x-effective').value = ex.effectiveAt ?? '';
   fillSupersedes(); $('#x-supersedes').value = ex.supersedes ?? '';
-  $('#x-letterno').value = ex.letterNo ?? ''; $('#x-claim').value = ex.claim ?? ''; $('#x-verdict').value = ex.verdict || 'false'; $('#x-share').value = ex.shareText ?? '';
+  $('#x-letterno').value = ex.letterNo ?? ''; $('#x-pushtitle').value = ex.pushTitle ?? ''; $('#x-pushbody').value = ex.pushBody ?? ''; $('#x-claim').value = ex.claim ?? ''; $('#x-verdict').value = ex.verdict || 'false'; $('#x-share').value = ex.shareText ?? '';
   $('#x-disease').value = ex.disease ?? ''; $('#x-vaccine').value = ex.vaccine ?? '';
   $('#x-mediatype').value = ex.mediaType || 'video'; $('#x-ytid').value = ex.youtube ?? ''; $('#x-produced').value = ex.producedAt ?? ''; $('#x-vlabel').value = ex.versionLabel ?? '';
   $('#x-chapters').value = ex.chapters ?? ''; $('#x-transcript').value = ex.transcript ?? ''; $('#x-transcript-count').textContent = `${(ex.transcript ?? '').length} 字`;

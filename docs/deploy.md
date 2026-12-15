@@ -588,7 +588,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
                      │ 負責登入（三選一，見 14.3）                         │
                      └ /admin/* 靜態頁                                      ├──443──▶ 自架 GitLab（REST v4，服務帳號 token）
                                                                             ├─ .local/gateway-state.json、gateway-audit.jsonl
-                                                                            └─ .local/outbox/（Email .eml、Teams 卡片 JSON）
+                                                                            └─ .local/outbox/（Email .eml、Google Chat 訊息 JSON）
 GitLab main 更新 ──▶ GitLab CI 建置 dist/ ──▶ 對外網站（本文件 §1～§12 的部署方式不變）
 ```
 
@@ -769,7 +769,7 @@ GitLab main 更新 ──▶ GitLab CI 建置 dist/ ──▶ 對外網站（本
 | 閘道 | GitLab | 443 | REST v4 |
 | Keycloak（路徑 A） | AD 網域控制站 | 636（LDAPS）、88（Kerberos） | 帳號與群組 |
 | 同事瀏覽器、閘道（路徑 C） | Google（見 14.3） | 443 | 登入、JWKS、群組 |
-| 閘道 | SMTP、Teams webhook | 25／587、443 | **尚未實作**：目前寫到 `.local/outbox/`，接郵件服務時沿用 §11 的寄信介面 |
+| 閘道 | SMTP、Google Chat（`chat.googleapis.com`） | 25／587、443 | Email **尚未實作**（寫到 `.local/outbox/`，接郵件服務時沿用 §11 的寄信介面）；Google Chat 設 `GOOGLE_CHAT_WEBHOOK` 即真的送出（§36） |
 
 建議閘道和 GitLab 放在同一個內網區段，閘道不對外直接開埠。
 
@@ -809,7 +809,7 @@ GitLab main 更新 ──▶ GitLab CI 建置 dist/ ──▶ 對外網站（本
    - 服務帳號用 bot 使用者還是 Project Access Token？
    - token 換發由誰負責？
    - 要不要開「Pipelines must succeed」（會影響 14.4 的待辦）？
-6. **通知：** 通知要接哪個 SMTP 或 Teams webhook？是否允許閘道主機連出到 Teams？
+6. **通知：** Email 要接哪個 SMTP？Google Chat 通知要發到哪個聊天室（每個單位一個，還是全署一個「網站審核」聊天室）？是否允許閘道主機連出到 `chat.googleapis.com:443`？（§36）
 7. **稽核：** 稽核檔要送到哪一套集中式日誌，保存多久？
 8. **國際疫情資料庫的匯出端點（第四十三輪，docs/intl-epidemic.md §7）：**
    - 疫情中心的匯出端點放在哪個網段？CI（GitHub Actions 或機關 GitLab Runner）連得到嗎？連不到時，是把 Runner 放進同網段，還是由中心把匯出檔放到 CI 連得到的位置？
@@ -2393,3 +2393,45 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 4. `curl --path-as-is https://<後台>/..%2fpackage.json` 回 404；`curl https://<後台>/api/dev/outbox` 回 404。
 
 **本輪沒有改的（已知，留待後續）：** `serve.mjs` 仍監聽所有網路介面（稽核 §18-d，建議另加 `HOST` 環境變數、預設 `127.0.0.1`）；速率限制的記憶體淘汰仍是「最早出現的 key 先淘汰」，能大量產生 key 的人仍可能讓自己的計數被淘汰（IPv6 改成 `/64` 後已大幅降低）；`INTL_FEED_TOKEN` 收與拉共用一把（稽核第 13 項）；`audit-dist` 的大小寫與 symlink 漏網（第 15 項）。
+
+## 36. 第八十六輪：審核通知改走 Google Chat；致醫界通函的推播短版
+
+> 給誰看：資訊室（環境變數、對外連線）、Google Workspace 管理員、LINE 疾管家維運廠商。
+> 對應規格：INT-03（通知走 Google Chat Webhook）、INT-05（通函推播欄位與給疾管家的 `/v1` 端點）。
+> 回歸測試：`tests/round86-chat-letterpush.test.mjs`。
+
+### 36.1 為什麼從 Teams 改成 Google Chat
+
+署內不用 Teams（Yulun 2026-12-14），身分與協作是 Google Workspace，所以原型第三十輪寫的 Teams Adaptive Card 正式環境用不到。改成 Google Chat 的 Incoming Webhook：
+
+- **不需要 OAuth、不需要服務帳號。** 聊天室管理員在「應用程式與整合 → Webhook」產生一個網址，閘道 POST JSON 過去即可。祕密就是那個網址（含 `key` 與 `token`），所以只放環境變數 `GOOGLE_CHAT_WEBHOOK`，不寫進設定檔、不印到 log。
+- **同一件送審串成一個討論串。** 閘道用送審編號當 `threadKey`，並帶 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`：送審、部分核准、退回、核准上線都回在同一串，審核人點開就看到來龍去脈，而不是聊天室裡一則一則散落。
+- **網址打錯會拒絕啟動。** 閘道只接受 `https://chat.googleapis.com/v1/spaces/…/messages?key=…&token=…`；主機不對、少了 token 都直接丟錯（`parseChatWebhook`）。這是為了避免設定錯誤時把內容標題與後台連結送到別的主機。
+- **送不出去不擋送審。** 通知是「提醒」，不是流程的一部分：審核人在後台「待我審核」一樣看得到。送失敗只記一筆稽核 `notify-failed`（只記 HTTP 狀態碼，不記網址）。
+
+| 環境變數 | 預設 | 說明 |
+| --- | --- | --- |
+| `GOOGLE_CHAT_WEBHOOK` | 空白 | 空白＝只寫 `.local/outbox/gchat/*.json`（原型、測試都是這樣）；有值＝同時真的送到聊天室 |
+
+**關於 @標註：** Incoming Webhook 只能用 Chat 的使用者 ID（`<users/1234…>`）標註，不能用 Email。原型的訊息只列收件人姓名。正式環境若要真的 @ 到人，需要 Workspace 管理員提供「AD 帳號 → Chat 使用者 ID」對照（可用 Directory API 一次匯出），閘道再把姓名換成標註。建議先不做：一個單位一個聊天室時，聊天室本身就是收件範圍。
+
+**要問資訊室的事：** 一個單位一個聊天室，還是全署一個「網站審核」聊天室？前者每個單位要一個 webhook（閘道要改成依單位選 webhook）；後者只要一個，但聊天室會比較吵。原型先做一個。
+
+### 36.2 致醫界通函的推播短版
+
+通函標題常超過 70 字（第 622 號 77 字），LINE 推播與手機通知只看得到前一兩行。所以 `news` 型別新增選填欄位 `push`：
+
+```json
+"push": {
+  "title": "麻疹境外移入增加，請落實詢問 TOCC",
+  "body": "今年已 9 例境外移入麻疹。突破性感染症狀常不典型……",
+  "sendAt": "2026-12-11T09:00:00+08:00"
+}
+```
+
+- `title` ≤ 40 字、`body` ≤ 200 字（schema 擋），`sendAt` 選填。後台「上架」的通函表單多了兩格「推播標題」「推播內容」。
+- 沒填時，`/v1/letters-push.json` 自動產生：去掉「致醫界通函第 N 號：」前綴、截短，並標 `pushSource: "auto"`。疾管家那端可以決定 auto 的要不要推，或只推 editor 寫的。
+
+**為什麼不讓疾管家自己截標題：** 截短規則若寫在兩邊，標題前綴、字數一改就會不一致；而且「醫師要做什麼」只有承辦人寫得出來，機器截的只能當備案。
+
+`/v1/letters-push.json`：近 30 則通函，新到舊，每筆有 `id`、`letterNo`、`title`（完整標題）、`url`、`diseases`、`push`。外殼與其他 `/v1` 一樣有 `meta.etag`，疾管家輪詢時比對 etag 即可知道有沒有新通函。
