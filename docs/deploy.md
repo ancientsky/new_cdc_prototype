@@ -1948,6 +1948,7 @@ PR 留言的表格多兩列：「變更範圍」（純內容／含程式或文�
 | `round44-leadership.test.mjs` | 首長簡介內容與 schema |
 | `round49-challenge.test.mjs` | `content/governance/eval-challenge.json` 的格式與引用 |
 | `round62-interactives.test.mjs` | `content/interactives/` 互動模組：schema、位置白名單、`basedOn` 參照、開關／檔期／緊急關閉、首頁與 /play/ 渲染、後台開關頁 |
+| `round88-facilities.test.mjs` | `content/facilities/` 院所名單：上傳 CSV 檢查（縣市、電話、服務代碼）、下載再上傳不變、篩選、`/v1/facilities*.json` 與 CSV 輸出 |
 | `shortlinks.test.mjs` | 第七十八輪：`content/shortlinks/` 短網址的 schema、碼的格式與衝突（重複、只差大小寫、撞退役碼都擋建置）、目標解析、at 對照檔與 QR 輸出。改一筆短網址或退役清單就可能失敗，而短網址走快車道，這裡是合併前唯一的檢查。見 [shortlinks.md](shortlinks.md) |
 | `sourcelang.test.mjs` | 來源語言與譯文欄位 |
 | `travel.test.mjs`、`travel-data.test.mjs` | 旅遊疫情快照的等級分布與資料契約 |
