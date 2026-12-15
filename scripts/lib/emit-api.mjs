@@ -17,6 +17,10 @@ import { isPublic, nowOf, publicView } from './lanes.mjs';
 // 第七十八輪：短網址（docs/shortlinks.md）。解析需要本檔的舊網址對照（legacy-map），所以由這裡組 lookup 傳進去（shortlinks.mjs 不回頭 import 本檔）
 import { resolveShortlinks, shortlinkTodos, publicRow as shortlinkRow, toAtNginxMap, toAtIisRewriteMap, toAtRedirectsFile, goneHtml, qrSvg, SHORTLINK_STATUS_LABELS } from './shortlinks.mjs';
 import { addLateTodos } from './governance.mjs';
+// 第八十輪：疫苗地圖院所快照 → v1/vaccine-sites/（docs/map-integration.md §2）
+import { buildSiteOutputs } from './vaxmap.mjs';
+import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
+const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
 const absUrl = (p) => (p == null ? null : /^https?:/.test(p) ? p : `${siteOrigin()}${p}`);
@@ -456,6 +460,18 @@ export function emitApi(fullSite, write) {
   put('v1/country-changes.json', ce.data ?? [], { provenance: ce.meta, changeSummary30: cl.meta?.changeSummary30 ?? null, lastModified: ce.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '旅遊疫情建議變化事件（新增、調升、調降、解除、重發；依日期降冪）');
   put('v1/country-background.json', cl.meta?.background ?? [], { backgroundRule: cl.meta?.backgroundRule ?? null, provenance: { mode: cl.meta?.mode ?? 'missing', fetchedAt: cl.meta?.fetchedAt ?? null, dataDate: cl.meta?.dataDate ?? null, sourceUrl: cl.meta?.sourceUrl ?? null }, lastModified: cl.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '全球背景提醒（同一疾病同一等級涵蓋 ≥ 50% 國家者，不逐國列出）');
   put('v1/datasets.json', published(c.datasets).map(strip), {}, {}, '資料目錄（CKAN 快照＋治理欄位）');
+  // 第八十輪：疫苗地圖院所＋庫存（唯讀切片，正本在 vaxmap；docs/map-integration.md §2）。summary 一份、每縣市一檔（精簡 JSON，只給程式讀）。
+  // 快照不存在 ⇒ summary.state＝missing、count 0、不輸出縣市檔，疫苗頁元件只留地圖按鈕。
+  if (site.counties?.length) {
+    const vs = buildSiteOutputs(site.snapshots?.vaccineSites, { counties: site.counties, now, maxAgeHours: site.config?.vaxmapMaxAgeHours ?? 36 });
+    const vsMeta = { provenance: { mode: vs.summary.mode, fetchedAt: vs.summary.fetchedAt, dataDate: vs.summary.generatedAt, sourceUrl: vs.summary.sourceUrl, source: vs.summary.source, owner: 'unit.acute-infectious' }, lastModified: vs.summary.generatedAt ? taipeiDate(vs.summary.generatedAt) : site.today };
+    put('v1/vaccine-sites/summary.json', vs.summary, vsMeta, {}, '疫苗地圖接種點摘要：資料時間、各縣市提供／有庫存院所數（每日兩次快照；超過 maxAgeHours 不應顯示庫存）');
+    for (const [code, data] of Object.entries(vs.files)) {
+      const file = `v1/vaccine-sites/${code}.json`;
+      write(file, wrap(site, data, { ...vsMeta, count: data.count }, {}, { indent: 0 }));
+      manifest.push({ path: `/${file}`, url: absUrl(`/${file}`), description: `疫苗地圖接種點：${data.name}（院所、看診時段、有／無庫存）`, count: data.count });
+    }
+  }
   put('v1/glossary.json', site.master.glossary ?? [], { lastModified: site.today }, {}, '七語詞彙主檔');
   put('v1/units.json', site.master.units ?? [], { lastModified: site.today }, {}, '權責單位');
   put('v1/countries.json', site.master.countries ?? [], { lastModified: site.today }, {}, '國家主檔');

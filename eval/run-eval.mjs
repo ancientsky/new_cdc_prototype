@@ -48,6 +48,7 @@ export function engineFromSite(site, extra = {}) {
     schedule: site.master.immunizationSchedule ?? [],
     media: (site.collections.media ?? []).filter((x) => x.status === 'published').map((x) => ({ id: x.id, mediaType: x.mediaType, poster: x.poster, producedAt: x.producedAt, basedOnVersionLabel: x.basedOnVersionLabel, durationSeconds: x.durationSeconds })),
     aiStatus: { ...site.governance.aiStatus, paused: false, ...(extra.aiStatus ?? {}) },
+    counties: site.counties ?? [], // 第八十輪：問句抽縣市（route-county.js）；瀏覽器端改讀 window.CDC.counties
     today: site.today,
     random: extra.random,
   });

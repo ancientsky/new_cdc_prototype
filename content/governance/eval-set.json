@@ -7274,6 +7274,39 @@
         ]
       },
       "note": "第六十六輪：Yulun 手機實測拒答。「什麼時候」是疑問詞，問句端不再留下「時候」「麼時」當主題詞，見 docs/ask-search-llm.md §20"
+    },
+    {
+      "id": "R80-01",
+      "category": "vaccine",
+      "q": "臺北哪裡可以打流感疫苗",
+      "expect": {
+        "refuse": false,
+        "intent": "vaccine",
+        "action": "city=%E8%87%BA%E5%8C%97%E5%B8%82"
+      },
+      "note": "第八十輪：問句帶縣市 ⇒ 查附近接種點深連結帶 city="
+    },
+    {
+      "id": "R80-02",
+      "category": "situation",
+      "q": "高雄登革熱疫情",
+      "expect": {
+        "refuse": false,
+        "disease": "disease.dengue",
+        "action": "county=64000"
+      },
+      "note": "第八十輪：登革熱地圖鈕帶 county=（高雄市代碼 64000）"
+    },
+    {
+      "id": "R80-03",
+      "category": "vaccine",
+      "q": "嘉義哪裡打疫苗",
+      "expect": {
+        "refuse": false,
+        "intent": "vaccine",
+        "action": "vaxmap-next"
+      },
+      "note": "第八十輪：嘉義、新竹同名縣市不猜，給全國地圖（不帶 city=；負向斷言見 tests/round80-county.test.mjs）"
     }
   ]
 }

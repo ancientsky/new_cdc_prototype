@@ -192,8 +192,10 @@ export const isLegacyPattern = (url) => PLACEHOLDER_SEG_RE.test(legacyPathOf(url
 
 export const SEVERITY_RANK = { high: 0, medium: 1, low: 2 };
 
-/** 資料集更新頻率容許天數（含緩衝） */
-export const DATASET_FREQ_DAYS = { daily: 2, weekly: 10, monthly: 40, quarterly: 100, yearly: 380, irregular: Infinity };
+/** 資料集更新頻率容許天數（含緩衝）。
+ * 第八十輪：twice-daily＝1.5 天（36 小時），與疫苗地圖 freshness.yml、v1/vaccine-sites 元件的 36 小時門檻同一個數字
+ * （docs/vaxmap-integration.md 2.3「時效告警對齊」）。lastUpdated 只到日，所以實際是「落後 2 個日曆日」才逾期；小時級的判斷在元件端。 */
+export const DATASET_FREQ_DAYS = { 'twice-daily': 1.5, daily: 2, weekly: 10, monthly: 40, quarterly: 100, yearly: 380, irregular: Infinity };
 /** 正本修訂 → 民眾端衍生內容完成期限（7.7） */
 export const BASIS_REVISION_DAYS = 7;
 /** 中文更新 → 譯文複核期限 */
@@ -864,7 +866,7 @@ export function applyGovernance(site) {
   for (const ds of site.collections.datasets ?? []) {
     const limit = DATASET_FREQ_DAYS[ds.updateFrequency] ?? Infinity;
     ds.gov.datasetLagDays = ds.lastUpdated ? daysBetween(ds.lastUpdated, today) : null;
-    ds.gov.datasetDueAt = ds.lastUpdated && limit !== Infinity ? addDays(ds.lastUpdated, limit) : null;
+    ds.gov.datasetDueAt = ds.lastUpdated && limit !== Infinity ? addDays(ds.lastUpdated, Math.floor(limit)) : null;
     ds.gov.datasetOverdue = ds.gov.datasetLagDays != null && limit !== Infinity ? ds.gov.datasetLagDays > limit : false;
     ds.gov.licenseStandard = cfg.licenses.allowed.includes(ds.license);
     if (ds.status !== 'published') continue;

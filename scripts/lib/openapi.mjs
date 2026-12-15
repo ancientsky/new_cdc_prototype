@@ -136,6 +136,27 @@ const EXTRA = {
       relatedIds: { type: 'array', items: { type: 'string' }, description: 'related 命中的全部內容 id' },
       owner: { type: 'string' }, ownerName: { type: 'string' }, statusLabel: { type: 'string' }, fromPath: { type: 'string' }, pattern: { type: 'boolean' },
       targetType: { type: ['string', 'null'] }, targetTitle: { type: ['string', 'null'] }, targetPath: { type: ['string', 'null'] }, to: { type: ['string', 'null'] }, toId: { type: ['string', 'null'] } } }] } } } }] },
+  // 第八十輪：疫苗地圖接種點（docs/map-integration.md §2；scripts/lib/vaxmap.mjs buildSiteOutputs）。正本是 vaxmap 的 hospitals.json，這裡是建置時的唯讀切片
+  GroupCounts: { type: 'object', description: '依 vaxmap 群組計數（flu 流感疫苗、covid COVID-19 疫苗、pcv 肺炎鏈球菌疫苗、antiviral 流感抗病毒藥劑）', properties: { flu: { type: 'integer' }, covid: { type: 'integer' }, pcv: { type: 'integer' }, antiviral: { type: 'integer' } } },
+  VaccineSitesSummary: { type: 'object', required: ['state', 'generatedAt', 'count', 'maxAgeHours', 'byCounty'], properties: {
+    mode: { enum: ['live', 'kept', 'missing'], description: 'live＝這次建置抓到；kept＝這次抓取失敗、沿用前次快照；missing＝從無快照' },
+    state: { enum: ['ok', 'stale', 'missing'], description: '建置當下的新鮮度；使用端仍應以真實時間比對 generatedAt 與 maxAgeHours' },
+    generatedAt: { type: ['string', 'null'], format: 'date-time', description: '資料時間（vaxmap meta.generatedAt，UTC）' },
+    fetchedAt: { type: ['string', 'null'], format: 'date-time' }, maxAgeHours: { type: 'integer', description: '超過此時數不得顯示庫存（36）' },
+    source: { type: ['string', 'null'] }, sourceUrl: { type: ['string', 'null'] }, count: { type: 'integer' },
+    groups: { type: 'object', additionalProperties: { type: 'array', items: { type: 'string' } }, description: '群組 → 品項 id' },
+    offer: ref('GroupCounts'), inStock: ref('GroupCounts'),
+    byCounty: { type: 'object', description: 'key＝內政部 5 碼縣市代碼', additionalProperties: { type: 'object', properties: { name: { type: 'string' }, nameEn: { type: 'string' }, count: { type: 'integer' }, offer: ref('GroupCounts'), inStock: ref('GroupCounts'), center: { type: ['array', 'null'], items: { type: 'number' }, description: '院所座標平均 [lat, lng]' }, path: { type: ['string', 'null'] } } } },
+  } },
+  VaccineSite: { type: 'object', required: ['id', 'code', 'name', 'dist', 'addr', 'tel', 'lat', 'lng', 'hours', 'stock'], properties: {
+    id: { type: 'integer', description: 'vaxmap 院所 id（深連結 #id=）' }, code: { type: 'string', description: '醫事機構代碼（分院區另加 1 個英文字母）' },
+    name: { type: 'string' }, nameEn: { type: 'string', description: '機器轉寫，非官方譯名' }, dist: { type: 'string' }, distEn: { type: 'string' }, addr: { type: 'string' }, tel: { type: 'string' },
+    lat: { type: 'number' }, lng: { type: 'number' },
+    hours: { type: 'array', minItems: 7, maxItems: 7, items: { type: 'integer', minimum: 0, maximum: 7 }, description: '週一..週日；位元 1＝上午 08–12、2＝下午 12–18、4＝晚上 18–22（Asia/Taipei）' },
+    stock: { type: 'object', additionalProperties: { enum: [0, 1] }, description: '只列有提供的品項；1＝有庫存、0＝目前無庫存（不發布數量）' },
+    apptTel: { type: 'string' }, apptUrl: { type: 'string', format: 'uri' },
+  } },
+  VaccineSitesCounty: { type: 'object', required: ['code', 'name', 'generatedAt', 'count', 'sites'], properties: { code: { type: 'string' }, name: { type: 'string' }, nameEn: { type: 'string' }, generatedAt: { type: 'string', format: 'date-time' }, count: { type: 'integer' }, sites: { type: 'array', items: ref('VaccineSite') } } },
   Endpoint: { type: 'object', properties: { path: { type: 'string' }, url: { type: 'string' }, description: { type: 'string' }, count: { type: ['integer', 'null'] } } },
 };
 
@@ -161,6 +182,8 @@ export const ENDPOINTS = [
   ['/v1/country-changes.json', 'situation', '旅遊疫情建議變化事件（kind：new／raised／lowered／lifted／renewed）', arr(free)],
   ['/v1/country-background.json', 'situation', '全球背景提醒（同一疾病同一等級涵蓋 ≥ 50% 國家）', arr(free)],
   ['/v1/datasets.json', 'data', '資料目錄（CKAN 快照＋治理欄位）', arr(withApi('Dataset'))],
+  ['/v1/vaccine-sites/summary.json', 'data', '疫苗地圖接種點摘要（第八十輪）：資料時間、各縣市提供／有庫存院所數。正本是 vaxmap 的 hospitals.json（每日兩次）；超過 maxAgeHours（36）不應顯示庫存', ref('VaccineSitesSummary')],
+  ['/v1/vaccine-sites/{county}.json', 'data', '疫苗地圖接種點：單一縣市的院所、看診時段、有／無庫存（精簡 JSON；只在 summary.byCounty[county].path 不為 null 時存在）', ref('VaccineSitesCounty')],
   ['/v1/catalog.json', 'data', '五類資產總目錄', arr(ref('CatalogEntry'))],
   ['/v1/glossary.json', 'data', '七語詞彙主檔', arr(ref('GlossaryTerm'))],
   ['/v1/units.json', 'data', '權責單位', arr(ref('Unit'))],
@@ -235,6 +258,7 @@ export function buildOpenApi(site) {
     const params = [];
     if (p.startsWith('/v1/migration/') && p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.migration?.lists ?? []).map((l) => l.slug) }, description: '移轉清單 slug（見 /v1/migration/index.json）' });
     else if (p.includes('{slug}')) params.push({ name: 'slug', in: 'path', required: true, schema: { type: 'string', enum: (site?.collections?.diseases ?? []).map((d) => d.slug) }, description: '疾病頁 slug（見 /v1/diseases.json 的 api 欄位）' });
+    if (p.includes('{county}')) params.push({ name: 'county', in: 'path', required: true, schema: { type: 'string', enum: (site?.counties ?? []).map((c) => c.code) }, description: '內政部 5 碼縣市代碼（content/master/counties.json）' });
     if (p.includes('{task}')) params.push({ name: 'task', in: 'path', required: true, schema: { type: 'string', enum: config.tasks.map((t) => t.key) } });
     if (p.includes('{lang}')) params.push({ name: 'lang', in: 'path', required: true, schema: { type: 'string', enum: config.langs.map((l) => l.code) }, description: '語言（第四十輪：答案單元索引依語言分片）' });
     const opId = `get${p.replace(/\.json$/, '').split(/[/{}.-]+/).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1)).join('')}`;

@@ -101,7 +101,11 @@ export function loadSite(config) {
     intlImport: readJSON(path.join(SNAPSHOTS, 'intl-epidemic-import.json'), { version: 1, lastRun: null, history: [] }),
     // 第五十七輪：登革熱地圖 summary＋manifest 子集（scripts/fetch-data.mjs 的 importDenguemap；疾病頁疫情小卡讀它，過期規則在 _denguemap.mjs）
     denguemap: readJSON(path.join(SNAPSHOTS, 'denguemap-summary.json'), { mode: 'missing', fetchedAt: null, sourceUrl: null, manifest: null, summary: null }),
+    // 第八十輪：疫苗地圖院所＋庫存快照（scripts/lib/vaxmap.mjs 的 importVaxmap）；emitApi 切成 v1/vaccine-sites/，疫苗頁「附近接種點」讀它
+    vaccineSites: readJSON(path.join(SNAPSHOTS, 'vaccine-sites.json'), { mode: 'missing', fetchedAt: null, sourceUrl: null, generatedAt: null, count: 0, sites: [] }),
   };
+  // 第八十輪：22 縣市主檔（docs/map-integration.md §2「我的縣市」）。版面以 JSON 資料島注入 window.CDC.counties（_partials.mjs countiesIsland）
+  const counties = readJSON(path.join(CONTENT, 'master/counties.json'), { counties: [] }).counties ?? [];
   // 移轉清單（ARCHITECTURE 13.1）：舊站專區 → 新站內容的逐頁對照。不是對外內容頁，不放進 collections／all
   // （不進索引、sitemap、白名單、KPI）；治理引擎據此算 site.migration 與 item.gov.legacy。
   // 第六輪（14.1）：底線開頭的檔案是模板（type migration-template），由治理引擎對主檔每種疾病推導清單。
@@ -121,5 +125,5 @@ export function loadSite(config) {
   const byId = new Map(all.map((i) => [i.id, i]));
   const unitById = new Map(master.units.map((u) => [u.id, u]));
   const diseaseMasterById = new Map(master.diseases.map((d) => [d.id, d]));
-  return { config, master, collections, migrationLists, migrationTemplates, shortlinks, situation, governance, snapshots, all, byId, unitById, diseaseMasterById };
+  return { config, master, collections, migrationLists, migrationTemplates, shortlinks, situation, governance, snapshots, counties, all, byId, unitById, diseaseMasterById };
 }

@@ -1,7 +1,7 @@
 // 民眾端共用元件（partials）：12 個治理元件 + 常用區塊。底線開頭，不會被當成頁面。
 // 其他 agent（D 答案頁、E、F）可直接 import；class 名稱是跨 agent 契約，請勿更動。
 import { sparklineSvg } from '../../client/charts.js';
-import { html, raw, esc, makeUrl } from '../../../scripts/lib/render.mjs';
+import { html, raw, esc, makeUrl, jsonScript } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
 import * as JL from '../../../scripts/lib/jsonld.mjs';
 import { articlePath } from '../../client/bulletin-rules.js';
@@ -802,7 +802,10 @@ export function vaxmapButton(ctx, { label, cls = 'c-btn', ...linkOpts } = {}) {
   const href = vaxmapLink(ctx, linkOpts);
   const nw = VAXMAP_NEW_WINDOW[ctx.lang] ?? VAXMAP_NEW_WINDOW.en;
   const text = label ?? (linkOpts.info ? (VAXMAP_INFO_LABEL[ctx.lang] ?? VAXMAP_INFO_LABEL.en) : ctx.t('vaccines.where.cta'));
-  return html`<a class="${cls}" href="${href}" target="_blank" rel="noopener" title="${nw}">${text} ↗<span class="sr-only">${ctx.lang === 'zh-TW' ? `（${nw}）` : ` (${nw})`}</span></a>`;
+  // 第八十輪：data-map-sheet ⇒ 一般點擊在本站滑出全螢幕面板（src/client/map-sheet.js）；Ctrl／⌘／Shift／中鍵與沒有 JS 時維持 target=_blank 開新視窗。
+  // 接種資訊專區（info.html）是長文頁，不放進面板。
+  const sheet = linkOpts.info ? '' : html` data-map-sheet="vaxmap" data-map-title="${ctx.t('mapsheet.title.vaxmap')}" data-map-close="${ctx.t('mapsheet.close')}"`;
+  return html`<a class="${cls}" href="${href}"${sheet} target="_blank" rel="noopener" title="${nw}">${text} ↗<span class="sr-only">${ctx.lang === 'zh-TW' ? `（${nw}）` : ` (${nw})`}</span></a>`;
 }
 
 /* ───────── 第五十七輪：登革熱地圖（denguemap）深連結 ─────────
@@ -848,7 +851,75 @@ export function denguemapLink(ctx, { view = 'map', county, type, country, lang, 
 export function denguemapButton(ctx, { label, cls = 'c-btn', ...linkOpts } = {}) {
   const href = denguemapLink(ctx, { ...linkOpts, embed: false });
   const nw = VAXMAP_NEW_WINDOW[ctx.lang] ?? VAXMAP_NEW_WINDOW.en;
-  return html`<a class="${cls}" href="${href}" target="_blank" rel="noopener" title="${nw}">${label ?? ctx.t('denguemap.open')} ↗<span class="sr-only">${ctx.lang === 'zh-TW' ? `（${nw}）` : ` (${nw})`}</span></a>`;
+  // 第八十輪：面板裡載入嵌入模式（?embed=1&lang=zh|en，與 denguemapEmbed 同一套 denguemapLink 規則，client 不重算網址）
+  const embedSrc = denguemapLink(ctx, { ...linkOpts, embed: true });
+  return html`<a class="${cls}" href="${href}" data-map-sheet="denguemap" data-map-title="${ctx.t('mapsheet.title.denguemap')}" data-map-close="${ctx.t('mapsheet.close')}" data-map-src="${embedSrc}" target="_blank" rel="noopener" title="${nw}">${label ?? ctx.t('denguemap.open')} ↗<span class="sr-only">${ctx.lang === 'zh-TW' ? `（${nw}）` : ` (${nw})`}</span></a>`;
+}
+
+/* ───────── 第八十輪：我的縣市、附近接種點（docs/map-integration.md §2） ───────── */
+
+/**
+ * 縣市表資料島：<script type="application/json" id="cdc-counties">，ui.js 讀成 window.CDC.counties（src/client/county-pref.js 用）。
+ * 為什麼用資料島而不是 inline script：type=application/json 不會執行，CSP 不必加雜湊；每頁約 1.6 KB（gzip 後幾百位元組）。
+ * site.counties 沒有（單元測試的最小 site）就不輸出。
+ */
+export function countiesIsland(ctx) {
+  const list = ctx.site?.counties;
+  if (!Array.isArray(list) || !list.length) return '';
+  return raw(`<script type="application/json" id="cdc-counties">${jsonScript(list.map((c) => ({ code: c.code, name: c.name, nameEn: c.nameEn, aliases: c.aliases ?? [] })))}</script>`);
+}
+
+/** 縣市顯示名：中文頁用中文名，其他語言用英文名（外語頁的 option 標 lang="en"） */
+export const countyLabel = (ctx, c) => (ctx.lang === 'zh-TW' ? c.name : c.nameEn);
+
+/**
+ * 可重複使用的縣市選單：有標籤的 <select data-county-picker>（22 縣市＋「全國／不指定」）。
+ * src/client/county-picker.js 把頁上每一個 [data-county-picker] 與 county-pref.js（localStorage cdc.county）雙向同步；
+ * 沒有 JS 時選單照樣顯示但不影響任何東西（伺服器端不知道使用者的縣市）。opts: { id, label, hint, cls }
+ */
+export function countyPicker(ctx, { id = uid('county-'), label = null, hint = false, cls = '' } = {}) {
+  const list = ctx.site?.counties ?? [];
+  const { t } = ctx;
+  const foreign = ctx.lang !== 'zh-TW';
+  return html`<div class="c-county-picker${cls ? ` ${cls}` : ''}"><label for="${id}">${label ?? t('county.picker.label')}</label>
+<select id="${id}" name="county" data-county-picker${hint ? html` aria-describedby="${id}-hint"` : ''}><option value="">${t('county.picker.all')}</option>${list.map((c) => html`<option value="${c.code}"${foreign ? raw(' lang="en"') : ''}>${countyLabel(ctx, c)}</option>`)}</select>${hint ? html`<p class="c-county-picker__hint muted" id="${id}-hint">${t('county.picker.hint')}</p>` : ''}</div>`;
+}
+
+/** 附近接種點的資料島：client 只用短鍵讀（vaxsites.js），不把 vaxsites.* 放進每頁的 i18n.<lang>.js */
+const VAXSITES_KEYS = ['pick', 'loading', 'error', 'stale', 'none', 'list', 'shown', 'open.now', 'open.today', 'closed', 'stock', 'nostock', 'call', 'appt', 'onmap', 'km', 'all.ready', 'all', 'datatime', 'geo', 'geo.busy', 'geo.on', 'geo.denied', 'geo.county', 'group.flu', 'group.covid', 'group.pcv', 'group.antiviral'];
+
+/**
+ * 「附近接種點」元件（流感／新冠／肺鏈疫苗頁）。伺服器只輸出容器、選單、資料島與 noscript 說明；
+ * 地圖深連結按鈕（無 JS 後備）由呼叫端照舊輸出在元件下方。清單在瀏覽器由 src/client/vaxsites.js 依縣市抓 v1/vaccine-sites/{code}.json 產生。
+ * groups：第一個是預設；多於一個時顯示切換（流感疫苗頁＝流感疫苗＋流感抗病毒藥劑）。
+ */
+export function vaxSites(ctx, { groups = ['flu'], id = 'vaxsites' } = {}) {
+  const { t, url, site } = ctx;
+  const cfg = site?.config ?? {};
+  if (!cfg.vaxmapUrl || !site?.counties?.length) return '';
+  const gs = groups.filter((g) => VAXMAP_GROUPS.includes(g));
+  if (!gs.length) return '';
+  // 佔位（{county} 等）留給瀏覽器端填：把每個佔位「替換成自己」
+  const keep = Object.fromEntries(['county', 'group', 'n', 'ready', 'shown', 'km', 'time'].map((k) => [k, `{${k}}`]));
+  const S = Object.fromEntries(VAXSITES_KEYS.map((k) => [k, t(`vaxsites.${k}`, keep)]));
+  S.mapTitle = t('mapsheet.title.vaxmap');
+  S.mapClose = t('mapsheet.close');
+  S.newwin = VAXMAP_NEW_WINDOW[ctx.lang] ?? VAXMAP_NEW_WINDOW.en;
+  const cfgIsland = { groups: gs, api: url('/v1/vaccine-sites/', { noLang: true }), vaxmap: cfg.vaxmapUrl, maxAgeHours: cfg.vaxmapMaxAgeHours ?? 36, lang: ctx.lang, counties: Object.fromEntries(site.counties.map((c) => [c.code, countyLabel(ctx, c)])) };
+  return html`<section class="c-vaxsites" id="${id}" aria-labelledby="${id}-h" data-vaxsites>
+  <h3 id="${id}-h">${t('vaxsites.h')}</h3>
+  <p class="c-vaxsites__lead">${t('vaxsites.lead')}</p>
+  <noscript><p class="muted">${t('vaxsites.noscript')}</p></noscript>
+  <div class="c-vaxsites__ui" data-vaxsites-ui hidden>
+    ${gs.length > 1 ? html`<fieldset class="c-vaxsites__groups"><legend>${t('vaxsites.group')}</legend>${gs.map((g, i) => html`<label class="c-vaxsites__group"><input type="radio" name="${id}-g" value="${g}"${i === 0 ? raw(' checked') : ''}> ${t(`vaxsites.group.${g}`)}</label>`)}</fieldset>` : ''}
+    <div class="c-vaxsites__controls">${countyPicker(ctx, { id: `${id}-county`, hint: true })}<button type="button" class="c-btn c-btn--ghost c-vaxsites__geo" data-vaxsites-geo aria-describedby="${id}-geo">${t('vaxsites.geo')}</button></div>
+    <p class="c-vaxsites__geomsg muted" id="${id}-geo" data-vaxsites-geomsg></p>
+    <p class="c-vaxsites__status" role="status" aria-live="polite" data-vaxsites-status></p>
+    <div class="c-vaxsites__out" data-vaxsites-out></div>
+    <p class="c-vaxsites__note muted" data-vaxsites-note hidden><span data-vaxsites-time></span> ${t('vaxsites.disclaimer')} <span class="c-vaxsites__src">${t('vaxsites.source')}</span></p>
+  </div>
+  <script type="application/json" data-vaxsites-cfg>${raw(jsonScript({ ...cfgIsland, S }))}</script>
+</section>`;
 }
 
 /* ═════════════ 第五輪（V2）：舊網址對應（三層露出）與舊網址正規化 ═════════════ */

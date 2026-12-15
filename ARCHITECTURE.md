@@ -2997,3 +2997,25 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 測試 | `webmcp.test.mjs`：Playwright＋polyfill 的 `getTools()`／`executeTool()`，`cdc_answer_question` 對評估集 26 題與 `/ask/` 引擎引用句、來源一致，拒答種類相同；沒有 modelContext 時零錯誤、零 webmcp 請求 |
 
 教訓：`scripts/lib/i18n-split.mjs` 依 client 原始碼出現的字串決定每頁語言檔要放哪些 key，第一版在 `webmcp-tools.js` 寫了一個時程頁的 i18n key，七個語言檔各多約 230 B——一個「只在有 WebMCP 時才載入」的檔，讓每一頁都變大。延後載入的檔也會透過建置規則影響每一頁，要量整包產物，不能只量自己的檔。另一個：引擎頁提問後合計已到 239.7／240 KB，之後任何人往 `ui.js` 加程式都會撞預算。
+
+## 81. 第八十輪：登革熱地圖、疫苗地圖不離站（2026-12-14）
+
+設計與理由在 `docs/map-integration.md`（§2.1 為 `v1/vaccine-sites` 資料契約）；前兩輪整合見 §60 與 `docs/vaxmap-integration.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 縣市主檔 | `content/master/counties.json` `{ counties: [{ code(5 碼), name(疫苗地圖 city), nameEn, aliases[] }] }` → `site.counties`；版面每頁輸出 `<script type="application/json" id="cdc-counties">` |
+| 偏好 | `county-pref.js`：`counties()`（第一次呼叫才讀資料島）、`getCounty`、`setCounty`（廣播 `cdc:county`）、`onCountyChange`（含 `storage` 事件）；localStorage `cdc.county` 只存 5 碼代碼 |
+| 按需載入 | `layout.mjs` `autoScripts(body)`：內文有 `data-county-picker` ⇒ `county-picker.js`；`data-map-sheet` ⇒ `map-sheet.js`；`ancientsky.github.io/` 或 `data-dm-county` ⇒ `county-boot.js`（再載 `county-links.js`、`county-card.js`）。不放 `ui.js`：引擎頁預算 240.0／240 KB |
+| 連結改寫 | `county-links.js`：vaxmap 連結 hash 加 `city=`（`info.html` 不動），denguemap 只對 map／vector／trends 加 `county=`；原值存 `data-county-orig`，換縣市從原值重算、清除即還原；已帶 city／county 的不覆寫 |
+| 接種點快照 | `scripts/lib/vaxmap.mjs`：Pages → raw（data 分支根目錄）；串流上限、白名單（品項 7 種、縣市 22 個、座標在臺灣範圍、`apptUrl` 限 https、機構代碼 10 碼＋選填 1 英文字母），有效筆數 < 4000 失敗；失敗保留前次＋`lastLiveAttempt`，從無則 `mode:'missing'`。`fetch-data.mjs --vaxmap`；`pages.yml` 建置前執行、`continue-on-error`、不 commit |
+| API | `v1/vaccine-sites/summary.json`（`state` ok／stale／missing、`generatedAt`、`maxAgeHours: 36`、`offer`／`inStock` 依群組、`byCounty`）與 `v1/vaccine-sites/{5 碼}.json`（`sites[]` 精簡欄位）；OpenAPI 已登錄，`{county}` enum 來自主檔 |
+| 附近接種點 | `vaxsites.js`（排序與時段判斷在 `vaxsites-rules.js`，純函式）：今日有看診且有庫存 ＞ 今日有看診 ＞ 有庫存，再依距離或名稱；時段 08–12／12–18／18–22（臺北時間）；新鮮度用瀏覽器真實時間，超過 36 小時只留按鈕；文字由伺服器端資料島提供 |
+| 地圖面板 | `map-sheet.js`：`a[data-map-sheet]` ⇒ `<dialog>`＋iframe（denguemap 用 `data-map-src` 嵌入網址；vaxmap 加 `allow="geolocation"`），開啟時 `history.pushState`，Esc／返回關閉、焦點回觸發連結、鎖捲動；修飾鍵與中鍵不攔截 |
+| 登革熱縣市一行 | `_denguemap.mjs` 在 `denguemapState` 為 ok 時輸出 `data-dm-county-data`（每縣市 `[本土, 境外]`），`county-card.js` 顯示所選縣市；過期或缺失不輸出資料島 |
+| 答案引擎 | `core.js` `COUNTY_HINT` 粗篩後才載入 `route-county.js`（`countyOf` 最長優先、台／臺正規化、裸名「嘉義」「新竹」與兩個縣市同時出現都視為無縣市；`apply` 改寫 vaxmap／denguemap 動作連結）；縣市表來自 `deps.counties` 或頁面資料島 |
+| 治理 | `dataset.vaccine-sites`（Owner `unit.acute-infectious`）；`DATASET_FREQ_DAYS['twice-daily'] = 1.5`（`lastUpdated` 只到日，待辦實際延後到第 2 個日曆日；小時級判斷在元件端）；`pii-allowlist.json` 新增 `fields`（檔案＋JSON 路徑＋類別＋理由） |
+| 樣式 | `src/styles/maps.css`（疫苗頁 `meta.styles` 載入；其他頁由 `map-sheet.js` 動態加） |
+| 測試 | `round80-vaccine-sites.test.mjs`（含 e2e：375 px 無橫向捲動、面板開關）、`round80-county.test.mjs` |
+
+教訓：引擎頁預算已滿，兩位實作者各自量都過、合併後超出 0.2 KB；之後並行開發碰到共用預算，要以合併後的產物為準。

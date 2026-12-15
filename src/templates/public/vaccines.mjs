@@ -2,7 +2,7 @@
 import { html, raw } from '../../../scripts/lib/render.mjs';
 import { md } from '../../../scripts/lib/markdown.mjs';
 import { langAvailable } from '../../../scripts/lib/pages.mjs';
-import { ldFor, pageHead, breadcrumb, provenance, alerts, pageData, scopeTags, feedback, askBox, sectionHead, hrefFor, isFallbackLink, L, publishedOf, byDateDesc, dated, diseasePage, sourceCard, unitName, translationBadge, pill, itemPath, vaxmapButton, vaxmapLinkForVaccine, VAXMAP_GROUP_OF, multilingualScheduleCard } from './_partials.mjs';
+import { ldFor, pageHead, breadcrumb, provenance, alerts, pageData, scopeTags, feedback, askBox, sectionHead, hrefFor, isFallbackLink, L, publishedOf, byDateDesc, dated, diseasePage, sourceCard, unitName, translationBadge, pill, itemPath, vaxmapButton, vaxmapLinkForVaccine, VAXMAP_GROUP_OF, multilingualScheduleCard, vaxSites } from './_partials.mjs';
 import { currentDoc } from './disease.mjs';
 import { reviewedText, zhText } from './_listing.mjs';
 import { langSpan } from './_partials.mjs';
@@ -10,8 +10,15 @@ import { leadOf } from './_partials.mjs';
 
 const trailOf = (ctx, item) => [{ label: ctx.t('nav.vaccines'), href: '/vaccines/' }, { label: L(ctx, item, 'title') }];
 
+/**
+ * 第八十輪：有疫苗地圖群組的疫苗頁放「附近接種點」（docs/map-integration.md §2）。流感疫苗頁另可切到流感抗病毒藥劑
+ * （vaxmap 的 antiviral 群組；本站沒有藥劑主檔頁，流感頁是民眾最可能找「哪裡拿得到克流感」的地方）。
+ */
+export const VAXSITES_GROUPS_OF = { 'vaccine.influenza': ['flu', 'antiviral'], 'vaccine.covid-19': ['covid'], 'vaccine.pneumococcal': ['pcv'] };
+const hasVaxSites = (ctx, v) => !!(v?.whereUrl && VAXSITES_GROUPS_OF[v.id] && ctx.site?.config?.vaxmapUrl && ctx.site?.counties?.length);
+
 export function meta(ctx, props = {}) {
-  if (props.item) return { title: L(ctx, props.item, 'title'), description: L(ctx, props.item, 'summary'), item: props.item, jsonLd: ldFor(ctx, props.item, trailOf(ctx, props.item)) };
+  if (props.item) return { title: L(ctx, props.item, 'title'), description: L(ctx, props.item, 'summary'), item: props.item, jsonLd: ldFor(ctx, props.item, trailOf(ctx, props.item)), ...(hasVaxSites(ctx, props.item) ? { scripts: ['/assets/js/vaxsites.js'], styles: ['/assets/styles/maps.css'] } : {}) };
   return { title: ctx.t('nav.vaccines'), description: ctx.t('vaccines.desc'), jsonLd: ldFor(ctx, null, [{ label: ctx.t('nav.vaccines') }]) };
 }
 
@@ -133,6 +140,7 @@ function detail(ctx, v) {
       ${v.precautions ? html`<section class="c-block" id="precautions"><h2>${t('vaccines.precautions')}</h2><div class="c-warning">${raw(md(L(ctx, v, 'precautions')))}</div></section>` : ''}
       <section class="c-block" id="where"><h2>${t('vaccines.where')}</h2>
         <p>${t('vaccines.where.d')}</p>
+        ${hasVaxSites(ctx, v) ? vaxSites(ctx, { groups: VAXSITES_GROUPS_OF[v.id] }) : ''}
         <p class="c-linkrow">${v.whereUrl ? (VAXMAP_GROUP_OF[v.id] ? vaxmapButton(ctx, { group: VAXMAP_GROUP_OF[v.id] }) : vaxmapButton(ctx, { info: true, anchor: 'where' })) : ''} <a class="c-btn c-btn--ghost" href="${url('/travel/')}">${t('travel.country.clinic')}</a></p>
         ${v.whereUrl ? sourceCard(ctx, { title: t('source.card'), canonicalUrl: vaxmapLinkForVaccine(ctx, v), owner: unitName(ctx, v.owner), license: v.license, dataDate: v.reviewedAt }) : ''}
       </section>
