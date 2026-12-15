@@ -106,6 +106,10 @@ export const config = {
     careersApply: { ...formEnv('CAREERS_APPLY'), receiver: 'unit.personnel' },
     directorMailbox: { ...formEnv('DIRECTOR_MAILBOX'), receiver: 'unit.secretariat', petitionUrl: process.env.FORM_DIRECTOR_MAILBOX_PETITION_URL ?? '' },
     newsletter: { ...formEnv('NEWSLETTER'), receiver: 'unit.pr' },
+    // 第八十三輪：疫苗地圖「院所資訊有誤回報」（/vaccines/sites/report/）。不收個資，只收院所代碼＋錯誤類型＋說明。
+    // 收件單位：Yulun 2026-12-15 決定「先由資訊室收」。日後改由轄區衛生局或業務組室收，只要改 receiver（頁面告知跟著變）
+    // 與 FORM_SITE_REPORT_ENDPOINT（送到哪個系統），不必改程式。理由與流程：docs/map-integration.md §2.3。
+    siteReport: { ...formEnv('SITE_REPORT'), receiver: 'unit.it' },
   },
   // 第四十一輪：智慧問答（/ask/）查詢紀錄——找出「常被問、卻答不出來」的問題，好補詞彙與內容。完整說明：docs/ask-log.md。
   // mode：mock（預設；只在本機開發伺服器 http://localhost 上送到同源 /api/ask-log 模擬後端，寫進 .local/ask-log/，GitHub Pages 原型站不送）

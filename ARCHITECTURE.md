@@ -3034,3 +3034,17 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 載入 | `county-boot.js`：有 `a[data-map-sheet="denguemap"]` 或 `iframe[data-dm-sync]` 才 `import('./denguemap-sync.js')`；不進 `ui.js`／`answer/` |
 | 測試 | `round82-denguemap-sync.test.mjs`：純函式、模板屬性、e2e（`ctx.route` 攔截 `https://ancientsky.github.io/denguemap/**` 放假地圖：開面板推偏好、地圖內換縣市寫回、全國不清、本站換縣市送 set、非 iframe 來源不採用） |
 
+## 84. 第八十三輪：嵌入的疫苗地圖（embed=1）與雙向同步縣市（2026-12-15）
+
+設計與理由在 `docs/map-integration.md` §2.3；地圖端協定在 vaxmap-next `docs/EMBEDDING.md`（PR #17）。
+
+| 項目 | 契約 |
+| --- | --- |
+| 嵌入網址 | `vaxmap-embed.js` `vaxmapEmbedSrc(src)`：hash 加 `embed=1`、保留其他參數；`map-sheet.js` 疫苗地圖 iframe 用它，「開新視窗」仍是原 href |
+| 訊息 | 收 `{ type: 'vaxmap:state', city }`（`parseState`：city 為主檔 `name` 或 `''`，其他欄位忽略）；送 `{ type: 'vaxmap:set', city }` |
+| 信任 | 只認 `iframe[data-vx-sync]`；`event.source === iframe.contentWindow` 且 `event.origin === new URL(iframe.src).origin`；`postMessage(msg, 該 origin)`，不用 `'*'` |
+| 決策 | `decide(state, { first, srcCity, pref })`：第一則且 hash 沒 `city` 且有偏好且不同 ⇒ 送偏好名稱；之後非空 city 且與偏好不同 ⇒ `setCounty(代碼)`；`''` 不清偏好 |
+| iframe | 面板兩種地圖都 `referrerpolicy="strict-origin"`；疫苗地圖 `data-vx-sync`、`allow="geolocation; fullscreen"` |
+| 載入 | `county-boot.js`：有 `a[data-map-sheet="vaxmap"]` 或 `iframe[data-vx-sync]` 才 `import('./vaxmap-sync.js')`；不進 `ui.js`／`answer/` |
+| 測試 | `round83-vaxmap-sync.test.mjs`：純函式、面板屬性、e2e（攔截 `https://ancientsky.github.io/vaxmap-next/**` 放假疫苗地圖：embed=1、本站換縣市送 set、地圖內換縣市寫回、全部縣市不清、非 iframe 來源不採用） |
+| 院所資訊有誤回報 | `/vaccines/sites/report/`（`lang:'*'`，模板 `vaccine-site-report.mjs`）；`forms.siteReport`（`receiver: 'unit.it'`，Yulun 2026-12-15「先由資訊室收」；`FORM_SITE_REPORT_ENDPOINT`）；欄位只有 `code`／`type`／`note`，不收個資（`formNotice(..., { pii: false })` 不列個資法權利）；`site-report-rules.js`：`CODE_RE` 與 vaxmap 相同、`validate`（擋說明裡的 email／身分證號）、`buildPrefixMap`（前 4 碼 → 縣市，衝突不放）；`site-report.js` 只在本頁載入，mock 不連網只顯示預覽、post 走 `sendToEndpoint`（`form: 'site-report'`）；測試 `round83-site-report.test.mjs`（含 mock／post 端到端）；`scripts/a11y.mjs` 代表頁加本頁 zh（帶 `?code=`）與 en |

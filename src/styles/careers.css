@@ -134,3 +134,8 @@ html:not(.js) .c-jobfilters{display:none}
 
 /* 沒有 JS：所有步驟都顯示（表單仍可讀；送出需要 JS） */
 html:not(.js) .c-apply__step[hidden]{display:block}
+/* 第八十三輪：疫苗地圖院所資訊有誤回報（/vaccines/sites/report/）沿用本檔的錯誤摘要與必填記號；錯誤類型的單選鈕上下留 6px，
+   讓 20px 的圓鈕與相鄰選項間距合乎 WCAG 2.5.8 目標尺寸（24px 或足夠間距；axe target-size 在桌機寬度會量到） */
+.c-sitereport .c-checkrow{margin:6px 0}
+.c-sitereport .c-fieldset{margin:0 0 var(--sp-4)}
+.c-sitereport__related{margin-top:var(--sp-5)}

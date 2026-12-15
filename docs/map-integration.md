@@ -65,10 +65,46 @@
 - **等地圖說「好了」才送**：地圖載入完成前收到的訊息會被丟掉，所以每個 iframe 都等第一則 `state` 才送 `set`。
 - **iframe 網址本來就指定縣市就不覆蓋**：例如指向某鄉鎮的連結，尊重連結的意圖。
 - **地圖選「全國」不清除偏好**：「我的縣市」是讀者在本站設定的，看一下全國不代表要取消；同理，在本站清除偏好也不把地圖拉回全國。
-- **referrer 只送來源**：登革熱地圖 iframe 改用 `referrerpolicy="strict-origin"`（只送 `https://ancientsky.github.io`，不含路徑）。Firefox 沒有 `location.ancestorOrigins`，地圖要靠 referrer 才知道父頁是誰、能不能回報。疫苗地圖維持 `no-referrer`。
+- **referrer 只送來源**：登革熱地圖 iframe 改用 `referrerpolicy="strict-origin"`（只送 `https://ancientsky.github.io`，不含路徑）。Firefox 沒有 `location.ancestorOrigins`，地圖要靠 referrer 才知道父頁是誰、能不能回報。第八十三輪起疫苗地圖也改 `strict-origin`（見 §2.3）。
 - **防迴圈**：與地圖最後回報的縣市相同就不送，與目前偏好相同就不寫。
 
 載入：`county-boot.js` 只在頁面有登革熱地圖面板連結或 `iframe[data-dm-sync]` 時才動態載入 `denguemap-sync.js`，不進 `ui.js`，答案引擎頁 JS 預算不變。測試：`tests/round82-denguemap-sync.test.mjs`（端到端用 Playwright 攔截真實地圖網域、放一個照協定運作的假地圖）。
+
+### 2.3 嵌入的疫苗地圖：嵌入模式與「我的縣市」雙向同步（第八十三輪）
+
+地圖那邊（vaxmap-next PR #17，`docs/EMBEDDING.md`）做了嵌入模式與 `postMessage`；本站由 `src/client/vaxmap-sync.js` 接上，規則與 §2.2 登革熱地圖**刻意一致**（同一套信任、等第一則、不覆蓋網址指定、全部縣市不清偏好、防迴圈）。
+
+| 方向 | 訊息 | 本站怎麼處理 |
+| --- | --- | --- |
+| 本站 → 地圖 | `{ type: 'vaxmap:set', city: '高雄市' }` | 讀者在本站換縣市時，對已回報過的面板地圖送出；地圖不重載就切換 |
+| 地圖 → 本站 | `{ type: 'vaxmap:state', city, dist, groups, products, today, stock, id }` | 只取 `city`（主檔正式名稱或 `''`＝全部縣市，其他整則不收）。第一則：網址沒帶 `city`、讀者已選縣市 ⇒ 送 `set`；之後讀者在地圖裡換縣市 ⇒ 寫入「我的縣市」 |
+
+為什麼這樣定（與登革熱不同之處）：
+
+- **欄位是縣市名不是代碼**：疫苗地圖的深連結本來就用 `city=高雄市`（臺字寫法），與 `content/master/counties.json` 的 `name` 相同；本站收到後用主檔換回 5 碼再寫偏好。別名（台北市）不收——地圖送的一定是正式名稱，收別名只會多一個被誤用的入口。
+- **嵌入模式放在 hash**：面板載入時在網址 hash 加 `embed=1`（`vaxmap-embed.js`），因為疫苗地圖的狀態（`g`、`city`、`lang`）全在 hash；地圖只剩搜尋、篩選、地圖、清單，底部有「開完整版 ↗」。面板的「開新視窗」仍是原連結（完整版）。
+- **另寫一支而不併進 `denguemap-sync.js`**：兩邊訊息格式不同，硬併要在每個判斷裡分支，反而難讀；兩支開頭都註明「改一邊請對照另一邊」。
+- **兩邊都要放行**：地圖端只對白名單網域（vaxmap `public/js/config.js`，目前 `https://ancientsky.github.io`）回報與接受 `set`；正式上線時兩邊的網域設定要一起改（本站 CSP `frame-src`、地圖端白名單與 `frame-ancestors`）。
+
+載入：`county-boot.js` 只在頁面有 `a[data-map-sheet="vaxmap"]` 或 `iframe[data-vx-sync]` 時才載入 `vaxmap-sync.js`，答案引擎頁 JS 預算不變。測試：`tests/round83-vaxmap-sync.test.mjs`（純函式＋假疫苗地圖端到端）。
+
+#### 院所資訊有誤回報（`/vaccines/sites/report/`）
+
+**決定（Yulun，2026-12-15）：「先由資訊室收」。** 回報只送一個單位，目前是資訊室（`content/master/units.json` 的 `unit.it`）。日後要改由轄區衛生局或業務組室收，只要改 `site.config.mjs` 的 `forms.siteReport.receiver`（頁面上的收件單位跟著變）與建置時的 `FORM_SITE_REPORT_ENDPOINT`（送到哪個系統），**不必改程式**。
+
+地圖端院所卡片的「資訊有誤？」連到 `{新官網}{語言路徑}/vaccines/sites/report/?code={醫事機構代碼}`，只帶代碼。本頁七種語言都產生（vaxmap 有七語連結，韓文連英文），所以不會連到 404。
+
+| 項目 | 做法 | 為什麼 |
+| --- | --- | --- |
+| 欄位 | 院所代碼（`?code=` 預填）、錯誤類型（地址或位置錯誤／電話錯誤／看診時段錯誤／已歇業或未提供此疫苗／庫存與現場不符／其他）、說明（≤ 500 字，選「其他」時必填） | 處理的人要的是「哪一家、哪裡錯、正確是什麼」 |
+| 不收個資 | 沒有姓名、電話、email 欄；頁面明寫「請不要在說明寫個人資料」；說明裡出現 email、身分證／居留證號會擋下（電話不擋：「電話錯誤」本來就要寫正確的院所電話） | 回報對象是院所資料，不是回報者；不收就不必管保存期限、查閱更正、外洩通報，也不必登入 |
+| 代碼規則 | `^[0-9A-Za-z]{10}[A-Za-z]?$`，與 vaxmap `public/js/links.js` 的 `CODE_RE` 逐字相同（測試鎖住）；預填時全形轉半形、去空白與連字號，不合格的 `?code=` 不預填 | 兩邊判斷不一致時，地圖會產生本站不收的連結 |
+| 確認是哪一家 | 建置時從接種點快照算「代碼前 4 碼 → 縣市」（2026-12 快照 216 組、每組只對應一個縣市），放進頁面資料島；瀏覽器只抓那一個縣市的 `/v1/vaccine-sites/{縣市}.json`（與接種點清單同一檔、同一個快取），找到就顯示名稱與地址。找不到、快照不存在都**不擋送出** | 讓回報者確認沒選錯院所，又不必載整份 2 MB 院所資料；快照可能比地圖舊，存在的院所不能因此送不出去 |
+| 原型（沒有端點） | `mock`：不連任何網路，送出後在頁面上顯示「正式上線後會送出的 JSON」 | GitHub Pages 原型不能也不該收資料 |
+| 正式（有端點） | `post`：用 `form-post.js` 的 `sendToEndpoint` 送 JSON（契約同報名、署長信箱，見 deploy.md §13.2，`form: 'site-report'`），端點來源自動進 CSP；fetch 送不出去時退回一般表單 POST | 與其他表單同一套設定、同一份契約，資訊室只要準備一個端點 |
+| 急事 | 頁首提醒「急事請撥 1922」，頁尾連回疫苗地圖、疫苗專區、接種時程、聯絡我們 | 表單沒有回覆機制，急事不能卡在這裡 |
+
+後續（正式上線前）：收件系統把回報轉成轄區衛生局的待辦、處理結果寫回 §4 的衛生局修正層；如何分派由資訊室與急性傳染病組決定。程式在 `src/templates/public/vaccine-site-report.mjs`、`src/client/site-report.js`、`src/client/site-report-rules.js`；測試 `tests/round83-site-report.test.mjs`。地圖端只要把 `REPORT_FORM_PATH` 改成 `'/vaccines/sites/report/'` 就會出現連結。
 
 ## 3. 兩個地圖 repo 要做的事（已開 issue：vaxmap-next #14、#15、#16，denguemap #20）
 
@@ -112,7 +148,7 @@ TGOS 定位（地址變更時）                            ├→ summary.json�
 
 品質閘門（任何一項不過就沿用上一版、通知維運，不發布）：總筆數較前版減少超過 5%（比照 denguemap 的 `allow_shrink`）、座標不在縣市界內、電話格式、同一代碼重複、提供品項的院所數單日掉超過 20%（多半是來源出錯，不是院所真的不打了）。
 
-民眾回報錯誤：vaxmap 院所卡片加「資訊有誤？」→ 本站表單（不收個資，只收院所代碼＋錯誤類型＋說明）→ 轉給轄區衛生局的待辦，處理結果寫回衛生局修正層。
+民眾回報錯誤：vaxmap 院所卡片加「資訊有誤？」→ 本站表單（不收個資，只收院所代碼＋錯誤類型＋說明；第八十三輪已做，§2.3）→ 目前先由資訊室收（Yulun 2026-12-15），之後轉給轄區衛生局的待辦，處理結果寫回衛生局修正層。
 
 ### 4.4 誰維運
 

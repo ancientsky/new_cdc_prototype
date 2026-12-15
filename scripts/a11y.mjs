@@ -37,6 +37,8 @@ export const PAGES = [
   // 第六十二輪：互動與彩蛋（測驗與模擬是動態產生的按鈕；後台開關頁）
   '/play/', '/play/kids-quiz/', '/play/policy-sim-dengue/', '/play/on-this-day/', '/admin/interactives/',
   '/play/hiv-myths/', // 第六十四輪：一般民眾衛教測驗（quiz 種類，真的／假的兩選項）
+  // 第八十三輪：疫苗地圖院所資訊有誤回報（表單＋?code= 預填後查院所的狀態列；英文版另掃一次，七語共用同一模板）
+  '/vaccines/sites/report/?code=0102020011', '/en/vaccines/sites/report/',
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 // 第四十八輪（#98）：新增「文字 200%／390」——390 px 寬、根字級放大到 200%（WCAG 1.4.4 放大文字＋1.4.10 Reflow 的實際合併情境）；

@@ -13,6 +13,9 @@ export function meta(ctx) {
 
 export function render(ctx) {
   const { site, t, url, fmtDate } = ctx;
+  // 資源網址以 / 開頭＝本站檔案（例如 /v1/vaccine-sites/summary.json）：補上 basePath、不加語言前綴。
+  // 第八十三輪教訓：第八十輪直接輸出 r.url，本機 BASE_PATH='' 建置看不出來，部署到 /new_cdc_prototype 子路徑時連結檢查擋下 7 個 missing-basepath，主站部署連續失敗。
+  const resHref = (u) => (typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') ? url(u, { noLang: true }) : u);
   const ds = publishedOf(site, 'datasets');
   const cats = CATS.filter((c) => ds.some((d) => d.category === c));
   const origin = `${config.siteUrl}${config.basePath}`;
