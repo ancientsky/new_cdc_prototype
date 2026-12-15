@@ -1,0 +1,44 @@
+{
+  "$id": "https://cdc-prototype/schemas/reportseries.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "定期報告與公開揭露（第八十九輪，規格 FE-35、FE-37、MIG-09）：一個系列＝一筆內容，每期一列放 issues[]。週報、速訊（kind periodic-report）與捐款徵信、基金出國計畫執行情形（kind disclosure）共用；規則在 src/client/report-rules.js",
+  "allOf": [{ "$ref": "_common.json" }],
+  "type": "object",
+  "required": ["slug", "kind", "frequency", "issues"],
+  "properties": {
+    "type": { "const": "reportseries" },
+    "id": { "type": "string", "pattern": "^reports\\.[a-z0-9][a-z0-9-]*$", "description": "reports.<slug>" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "網址 /reports/<slug>/、RSS /feeds/reports/<slug>.xml" },
+    "kind": { "enum": ["periodic-report", "disclosure"], "description": "periodic-report＝定期報告（統計專區）；disclosure＝公開揭露（政府資訊公開）" },
+    "frequency": { "enum": ["weekly", "monthly", "quarterly", "half-yearly", "yearly", "irregular"] },
+    "seriesState": { "enum": ["active", "paused", "ended"], "default": "active", "description": "出刊中／暫停出刊（例：腸病毒週報非流行期）／已停刊。非 active 必填 stateNote" },
+    "stateNote": { "type": "string", "maxLength": 200, "description": "暫停或停刊的原因，前台照登（例：疫情脫離流行期，下期週報將於進入流行期後發布）" },
+    "issueLabelSuffix": { "type": "string", "maxLength": 40, "description": "後台預填下一期期別時接在期間後的文字（例：疫苗基金出國計畫執行情形表）" },
+    "legalBasis": { "type": "string", "maxLength": 200, "description": "公開揭露的依據（法規名稱與條次），由權責單位填；未確認前留空，不要猜" },
+    "sourceUrl": { "type": "string", "pattern": "^https?://", "description": "舊站來源頁" },
+    "diseases": { "type": "array", "items": { "type": "string", "pattern": "^disease\\." } },
+    "issues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "year", "fileUrl"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1, "maxLength": 160, "description": "期別名稱，照原標題（例：115年第30週、115年上半年疫苗基金出國計畫執行情形表）" },
+          "year": { "type": "integer", "minimum": 1990, "maximum": 2100, "description": "西元年（分組與排序用）" },
+          "week": { "type": "integer", "minimum": 1, "maximum": 53 },
+          "periodStart": { "type": "string", "format": "date" },
+          "periodEnd": { "type": "string", "format": "date" },
+          "periodComputed": { "type": "boolean", "description": "期間是依疫情週推算的（舊站檔名沒寫日期），待權責單位核對" },
+          "publishedAt": { "type": "string", "format": "date" },
+          "fileUrl": { "type": "string", "pattern": "^(https://\\S+|/files/\\S+)$", "description": "檔案網址。搬遷前指向舊站 /File/Get/…；搬遷後改新站檔案庫 /files/…" },
+          "fileType": { "enum": ["pdf", "xlsx", "ods", "docx", "odt", "csv", "html"] },
+          "sizeKb": { "type": "integer", "minimum": 1 },
+          "note": { "type": "string", "maxLength": 200, "description": "這一期的附註（例：下期週報將視腸病毒疫情適時出刊）" }
+        }
+      }
+    }
+  }
+}

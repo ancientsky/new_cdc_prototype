@@ -140,6 +140,8 @@ export function configFromEnv(env = process.env) {
     stateFile: local('GATEWAY_STATE_FILE', '.local/gateway-state.json'),
     auditFile: local('GATEWAY_AUDIT_FILE', '.local/gateway-audit.jsonl'),
     outboxDir: local('OUTBOX_DIR', '.local/outbox'),
+    // 第八十六輪（INT-03）：Google Chat 聊天室的 Incoming Webhook；網址含 key／token，只能從環境變數來。空白＝只寫 .local/outbox/gchat/
+    chatWebhook: env.GOOGLE_CHAT_WEBHOOK || '',
     publicOrigin: env.PUBLIC_ORIGIN || '',
     csrfSecret: env.GATEWAY_CSRF_SECRET || '',
     // 第五十三輪：要不要拒絕沒帶版本碼的寫入（docs/deploy.md §25.6）。預設關：照舊接受，稽核記 baseHash: missing
@@ -188,7 +190,8 @@ export function createGatewayApi(opts = {}) {
   const git = opts.gitProvider ?? createGitProvider(cfg.git);
   const audit = createAuditLog(cfg.auditFile, { now });
   const store = createStateStore(cfg.stateFile);
-  const notifier = createNotifier({ outboxDir: cfg.outboxDir, now });
+  // 通知送不出去不擋送審（審核人仍可在後台「待我審核」看到），但記一筆稽核，管理者查得到哪幾則沒送到。
+  const notifier = createNotifier({ outboxDir: cfg.outboxDir, now, chatWebhook: cfg.chatWebhook, onError: (e) => audit.write('notify-failed', { result: 'error', detail: e }) });
   const units = readJSON(path.join(ROOT, 'content/master/units.json'), []);
   const unitNames = Object.fromEntries(units.map((u) => [u.id, u.name]));
   const validator = opts.validator ?? createValidator();

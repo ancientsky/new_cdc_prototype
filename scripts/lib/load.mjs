@@ -79,6 +79,9 @@ export function loadSite(config) {
     themes: readDirJSON(path.join(CONTENT, 'themes')),
     // 第六十二輪：互動模組（彩蛋、歷史上的今天、兒童測驗、決策模擬；有 enabled 開關與選填檔期。scripts/lib/interactives.mjs）
     interactives: readDirJSON(path.join(CONTENT, 'interactives')),
+    // 第八十八輪：院所名單（一份名單一筆；後台上傳 CSV。src/client/facility-rules.js）
+    facilities: readDirJSON(path.join(CONTENT, 'facilities')),
+    reports: readDirJSON(path.join(CONTENT, 'reports')), // 第八十九輪：定期報告與公開揭露系列
   };
   for (const list of Object.values(collections)) for (const item of list) item.sourceHash = sourceHashOf(item);
 

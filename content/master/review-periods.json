@@ -20,5 +20,7 @@
   "job": 0,
   "tender": 0,
   "theme": 0,
-  "interactive": 6
+  "interactive": 6,
+  "facilitylist": 6,
+  "reportseries": 6
 }

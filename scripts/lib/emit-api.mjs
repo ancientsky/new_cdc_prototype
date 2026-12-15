@@ -20,6 +20,9 @@ import { addLateTodos } from './governance.mjs';
 // 第八十輪：疫苗地圖院所快照 → v1/vaccine-sites/（docs/map-integration.md §2）
 import { buildSiteOutputs } from './vaxmap.mjs';
 import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
+import { letterPush } from './letter-push.mjs';
+import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js';
+import { REPORT_KINDS, FREQUENCIES, latestIssue, sortIssues } from '../../src/client/report-rules.js';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -439,6 +442,21 @@ export function emitApi(fullSite, write) {
   write('vaccines/schedule.csv', scheduleCsv(site.master.immunizationSchedule ?? [], (id) => site.master.vaccines.find((m) => m.id === id)?.name ?? id, (k) => STRINGS['zh-TW'][k] ?? k));
   put('v1/faq.json', published(c.faq).map(strip), {}, {}, 'Q&A');
   put('v1/news.json', [...published(c.news)].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 200).map(strip), {}, {}, '新聞稿／通函（近 200 則，含自動加註）');
+  // 第八十六輪（INT-05）：致醫界通函推播清單（LINE 疾管家用）。近 30 則、新到舊；push 為承辦人寫的短版或自動截短（pushSource 區分）
+  put('v1/letters-push.json', [...published(c.news)].filter((n) => n.newsType === 'letter').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 30)
+    .map((n) => ({ id: n.id, letterNo: n.letterNo ?? null, title: n.title, publishedAt: n.publishedAt, effectiveAt: n.effectiveAt ?? null, diseases: n.diseases ?? [], owner: n.owner, url: absUrl(pathOf(n)), push: letterPush(n) })),
+  {}, {}, '致醫界通函推播清單（近 30 則；push.title ≤ 40 字、push.body ≤ 200 字，pushSource：editor／auto）');
+  // 第八十八輪（FE-31、FE-36）：院所名單。清單一支、每份名單一支（含全部列），CSV 與後台上傳同格式（下載、改、再上傳）
+  const facs = published(c.facilities).sort((a, b) => a.id.localeCompare(b.id));
+  put('v1/facilities.json', facs.map((f) => ({ id: f.id, slug: f.slug, kind: f.kind, kindLabel: FACILITY_KINDS[f.kind] ?? f.kind, title: f.title, owner: f.owner, dataDate: f.dataDate, count: f.rows.length, verification: f.verification?.status ?? null, url: absUrl(pathOf(f)), api: absUrl(`/v1/facilities/${f.slug}.json`), csv: absUrl(`/facilities/${f.slug}.csv`) })), {}, {}, '院所名單目錄（旅遊醫學門診、愛滋指定醫事機構等；每份名單另有完整 JSON 與 CSV）');
+  for (const f of facs) {
+    put(`v1/facilities/${f.slug}.json`, { ...strip(f), kindLabel: FACILITY_KINDS[f.kind] ?? f.kind, csv: absUrl(`/facilities/${f.slug}.csv`) }, {}, {}, `院所名單：${f.title}`);
+    write(`facilities/${f.slug}.csv`, facilityCsv(f));
+  }
+  // 第八十九輪（FE-35、FE-37）：定期報告與公開揭露。目錄一支（含最新一期）、每個系列一支（全部期別，新到舊）
+  const reps = published(c.reports).sort((a, b) => a.id.localeCompare(b.id));
+  put('v1/reports.json', reps.map((r) => ({ id: r.id, slug: r.slug, kind: r.kind, kindLabel: REPORT_KINDS[r.kind] ?? r.kind, title: r.title, owner: r.owner, frequency: r.frequency, frequencyLabel: FREQUENCIES[r.frequency] ?? r.frequency, seriesState: r.seriesState ?? 'active', count: r.issues.length, latest: latestIssue(r), url: absUrl(pathOf(r)), api: absUrl(`/v1/reports/${r.slug}.json`), feed: absUrl(`/feeds/reports/${r.slug}.xml`) })), {}, {}, '定期報告與公開揭露目錄（腸病毒疫情週報、疫情監測速訊、捐款徵信、基金出國計畫執行情形等；latest 為最新一期）');
+  for (const r of reps) put(`v1/reports/${r.slug}.json`, { ...strip(r), issues: sortIssues(r.issues), kindLabel: REPORT_KINDS[r.kind] ?? r.kind, feed: absUrl(`/feeds/reports/${r.slug}.xml`) }, {}, {}, `定期報告：${r.title}`);
   put('v1/documents.json', [...published(c.documents)].sort((a, b) => (a.family ?? '').localeCompare(b.family ?? '') || (a.effectiveAt ?? '').localeCompare(b.effectiveAt ?? '')).map(strip), {}, { families: site.gov.families }, '文件全部版本（isCurrent、supersedes、supersededBy）；families 為版本鏈');
   put('v1/clarifications.json', published(c.clarifications).map(strip), {}, {}, '謠言澄清');
 

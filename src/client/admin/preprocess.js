@@ -681,7 +681,10 @@ export function buildExport(st) {
   switch (st.type) {
     case 'faq': out.question = st.title; out.answerMarkdown = st.body; break;
     case 'news': out.newsType = 'press'; out.bodyMarkdown = st.body; break;
-    case 'letter': out.type = 'letter'; out.newsType = 'letter'; out.bodyMarkdown = st.body; if (ex.letterNo) out.letterNo = /^\d+$/.test(ex.letterNo) ? Number(ex.letterNo) : ex.letterNo; break;
+    case 'letter': out.type = 'letter'; out.newsType = 'letter'; out.bodyMarkdown = st.body; if (ex.letterNo) out.letterNo = /^\d+$/.test(ex.letterNo) ? Number(ex.letterNo) : ex.letterNo;
+      // 第八十六輪（INT-05）：推播短版；兩格都要有才寫入（只填一格時 schema 會擋，交給驗證訊息提示）
+      if (ex.pushTitle || ex.pushBody) out.push = { title: ex.pushTitle ?? '', body: ex.pushBody ?? '' };
+      break;
     case 'clarification': out.claim = ex.claim || st.title; out.verdict = ex.verdict || 'false'; out.clarificationMarkdown = st.body; out.shareText = (ex.shareText || st.summary || '').slice(0, 300); break;
     case 'document':
       out.family = ex.family || 'doc.new-document'; out.docType = ex.docType || 'recommendation'; out.version = ex.version || today; out.effectiveAt = ex.effectiveAt || today;
@@ -1258,7 +1261,7 @@ export function itemToForm(item) {
   const body = type === 'faq' ? item.answerMarkdown : type === 'clarification' ? item.clarificationMarkdown : type === 'document' ? item.machineReadableMarkdown : type === 'disease' ? joinSections(item.blocks) : role ? item[role] : item.bodyMarkdown;
   const extra = {
     family: s(item.family), docType: s(item.docType), version: s(item.version), effectiveAt: s(item.effectiveAt), supersedes: s(item.supersedes),
-    letterNo: s(item.letterNo), claim: s(item.claim), verdict: s(item.verdict), shareText: s(item.shareText),
+    letterNo: s(item.letterNo), pushTitle: s(item.push?.title), pushBody: s(item.push?.body), claim: s(item.claim), verdict: s(item.verdict), shareText: s(item.shareText),
     disease: type === 'disease' ? item.id : '', vaccine: type === 'vaccine' ? item.id : '',
     mediaType: s(item.mediaType), youtube: s(item.youtubeId), producedAt: s(item.producedAt), versionLabel: s(item.basedOnVersionLabel), chapters: (item.chapters ?? []).map((c) => `${c.t} ${c.label}`).join('\n'), transcript: s(item.transcriptMarkdown), captions: item.captions ?? [],
     topicKind: s(item.kind), startAt: s(item.startAt), endAt: s(item.endAt), links: pipeJoin(item.links, [(l) => l.label, (l) => l.href, (l) => l.note]), contentIds: item.contentIds ?? [],

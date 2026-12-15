@@ -1,0 +1,76 @@
+{
+  "id": "reports.vicp-fund-travel",
+  "type": "reportseries",
+  "slug": "vicp-fund-travel",
+  "kind": "disclosure",
+  "title": "預防接種受害救濟基金出國計畫執行情形",
+  "owner": "unit.accounting",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "audience": [
+    "public"
+  ],
+  "summary": "非營業特種基金「預防接種受害救濟基金」每半年公開的出國計畫執行情形表（PDF）。",
+  "keywords": [
+    "預防接種受害救濟基金",
+    "出國計畫",
+    "執行情形",
+    "非營業基金",
+    "政府資訊公開"
+  ],
+  "frequency": "half-yearly",
+  "issueLabelSuffix": "預防接種受害救濟基金出國計畫執行情形表",
+  "sourceUrl": "https://www.cdc.gov.tw/Category/Page/GPwF16Z2nWtgOo7ZpdIhhw",
+  "verification": {
+    "status": "pending",
+    "note": "各期檔案取自現行官網「非營業基金出國計畫執行情形／預防接種受害救濟基金」頁（2026-12-15）。權責單位暫填主計室，待確認。",
+    "pendingItems": [
+      "逐期核對期別與檔案（搬遷時改存新站檔案庫）",
+      "確認權責單位與公開依據"
+    ],
+    "sources": [
+      {
+        "label": "現行官網：預防接種受害救濟基金出國計畫執行情形",
+        "url": "https://www.cdc.gov.tw/Category/Page/GPwF16Z2nWtgOo7ZpdIhhw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "issues": [
+    {"label": "115年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2026, "fileUrl": "https://www.cdc.gov.tw/File/Get/91eJH1F2ztGN02dRG094jg", "fileType": "pdf", "periodStart": "2026-01-01", "periodEnd": "2026-06-30"},
+    {"label": "114年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2025, "fileUrl": "https://www.cdc.gov.tw/File/Get/y3R1n24P9EOFJ22GlYmkIw", "fileType": "pdf", "periodStart": "2025-07-01", "periodEnd": "2025-12-31"},
+    {"label": "114年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2025, "fileUrl": "https://www.cdc.gov.tw/File/Get/WHL9aroO6tZjea1M010Qnw", "fileType": "pdf", "periodStart": "2025-01-01", "periodEnd": "2025-06-30"},
+    {"label": "113年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2024, "fileUrl": "https://www.cdc.gov.tw/File/Get/dEZB4WoUXuZJzmMVLAeaaw", "fileType": "pdf", "periodStart": "2024-07-01", "periodEnd": "2024-12-31"},
+    {"label": "113年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2024, "fileUrl": "https://www.cdc.gov.tw/File/Get/30tMwALdEaA_4OV4jIv6Ow", "fileType": "pdf", "periodStart": "2024-01-01", "periodEnd": "2024-06-30"},
+    {"label": "112年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2023, "fileUrl": "https://www.cdc.gov.tw/File/Get/1n9feTfVZiKpuu9E3Ewhvg", "fileType": "pdf", "periodStart": "2023-07-01", "periodEnd": "2023-12-31"},
+    {"label": "112年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2023, "fileUrl": "https://www.cdc.gov.tw/File/Get/cwaq1tz9m15rXgU-O2xERA", "fileType": "pdf", "periodStart": "2023-01-01", "periodEnd": "2023-06-30"},
+    {"label": "111年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/sVWzaNcPq36uHWaajWYuCg", "fileType": "pdf", "periodStart": "2022-07-01", "periodEnd": "2022-12-31"},
+    {"label": "111年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/yBBnM18yerHKVjjUamc_dg", "fileType": "pdf", "periodStart": "2022-01-01", "periodEnd": "2022-06-30"},
+    {"label": "110年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/81QFUxXZnDt8a58GDmCEFw", "fileType": "pdf", "periodStart": "2021-07-01", "periodEnd": "2021-12-31"},
+    {"label": "110年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/OSvI_0dsbPTlkB_-mtDC5A", "fileType": "pdf", "periodStart": "2021-01-01", "periodEnd": "2021-06-30"},
+    {"label": "109年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/coeyD6q7ml13ToSFPaJW5w", "fileType": "pdf", "periodStart": "2020-07-01", "periodEnd": "2020-12-31"},
+    {"label": "109年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/3KcsUeQEAcg-1Y2URnbAVQ", "fileType": "pdf", "periodStart": "2020-01-01", "periodEnd": "2020-06-30"},
+    {"label": "108年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2019, "fileUrl": "https://www.cdc.gov.tw/File/Get/5fVhI2evlvTBTFcRZN6Akw", "fileType": "pdf", "periodStart": "2019-07-01", "periodEnd": "2019-12-31"},
+    {"label": "108年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2019, "fileUrl": "https://www.cdc.gov.tw/File/Get/84LUS09ZnMVqvn1exv20mg", "fileType": "pdf", "periodStart": "2019-01-01", "periodEnd": "2019-06-30"},
+    {"label": "107年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2018, "fileUrl": "https://www.cdc.gov.tw/File/Get/tH59pRknLR-JED0cnjUTFg", "fileType": "pdf", "periodStart": "2018-07-01", "periodEnd": "2018-12-31"},
+    {"label": "107年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2018, "fileUrl": "https://www.cdc.gov.tw/File/Get/WUvfIGE-R_787qb9aQar9w", "fileType": "pdf", "periodStart": "2018-01-01", "periodEnd": "2018-06-30"},
+    {"label": "106年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2017, "fileUrl": "https://www.cdc.gov.tw/File/Get/mTY6zkAD5rKkqmawdkt2Bg", "fileType": "pdf", "periodStart": "2017-07-01", "periodEnd": "2017-12-31"},
+    {"label": "106年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2017, "fileUrl": "https://www.cdc.gov.tw/File/Get/uUefuNnRZr5wj-W7wfRG4Q", "fileType": "pdf", "periodStart": "2017-01-01", "periodEnd": "2017-06-30"},
+    {"label": "105年下半年預防接種受害救濟基金出國計畫執行情形表", "year": 2016, "fileUrl": "https://www.cdc.gov.tw/File/Get/OZDIPEq3TVUVK3DgSR-hvg", "fileType": "pdf", "periodStart": "2016-07-01", "periodEnd": "2016-12-31"},
+    {"label": "105年上半年預防接種受害救濟基金出國計畫執行情形表", "year": 2016, "fileUrl": "https://www.cdc.gov.tw/File/Get/YfEJy8AHN6qgcS0DtI9IxA", "fileType": "pdf", "periodStart": "2016-01-01", "periodEnd": "2016-06-30"}
+  ]
+}

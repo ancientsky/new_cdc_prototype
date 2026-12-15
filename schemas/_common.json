@@ -47,7 +47,9 @@
         "tender",
         "article",
         "theme",
-        "interactive"
+        "interactive",
+        "facilitylist",
+        "reportseries"
       ]
     },
     "title": {

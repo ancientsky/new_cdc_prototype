@@ -9,6 +9,7 @@ import { config } from '../../site.config.mjs';
 import { makeUrl } from './render.mjs';
 import { toRfc822 } from './dates.mjs';
 import { pathOf, mdPathOf, NOTICE_TYPES } from './governance.mjs';
+import { buildExtraFeeds } from './feeds-extra.mjs';
 // 第九輪（ARCHITECTURE 17.1）：排程中（publishAt 未到）內容不進 sitemap／llms.txt／RSS：各輸出函式先換成 publicView，再以 isPublic() 過濾
 import { isPublic, nowOf, publicView } from './lanes.mjs';
 // 第四十三輪：每則國際重要疫情資訊頁 /travel/alerts/{id}/ 與 feeds/travel-alerts.xml（docs/intl-epidemic.md §4）
@@ -255,7 +256,7 @@ export function buildLlms(fullSite, lang = 'zh-TW') {
 
 // ───────────────────────── feeds（RSS 2.0） ─────────────────────────
 
-function rss({ title, link, self, description, items, lastBuild }) {
+export function rss({ title, link, self, description, items, lastBuild, language = 'zh-TW' }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
@@ -263,7 +264,7 @@ function rss({ title, link, self, description, items, lastBuild }) {
   <link>${xmlEsc(link)}</link>
   <atom:link href="${xmlEsc(self)}" rel="self" type="application/rss+xml"/>
   <description>${xmlEsc(description)}</description>
-  <language>zh-TW</language>
+  <language>${xmlEsc(language)}</language>
   <lastBuildDate>${rfc822(lastBuild)}</lastBuildDate>
 ${items.map((it) => `  <item>
     <title>${xmlEsc(it.title)}</title>
@@ -444,6 +445,8 @@ export function emitSeo(site, write, opts = {}) {
   else write('robots.txt', buildRobots(site));
   for (const l of config.langs) write(`${l.path.replace(/^\//, '')}${l.path ? '/' : ''}llms.txt`, buildLlms(site, l.code));
   for (const [name, xml] of Object.entries(buildFeeds(site))) write(name, xml);
+  // 第八十七輪（FE-32、FE-33）：每個疾病一個頻道、英文頻道、澄清專區（衛福部轉載格式）。不進 feedCatalog（訂閱主題不變），見 feeds-extra.mjs
+  for (const [name, xml] of Object.entries(buildExtraFeeds(site))) write(name, xml);
   // 兩處都輸出：GitHub Pages 的 upload-pages-artifact v4+ 不打包 dot 目錄，.well-known/ 會被丟掉，退回 RFC 9116 允許的根目錄位置
   const secTxt = buildSecurityTxt(site);
   write('.well-known/security.txt', secTxt); write('security.txt', secTxt);

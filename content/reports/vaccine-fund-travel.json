@@ -1,0 +1,76 @@
+{
+  "id": "reports.vaccine-fund-travel",
+  "type": "reportseries",
+  "slug": "vaccine-fund-travel",
+  "kind": "disclosure",
+  "title": "疫苗基金出國計畫執行情形",
+  "owner": "unit.accounting",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "audience": [
+    "public"
+  ],
+  "summary": "非營業特種基金「疫苗基金」每半年公開的出國計畫執行情形表（PDF）。",
+  "keywords": [
+    "疫苗基金",
+    "出國計畫",
+    "執行情形",
+    "非營業基金",
+    "政府資訊公開"
+  ],
+  "frequency": "half-yearly",
+  "issueLabelSuffix": "疫苗基金出國計畫執行情形表",
+  "sourceUrl": "https://www.cdc.gov.tw/Category/Page/Yg8mjiK8IjiQrRxyJehnwg",
+  "verification": {
+    "status": "pending",
+    "note": "各期檔案取自現行官網「非營業基金出國計畫執行情形／疫苗基金」頁（2026-12-15）。權責單位暫填主計室，待確認。",
+    "pendingItems": [
+      "逐期核對期別與檔案（搬遷時改存新站檔案庫）",
+      "確認權責單位與公開依據"
+    ],
+    "sources": [
+      {
+        "label": "現行官網：疫苗基金出國計畫執行情形",
+        "url": "https://www.cdc.gov.tw/Category/Page/Yg8mjiK8IjiQrRxyJehnwg",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "issues": [
+    {"label": "115年上半年疫苗基金出國計畫執行情形表", "year": 2026, "fileUrl": "https://www.cdc.gov.tw/File/Get/Dt_kNkd0W4t-cGYlCN5pbA", "fileType": "pdf", "periodStart": "2026-01-01", "periodEnd": "2026-06-30"},
+    {"label": "114年下半年疫苗基金出國計畫執行情形表", "year": 2025, "fileUrl": "https://www.cdc.gov.tw/File/Get/DN73mu6kRYKWPM1-leBxFg", "fileType": "pdf", "periodStart": "2025-07-01", "periodEnd": "2025-12-31"},
+    {"label": "114年上半年疫苗基金出國計畫執行情形表", "year": 2025, "fileUrl": "https://www.cdc.gov.tw/File/Get/uy6gYP96UQZuTDsppF2qdw", "fileType": "pdf", "periodStart": "2025-01-01", "periodEnd": "2025-06-30"},
+    {"label": "113年下半年疫苗基金出國計畫執行情形表", "year": 2024, "fileUrl": "https://www.cdc.gov.tw/File/Get/owhEtwcU5r4FpYOcSbUeJA", "fileType": "pdf", "periodStart": "2024-07-01", "periodEnd": "2024-12-31"},
+    {"label": "113年上半年疫苗基金出國計畫執行情形表", "year": 2024, "fileUrl": "https://www.cdc.gov.tw/File/Get/ygr-Yqs_0MGS_cOL7OQogw", "fileType": "pdf", "periodStart": "2024-01-01", "periodEnd": "2024-06-30"},
+    {"label": "112年下半年疫苗基金出國計畫執行情形表", "year": 2023, "fileUrl": "https://www.cdc.gov.tw/File/Get/qkyvRCrkUqfV9UgNEOAtuQ", "fileType": "pdf", "periodStart": "2023-07-01", "periodEnd": "2023-12-31"},
+    {"label": "112年上半年疫苗基金出國計畫執行情形表", "year": 2023, "fileUrl": "https://www.cdc.gov.tw/File/Get/cc1kksS99MNmKlMeZ4q7kA", "fileType": "pdf", "periodStart": "2023-01-01", "periodEnd": "2023-06-30"},
+    {"label": "111年下半年疫苗基金出國計畫執行情形表", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/6GRPjzQux58Uf-MH8ewyWQ", "fileType": "pdf", "periodStart": "2022-07-01", "periodEnd": "2022-12-31"},
+    {"label": "111年上半年疫苗基金出國計畫執行情形表", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/qQky9nziCMqIn3dxGLGtuw", "fileType": "pdf", "periodStart": "2022-01-01", "periodEnd": "2022-06-30"},
+    {"label": "110年下半年疫苗基金出國計畫執行情形表", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/hfiLhy9lIAcNvtGbi-drbg", "fileType": "pdf", "periodStart": "2021-07-01", "periodEnd": "2021-12-31"},
+    {"label": "110年上半年疫苗基金出國計畫執行情形表", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/-1GA7xZQb4AKxX2hxW_6tg", "fileType": "pdf", "periodStart": "2021-01-01", "periodEnd": "2021-06-30"},
+    {"label": "109年下半年疫苗基金出國計畫執行情形表", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/s2ykrlb-gy1vypplIJZrgA", "fileType": "pdf", "periodStart": "2020-07-01", "periodEnd": "2020-12-31"},
+    {"label": "109年上半年疫苗基金出國計畫執行情形表", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/GtccTIDErUeZav_QiPhm3w", "fileType": "pdf", "periodStart": "2020-01-01", "periodEnd": "2020-06-30"},
+    {"label": "108年下半年疫苗基金出國計畫執行情形表", "year": 2019, "fileUrl": "https://www.cdc.gov.tw/File/Get/WpuMQn2OzUxxstfcsnTt7w", "fileType": "pdf", "periodStart": "2019-07-01", "periodEnd": "2019-12-31"},
+    {"label": "108年上半年疫苗基金出國計畫執行情形表", "year": 2019, "fileUrl": "https://www.cdc.gov.tw/File/Get/LBxy0H9AG3yOuQyroN8lqg", "fileType": "pdf", "periodStart": "2019-01-01", "periodEnd": "2019-06-30"},
+    {"label": "107年下半年疫苗基金出國計畫執行情形表", "year": 2018, "fileUrl": "https://www.cdc.gov.tw/File/Get/qMc7W37MdJ_ppNnBYr53kg", "fileType": "pdf", "periodStart": "2018-07-01", "periodEnd": "2018-12-31"},
+    {"label": "107年上半年疫苗基金出國計畫執行情形表", "year": 2018, "fileUrl": "https://www.cdc.gov.tw/File/Get/wMetG_s1uO_5WjqAO4hECw", "fileType": "pdf", "periodStart": "2018-01-01", "periodEnd": "2018-06-30"},
+    {"label": "106年下半年疫苗基金出國計畫執行情形表", "year": 2017, "fileUrl": "https://www.cdc.gov.tw/File/Get/2wdgkEFEjpTfaFg9q3I24A", "fileType": "pdf", "periodStart": "2017-07-01", "periodEnd": "2017-12-31"},
+    {"label": "106年上半年疫苗基金出國計畫執行情形表", "year": 2017, "fileUrl": "https://www.cdc.gov.tw/File/Get/dp-zLa1KpJ18U8y9hP0Rcg", "fileType": "pdf", "periodStart": "2017-01-01", "periodEnd": "2017-06-30"},
+    {"label": "105年下半年疫苗基金出國計畫執行情形表", "year": 2016, "fileUrl": "https://www.cdc.gov.tw/File/Get/5JIL5guQW7g_RuAzYJsvYg", "fileType": "pdf", "periodStart": "2016-07-01", "periodEnd": "2016-12-31"},
+    {"label": "105年上半年疫苗基金出國計畫執行情形表", "year": 2016, "fileUrl": "https://www.cdc.gov.tw/File/Get/sYCEHiXsYP0BQv1Jfd9CGw", "fileType": "pdf", "periodStart": "2016-01-01", "periodEnd": "2016-06-30"}
+  ]
+}

@@ -19,6 +19,7 @@
 | 開放資料 API | `/v1/*.json`（59 個端點，`/openapi.json` 有規格，`/developers/` 有說明） | 疾病、疫苗與時程主檔、FAQ、新聞、文件版本鏈、澄清稿、疫情態勢、旅遊疫情、申請服務、通報時限表… 每個檔都有 `meta.etag`、`meta.lastModified` | 要結構化資料的系統（例如「現在登革熱態勢是哪一級」直接讀 `situation.json`） |
 | 答案索引 | `/v1/search-index.json`（民眾版，約 750 段、1.8 MB）、`/v1/search-index-pro.json`（專業版，2.9 MB） | 智慧問答用的段落：每段有句子陣列、網址＋錨點、權責單位、審閱日、對象、語言（中文 565 段、英文 146 段、越南文 35 段…） | 要「可引用的句子」的系統，也就是疾管家 |
 | 舊網址對照 | `/v1/legacy-map.json`、`/v1/redirects.json` | 舊站網址 → 新站網址 | 疾管家選單與罐頭回覆裡寫死的舊網址要全部換掉（[migration-playbook.md](migration-playbook.md) 切換日 T-0 已列） |
+| 通函推播（第八十六輪） | `/v1/letters-push.json` | 近 30 則致醫界通函的推播短版：`push.title` ≤ 40 字、`push.body` ≤ 200 字；承辦人寫的標 `pushSource: editor`，自動截短的標 `auto` | 疾管家推播醫事人員：比對 `meta.etag` 判斷有沒有新通函，不必爬新聞列表（[deploy.md](deploy.md) §36.2） |
 | 全文搜尋 | `/search/`（Pagefind，純前端） | 找「含這些字的頁面」 | 不適合機器人（沒有 HTTP 端點，結果是頁面不是句子） |
 
 所有出口都由同一次建置產生（push 到 `main` 或每 2 小時排程），所以疾管家讀到的永遠和網頁一致，不會有「網站改了、機器人還在講舊的」。

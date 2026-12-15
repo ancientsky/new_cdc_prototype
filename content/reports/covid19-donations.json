@@ -1,0 +1,89 @@
+{
+  "id": "reports.covid19-donations",
+  "type": "reportseries",
+  "slug": "covid19-donations",
+  "kind": "disclosure",
+  "title": "COVID-19 相關捐贈公開徵信",
+  "owner": "unit.secretariat",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "audience": [
+    "public"
+  ],
+  "summary": "嚴重特殊傳染性肺炎（COVID-19）期間接受各界捐款、防疫物資與檢驗試劑的捐贈者基本資料與辦理情形（PDF）。",
+  "keywords": [
+    "COVID-19",
+    "捐贈",
+    "公開徵信",
+    "防疫物資",
+    "政府資訊公開"
+  ],
+  "frequency": "irregular",
+  "seriesState": "ended",
+  "stateNote": "COVID-19 防疫捐贈已結案，最後一次公開徵信涵蓋至 113 年 12 月 31 日；本系列不再新增。",
+  "sourceUrl": "https://www.cdc.gov.tw/Category/MPage/9ajYCvoTTc65Me9ePYz7NA",
+  "verification": {
+    "status": "pending",
+    "note": "各期檔案取自現行官網「嚴重特殊傳染性肺炎(COVID-19)相關捐贈」頁（2026-12-15）。權責單位暫填秘書室，待確認。",
+    "pendingItems": [
+      "逐期核對期別與檔案（搬遷時改存新站檔案庫）",
+      "確認權責單位與公開依據"
+    ],
+    "sources": [
+      {
+        "label": "現行官網：COVID-19 相關捐贈公開徵信",
+        "url": "https://www.cdc.gov.tw/Category/MPage/9ajYCvoTTc65Me9ePYz7NA",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "issues": [
+    {"label": "公開徵信： 1090210-1120630嚴重特殊傳染性肺炎防疫工作捐款清冊", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/NXr_Qkm-zQsfs2S2hOqYIg", "fileType": "pdf"},
+    {"label": "公開徵信_1090210-1131231嚴重特殊傳染性肺炎防疫工作捐款辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/cN83vEjAA56PP1dTcRKmJQ", "fileType": "pdf"},
+    {"label": "109年8月12日裕懋興業股份有限公司捐贈熔噴不織布之基本資料及辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/Seg6xM1ZF2HChJBG1jD4qQ", "fileType": "pdf"},
+    {"label": "111年12月接受主動捐贈防疫藥品公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/yJ1PnK6mG1gXB2aNBYza7w", "fileType": "pdf"},
+    {"label": "111年冷泉港生物科技股份有限公司捐贈快篩試劑公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/NsExnvQpO2c7YyQK6a0kmg", "fileType": "pdf"},
+    {"label": "111年1月1日至111年6月30日個人防護裝備及儀器設備公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/GY-zd1t8XrIWFfC7sLgQfQ", "fileType": "pdf"},
+    {"label": "111年達亞股份有限公司捐贈新冠病毒檢測試劑公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/EYyQsX_2r2YvUmvwTIvU5A", "fileType": "pdf"},
+    {"label": "110年3、7、10月晟霖投資股份有限公司捐贈新冠病毒檢測儀器、試劑公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/EFlD76TsXYR6mLMYMa993w", "fileType": "pdf"},
+    {"label": "110年8月16日至111年6月30日針具公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/Lzfu5bGe_5DQBJe--lAthQ", "fileType": "pdf"},
+    {"label": "110年東野精機股份有限公司捐贈醫用口罩公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/UQKp0FEz2MrdCPoEniJddg", "fileType": "pdf"},
+    {"label": "110年7月14日、8月9日 瑞磁生物科技集團子公司Applied BioCode Inc. 捐贈新冠病毒檢測儀器、試劑公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/XJTzqsAtZtjG-13fw7Np9A", "fileType": "pdf"},
+    {"label": "110年7月15日泉沂醫學科技股份有限公司捐贈新冠病毒核酸檢測試劑組公開徵信捐贈表_捐贈人之基本資料及辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/zA387FkrnxhvpJVob5W2eQ", "fileType": "pdf"},
+    {"label": "110年2月1日至110年6月30日個人防護裝備及儀器設備公開徵信捐贈表_捐贈人之基本資料", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/u6G1gcKo6RTPoWr89JmTwA", "fileType": "pdf"},
+    {"label": "110年2月1日至110年6月30日個人防護裝備及儀器設備公開徵信捐贈表_辦理情形", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/xrw-dehLQQgT8ran5H1glw", "fileType": "pdf"},
+    {"label": "109年1月1日至110年1月29日個人防護裝備公開徵信捐贈表_辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/nUvRRfwEE71XdtHekxMB8g", "fileType": "pdf"},
+    {"label": "109年1月1日至110年1月29日個人防護裝備公開徵信捐贈表_捐贈人之基本資料", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/eXbs9PmU7pbGjp16yfi_6g", "fileType": "pdf"},
+    {"label": "109年2月6日接受公開徵信：台灣歐姆龍健康事業股份有限公司捐贈100支耳溫槍", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/9Vtwv-b8LVHP-W4zFSoBug", "fileType": "pdf"},
+    {"label": "109年3月18日接受156台移動式檢查屏風捐贈公開徵信_捐贈者基本資料及辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/SNKEIQUXx0TlxOhAo_aRiQ", "fileType": "pdf"},
+    {"label": "109年3月31日接受2台自動化核酸純化萃取儀器MaqPurix 24、100組病原核酸純化萃取套組(B)公開徵信捐贈表_捐贈者基本資料及辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/wEZXz7uDXD29j1eLlo6WXw", "fileType": "pdf"},
+    {"label": "109年4月15日接受40台移動式檢查屏風捐贈公開徵信_捐贈者基本資料及辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/3DiVPHsYgY6kOVnfSqNttA", "fileType": "pdf"},
+    {"label": "109年1月1日至109年12月31日接受防疫藥物捐贈公開徵信_捐贈者基本資料及辦理情形", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/2-PUcwE0ZSWKXab4IoXtDw", "fileType": "pdf"},
+    {"label": "1110701-1111231公開徵信(辦理情形)", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/cXT0p_yDUQ4tQRYtWTNPbg", "fileType": "pdf"},
+    {"label": "1110701-1111231公開徵信(捐贈人基本資料)", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/yij30aeIXWG0B5uGbcv-kw", "fileType": "pdf"},
+    {"label": "公開徵信：1110101-0630中央流行疫情指揮中心非防疫物資支出明細表(附件二)", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/v4mFXe6uoyEPnimPqeieRQ", "fileType": "pdf"},
+    {"label": "公開徵信：1110101-0630中央流行疫情指揮中心非防疫物資捐贈清冊(附件一)", "year": 2022, "fileUrl": "https://www.cdc.gov.tw/File/Get/f_AwLRcCRWoTPsoDXYIecQ", "fileType": "pdf"},
+    {"label": "公開徵信：1100701-1101231中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件二).xlsx", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/6I0o-_ZZuBS7boPuN39WDw", "fileType": "pdf"},
+    {"label": "公開徵信：1100701-1101231中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件一).xlsx", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/Gi90_t4UklG5BwZQQKkHRg", "fileType": "pdf"},
+    {"label": "公開徵信：1100101-0630中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件二)", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/8g1i9iR2QBklyeKDrEAVCA", "fileType": "pdf"},
+    {"label": "公開徵信：1100101-0630中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件一)", "year": 2021, "fileUrl": "https://www.cdc.gov.tw/File/Get/mLBGPkjpTjfO7Uk3uL6F7w", "fileType": "pdf"},
+    {"label": "公開徵信：1090619-1231中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件二)", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/Ao8XZDYmifcFecZ6B5a2_w", "fileType": "pdf"},
+    {"label": "公開徵信：1090619-1231中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件一)", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/pQOO_Ug7fkCK6xGjLkfwWg", "fileType": "pdf"},
+    {"label": "公開徵信：1090206-0618中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件二)", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/K8j9E5SboxM3kHB5W2Cwlw", "fileType": "pdf"},
+    {"label": "公開徵信：1090206-0618中央流行疫情指揮中心捐贈非防疫物資清冊及支出明細表(附件一)", "year": 2020, "fileUrl": "https://www.cdc.gov.tw/File/Get/FfV1MwW5ldr-VLE-Wv5eBg", "fileType": "pdf"}
+  ]
+}

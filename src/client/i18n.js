@@ -2391,6 +2391,21 @@ const ROWS_R83_REPORT = {
 };
 for (const [key, vals] of Object.entries(ROWS_R83_REPORT)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 
+// 第八十七輪（FE-32、FE-33）：訂閱頁的「更多頻道」與疾病頁的 RSS 連結。英文由原型撰寫；其餘五語為機器初稿、待審。
+const ROWS_R87 = {
+  'subscribe.more.h': ['更多頻道：依疾病、英文、澄清專區', 'More feeds: by disease, English, fact checks', 'その他のフィード：疾病別・英語・ファクトチェック', 'Iba pang feed: ayon sa sakit, Ingles, fact check', 'Kênh khác: theo bệnh, tiếng Anh, đính chính', 'Umpan lain: per penyakit, bahasa Inggris, klarifikasi', 'ฟีดเพิ่มเติม: ตามโรค ภาษาอังกฤษ และการชี้แจงข่าวลือ'],
+  'subscribe.more.lead': ['只想追蹤一種疾病？每個疾病都有自己的頻道，疾病頁、新聞稿、致醫界通函、Q&A、指引新版有更新時都會出現。這些頻道不提供 Email 訂閱。', 'Only following one disease? Each disease has its own feed that covers page updates, press releases, letters to physicians, Q&As and new guideline versions. These feeds are not available by email.', '一つの疾病だけを追いたい場合は、疾病ごとのフィードをご利用ください。疾病ページ、プレスリリース、医療機関向け通知、Q&A、ガイドライン改訂が含まれます。メール配信はありません。', 'Isang sakit lang ang sinusundan? May sariling feed ang bawat sakit para sa mga update ng pahina, press release, liham sa mga doktor, Q&A at bagong bersyon ng gabay. Walang email para sa mga feed na ito.', 'Chỉ theo dõi một bệnh? Mỗi bệnh có kênh riêng gồm cập nhật trang bệnh, thông cáo báo chí, thư gửi bác sĩ, hỏi đáp và hướng dẫn mới. Các kênh này không có đăng ký qua email.', 'Hanya mengikuti satu penyakit? Setiap penyakit punya umpan sendiri berisi pembaruan halaman, siaran pers, surat untuk dokter, tanya jawab, dan pedoman versi baru. Umpan ini tidak tersedia lewat email.', 'ติดตามเพียงโรคเดียว? แต่ละโรคมีฟีดของตัวเอง ครอบคลุมการปรับปรุงหน้าโรค ข่าวประชาสัมพันธ์ หนังสือถึงแพทย์ ถาม-ตอบ และแนวทางฉบับใหม่ ฟีดเหล่านี้ไม่มีบริการทางอีเมล'],
+  'subscribe.more.disease': ['依疾病', 'By disease', '疾病別', 'Ayon sa sakit', 'Theo bệnh', 'Per penyakit', 'ตามโรค'],
+  'subscribe.more.other': ['其他頻道', 'Other feeds', 'その他のフィード', 'Iba pang feed', 'Kênh khác', 'Umpan lain', 'ฟีดอื่น'],
+  'subscribe.more.diseases': ['傳染病介紹（疾病頁更新）', 'Disease pages (updates)', '感染症紹介（疾病ページの更新）', 'Mga pahina ng sakit (update)', 'Trang bệnh (cập nhật)', 'Halaman penyakit (pembaruan)', 'หน้าโรค (การปรับปรุง)'],
+  'subscribe.more.clar': ['澄清專區（最新 20 則）', 'Fact checks (latest 20)', 'ファクトチェック（最新20件）', 'Fact check (pinakabagong 20)', 'Đính chính tin đồn (20 tin mới nhất)', 'Klarifikasi (20 terbaru)', 'การชี้แจงข่าวลือ (ล่าสุด 20 รายการ)'],
+  'subscribe.more.enNews': ['英文新聞稿', 'Press releases in English', '英語プレスリリース', 'Press release sa Ingles', 'Thông cáo báo chí tiếng Anh', 'Siaran pers bahasa Inggris', 'ข่าวประชาสัมพันธ์ภาษาอังกฤษ'],
+  'subscribe.more.enDiseases': ['英文疾病介紹', 'Health topics in English', '英語の疾病紹介', 'Mga paksang pangkalusugan sa Ingles', 'Chủ đề sức khỏe tiếng Anh', 'Topik kesehatan bahasa Inggris', 'หัวข้อสุขภาพภาษาอังกฤษ'],
+  'subscribe.more.count': ['{n} 筆', '{n} items', '{n}件', '{n} item', '{n} mục', '{n} item', '{n} รายการ'],
+  'disease.rss': ['訂閱這個疾病的更新（RSS）', 'Follow this disease (RSS)', 'この疾病の更新を購読（RSS）', 'Sundan ang sakit na ito (RSS)', 'Theo dõi bệnh này (RSS)', 'Ikuti penyakit ini (RSS)', 'ติดตามโรคนี้ (RSS)'],
+};
+for (const [key, vals] of Object.entries(ROWS_R87)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
+
 // translation.bar.reviewed 的 {lang} 佔位：zh 版用語言名稱
 STRINGS['zh-TW']['translation.bar.reviewed'] = STRINGS['zh-TW']['translation.bar.reviewed'].replace('{lang}', '翻譯');
 

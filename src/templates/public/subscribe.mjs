@@ -5,6 +5,7 @@
 import { html, raw } from '../../../scripts/lib/render.mjs';
 import { ldFor, pageHead, sectionHead } from './_partials.mjs';
 import { feedCatalog } from '../../../scripts/lib/feed-catalog.mjs';
+import { diseaseFeedRows, diseaseFeedPath } from '../../../scripts/lib/feeds-extra.mjs';
 import { TOPIC_IDS, MAIL_LANGS } from '../../client/subscribe-rules.js';
 // 第三十輪（#55）：site.config.mjs forms.newsletter 設了 post 端點 ⇒ subscribe.js 直接用 createHttpBackend({ base: 端點 })（同一份 /api/subscriptions* 契約），
 // 不再偵測本機模擬後端；Email 區塊上方一律顯示收件單位與個資蒐集告知。
@@ -62,6 +63,23 @@ function rssSection(ctx, feeds) {
         <td><a href="${f.url}" type="application/rss+xml"><code>${f.url}</code></a> <button type="button" class="c-btn c-btn--ghost c-btn--sm c-sub__copy" data-copy-text="${f.url}" data-done="${t('copied')}">${t('subscribe.rss.copy')}<span class="sr-only"> ${t(`subscribe.topic.${f.id}`)}</span></button></td></tr>`;
     })}</tbody></table></div>
   <p class="muted">${t('subscribe.rss.note')}</p>
+</section>`;
+}
+
+/** 第八十七輪：每個疾病一個頻道＋英文＋澄清專區。不進 Email 主題（疾病有幾十個，表單會太長），只列 RSS 網址 */
+function moreFeedsSection(ctx) {
+  const { t, site, url, lang } = ctx;
+  const rows = diseaseFeedRows(site);
+  const feedUrl = (p) => url(p, { absolute: true, noLang: true });
+  const name = (m) => (lang === 'zh-TW' ? m.name : m.i18n?.[lang]?.name ?? m.nameEn ?? m.name);
+  const other = [['/feeds/diseases.xml', 'subscribe.more.diseases'], ['/feeds/clarifications.xml', 'subscribe.more.clar'], ['/feeds/en/news.xml', 'subscribe.more.enNews'], ['/feeds/en/diseases.xml', 'subscribe.more.enDiseases']];
+  return html`<section class="c-sub__sec" id="rss-more" aria-labelledby="h-rss-more">
+  ${sectionHead(ctx, { id: 'h-rss-more', title: t('subscribe.more.h') })}
+  <p>${t('subscribe.more.lead')}</p>
+  <h3>${t('subscribe.more.other')}</h3>
+  <ul class="c-linklist">${other.map(([p, k]) => html`<li><a href="${feedUrl(p)}" type="application/rss+xml">${t(k)}</a> <code class="muted">${feedUrl(p)}</code></li>`)}</ul>
+  <h3>${t('subscribe.more.disease')}</h3>
+  <ul class="c-linklist c-sub__dfeeds" data-disease-feeds>${rows.map(({ master: m, items }) => html`<li><a href="${feedUrl(diseaseFeedPath(m.slug))}" type="application/rss+xml">${name(m)}</a> <span class="muted">${t('subscribe.more.count', { n: items.length })}</span></li>`)}</ul>
 </section>`;
 }
 
@@ -159,6 +177,7 @@ export function render(ctx) {
 <div class="c-subscribe">
   <nav aria-label="${t('subscribe.toc')}"><ul class="c-linklist c-linklist--inline"><li><a href="#rss">${t('subscribe.ch.rss')}</a></li><li><a href="#line">${t('subscribe.ch.line')}</a></li><li><a href="#email">${t('subscribe.ch.email')}</a></li></ul></nav>
   ${rssSection(ctx, feeds)}
+  ${moreFeedsSection(ctx)}
   ${lineSection(ctx)}
   ${emailSection(ctx)}
 </div>`;

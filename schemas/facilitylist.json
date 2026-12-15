@@ -1,0 +1,45 @@
+{
+  "$id": "https://cdc-prototype/schemas/facilitylist.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "院所名單（第八十八輪，規格 FE-31、FE-36、MIG-07）：一份名單＝一筆內容。承辦人在後台上傳 CSV，前台自動有縣市與服務篩選、CSV 下載與列印；規則在 src/client/facility-rules.js",
+  "allOf": [{ "$ref": "_common.json" }],
+  "type": "object",
+  "required": ["slug", "kind", "dataDate", "rows"],
+  "properties": {
+    "type": { "const": "facilitylist" },
+    "id": { "type": "string", "pattern": "^facilities\\.[a-z0-9][a-z0-9-]*$", "description": "facilities.<slug>" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "網址 /facilities/<slug>/、下載檔 /facilities/<slug>.csv" },
+    "kind": { "type": "string", "description": "名單種類代碼（FACILITY_KINDS，src/client/facility-rules.js）" },
+    "dataDate": { "type": "string", "format": "date", "description": "名單資料日（院所名單常常和審閱日不同：資料日＝這份名單反映哪一天的合約狀態）" },
+    "sourceUrl": { "type": "string", "pattern": "^https?://", "description": "名單來源（舊站頁面或主管機關公告）" },
+    "diseases": { "type": "array", "items": { "type": "string", "pattern": "^disease\\." } },
+    "services": {
+      "type": "object",
+      "description": "這份名單的服務代碼 → 顯示名稱（例：mpox-selfpay → M痘疫苗自費接種服務）。前台的服務篩選與 CSV 服務欄都用它",
+      "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9-]*$" }
+    },
+    "contactNote": { "type": "string", "maxLength": 300, "description": "給民眾的提醒（例：看診時間請先電話確認）" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "county", "phone", "address"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "county": { "type": "string", "description": "縣市主檔名稱（content/master/counties.json），例：臺北市" },
+          "district": { "type": "string", "maxLength": 10 },
+          "department": { "type": "string", "maxLength": 60 },
+          "phone": { "type": "string", "maxLength": 60 },
+          "address": { "type": "string", "maxLength": 120 },
+          "services": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "nhiCode": { "type": "string", "pattern": "^[0-9A-Za-z]{10}[A-Za-z]?$" },
+          "note": { "type": "string", "maxLength": 200 }
+        }
+      }
+    }
+  }
+}
