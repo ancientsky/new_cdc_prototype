@@ -5,7 +5,7 @@
 // 規則只有一份：新增或調整請改這裡，tests/answer.test.mjs 與 tests/round98-sec.test.mjs 會一起驗。
 
 export const PII_RULES = [
-  { kind: 'id', re: /(?<![A-Za-z0-9])[A-Z][1289]\d{8}(?!\d)/g, label: '[身分證]' },
+  { kind: 'id', re: /(?<![A-Za-z0-9])[A-Za-z][1289]\d{8}(?!\d)/g, label: '[身分證]' },
   { kind: 'card', re: /(?<!\d)(?:\d{4}[- ]){3}\d{4}(?!\d)/g, label: '[卡號]' },
   { kind: 'nhi', re: /(?<!\d)\d{12}(?!\d)/g, label: '[健保卡號]' },
   { kind: 'mobile', re: /(?<!\d)(?:\+?886[-\s]?|0)9\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)/g, label: '[電話]' },
@@ -22,8 +22,12 @@ export function maskPII(text) { return maskPIIDetailed(text).text; }
 // 第七十三輪（資安稽核 F-2）：regex 對超長輸入是 O(n²)（32k 字約 6 秒）；入口一律截到 MAX_IN 字。超長輸入只處理前 MAX_IN 字（其餘捨棄）。
 const MAX_IN = 2000;
 
+// 第九十九輪（#193 驗收）：全形英數（Ａ１２３、０９１２…）與小寫開頭的身分證字號原本漏網。比對前先把全形英數與 ＋－＠．（） 轉半形；
+// 中文標點（，？）不轉，問句其餘部分不變。
+const toHalf = (s) => s.replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF0B\uFF0D\uFF20\uFF0E\uFF08\uFF09]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\u3000/g, ' ');
+
 export function maskPIIDetailed(text) {
-  let out = String(text ?? '').slice(0, MAX_IN);
+  let out = toHalf(String(text ?? '').slice(0, MAX_IN));
   const hits = [];
   for (const r of PII_RULES) {
     out = out.replace(r.re, (...m) => { hits.push(r.kind); return r.label.includes('$1') ? r.label.replace('$1', m[1]) : r.label; });

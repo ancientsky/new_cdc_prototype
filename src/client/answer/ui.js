@@ -160,7 +160,7 @@ async function render(r, deps) {
   // 第九十八輪（#199）：相關程度較低 ⇒ 改用「相關頁面」連結清單，不套「回答 · AI 整理」外框（外框本身就在說「這是官方給你的答案」）
   if (lowRel && !r.stats && r.sentences?.length) {
     parts.push(`<p class="c-answer__lowrel" role="note">${esc(L('lowRelevance'))}：${esc(L('lowRelevanceSub'))}</p>`);
-    parts.push(traditionalList(r.sources.map((x) => ({ ...x, summary: r.sentences.find((t) => t.n?.includes(x.n))?.text, ownerName: ownerLabel(x), publishedAt: /^(news|letter)$/.test(x.type) && x.publishedAt })), L('relatedListH')));
+    parts.push(traditionalList(r.sources.map((x) => ({ ...x, summary: r.sentences.find((t) => t.n?.includes(x.n))?.text, ownerName: ownerLabel(x), publishedAt: /^(news|letter)$/.test(x.type) && x.publishedAt, old: x.old })), L('relatedListH')));
   } else if (!r.stats && r.sentences?.length) {
     const tnote = r.translationNote === 'showing-source' ? L('translationSource') : r.translationNote === 'machine' ? L('translationMachine') : '';
     parts.push(`<section class="c-answer__body" aria-labelledby="ans-h">

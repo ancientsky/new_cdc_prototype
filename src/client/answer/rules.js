@@ -73,8 +73,9 @@ export const QUERY_FACETS = [/(費用|錢|自付|自費|部分負擔|免費|公�
 // 第九十八輪（#194／#199）：問句類型 → 答案句必須講到的資訊（q 問句、a 答案句；n＝另外還要有天數之類的數字）。
 // 與 QUERY_FACETS 不同：QUERY_FACETS 判斷「答案與問句同一面向」（題目層級），這裡判斷「答案句真的給了這一面的資訊」（句子層級）。評估集 expect.facet 也用這張表（judge.js）。
 // 「自費」不算費用資訊（只說要自己付，沒說多少、去哪裡問），「傳染力強」不算傳染期（沒說多久）
+// 第九十九輪（#199 驗收）：費用另有 p＝「價格」——只寫到公費／補助、沒有金額或免費字樣時照答，但加註站內沒有價格（core.js）
 export const ASK_FACETS = [
-  { key: 'cost', zh: '費用', en: 'cost', q: /(多少錢|費用|價格|價錢|收費|要錢|貴不貴|\bhow much\b|\bcosts?\b|\bprice\b)/i, a: /(\d[\d,]*\s*元|新臺幣|NT\$|免費|公費|免付費|不用錢|不需(付費|費用)|不收費|給付|部分負擔|補助|自付額|\bfree\b|government-funded|publicly funded|\bfees?\b|\bcosts?\b)/i },
+  { key: 'cost', zh: '費用', en: 'cost', q: /(多少錢|費用|價格|價錢|收費|要錢|貴不貴|\bhow much\b|\bcosts?\b|\bprice\b)/i, a: /(\d[\d,]*\s*元|新臺幣|NT\$|免費|公費|免付費|不用錢|不需(付費|費用)|不收費|給付|部分負擔|補助|自付額|\bfree\b|government-funded|publicly funded|\bfees?\b|\bcosts?\b)/i, p: /(\d[\d,]*\s*元|NT\$|免費|不用錢|不收費|不需(付費|費用)|\bfree\b)/i },
   { key: 'symptom', zh: '症狀', en: 'symptoms', q: /(症狀|徵兆|徵象|前兆|會怎樣|什麼感覺|\bsymptoms?\b)/i, a: /(症狀|發燒|咳嗽|腹瀉|嘔吐|疹|頭痛|肌肉|疲倦|倦怠|喉嚨|流鼻水|腹痛|黃疸|呼吸困難|呼吸急促|喘|結膜|水泡|潰瘍|抽搐|意識|徵象|徵兆|\bsymptoms?\b|fever|cough|rash)/i },
   { key: 'contagious', zh: '傳染期', en: 'how long it is contagious', q: /((傳染|會傳).{0,3}(多久|幾天|多長)|傳染期|how long .{0,20}(contagious|infectious))/i, a: /(傳染期|具傳染力|具感染力|仍有病毒|可傳染|會傳染|傳染給|排出病毒|排毒|contagious|infectious)/i, n: /\d|[一二兩三四五六七八九十]\s*(天|日|週|星期|小時|個月)/ },
   { key: 'disinfect', zh: '消毒方式', en: 'disinfection', q: /(消毒|清消|漂白水|\bdisinfect\w*)/i, a: /(漂白水|稀釋|ppm|次氯酸|酒精|消毒水|消毒.{0,6}(方法|方式|步驟|濃度)|disinfect|bleach)/i },
