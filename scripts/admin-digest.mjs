@@ -14,7 +14,7 @@ import { loadSite, ROOT } from './lib/load.mjs';
 import { applyGovernance } from './lib/governance.mjs';
 import { resolveToday } from './lib/demo-clock.mjs';
 import { unitDigests, digestMessage, pendingReviewByUnit } from './lib/admin-digest.mjs';
-import { parseChatWebhook } from './lib/gateway/notify.mjs';
+import { parseChatWebhook, chatRequest } from './lib/gateway/notify.mjs';
 
 export function parseArgs(argv) {
   const out = { today: undefined, send: false, adminBase: 'http://localhost:4173', state: path.join(ROOT, '.local', 'gateway-state.json'), out: path.join(ROOT, '.local', 'outbox', 'gchat') };
@@ -63,11 +63,9 @@ async function main() {
     console.log(`[digest] ${msg.body.text}`);
     const hook = hooks ? (hooks.byUnit[d.unit] ?? hooks.fallback) : null;
     if (!hook) continue;
-    const u = new URL(hook.href);
-    u.searchParams.set('threadKey', msg.threadKey);
-    u.searchParams.set('messageReplyOption', 'REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD');
+    const req = chatRequest(hook.href, msg);
     try {
-      const r = await fetch(u.href, { method: 'POST', headers: { 'content-type': 'application/json; charset=UTF-8' }, body: JSON.stringify(msg.body), signal: AbortSignal.timeout(10_000) });
+      const r = await fetch(req.url, { method: 'POST', headers: { 'content-type': 'application/json; charset=UTF-8' }, body: req.body, signal: AbortSignal.timeout(10_000) });
       if (r.ok) sent++; else { failed++; console.error(`[digest] ${d.name} 送出失敗：HTTP ${r.status}`); }
     } catch (e) { failed++; console.error(`[digest] ${d.name} 送出失敗：${e?.name ?? 'error'}`); }
   }

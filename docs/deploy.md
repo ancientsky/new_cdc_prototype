@@ -537,7 +537,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 方法 | `POST {endpoint}`，`Accept: application/json` |
 | 本文（沒有附件） | `Content-Type: application/json`：`{ form, submissionId, submittedAt, lang, page, fields: { 欄位名: 值 } }`，報名另有 `jobId`、`jobTitle`。`form` 為 `careers-apply`、`director-mailbox` 或 `site-report`（院所資訊有誤回報，`fields` 只有 `code`、`type`、`note`） |
 | 本文（有附件） | `multipart/form-data`：表單原欄位與檔案，另有 `_meta` 欄位放上面的 JSON |
-| 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者 |
+| 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者。**一定要有 `ok: true`**：2xx 但本文空白、是 HTML、或沒有 `ok: true`，頁面一律當作沒送成（線上申請頁顯示「收件系統沒有確認收到」，多語表單沿用 `form.err`），保留填寫內容、不顯示「已收到」、不自動重送 |
 | 驗證失敗 | `4xx` ＋ `{ ok: false, message }`；頁面顯示訊息、保留填寫內容，**不會自動重送** |
 | 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時會改用一般表單 POST 帶同一個 id 再送 |
 | 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（沒有 JS 的瀏覽器也走這條） |
@@ -2413,7 +2413,8 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 署內不用 Teams（Yulun 2026-12-14），身分與協作是 Google Workspace，所以原型第三十輪寫的 Teams Adaptive Card 正式環境用不到。改成 Google Chat 的 Incoming Webhook：
 
 - **不需要 OAuth、不需要服務帳號。** 聊天室管理員在「應用程式與整合 → Webhook」產生一個網址，閘道 POST JSON 過去即可。祕密就是那個網址（含 `key` 與 `token`），所以只放環境變數 `GOOGLE_CHAT_WEBHOOK`，不寫進設定檔、不印到 log。
-- **同一件送審串成一個討論串。** 閘道用送審編號當 `threadKey`，並帶 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`：送審、部分核准、退回、核准上線都回在同一串，審核人點開就看到來龍去脈，而不是聊天室裡一則一則散落。
+- **同一件送審串成一個討論串。** 閘道用送審編號當討論串鍵，放在訊息本體 `thread.threadKey`（Google Chat Webhook 文件的作法；網址上的 `threadKey` 參數是舊式，2026-12-16 依回饋改掉），網址只加 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`：送審、部分核准、退回、核准上線都回在同一串，審核人點開就看到來龍去脈，而不是聊天室裡一則一則散落。每日待辦（`npm run digest:daily`）用同一個 `chatRequest()`。
+- **交接前要用真的 Webhook 驗一次。** 原型沒有真的聊天室可測：請在測試聊天室設 `GOOGLE_CHAT_WEBHOOK`，送審→核准同一件，確認兩則在同一串；再送另一件，確認另開一串。
 - **網址打錯會拒絕啟動。** 閘道只接受 `https://chat.googleapis.com/v1/spaces/…/messages?key=…&token=…`；主機不對、少了 token 都直接丟錯（`parseChatWebhook`）。這是為了避免設定錯誤時把內容標題與後台連結送到別的主機。
 - **送不出去不擋送審。** 通知是「提醒」，不是流程的一部分：審核人在後台「待我審核」一樣看得到。送失敗只記一筆稽核 `notify-failed`（只記 HTTP 狀態碼，不記網址）。
 

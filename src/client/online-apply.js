@@ -152,7 +152,7 @@ function initWizard(root, cfg) {
     const r = await sendToEndpoint(cfg.endpoint, fields, { form: cfg.form });
     submit.removeAttribute('disabled');
     if (r.ok) { finish(r.receiptNo ? `已收到，收件編號 ${r.receiptNo}。請記下這個編號。` : '已收到，確認信會寄到您留的電子郵件。'); return; }
-    status.textContent = r.status === 429 ? '送出太頻繁，請稍候再試；填寫內容還在。' : '送出失敗，填寫內容還在，請稍後再試或撥 1922。';
+    status.textContent = r.error === 'unconfirmed' ? '收件系統沒有確認收到，申請可能沒有送達。填寫內容還在，請稍後再按一次送出，或撥 1922 確認。' : r.status === 429 ? '送出太頻繁，請稍候再試；填寫內容還在。' : '送出失敗，填寫內容還在，請稍後再試或撥 1922。';
     status.dataset.state = 'error'; status.focus();
   });
 }
@@ -177,7 +177,7 @@ function initStatus(root, cfg) {
         r = res.ok ? await res.json() : { ok: false };
       } catch { r = { ok: false }; }
     } else r = demoLookup(q);
-    if (!r.ok) { result.hidden = true; status.textContent = '查不到這個案號，或電話末 4 碼不符。請確認後再試；仍有問題請洽受理的衛生局。'; status.dataset.state = 'error'; status.hidden = false; status.focus(); return; }
+    if (r?.ok !== true) { result.hidden = true; status.textContent = '查不到這個案號，或電話末 4 碼不符。請確認後再試；仍有問題請洽受理的衛生局。'; status.dataset.state = 'error'; status.hidden = false; status.focus(); return; }
     status.hidden = true;
     $(result, '[data-oa-res-title]').textContent = `案號 ${r.caseNo}（${r.bureau}受理）`;
     const ol = $(result, '[data-oa-timeline]');
