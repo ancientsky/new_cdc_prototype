@@ -42,7 +42,8 @@ const SBV = /^\s*(\d{1,2}:\d{2}:\d{2}[.,]\d{1,3})\s*,\s*(\d{1,2}:\d{2}:\d{2}[.,]
 
 /**
  * 字幕檔文字 → { format, cues, errors }。支援 SRT、WebVTT、YouTube SBV；沒有時間碼的純文字也收（cues 的 start 為 null）。
- * YouTube 自動字幕（VTT）常是「滾動式」：每一段重複上一段的字再多幾個字 ⇒ 只留新增的部分，重複的整段丟掉。
+ * YouTube 自動字幕（VTT）常是「滾動式」：每一段緊接上一段、重複上一段的字再多幾個字 ⇒ 確定是滾動字幕（looksRolling）才只留新增的部分；
+ * 一般字幕一律保留原文（回傳 rolling 說明有沒有去重）。
  */
 export function parseCaptions(raw, nameHint = '') {
   const text = String(raw ?? '').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
@@ -70,20 +71,38 @@ export function parseCaptions(raw, nameHint = '') {
     if (!body) continue;
     cues.push({ start, end, text: body });
   }
-  return { format, cues: dedupeRolling(cues), errors };
+  return { format, cues: looksRolling(cues, format) ? dedupeRolling(cues) : cues, errors, rolling: looksRolling(cues, format) };
 }
 
-/** YouTube 自動字幕的滾動重複：本段以上一段結尾開頭 ⇒ 只留新增；完全相同 ⇒ 丟掉 */
+// YouTube 自動字幕（VTT）的「滾動式」字幕：下一段緊接上一段（時間相連），並重複上一段最後一行再多幾個字。
+// 只有確定是這種字幕才去重：一般字幕（SRT、人工 VTT）裡「隔幾秒又說一次、再補半句」是原文，不能截（第九十輪修正，2026-12-16 外部回饋）。
+const ROLL_GAP = 0.1; // 秒：滾動字幕前後兩段的時間是接著的
+/** 這一段是不是「接著上一段、重複上一段最後一行」的滾動段 */
+function rollingPair(prev, c) {
+  if (prev.end == null || c.start == null || c.start - prev.end > ROLL_GAP) return false;
+  const prevLast = prev.text.split('\n').pop() ?? '';
+  if (!prevLast) return false;
+  return c.text === prev.text || c.text.split('\n')[0] === prevLast || (c.text.startsWith(prevLast) && c.text.length > prevLast.length);
+}
+/** 整份字幕是不是滾動式：VTT，且至少三成的相鄰段落符合滾動特徵（偶爾一兩句碰巧相同不算） */
+export function looksRolling(cues, format) {
+  if (format !== 'vtt' || cues.length < 2) return false;
+  let n = 0;
+  for (let i = 1; i < cues.length; i++) if (rollingPair(cues[i - 1], cues[i])) n++;
+  return n >= Math.max(1, Math.ceil((cues.length - 1) * 0.3));
+}
+/** 滾動字幕去重：只處理時間相連的相鄰段落；本段以上一段最後一行開頭 ⇒ 只留新增；完全相同 ⇒ 併掉 */
 export function dedupeRolling(cues) {
   const out = [];
   for (const c of cues) {
     const prev = out[out.length - 1];
-    const lines = c.text.split('\n');
-    if (prev) {
+    if (prev && rollingPair(prev, c)) {
       const prevLast = prev.text.split('\n').pop() ?? '';
+      const lines = c.text.split('\n');
       if (c.text === prev.text) { prev.end = c.end ?? prev.end; continue; }
       if (lines.length > 1 && lines[0] === prevLast) { const rest = lines.slice(1).join('\n'); if (rest) out.push({ ...c, text: rest }); continue; }
-      if (prevLast && c.text.startsWith(prevLast) && c.text.length > prevLast.length) { out.push({ ...c, text: c.text.slice(prevLast.length).trim() }); continue; }
+      out.push({ ...c, text: c.text.slice(prevLast.length).replace(/^[\s，、,]+/, '') });
+      continue;
     }
     out.push({ ...c });
   }

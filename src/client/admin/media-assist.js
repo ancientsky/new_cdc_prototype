@@ -117,7 +117,7 @@ export function initMediaAssist(opts) {
     const r = C.parseCaptions(raw, f.name);
     if (!r.cues.length) { say('這個檔案讀不到字幕內容（支援 .srt、.vtt、.sbv、純文字）。', 'err'); return; }
     const lang = C.captionLangFrom(f.name, raw);
-    if (apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${f.name}：${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}${lang ? `，已勾選字幕語言 ${lang}` : ''}`) && lang) {
+    if (apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${f.name}：${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}${r.rolling ? '，已去掉 YouTube 自動字幕的滾動重複' : ''}${lang ? `，已勾選字幕語言 ${lang}` : ''}`) && lang) {
       const cb = document.querySelector(`input[name="captions"][value="${lang}"]`);
       if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
     }
