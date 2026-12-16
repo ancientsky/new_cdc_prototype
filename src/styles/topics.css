@@ -1,0 +1,15 @@
+/* 第九十三輪：專區頁連結分組（links[].group）。只有分組的專區頁載入（topics.mjs meta.styles），不佔 components.css 預算。
+   設計：頂端「快速跳到」膠囊列 + 每組一張淡底卡；手機兩欄改一欄；焦點框沿用全站 :focus-visible。 */
+.c-topic__n{font-size:var(--fs-sm);font-weight:400;color:var(--ink-2)}
+.c-topic__jump ul{list-style:none;margin:0 0 var(--sp-4);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.c-topic__jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--green-700);border-radius:999px;background:var(--green-50);color:var(--green-900);font-weight:700;text-decoration:none}
+.c-topic__jump a:hover{background:var(--green-100);text-decoration:underline}
+.c-topic__chipn{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--green-800);color:#fff;font-size:var(--fs-xs);text-align:center;line-height:1.6}
+.c-topic__grp{margin:0 0 var(--sp-4);padding:var(--sp-3) var(--sp-4) var(--sp-1);border-left:4px solid var(--green-700);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0;scroll-margin-top:96px}
+.c-topic__grp h3{margin:0 0 var(--sp-3);font-size:var(--fs-lg)}
+.c-topic__grp .c-toplinks{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.c-topic__grp--more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:var(--sp-2);font-weight:700}
+.c-topic__grp--more[open] summary{margin-bottom:var(--sp-3)}
+.c-topic__grph{font-size:var(--fs-lg)}
+.c-topic__legacy{margin:0 0 var(--sp-4);padding:var(--sp-2) var(--sp-3);border-radius:var(--radius);background:var(--warn-bg);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){html:has(.c-topic__jump){scroll-behavior:smooth}}

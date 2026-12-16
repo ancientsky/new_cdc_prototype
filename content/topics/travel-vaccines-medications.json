@@ -1,0 +1,149 @@
+{
+  "id": "topic.travel-vaccines-medications",
+  "type": "topic",
+  "title": "國際預防接種及藥物",
+  "owner": "unit.quarantine",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel",
+    "vaccines"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.malaria"
+  ],
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "出國前可能需要的黃熱病、流行性腦脊髓膜炎、傷寒、小兒麻痺疫苗與瘧疾預防用藥，國際預防接種證明書，以及費用與取得方式。",
+  "keywords": [
+    "黃熱病疫苗",
+    "流腦疫苗",
+    "傷寒疫苗",
+    "小兒麻痺疫苗",
+    "瘧疾預防用藥",
+    "國際預防接種證明書",
+    "旅遊醫學"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「國際預防接種及藥物」欄目",
+        "url": "https://www.cdc.gov.tw/Category/ListPage/YipvR33b32K-dsMI2eIrIg",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/ListPage/YipvR33b32K-dsMI2eIrIg"
+  ],
+  "slug": "travel-vaccines-medications",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "部分國家入境要求或建議特定疫苗與預防用藥。**出發前 4～6 週**先到[旅遊醫學門診](/facilities/travel-medicine/)諮詢，並用[出國與入境](/travel/)查目的地建議。",
+  "links": [
+    {
+      "label": "黃熱病疫苗",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=xwZvRLGTVN0ItcWOO_i_4Q",
+      "status": "unchecked",
+      "group": "疫苗"
+    },
+    {
+      "label": "流行性腦脊髓膜炎疫苗",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=NQXiTwkWrl4LisHiq5Je0Q",
+      "status": "unchecked",
+      "group": "疫苗"
+    },
+    {
+      "label": "傷寒疫苗",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=-EHqnOHSFXal6KiCE-riMg",
+      "status": "unchecked",
+      "group": "疫苗"
+    },
+    {
+      "label": "小兒麻痺疫苗",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=-nMQkSizllA4WH6hLU8JkQ",
+      "status": "unchecked",
+      "group": "疫苗"
+    },
+    {
+      "label": "瘧疾預防用藥",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=ZSgu_4NoQ7NTp0zZ-HC8rg",
+      "status": "unchecked",
+      "group": "藥物與證明"
+    },
+    {
+      "label": "國際預防接種證明書",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=RsH5qo4kmbfJfU5ProCOTQ",
+      "status": "unchecked",
+      "group": "藥物與證明"
+    },
+    {
+      "label": "疫苗、藥品費用及取得方式",
+      "href": "https://www.cdc.gov.tw/Category/ListContent/YipvR33b32K-dsMI2eIrIg?uaid=7xJffAe-293ImV5qeweoeQ",
+      "status": "unchecked",
+      "group": "藥物與證明"
+    },
+    {
+      "label": "旅遊醫學門診名單（可依縣市篩選）",
+      "href": "/facilities/travel-medicine/",
+      "group": "站內工具"
+    },
+    {
+      "label": "出國與入境：查目的地建議",
+      "href": "/travel/",
+      "group": "站內工具"
+    }
+  ],
+  "contentIds": [
+    "faq.yellow-fever-certificate",
+    "faq.travel-malaria-prevention",
+    "faq.travel-clinic",
+    "facilities.travel-medicine"
+  ],
+  "i18n": {
+    "en": {
+      "title": "International vaccinations and medications",
+      "summary": "Yellow fever, meningococcal, typhoid and polio vaccines, malaria prophylaxis, the international certificate, costs and where to get them."
+    }
+  }
+}

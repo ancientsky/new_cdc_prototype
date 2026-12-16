@@ -92,6 +92,15 @@ export function orgChart(ctx) {
 </div>`;
 }
 
+/** 第九十三輪：舊站「關於CDC」下的重大政策、國家衛生指揮中心、衛生調查訓練班已搬成專區；有發布才出現 */
+export const ABOUT_TOPICS = ['topic.major-policies', 'topic.nhcc', 'topic.fetp'];
+function aboutTopics(ctx) {
+  const list = ABOUT_TOPICS.map((id) => pg(ctx.site, id)).filter(Boolean);
+  if (!list.length) return '';
+  return html`<section class="c-block" id="about-topics" aria-labelledby="h-about-topics"><h2 id="h-about-topics">${ctx.t('about.s.topics')}</h2>
+  <ul class="c-linklist">${list.map((tp) => { const tt = pick(ctx, tp, 'title'); const ss = pick(ctx, tp, 'summary'); return html`<li><a href="${ctx.url(`/topics/${tp.slug}/`)}"${langAttr(ctx, tt)}>${tt.text}</a>${ss.text ? html`<br><span class="muted"${langAttr(ctx, ss)}>${ss.text}</span>` : ''}</li>`; })}</ul></section>`;
+}
+
 export function render(ctx) {
   const { site, t, url, lang } = ctx;
   const about = site.byId.get('page.about');
@@ -106,6 +115,7 @@ ${pageSection(ctx, SECTIONS[0], { open: true, fallback: html`<p>${t('about.missi
 ${pageSection(ctx, SECTIONS[2], { fallback: regionalFallback })}
 ${pageSection(ctx, SECTIONS[3])}
 ${leadershipSection(ctx)}
+${aboutTopics(ctx)}
 ${pageSection(ctx, SECTIONS[5])}
 ${about ? pageSection(ctx, SECTIONS[6], { open: true }) : ''}
 ${intl ? html`<section class="c-block" id="international" aria-labelledby="h-international"><h2 id="h-international">${t('international.title')}</h2>

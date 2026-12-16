@@ -1,0 +1,143 @@
+{
+  "id": "topic.healthcare-infection-control",
+  "type": "topic",
+  "title": "醫療機構感染管制",
+  "owner": "unit.infection-control",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "醫療機構感染管制措施指引、查核作業與諮詢、品質提升計畫、組合式照護、監測統計與教育訓練。",
+  "keywords": [
+    "醫療機構感染管制",
+    "感染管制查核",
+    "組合式照護",
+    "抗藥性監測",
+    "感管人員"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「醫療機構感染管制」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/Wie5hDvyNkeG_ZypRcxssw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/Wie5hDvyNkeG_ZypRcxssw"
+  ],
+  "slug": "healthcare-infection-control",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "給醫院與診所感染管制人員的入口：\n\n- **指引**：各類感染管制措施指引（新站已有[醫療機構感染管制指引](/documents/infection-control-healthcare.2026-03-01/)）。\n- **查核與諮詢**：查核作業說明，查核結果有疑問可[線上申訴與諮詢](/apply/infection-control-audit-complaint/)。\n- **品質與監測**：品質提升計畫、組合式照護（care bundle）與醫院感染管制及抗藥性監測統計。",
+  "links": [
+    {
+      "label": "醫療機構感染管制措施指引",
+      "href": "https://www.cdc.gov.tw/Category/ListPage/NO6oWHDwvVfwb2sbWzvHWQ",
+      "status": "unchecked",
+      "group": "指引與查核"
+    },
+    {
+      "label": "醫療機構感染管制查核作業與諮詢服務",
+      "href": "https://www.cdc.gov.tw/Category/MPage/DJZQynFYgMBfcgZQNSGlYA",
+      "status": "unchecked",
+      "group": "指引與查核"
+    },
+    {
+      "label": "感染管制查核申訴與諮詢（線上申請）",
+      "href": "/apply/infection-control-audit-complaint/",
+      "group": "指引與查核"
+    },
+    {
+      "label": "醫療機構感染管制品質提升計畫",
+      "href": "https://www.cdc.gov.tw/Category/MPage/1PirppiaoqxUPgFS6JFzRw",
+      "status": "unchecked",
+      "group": "品質提升"
+    },
+    {
+      "label": "組合式照護",
+      "href": "https://www.cdc.gov.tw/Category/List/nYn9tbUZjx3zggA8IkNqRw",
+      "status": "unchecked",
+      "group": "品質提升"
+    },
+    {
+      "label": "台灣醫院感染管制與抗藥性監測管理系統統計分析",
+      "href": "https://www.cdc.gov.tw/Category/MPage/4G8HuDdUN1k4xaBJhbPzKQ",
+      "status": "unchecked",
+      "group": "監測與訓練"
+    },
+    {
+      "label": "醫療機構感染管制教育訓練資訊",
+      "href": "https://www.cdc.gov.tw/Category/MPage/Z7EsAacmfkEoQVfQYDUx2Q",
+      "status": "unchecked",
+      "group": "監測與訓練"
+    },
+    {
+      "label": "抗生素抗藥性管理（防疫一體）",
+      "href": "/topics/amr-one-health/",
+      "group": "相關專區"
+    },
+    {
+      "label": "長照機構感染管制專區",
+      "href": "/topics/ltc-infection-control/",
+      "group": "相關專區"
+    },
+    {
+      "label": "手部衛生專區",
+      "href": "/topics/hand-hygiene/",
+      "group": "相關專區"
+    }
+  ],
+  "contentIds": [
+    "doc.infection-control-healthcare.2026-03-01",
+    "service.infection-control-audit-complaint",
+    "topic.amr-one-health"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Infection control in healthcare facilities",
+      "summary": "Guidelines, audits and consultation, quality programmes, care bundles, surveillance statistics and training."
+    }
+  }
+}
