@@ -655,7 +655,7 @@
     "ageMaxMonths": null,
     "stage": "older",
     "funded": "public",
-    "dose": "每年 1 劑",
+    "dose": "每年 1 劑（可改打加強型）",
     "ageLabel": "65 歲以上",
     "group": "65 歲以上長者",
     "recurring": "yearly",
@@ -665,17 +665,17 @@
       "url": "/vaccines/influenza/"
     },
     "verified": false,
-    "note": "可改打加強型流感疫苗，見下一列"
+    "note": "可改打加強型流感疫苗，見下一列；本季只打 1 劑流感疫苗，不必兩種都打"
   },
   {
     "id": "sched.influenza-older-enhanced",
     "vaccine": "vaccine.influenza",
-    "label": "加強型流感疫苗 每季 1 劑（65 歲以上）",
+    "label": "流感疫苗 改打加強型（65 歲以上，與一般流感疫苗擇一）",
     "ageMinMonths": 780,
     "ageMaxMonths": null,
     "stage": "older",
     "funded": "public",
-    "dose": "每季 1 劑（高劑量或含佐劑）",
+    "dose": "改打加強型 1 劑（與一般流感疫苗擇一，本季只打 1 劑）",
     "ageLabel": "65 歲以上",
     "group": "全國 65 歲以上尚未接種本季流感疫苗者（民國 51 年 12 月 31 日以前出生）",
     "recurring": "yearly",
@@ -685,7 +685,7 @@
       "url": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9"
     },
     "verified": false,
-    "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國 65 歲以上尚未接種本季流感疫苗者。與標準型擇一，不必兩種都打"
+    "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國 65 歲以上尚未接種本季流感疫苗者。本季已打過一般流感疫苗的人不必再打加強型"
   },
   {
     "id": "sched.pcv-older",
