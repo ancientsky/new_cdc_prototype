@@ -133,6 +133,17 @@ jobs:
         continue-on-error: true
         run: git diff --name-only -z --diff-filter=d origin/main...HEAD | xargs -0 node scripts/pii-scan.mjs
 
+      # 第九十七輪：完整 npm test 改在背景先跑，與後面的 lint／建置／預覽／axe 同時進行，最後由「Tests (governance rules)」等它結束並取用結果。
+      # 以前這兩大段是串著跑（12 月實測：npm test 約 240 秒＋axe 約 420 秒，合計佔 test job 的九成）；兩者不共用檔案
+      # （npm test 不寫 repo 的 dist/；--check 不輸出；預覽與 axe 用 runner.temp/preview-dist），所以可以重疊。
+      # 輸出寫進檔案、不接這一步的 stdout，這一步立刻結束；runner 在 job 結束時才清掉殘留行程。詳見 docs/ci-scaling.md 第 8 節。
+      - name: Tests (start in background)
+        id: test_start
+        if: steps.scope.outputs.content_only != 'true'
+        run: |
+          nohup bash -c 'npm test > "$RUNNER_TEMP/npm-test.log" 2>&1; echo $? > "$RUNNER_TEMP/npm-test.exit"' > /dev/null 2>&1 &
+          echo "npm test 已在背景啟動（結果在「Tests (governance rules)」這一步）"
+
       # 以下四項（lint、格式、型別、完整 npm test）只在程式 PR 跑；純內容 PR 的程式與 main 相同，合併後 pages.yml 會再全跑一次。
       - name: Lint (eslint)
         id: lint
@@ -153,12 +164,6 @@ jobs:
         if: steps.scope.outputs.content_only != 'true'
         continue-on-error: true
         run: npm run typecheck
-
-      - name: Tests (governance rules)
-        id: test
-        if: steps.scope.outputs.content_only != 'true'
-        continue-on-error: true
-        run: npm test
 
       # 第五十六輪：純內容 PR 只跑「驗證已提交內容」的測試子集（package.json 的 test:content；清單與加入規則見 docs/deploy.md 第 28 節）。
       # 程式 PR 不跑這一步：完整的 npm test 已經包含這些檔。
@@ -252,6 +257,19 @@ jobs:
           A11Y_REPORT: ${{ runner.temp }}/a11y-report.md
           A11Y_JSON: ${{ runner.temp }}/a11y-summary.json
         run: npm run a11y
+
+      # 第九十七輪：等背景的 npm test 結束，印出完整輸出，以它的結束碼當這一步的結果（id 仍是 test，下游的 outcome 判斷不變）。
+      # 上限 30 分鐘（npm test 目前約 4 分鐘）；逾時或背景行程沒留下結束碼都算失敗，不會被當成通過。
+      - name: Tests (governance rules)
+        id: test
+        if: steps.scope.outputs.content_only != 'true'
+        continue-on-error: true
+        run: |
+          # 背景啟動的是 npm test（見「Tests (start in background)」）；這裡只等結果
+          for _ in $(seq 1 1800); do [ -s "$RUNNER_TEMP/npm-test.exit" ] && break; sleep 1; done
+          cat "$RUNNER_TEMP/npm-test.log" 2>/dev/null || echo "找不到 npm test 的輸出"
+          if [ ! -s "$RUNNER_TEMP/npm-test.exit" ]; then echo "::error::npm test 30 分鐘內沒有結束（或背景行程沒啟動）"; exit 1; fi
+          exit "$(cat "$RUNNER_TEMP/npm-test.exit")"
 
       # 把各步驟的 outcome 收成一個 JSON 交給 lane job。outcome 由工作流程運算式帶入（不是 PR 程式碼寫的），
       # 但整個 artifact 仍當不可信資料：lane job 會再驗一次格式。always() 讓前面有步驟失敗時也能交出部分結果。
