@@ -189,7 +189,7 @@ ${pageHead({
             <div class="adm-txa__result" id="x-txa-result" hidden>
               <span class="adm-txa__resico" aria-hidden="true">✓</span>
               <div class="adm-txa__resbody"><strong id="x-txa-restitle">已填入逐字稿</strong><span id="x-txa-resdetail"></span></div>
-              <div class="adm-txa__resacts"><button type="button" class="adm-btn adm-btn--sm" id="x-txa-goto">開始校對</button><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-undo">復原成原本的逐字稿</button></div>
+              <div class="adm-txa__resacts"><button type="button" class="adm-btn adm-btn--sm" id="x-txa-goto">開始校對</button><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-undo">復原成原本的逐字稿</button><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="x-txa-dedupe" hidden>去掉滾動重複</button></div>
             </div>
             <p class="adm-txa__msg" id="x-txa-msg" role="status"></p>
             <input type="hidden" id="x-txsource">

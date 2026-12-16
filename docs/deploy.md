@@ -1044,6 +1044,32 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 
 **第五十輪補充：FAQ、疫苗、澄清也改讀副本。** 第五十輪依 Yulun「先補譯」補了 417 筆機器初稿（FAQ 194、疾病頁 59、新聞 66、疫苗 43、澄清 25…）。只在 main 上加譯文的話，英文答案頁會漲到 475 KB（超過 445 KB 預算）。所以同一招延伸到 `v1/answer/{faq,vaccines,clarifications}.json`：FAQ 與疫苗在 `data.js` 只取引擎欄位，整份去掉譯文；**澄清**的譯文引擎真的會用（謠言查證分支顯示外語澄清），所以副本只留 `languages.<lang>.status` 為 `reviewed` 的語言——這同時修了一個政策漏洞：澄清是一級內容，機器初稿不得顯示，但原本謠言查證分支讀 `i18n[lang]` 時不看審閱狀態，補譯後機器初稿就會出現在答案裡。結果：補完 417 筆譯文後，答案頁資料量反而比第四十九輪還低（zh-TW 365、en 404、專業版 486 KB，其中 +6 KB 來自 5 個服務頁開放民眾版）。測試 `tests/round49-answer-slim.test.mjs` 加了澄清副本「只含 reviewed 語言」的檢查。
 
+### 20.4 OpenAPI 要描述精簡副本，並用實際產出檔驗證（第一百輪，#225）
+
+**問題。** 20.3 的精簡副本刻意去掉 `i18n`／`languages`，但 `openapi.json` 對 `/v1/answer/{datasets,services,media,vaccines,faq}.json` 仍套完整 schema；完整 schema 的共同欄位（`ContentCommon`）把 `languages` 列為必填，所以這五個檔的每一筆（30＋17＋13＋9＋78 筆）都不符合描述。研究者依 OpenAPI 產生的客戶端會整份拒收。`/v1/answer/clarifications.json` 保留 `languages`，所以沒事。
+
+**修法（`scripts/lib/openapi.mjs`）。** 新增 `ContentCommonAnswer`（`ContentCommon` 的拷貝，`required` 去掉 `languages`）與 `Answer{Dataset,Service,Media,Vaccine,Faq}`（原 schema 的深拷貝，只把指向 `ContentCommon` 的 `$ref` 換成 `ContentCommonAnswer`，再加上 `i18n: false`、`languages: false` 明寫這兩欄不會出現）。五個精簡路徑改指向這些 schema。輸出檔完全沒變，答案頁資料預算不受影響。
+
+**為什麼另建 schema，而不是把完整 schema 的 `languages` 改成選填。** 完整端點確實每筆都有 `languages`，那是對外的承諾；放寬它會讓真正缺欄位的完整資料也通過。精簡副本是不同的投影，應該有自己的契約——而且寫成 `false` 之後，哪天有人把譯文又放回精簡副本，測試會提醒「答案頁資料變重了」。
+
+**CI。** `tests/round100-api.test.mjs` 用真實內容跑 `emitApi`，以 Ajv（JSON Schema 2020-12）拿 `openapi.json` 的回應 schema 驗證五個精簡路徑、澄清精簡副本與六個完整端點；另驗反例（完整資料套精簡 schema、精簡資料套完整 schema 都要失敗），確保兩份契約真的不同。新增精簡副本時請把名稱加進 `ANSWER_PROJECTIONS` 並把路徑加進測試。
+
+### 20.5 HTTP ETag 與 `meta.etag` 不是同一件事（第一百輪，#228）
+
+**問題。** 開發者頁說 `meta.etag`「可做條件式請求（If-None-Match）」，OpenAPI 也寫「靜態站無法送 ETag header，請以此判斷」。實際上 GitHub Pages 會依整個檔案送 `ETag` 標頭；拿 `meta.etag` 放進 `If-None-Match` 永遠回 200（外部複審以一般 GET 驗證），研究者照文件寫的快取程式等於沒有快取。
+
+**兩者的差別。**
+
+| | HTTP `ETag` 標頭 | JSON `meta.etag` |
+| --- | --- | --- |
+| 算什麼 | 伺服器依整個檔案的位元組 | 建置程式只對 `data` 算 sha1 前 12 碼（`etagOf`） |
+| 什麼時候變 | 任何位元組變了就變，包括每天重建時 `meta.generatedAt` 換日期 | 只有資料變了才變；只改外層中繼資料不變 |
+| 用途 | `If-None-Match` 條件式 GET，省流量 | 下載後比對「資料有沒有變」，決定要不要重新處理 |
+
+**修法。** 開發者頁新增「快取與條件式請求」一節（`/developers/#cache`：比較表、伺服器端範例、無 ETag 時退回 `Last-Modified`／`If-Modified-Since`、瀏覽器跨網域讀不到 `ETag` 標頭時改比 `meta.etag`）；`meta.etag` 的欄位說明、OpenAPI 的 `Meta.etag` 與 `info.description`、`emit-api.mjs` 的註解都改成「資料指紋，不是 HTTP ETag」。欄位名稱為相容既有使用者（疾管家輪詢、LINE 服務）不改。
+
+**沒有在沙盒驗證的。** 沙盒連不到 github.io，「實際部署的兩次條件式 GET」由外部複審的結果與 GitHub Pages 文件說明；正式網域上線時請資訊室用 `curl -I` 與 `curl -H 'If-None-Match: <標頭值>'` 各試一次（§7 部署到其他環境的伺服器設定要對 `v1/*.json` 開 ETag 與 Last-Modified）。測試：`tests/round100-api.test.mjs` 的 #228 兩項（只改 meta 時 `meta.etag` 不變、開發者頁範例用標頭）。
+
 ## 21. 重新審閱：閘道的規則，以及 BUILD_TODAY 會藏起逾期（第五十輪）
 
 給資訊室。同事端的操作見 guide-staff §51。

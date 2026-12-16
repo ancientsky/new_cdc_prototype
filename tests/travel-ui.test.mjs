@@ -23,7 +23,8 @@ test('/travel/：查目的地在最上，之後是近 30 天變化、背景提�
   for (const k of ['新增', '調升', '調降', '解除']) assert.ok(h.includes(`<span>${k}</span>`), k);
   assert.match(h, /全球背景提醒/);
   assert.match(h, /新冠併發重症：第一級/);
-  assert.match(h, /wm-fig|world|wm-svg/, '世界地圖已輸出');
+  // 第一百輪（#244）：地圖搬到 /travel/map/，本頁只留連結（tests/round100-pages.test.mjs）
+  assert.match(h, /href="[^"]*\/travel\/map\/"/, '世界地圖改為獨立頁的連結');
   assert.ok(h.includes('title="自 '), '等級表 chip 帶「自 YYYY-MM-DD」');
 });
 

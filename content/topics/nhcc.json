@@ -51,7 +51,8 @@
     "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
     "pendingItems": [
       "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
-      "確認簡介文字"
+      "確認簡介文字",
+      "架構圖與照片：目前連到現行官網的圖檔路徑（/Uploads/），舊介紹頁轉址到本專區後仍可開啟；正式移轉前要把圖檔搬進新站並補完整說明，由權責單位驗收後才停用舊圖檔（第一百輪 #243）"
     ],
     "sources": [
       {
@@ -90,13 +91,77 @@
   ],
   "links": [
     {
-      "label": "現行官網 NHCC 介紹（含架構圖與空間照片）",
-      "href": "https://www.cdc.gov.tw/Category/MPage/6CJ7RCriP1wF4BmtgAhKuA",
+      "label": "運作架構圖：中央、地方、區域三層",
+      "href": "https://www.cdc.gov.tw/Uploads/652d0616-758f-4446-9482-baa854f79565.jpg",
+      "note": "圖的文字說明見本頁「運作架構」一節。圖檔暫放現行官網的檔案路徑（舊介紹頁轉址後仍可開啟），正式移轉時搬入新站。",
+      "group": "架構圖",
+      "status": "unchecked"
+    },
+    {
+      "label": "中心空間規劃圖",
+      "href": "https://www.cdc.gov.tw/Uploads/6921c26a-1b7e-4b7f-8081-2ec53a5d5462.jpg",
+      "note": "協調指揮中心、疫情中心、指揮官室、幕僚討論室、媒體訊息室與機房的配置；文字說明見「空間與設備」一節。",
+      "group": "架構圖",
+      "status": "unchecked"
+    },
+    {
+      "label": "國家衛生指揮中心照片",
+      "href": "https://www.cdc.gov.tw/Uploads/f2bf6d29-c673-4147-9c99-c9de64fcab4f.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "視訊會議設備照片",
+      "href": "https://www.cdc.gov.tw/Uploads/6ba283dc-d446-4a72-96c2-2841503d0bcc.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "媒體接收與衛星通訊設備照片",
+      "href": "https://www.cdc.gov.tw/Uploads/94b652dd-782d-4d3a-a660-3c9d748fe6e9.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "通訊系統照片",
+      "href": "https://www.cdc.gov.tw/Uploads/d62871ca-e7dc-4afd-bc9e-1b237f34184c.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "環控與影音設備照片",
+      "href": "https://www.cdc.gov.tw/Uploads/d1038ace-a29b-4b8b-8992-6348380fa16f.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "硬體控制整合平台照片",
+      "href": "https://www.cdc.gov.tw/Uploads/36dc9e3c-e7dd-454e-b733-1cb619b2268e.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "異地備援設施照片",
+      "href": "https://www.cdc.gov.tw/Uploads/6a876965-3f2b-4062-85c7-c80c8e14f54e.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "資訊整合照片之一",
+      "href": "https://www.cdc.gov.tw/Uploads/061f5fe6-9689-4366-a57a-c30e32fdd299.jpg",
+      "group": "設備照片",
+      "status": "unchecked"
+    },
+    {
+      "label": "資訊整合照片之二",
+      "href": "https://www.cdc.gov.tw/Uploads/5ebce24a-9c23-4a03-b964-64da86b5b015.jpg",
+      "group": "設備照片",
       "status": "unchecked"
     },
     {
       "label": "疾管署沿革",
-      "href": "/about/history/"
+      "href": "/about/history/",
+      "group": "相關頁面"
     }
   ],
   "contentIds": [

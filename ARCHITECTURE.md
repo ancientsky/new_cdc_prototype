@@ -3328,3 +3328,22 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **#239（部分成立，屬上線程序）**：docs/deploy.md §42 驗收清單（八個失效情境、staging 合成流量、負責人與數字待機關決定）；原型能驗的「不靠 JS 的關鍵資訊」與版本 id 一致性入測試。
 - **預算**：本輪內容會讓答案頁資料再長，`ASK_DATA_BUDGET_KB` 不放寬；改成 `v1/answer/services.json` 只輸出答案引擎讀的九個欄位，en 473 → 460 KB、專業版 560 → 547 KB（deploy.md §42.5）。只在接種時程頁用的狀態字串放頁面資料島，不進全站 i18n 拆檔（引擎頁仍 239.6 KB）。
 - 測試：`tests/round100-notify.test.mjs`、`round100-situation.test.mjs`、`round100-home-vax.test.mjs`、`round100-contact.test.mjs`、`round100-golive.test.mjs`。
+
+### 101.4 媒體小幫手、開放 API 契約、外語頁與旅遊頁（#222、#224、#225、#228、#232、#235、#242、#243、#244）
+
+| 議題 | 改了什麼 | 文件 |
+| --- | --- | --- |
+| #222 人工 VTT 去重 | `parseCaptions(raw, name, { rolling })`：預設不去重；只有檔案帶自動字幕逐字時間標記、YouTube 回報 `trackKind=asr`、或同事按「去掉滾動重複」才去。新增 `rollingSuspect`／`autoMarked`；字幕檔的訊息不再稱「YouTube 自動字幕」 | docs/media-ai-assist.md §9.1 |
+| #224 摘要數字檢查 | `numbersIn()` 取完整數值、比對前拿掉時間碼；`guardSummary(..., { keyPoints })` 摘要與重點都查；閘道與 BYOK 兩路同步；通過訊息註明「只核對數字」 | docs/media-ai-assist.md §9.2 |
+| #235 章節焦點 | 示意影片按章節：展開逐字稿、焦點移到對應 `[mm:ss]` 段落（`tabindex=-1`），找不到移到逐字稿本文 | docs/a11y.md §16.1 |
+| #225 OpenAPI 精簡投影 | `ContentCommonAnswer`＋`Answer{Dataset,Service,Media,Vaccine,Faq}`；測試用 Ajv 以實際產出檔驗證五個精簡路徑與完整端點，含反例 | docs/deploy.md §20.4 |
+| #228 ETag | 開發者頁新增 `#cache`：`If-None-Match` 用回應標頭 ETag，`meta.etag` 是只算 data 的資料指紋；OpenAPI 與註解同步更正 | docs/deploy.md §20.5 |
+| #242 退回段落的 lang | `sectionOf()` 回傳 `headingLang`／`markdownLang`；專區 h1、簡介、分段、連結、相關內容用 `Lx()`＋`langOf()` | docs/a11y.md §16.2、docs/i18n.md §9.1 |
+| #243 NHCC 轉址繞回 | 架構圖、空間圖與 9 張照片改逐張連官網 `/Uploads/*.jpg`；`fileKindOf` 標 JPG／PNG；CI 擋「移轉目標的內容連回自己的舊網址」 | docs/topic-hubs.md §6、docs/migration-playbook.md |
+| #244 旅遊頁地圖 | 世界地圖搬到 `/travel/map/`（七語），`/travel/` 留連結與大小；HTML gzip 102,905 → 53,422 B | docs/performance-lighthouse.md §8 |
+| #232 外語首頁外籍人士卡 | vi／id／th／tl：主要入口＝新住民／移工專區本語言版（無版本連英文並標 English），次要＝智慧查詢 | docs/i18n.md §9.2 |
+
+- **JS 預算**：#235 的 ui.js 每頁多約 235 位元組（壓縮後），引擎頁提問後合計 239.86 KB（距 240 KB 剩約 150 位元組）。沒有放寬預算；下一個要動 ui.js 或引擎的人得先把別的東西搬成按需載入（例如影音頁專用的章節／逐字稿互動可以拆成只在 /media/ 載入的檔）。
+- **未改的引擎檔**：本節沒有動 `answer/core.js`、`rules.js`。
+- **待權責單位／資訊室**：NHCC 圖檔搬入新站並驗收（應變處）；新住民／移工專區補健保與就醫通譯段落或決定是否連來台指引（編輯政策）；正式網域實測兩次條件式 GET（資訊室）。
+- **測試**：`tests/round100-media.test.mjs`、`tests/round100-api.test.mjs`、`tests/round100-pages.test.mjs`；調整 `tests/round90-media-ai-assist.test.mjs`、`tests/travel-ui.test.mjs`。

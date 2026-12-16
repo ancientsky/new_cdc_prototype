@@ -189,9 +189,10 @@ export function createAiAssist(cfg, deps = {}) {
     const extractive = summarizeTranscript(transcript, { title });
     if (cfg.llm.mode !== 'real') return { summary: extractive.summary, keyPoints: [], provider: 'extractive', model: '', note: cfg.llm.mode === 'mock' ? '示範模式：未接模型，這是抽取式摘要' : '模型服務未啟用，這是抽取式摘要' };
     const { json, model } = await callLlm({ system: SUMMARY_SYSTEM_PROMPT, user: summaryUserText({ title, transcript }), schema: SUMMARY_SCHEMA });
-    const g = guardSummary(json?.summary, transcript);
+    const kps = Array.isArray(json?.keyPoints) ? json.keyPoints.slice(0, 6).map((x) => String(x).slice(0, 80)) : [];
+    const g = guardSummary(json?.summary, transcript, { keyPoints: kps });
     if (!g.ok) return { summary: extractive.summary, keyPoints: [], provider: 'extractive', model, note: `模型摘要未通過檢查（${g.problems.join('；')}），改用抽取式摘要` };
-    return { summary: g.summary, keyPoints: Array.isArray(json.keyPoints) ? json.keyPoints.slice(0, 6).map((x) => String(x).slice(0, 80)) : [], provider: 'llm', model };
+    return { summary: g.summary, keyPoints: g.keyPoints, provider: 'llm', model };
   }
 
   async function altText(body) {

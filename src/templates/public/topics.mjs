@@ -3,7 +3,7 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { md } from '../../../scripts/lib/markdown.mjs';
 import { langAvailable } from '../../../scripts/lib/pages.mjs';
 import {
-  ldFor, breadcrumb, provenance, alerts, alertBox, pageData, scopeTags, feedback, translationBadge, hrefFor, isFallbackLink, L, unitName, itemPath,
+  ldFor, breadcrumb, provenance, alerts, alertBox, pageData, scopeTags, feedback, translationBadge, hrefFor, isFallbackLink, L, Lx, langOf, unitName, itemPath,
   isExternal, imgSrc, isTopicEnded, mediaCard, mdHeader, denguemapLink,
 } from './_partials.mjs';
 import { denguemapEmbed, denguemapCard } from './_denguemap.mjs';
@@ -21,7 +21,8 @@ const isExt = (l) => (typeof l.external === 'boolean' ? l.external : isExternal(
 /** 第九十三輪：連到現行官網（搬遷過渡期）的連結另標「現行官網」，讀者知道會離開新站、之後會改連新頁 */
 export const isLegacyHref = (href) => /^https?:\/\/www\.cdc\.gov\.tw\//i.test(href ?? '');
 /** 第九十三輪：PDF／檔案下載標示格式（WCAG 2.4.4：連結目的含檔案型態；臺灣規範要求標示檔案格式） */
-export const fileKindOf = (l) => (/\.pdf(\?|#|$)/i.test(l.href ?? '') || /\.pdf$/i.test(l.label ?? '') ? 'PDF' : /\.(odt|ods|docx?|xlsx?|csv)$/i.exec(l.label ?? '')?.[1]?.toUpperCase() ?? null);
+// 第一百輪（#243）：圖檔連結（.jpg／.png）也標格式，讀者知道點下去是一張圖，不是網頁
+export const fileKindOf = (l) => (/\.pdf(\?|#|$)/i.test(l.href ?? '') || /\.pdf$/i.test(l.label ?? '') ? 'PDF' : /\.(odt|ods|docx?|xlsx?|csv)$/i.exec(l.label ?? '')?.[1]?.toUpperCase() ?? (/\.(jpe?g|png)(\?|#|$)/i.exec(l.href ?? '')?.[1]?.toUpperCase().replace('JPEG', 'JPG') ?? null));
 /** 第九十三輪：連結分組（保留第一次出現的順序）。沒有任何 group ⇒ 回傳 null（沿用單一清單） */
 export function linkGroups(links) {
   if (!(links ?? []).some((l) => l.group)) return null;
@@ -35,34 +36,43 @@ export function linkGroups(links) {
   return order.map((name, i) => ({ name, key: `g${i + 1}`, links: by.get(name) }));
 }
 
-function linkRow(ctx, l) {
+function linkRow(ctx, l, srcLang = 'zh-TW') {
   const { t, fmtDate, url } = ctx;
   const ext = isExt(l);
   const broken = l.status === 'broken';
   const href = l.href.startsWith('/') ? url(l.href) : l.href;
   const legacy = isLegacyHref(l.href);
   const kind = fileKindOf(l);
-  const label = L(ctx, l, 'label').replace(/\.pdf$/i, '');
+  // 第一百輪 #242：連結文字與備註沒有當頁語言譯文、退回來源語言時，lang 標在連結／備註上
+  const lx = Lx(ctx, { sourceLang: srcLang, ...l }, 'label');
+  const label = String(lx.text ?? '').replace(/\.pdf$/i, '');
+  const nx = Lx(ctx, { sourceLang: srcLang, ...l }, 'note');
   return html`<li class="c-toplink${broken ? ' c-toplink--broken' : ''}">
-  <p class="c-toplink__t">${broken ? html`<span class="c-toplink__dead">${label}</span>` : html`<a href="${href}"${ext ? raw(' rel="noopener"') : ''}>${label}${kind ? html`<span class="sr-only">（${kind}）</span>` : ''}${ext ? html`<span aria-hidden="true"> ↗</span><span class="sr-only"> (${legacy ? t('topic.link.legacy') : t('external')})</span>` : ''}</a>`}
+  <p class="c-toplink__t">${broken ? html`<span class="c-toplink__dead"${langOf(ctx, lx)}>${label}</span>` : html`<a href="${href}"${ext ? raw(' rel="noopener"') : ''}${langOf(ctx, lx)}>${label}${kind ? html`<span class="sr-only">（${kind}）</span>` : ''}${ext ? html`<span aria-hidden="true"> ↗</span><span class="sr-only"> (${legacy ? t('topic.link.legacy') : t('external')})</span>` : ''}</a>`}
     ${kind ? html`<span class="c-pill c-pill--neutral" aria-hidden="true">${kind}</span> ` : ''}<span class="c-pill c-pill--${legacy ? 'warn' : ext ? 'neutral' : 'ok'}">${legacy ? t('topic.link.legacy') : ext ? t('topic.link.ext') : t('topic.link.int')}</span></p>
-  ${l.note ? html`<p class="c-toplink__n">${L(ctx, l, 'note') ?? l.note}</p>` : ''}
+  ${l.note ? html`<p class="c-toplink__n"${langOf(ctx, nx)}>${nx.text ?? l.note}</p>` : ''}
   ${broken ? html`<p class="c-toplink__err" role="note"><strong>${t('topic.link.broken')}</strong></p>` : ''}
   ${l.lastCheckedAt ? html`<p class="c-toplink__chk muted">${t('topic.link.checked', { date: fmtDate(l.lastCheckedAt) })}${l.status === 'ok' ? ` · ${t('topic.link.ok')}` : ''}</p>` : ''}
 </li>`;
 }
 
-/** 第二十八輪：分段本文（#s-{key}）。翻譯取 i18n[lang].blocks 同 key 的段落，沒有就用來源語言。 */
+/** 第二十八輪：分段本文（#s-{key}）。翻譯取 i18n[lang].blocks 同 key 的段落，沒有就用來源語言。
+ *  第一百輪 #242：另回傳 headingLang／markdownLang＝這兩欄實際的語言（缺譯文、退回來源語言時＝sourceLang），
+ *  模板把 lang 標在標題與段落上，螢幕報讀器才不會用越南語語音唸英文段落。 */
 export function sectionOf(ctx, tp, sec) {
-  const tr = ctx.lang === (tp.sourceLang ?? 'zh-TW') ? null : (tp.i18n?.[ctx.lang]?.blocks ?? []).find((x) => x.key === sec.key);
-  return { ...sec, heading: tr?.heading ?? sec.heading, markdown: tr?.markdown ?? sec.markdown };
+  const src = tp.sourceLang ?? 'zh-TW';
+  const tr = ctx.lang === src ? null : (tp.i18n?.[ctx.lang]?.blocks ?? []).find((x) => x.key === sec.key);
+  return {
+    ...sec, heading: tr?.heading ?? sec.heading, markdown: tr?.markdown ?? sec.markdown,
+    headingLang: tr?.heading != null ? ctx.lang : src, markdownLang: tr?.markdown != null ? ctx.lang : src,
+  };
 }
 function sectionBlock(ctx, tp, sec0) {
   const sec = sectionOf(ctx, tp, sec0);
   const pro = sec.audience === 'professional';
   return html`<section class="c-block c-topic__sec${pro ? ' c-topic__sec--pro' : ''}" id="s-${sec.key}" aria-labelledby="s-${sec.key}-h">
-  <h2 id="s-${sec.key}-h">${sec.heading}${pro ? html` <span class="c-pill c-pill--info">${ctx.t('topic.section.pro')}</span>` : ''}</h2>
-  <div class="c-prose">${raw(md(sec.markdown))}</div>
+  <h2 id="s-${sec.key}-h"><span${langOf(ctx, { lang: sec.headingLang })}>${sec.heading}</span>${pro ? html` <span class="c-pill c-pill--info">${ctx.t('topic.section.pro')}</span>` : ''}</h2>
+  <div class="c-prose"${langOf(ctx, { lang: sec.markdownLang })}>${raw(md(sec.markdown))}</div>
 </section>`;
 }
 
@@ -74,7 +84,7 @@ function linksBlock(ctx, tp) {
   const legacyN = tp.links.filter((l) => isLegacyHref(l.href)).length;
   const legacyNote = legacyN ? html`<p class="c-topic__legacy" role="note"><strong>${t('topic.link.legacy.t')}</strong> ${t('topic.link.legacy.note', { n: legacyN })}</p>` : '';
   if (!groups) return html`<section class="c-block" aria-labelledby="tl-h"><h2 id="tl-h">${t('topic.links')}</h2>
-        ${legacyNote}<ul class="c-toplinks">${tp.links.map((l) => linkRow(ctx, l))}</ul>
+        ${legacyNote}<ul class="c-toplinks">${tp.links.map((l) => linkRow(ctx, l, tp.sourceLang))}</ul>
         <p class="muted">${t('topic.links.note')}</p>
       </section>`;
   const OPEN = 4;
@@ -82,8 +92,8 @@ function linksBlock(ctx, tp) {
     <nav class="c-topic__jump" aria-label="${t('topic.links.jump')}"><ul>${groups.map((g) => html`<li><a href="#tl-${g.key}">${g.name}<span class="c-topic__chipn" aria-hidden="true">${g.links.length}</span><span class="sr-only">（${t('topic.links.count', { n: g.links.length })}）</span></a></li>`)}</ul></nav>
     ${legacyNote}
     ${groups.map((g, i) => (i < OPEN
-      ? html`<section class="c-topic__grp" id="tl-${g.key}" aria-labelledby="tl-${g.key}-h"><h3 id="tl-${g.key}-h">${g.name}</h3><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l))}</ul></section>`
-      : html`<details class="c-topic__grp c-topic__grp--more" id="tl-${g.key}"><summary><span class="c-topic__grph">${g.name}</span> <span class="muted">${t('topic.links.count', { n: g.links.length })}</span></summary><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l))}</ul></details>`))}
+      ? html`<section class="c-topic__grp" id="tl-${g.key}" aria-labelledby="tl-${g.key}-h"><h3 id="tl-${g.key}-h">${g.name}</h3><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l, tp.sourceLang))}</ul></section>`
+      : html`<details class="c-topic__grp c-topic__grp--more" id="tl-${g.key}"><summary><span class="c-topic__grph">${g.name}</span> <span class="muted">${t('topic.links.count', { n: g.links.length })}</span></summary><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l, tp.sourceLang))}</ul></details>`))}
     <p class="muted">${t('topic.links.note')}</p>
   </section>`;
 }
@@ -96,12 +106,14 @@ export function render(ctx, { item: tp }) {
   const relOther = rel.filter((x) => x.type !== 'media');
   const img = imgSrc(ctx, tp.image);
   const langStatus = tp.languages?.[lang]?.status;
-  const body = L(ctx, tp, 'introMarkdown') ?? tp.introMarkdown ?? '';
+  const bodyX = Lx(ctx, tp, 'introMarkdown');
+  const body = bodyX.text ?? tp.introMarkdown ?? '';
+  const titleX = Lx(ctx, tp, 'title');
   return html`${breadcrumb(ctx, trailOf(ctx, tp))}
 <article class="c-article c-topic${ended ? ' c-topic--ended' : ''}">
   <header class="c-pagehead"><div class="c-pagehead__main">
     <p class="c-article__meta"><span class="c-pill c-pill--info">${t(`topic.kind.${tp.kind ?? 'resource-hub'}`)}</span>${tp.startAt ? html` <span>${fmtDate(tp.startAt)}${tp.endAt ? ` – ${fmtDate(tp.endAt)}` : ` ${t('topic.ongoing')}`}</span>` : ''}</p>
-    <h1>${L(ctx, tp, 'title')}</h1>
+    <h1${langOf(ctx, titleX)}>${titleX.text}</h1>
     ${leadOf(ctx, tp)}
     ${ended && !tp.gov?.annotations?.some((a) => a.kind === 'ended') ? alertBox('ended', html`<strong class="c-alert__t">${t('topic.ended.t')}</strong> ${t('topic.ended', { date: fmtDate(tp.endAt) })}`, { role: 'status' }) : ''}
     ${scopeTags(ctx, tp, { region: false })}
@@ -111,7 +123,7 @@ export function render(ctx, { item: tp }) {
   </div>${img ? html`<div class="c-topic__img"><img src="${img}" alt="" width="240" height="240" loading="eager"></div>` : ''}</header>
   <div class="c-cols c-cols--2">
     <div class="c-cols__main">
-      ${body ? html`<div class="c-prose">${raw(md(body))}</div>` : ''}
+      ${body ? html`<div class="c-prose"${langOf(ctx, bodyX)}>${raw(md(body))}</div>` : ''}
       ${tp.embed?.kind === 'denguemap' ? html`${denguemapEmbed(ctx, { views: tp.embed.views })}${tp.embed.card ? denguemapCard(ctx, { heading: 'h2', topicLink: false }) : ''}` : ''}
       ${(tp.blocks ?? []).map((sec) => sectionBlock(ctx, tp, sec))}
       ${linksBlock(ctx, tp)}
@@ -120,7 +132,7 @@ export function render(ctx, { item: tp }) {
     </div>
     <aside class="c-cols__side">
       <section class="c-aside-card"><h2>${t('topic.related')}</h2>
-        ${relOther.length ? html`<ul class="c-linklist">${relOther.map((r) => html`<li><a href="${hrefFor(ctx, r)}"${isFallbackLink(ctx, r) ? raw(' lang="zh-TW"') : ''}>${L(ctx, r, 'title') ?? r.question}</a> <span class="c-pill c-pill--neutral">${t(`type.${r.type}`)}</span></li>`)}</ul>` : html`<p class="muted">${t('none')}</p>`}
+        ${relOther.length ? html`<ul class="c-linklist">${relOther.map((r) => { const rx = Lx(ctx, r, 'title'); return html`<li><a href="${hrefFor(ctx, r)}"${isFallbackLink(ctx, r) ? raw(' lang="zh-TW"') : rx.text != null ? langOf(ctx, rx) : ''}>${rx.text ?? r.question}</a> <span class="c-pill c-pill--neutral">${t(`type.${r.type}`)}</span></li>`; })}</ul>` : html`<p class="muted">${t('none')}</p>`}
       </section>
       ${pageData(ctx, tp, { schema: 'WebPage', api: '/v1/topics.json', mdPath: `${itemPath(tp).replace(/\/$/, '')}.md` })}
     </aside>
