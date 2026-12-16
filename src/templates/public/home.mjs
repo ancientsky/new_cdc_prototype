@@ -1,10 +1,11 @@
 // 首頁：七語；Banner 做法 A（分割式）／B（情境式，pinned 疾病 peak 時自動切換）。
 import { html, raw, makeUrl } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
+import { sitClassification } from '../../../scripts/lib/situation-provenance.mjs';
 import { travelStats } from './travel.mjs';
 import { interactivesAt, pickOnThisDay, interactivePath, interactiveSlug, EGG_DEFAULTS } from '../../../scripts/lib/interactives.mjs';
 import { playCard, moduleLangOk } from './play.mjs';
-import { ldFor, pill, askBox, sitCard, statusTag, taskCard, dated, unitName, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, HOME_NEWS_TYPES, titleLink, localText, langSpan, itemPath, fmtDur } from './_partials.mjs';
+import { ldFor, pill, askBox, sitCard, statusTag, taskCard, dated, unitName, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, HOME_NEWS_TYPES, titleLink, localText, langSpan, itemPath, fmtDur, diseasePage, hrefFor } from './_partials.mjs';
 
 export function meta(ctx) {
   // 第六十二輪：首頁只在有「歷史上的今天」小卡或彩蛋時多載一支小腳本（依瀏覽器日期換條目、彩蛋觸發）；都關著時 HTML 與以前相同
@@ -142,13 +143,26 @@ function heroA(ctx, banners, pinned, { eager = false, isMain = true } = {}) {
 </section>`;
 }
 
-function heroB(ctx, peak, banners, { eager = false, isMain = true } = {}) {
+// 第一百輪（#218）：高峰版的主按鈕與底圖以前直接取第一張宣導 Banner——登革熱高峰、流感 Banner 排第一時，會出現「登革熱高峰」標題配「流感接種」按鈕。
+// 改成只用「同一疾病」的 Banner：Banner 的 diseases 含該疾病，或 Banner 的 vaccines 對應的疫苗 diseases 含該疾病（流感 Banner 只標 vaccine.influenza）。
+// 找不到就不放底圖，次按鈕回退到該疾病頁（沒有疾病頁就到疾病列表），不拿不相關的宣導素材湊數。純伺服器端判斷，沒有 JS 也一樣。
+/** 與某疾病相符、目前上架中的 Banner（依 priority）；沒有就 null */
+export function peakBanner(site, diseaseId) {
+  const vaxDiseases = (vid) => site.collections.vaccines?.find((v) => v.id === vid)?.diseases ?? [];
+  return site.collections.banners
+    .filter((b) => b.status === 'published' && b.startAt <= site.today && site.today <= b.endAt)
+    .sort((a, b) => (a.priority ?? 9) - (b.priority ?? 9))
+    .find((b) => (b.diseases ?? []).includes(diseaseId) || (b.vaccines ?? []).some((v) => vaxDiseases(v).includes(diseaseId))) ?? null;
+}
+
+function heroB(ctx, peak, { eager = false, isMain = true } = {}) {
   const { t, site, url } = ctx;
   const dm = site.diseaseMasterById.get(peak.disease);
   const name = diseaseName(ctx, dm);
-  const b = banners[0];
+  const b = peakBanner(site, peak.disease);
   const cta = b ? (localText(ctx, b, 'cta').text ?? b.cta) : null;
   const art = b ? (imgSrc(ctx, b.imageWide) ?? imgSrc(ctx, b.image)) : null;
+  const dpage = diseasePage(ctx, peak.disease);
   return html`<section class="c-hero c-hero--situational c-hero--${peak.status}" aria-labelledby="hero-h-b">
   ${art ? html`<div class="c-hero__art" aria-hidden="true"><img src="${art}" alt="" width="1200" height="675" ${eager ? raw('loading="eager" fetchpriority="high" decoding="async"') : raw('loading="lazy" decoding="async"')}></div>` : ''}
   <div class="wrap c-hero__bgwrap">
@@ -158,7 +172,7 @@ function heroB(ctx, peak, banners, { eager = false, isMain = true } = {}) {
       ${isMain ? html`<h1 class="c-hero__prompt">${t('home.h1')}</h1>` : html`<p class="c-hero__prompt">${t('home.h1')}</p>`}
       ${askBox(ctx, { id: 'q-b', label: t('home.h1') })}
       ${chips(ctx)}
-      <p class="c-hero__btns"><a class="c-btn" href="${url('/situation/')}">${t('home.peak.detail')}</a>${cta ? html`<a class="c-btn c-btn--ghost" href="${isExternal(cta.url) ? cta.url : url(cta.url)}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${cta.label}</a>` : html`<a class="c-btn c-btn--ghost" href="${url('/vaccines/')}">${t('nav.vaccines')}</a>`}</p>
+      <p class="c-hero__btns"><a class="c-btn" href="${url('/situation/')}">${t('home.peak.detail')}</a>${cta ? html`<a class="c-btn c-btn--ghost" href="${isExternal(cta.url) ? cta.url : url(cta.url)}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${cta.label}</a>` : html`<a class="c-btn c-btn--ghost" href="${dpage ? hrefFor(ctx, dpage) : url('/diseases/')}" data-peak-fallback>${dpage ? name : t('nav.diseases')}</a>`}</p>
     </div>
   </div>
 </section>`;
@@ -261,7 +275,7 @@ export function render(ctx) {
   const tasksSec = (suffix, cls = '') => html`<section class="c-tasks${cls}" aria-labelledby="tasks-h${suffix}"><h2 id="tasks-h${suffix}">${t('home.tasks')}</h2><div class="c-tasks__grid">${tasks}</div></section>`;
   const ver = (v, inner) => html`<div data-hero-ver="${v}" ${auto === v ? '' : raw('hidden')}>${inner}</div>`;
   const sitSec = html`<section class="c-situation" aria-labelledby="sit-h">
-    <div class="c-sechead"><h2 id="sit-h">${t('home.situation')}</h2><span class="c-sechead__note">${t('home.situation.note', { date: fmtDate(sit.publishedAt), source: sit.source })}</span><a class="c-sechead__more" href="${url('/situation/')}">${t('home.situation.more')} →</a></div>
+    <div class="c-sechead"><h2 id="sit-h">${t('home.situation')}</h2><span class="c-sechead__note">${t(sitClassification(sit).approved ? 'home.situation.note' : 'home.situation.note.proto', { date: fmtDate(sit.publishedAt), source: sit.source })}</span><a class="c-sechead__more" href="${url('/situation/')}">${t('home.situation.more')} →</a></div>
     <div class="c-sit-scroll"><div class="c-sit-grid">${pinned.map((it) => sitCard(ctx, it))}</div></div>
   </section>`;
   // 影音：最新 3 則（過時者排後）；專區：進行中最多 6 個；兩者都只取 published
@@ -289,7 +303,7 @@ export function render(ctx) {
   </section>` : '';
   return html`${fromHint(ctx)}${previewBar(ctx, auto)}
 ${ver('A', heroA(ctx, banners, pinned, { eager: auto === 'A', isMain: auto === 'A' }))}
-${bSubject ? ver('B', heroB(ctx, bSubject, banners, { eager: auto === 'B', isMain: auto === 'B' })) : ''}
+${bSubject ? ver('B', heroB(ctx, bSubject, { eager: auto === 'B', isMain: auto === 'B' })) : ''}
 <div class="wrap c-home">
   ${ver('A', tasksSec('', ' c-tasks--six'))}
   ${sitSec}

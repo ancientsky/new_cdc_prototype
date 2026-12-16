@@ -11,7 +11,7 @@ function fill(it) {
   $('#s-disease').value = it.disease ?? $('#s-disease').value;
   const r = $(`input[name="s-status"][value="${it.status ?? 'stable'}"]`); if (r) r.checked = true;
   $('#s-trend').value = it.trend ?? 'flat'; $('#s-mlabel').value = it.metricLabel ?? ''; $('#s-mvalue').value = it.metricValue ?? ''; $('#s-delta').value = it.deltaText ?? '';
-  $('#s-weekly').value = (it.weekly ?? []).join(', '); $('#s-advice').value = it.advice ?? ''; $('#s-basis').value = it.basis ?? '';
+  $('#s-weekly').value = (it.weekly ?? []).map((v) => v ?? '-').join(', '); // 第一百輪（#230）：缺報週以「-」表示（存成 null） $('#s-advice').value = it.advice ?? ''; $('#s-basis').value = it.basis ?? '';
   $('#s-illu').checked = it.illustrative !== false;
   const st = $(`input[name="s-style"][value="${it.cardStyle in STYLES ? it.cardStyle : 'standard'}"]`); if (st) st.checked = true;
 }
@@ -19,14 +19,14 @@ function header() {
   return { data: $('#s-data').value, next: $('#s-next').value, approver: $('#s-approver').value, alert: $('#s-alert')?.value || 'normal' };
 }
 function read() {
-  const weekly = $('#s-weekly').value.split(/[,，\s]+/).map((x) => x.trim()).filter(Boolean).map(Number);
+  const weekly = $('#s-weekly').value.split(/[,，\s]+/).map((x) => x.trim()).filter(Boolean).map((x) => (x === '-' ? null : Number(x)));
   const mv = $('#s-mvalue').value.trim();
   const num = Number((mv.match(/-?\d+(?:\.\d+)?/) ?? [])[0]);
   const it = {
     disease: $('#s-disease').value, status: $('input[name="s-status"]:checked').value, trend: $('#s-trend').value,
     metricLabel: $('#s-mlabel').value.trim(), metricValue: mv, ...(Number.isFinite(num) ? { metricNumeric: num } : {}),
     ...($('#s-delta').value.trim() ? { deltaText: $('#s-delta').value.trim() } : {}),
-    ...(weekly.length && weekly.every(Number.isFinite) ? { weekly } : {}), advice: $('#s-advice').value.trim(), basis: $('#s-basis').value.trim(),
+    ...(weekly.length && weekly.every((v) => v === null || Number.isFinite(v)) ? { weekly } : {}), advice: $('#s-advice').value.trim(), basis: $('#s-basis').value.trim(),
     cardStyle: $('input[name="s-style"]:checked')?.value ?? 'standard',
   };
   const old = items.find((i) => i.disease === it.disease);
