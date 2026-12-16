@@ -39,6 +39,29 @@ test('YouTube 自動字幕的滾動重複只留新增的字；完全相同的段
   assert.deepEqual(C.parseCaptions(vtt).cues.map((c) => c.text), ['防疫', '人人有責', '請洗手']);
 });
 
+test('一般字幕保留原文：隔開的重複句、SRT 裡相連的重複句、人工 VTT 偶爾一句重複都不截（外部回饋：「先看地圖，再找入口」被截成「，再找入口」）', () => {
+  const srt = '1\n00:00:00,000 --> 00:00:02,000\n先看地圖\n\n2\n00:00:05,000 --> 00:00:07,000\n先看地圖，再找入口\n';
+  const a = C.parseCaptions(srt, 'a.srt');
+  assert.deepEqual(a.cues.map((c) => c.text), ['先看地圖', '先看地圖，再找入口']);
+  assert.equal(a.rolling, false);
+  const srtTouching = '1\n00:00:00,000 --> 00:00:02,000\n先看地圖\n\n2\n00:00:02,000 --> 00:00:04,000\n先看地圖，再找入口\n';
+  assert.deepEqual(C.parseCaptions(srtTouching, 'b.srt').cues.map((c) => c.text), ['先看地圖', '先看地圖，再找入口'], 'SRT 不會是 YouTube 滾動字幕');
+  const vttGap = 'WEBVTT\n\n00:00.000 --> 00:02.000\n先看地圖\n\n00:05.000 --> 00:07.000\n先看地圖，再找入口';
+  assert.deepEqual(C.parseCaptions(vttGap).cues.map((c) => c.text), ['先看地圖', '先看地圖，再找入口'], 'VTT 但時間不相連');
+  const human = ['WEBVTT', '', '00:00.000 --> 00:02.000', '大家好', '', '00:02.000 --> 00:04.000', '大家好，我是里長', '', '00:04.000 --> 00:06.000', '今天來談登革熱', '', '00:06.000 --> 00:08.000', '記得巡倒清刷', '', '00:08.000 --> 00:10.000', '下雨後再巡一次', '', '00:10.000 --> 00:12.000', '發燒請就醫'].join('\n');
+  const h = C.parseCaptions(human);
+  assert.equal(h.rolling, false, '五組相鄰只有一組像滾動，未達三成');
+  assert.equal(h.cues[1].text, '大家好，我是里長');
+});
+
+test('真正的 YouTube 滾動字幕：時間相連、大多數段落重複上一段最後一行 ⇒ 去重，且標記 rolling', () => {
+  const vtt = ['WEBVTT', 'Kind: captions', '', '00:00:00.000 --> 00:00:02.000', '先看地圖', '', '00:00:02.000 --> 00:00:04.000', '先看地圖', '再找入口', '', '00:00:04.000 --> 00:00:06.000', '再找入口', '按下搜尋', '', '00:00:06.000 --> 00:00:08.000', '按下搜尋就好了'].join('\n');
+  const r = C.parseCaptions(vtt, 'auto.vtt');
+  assert.equal(r.rolling, true);
+  assert.deepEqual(r.cues.map((c) => c.text), ['先看地圖', '再找入口', '按下搜尋', '就好了']);
+  assert.equal(C.cuesToTranscript(r.cues), '[00:00] 先看地圖，再找入口，按下搜尋，就好了。');
+});
+
 test('cuesToTranscript：沒章節時每段落標 [mm:ss]；有章節就用站上既有的 **[mm:ss] 章節** 格式；中文字幕之間補逗號、段尾補句號', () => {
   const cues = [{ start: 0, end: 2, text: '大家好' }, { start: 2.1, end: 4, text: '今天講登革熱' }, { start: 9, end: 12, text: '記得巡倒清刷' }, { start: 12.2, end: 14, text: '志工：下雨後要再巡一次' }];
   assert.equal(C.cuesToTranscript(cues), '[00:00] 大家好，今天講登革熱。\n\n[00:09] 記得巡倒清刷。\n\n[00:12] 志工：下雨後要再巡一次。');
