@@ -167,6 +167,12 @@ export function createLocalGit({ dir, seedDir, seedPrefix = 'content', targetBra
       writeReviews(d);
       return { sha };
     },
+    /** 第一百輪（#234）：a 是不是 b 的祖先（部署回報的版本包含這次合併嗎）；任一不存在 ⇒ false */
+    async isAncestor(a, b) {
+      if (!/^[0-9a-f]{7,64}$/i.test(String(a)) || !/^[0-9a-f]{7,64}$/i.test(String(b))) return false;
+      const r = await run(['merge-base', '--is-ancestor', a, b], { okCodes: [0, 1, 128] });
+      return r.code === 0;
+    },
     /** 測試與資訊室用：某個 ref 的提交訊息 */
     async log(ref = targetBranch, n = 20) {
       const r = await run(['log', '-n', String(n), '--format=%H%x1f%an%x1f%ae%x1f%B%x1e', ref], { okCodes: [0, 128] });

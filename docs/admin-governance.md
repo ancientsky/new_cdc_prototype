@@ -56,3 +56,29 @@
 - `scripts/lib/admin-digest.mjs`、`scripts/admin-digest.mjs`
 - 閘道：`scripts/lib/gateway/index.mjs`（`GET /audit`、`POST /consent`）
 - 測試：`tests/round92-admin-governance.test.mjs`；`A11Y_ONLY=admin/audit|admin/due|admin/login|admin/publish npm run a11y` 都是 0 阻擋 0 警告
+
+## 8. 核准之後：分清核准、合併、部署、通知（第一百輪，#234）
+
+**問題**：以前核准一按、合併到網站版本庫，送審件就標成「已上線」，畫面說「承辦人已收到通知」。但合併之後還要等 CI 建置、部署才會真的出現在網站上（可能延遲或失敗）；通知在原型裡只寫進本機送件匣，正式環境的 Google Chat 是非同步送出、可能失敗，就算送到也不代表對方讀了。承辦人或新聞聯絡人看到「已上線」就去引用網址，會引用到還沒出現的內容。
+
+**現在只說做得到證明的狀態**（`scripts/lib/gateway/workflow.mjs`；送審件的 `delivery` 與 `notice`，`view()` 回傳 `delivery: { inSiteVersion, deploy, notice }`，對同事的回應不帶 merge 這類 Git 字眼）：
+
+| 階段 | 狀態 | 畫面文字 |
+|---|---|---|
+| 合併 | `delivery.merged`（時間、合併提交） | 已核准並併入網站版本 |
+| 部署 | `pending` | 等待部署確認（狀態欄：「已核准，待部署」） |
+| | `success` | 已部署上線（狀態欄：「已上線」） |
+| | `failure` | 部署失敗（內容已併入網站版本，尚未出現在網站上） |
+| | `scheduled` | 已核准，排程上線（排程時間到之前的部署不算） |
+| 通知 | `none` | 沒有收件人，未通知 |
+| | `outbox` | 已寫入通知送件匣（原型不會真的寄出） |
+| | `queued` | 通知已排入傳送（Google Chat 非同步） |
+| | `failed` | 通知傳送失敗（核准不受影響，請另行告知） |
+
+- **通知失敗不撤銷核准**：以前 `notifier.send` 若丟例外（例如送件匣磁碟滿），合併已經做完，核准請求卻回錯誤，畫面看起來像沒核准。現在通知包在 `notify()` 裡：丟例外或之後 Google Chat 非同步失敗，都只把通知狀態改成 `failed` 並記稽核 `notify-failed`。
+- **部署回報**：CI 部署完成或失敗後呼叫 `POST /api/gateway/deploy-status`，`Authorization: Bearer <GATEWAY_DEPLOY_TOKEN>`，本文 `{ "sha": "<部署的合併提交>", "state": "success" | "failure" }`。合併提交就是它、或是它的祖先（本機版本庫用 `git merge-base --is-ancestor`）的送審件都更新，歷程記一筆「部署回報」，稽核記 `deploy`。沒設 `GATEWAY_DEPLOY_TOKEN` 時端點不存在，後台核准後一律顯示「待部署確認」——寧可說不知道，也不說已上線。
+- 第一百輪以前就上線、沒有部署紀錄的送審件，狀態仍顯示「已上線」（沒有資料可以推翻）。
+
+**待資訊室決定**：GitLab CI 部署工作最後一步呼叫部署回報（token 放 CI 祕密變數）；GitLab 轉接器目前只比對完全相同的提交（沒有實作 `isAncestor`），若部署的是較新的合併提交，需在 CI 回報時列出包含的合併提交，或在轉接器補上 GitLab compare API。部署失敗要不要另外通知承辦人，也請資訊室與公關室決定。
+
+測試：`tests/round100-review-delivery.test.mjs`（同一版修訂：部署延遲、失敗、較新版本成功、只寫送件匣、通知丟例外、Google Chat 非同步失敗、部署回報端點的 token）。

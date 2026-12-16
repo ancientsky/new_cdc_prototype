@@ -100,12 +100,12 @@ export function createNotifier({ outboxDir, now = () => Date.now(), chatWebhook 
   const webhook = parseChatWebhook(chatWebhook);
   /**
    * @param {keyof typeof KIND_TEXT} kind
-   * @param {{ to: {account:string,name:string,email?:string|null}[], title: string, link: string, comment?: string, [k: string]: any }} ctx
-   * @returns {{ emails: string[], chat: string[] }}
+   * @param {{ to: {account:string,name:string,email?:string|null}[], title: string, link: string, comment?: string, onFailed?: (e: any) => void, [k: string]: any }} ctx
+   * @returns {{ emails: string[], chat: string[], state: 'none'|'outbox'|'queued' }}
    */
   function send(kind, ctx) {
     const k = KIND_TEXT[kind];
-    if (!k || !ctx.to?.length) return { emails: [], chat: [] };
+    if (!k || !ctx.to?.length) return { emails: [], chat: [], state: 'none' };
     const subject = k.subject(ctx);
     const lead = k.lead(ctx);
     const lines = [lead, '', `內容：${ctx.title}`, ctx.unitName ? `權責單位：${ctx.unitName}` : '', ctx.comment ? `意見：${ctx.comment}` : '', '', `${k.action}：${ctx.link}`, '', '（本信由疾管署網站內容管理系統自動發出；原型環境只寫入本機資料夾，不會真的寄出。）'].filter((x, i, arr) => x !== '' || arr[i - 1] !== '');
@@ -129,8 +129,10 @@ export function createNotifier({ outboxDir, now = () => Date.now(), chatWebhook 
     const name = `${stamp}-${String(n).padStart(4, '0')}-${kind.replace(/[^a-z-]/g, '')}.json`;
     fs.writeFileSync(path.join(chatDir, name), `${JSON.stringify({ threadKey: msg.threadKey, message: msg.body }, null, 2)}\n`);
     chat.push(`gchat/${name}`);
-    if (webhook) postChat(webhook, msg, fetchImpl, onError);
-    return { emails, chat };
+    // 第一百輪（#234）：回傳「可證」的狀態給閘道顯示——webhook 是非同步的，只能說「已排入傳送」；之後失敗再由 ctx.onFailed 改成 failed。
+    // 沒有 webhook ⇒ 只寫入送件匣（原型）。任何情況都不代表對方已讀。
+    if (webhook) postChat(webhook, msg, fetchImpl, (e) => { onError?.(e); ctx.onFailed?.(e); });
+    return { emails, chat, state: webhook ? 'queued' : 'outbox' };
   }
   return { send, outboxDir };
 }
