@@ -1,19 +1,238 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-14T22:15:17.285Z",
-    "dataDate": "2026-12-14",
+    "fetchedAt": "2026-12-16T02:12:20.822Z",
+    "dataDate": "2026-12-15",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 72,
+    "count": 75,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-14T22:15:17.285Z",
+    "importedAt": "2026-12-16T02:12:20.822Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-15T08:27:52+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-15T08:27:52+08:00",
+      "expires": "2027-03-15T08:27:52+08:00",
+      "senderName": "疾病管制署",
+      "headline": "美洲/⾮洲-⿈熱病",
+      "description": "  \r美洲玻利維亞、巴西、哥倫⽐亞、厄⽠多、秘魯及委內瑞拉等6 國截⾄11/28累計報告111例病例及53例死亡(CFR:48%)，病例數較2025年(348例)減少68%；以哥倫⽐亞60例病例及28例死亡最多。病例多為男性，且多數無疫苗接種紀錄。今年下半年起，部分過去無傳播紀錄的地區出現病例，PAHO呼籲⾵險地區的疫苗接種涵蓋率應達95%以上，旅客應於出發前⾄少10天接種疫苗。 \r⾮洲今年截⾄11/15累計10國報告3,053例及73例死亡。布吉納法索今年11⽉初爆發疫情，累計報告28例及8例死亡(CFR:29%)，9成病例具鄰國旅遊史。 \r南蘇丹耶伊河郡(Yei River)及莫羅博郡(Morobo)今年截⾄12/7累計報告40例病例、8例死亡，其中10例為確定病例(7例死亡)。確定病例中9例為男性，且多為農⺠，均無疫苗接種紀錄，7例死亡個案皆出現出⾎症狀。最後1例確定病例於11/16發病，11/26後無新增病例。WHO評估當地公衛⾵險為⾼，因2021年疫苗接種涵蓋率僅25-30%，且有斑蚊分布；該國已於12/2向國際協調⼩組(ICG)申請逾75萬劑疫苗，預計於12/15-24針對9個⽉⾄60歲⺠眾辦理緊急接種。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NWyud661MRMTt5Gj_wt2YA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "黃熱病",
+      "areaDesc": "玻利維亞,巴西,布吉納法索,哥倫比亞,厄瓜多,秘魯,南蘇丹共和國,委內瑞拉",
+      "areaDesc_EN": "Bolivia,Brazil,Burkina Faso,Colombia,Ecuador,Peru,South Sudan,Republic of,Venezuela",
+      "circle": "-16.72,-64.64",
+      "ISO3166": "BO,BR,BF,CO,EC,PE,SS,VE",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "黃熱病",
+      "Country": "玻利維亞,巴西,布吉納法索,哥倫比亞,厄瓜多,秘魯,南蘇丹共和國,委內瑞拉",
+      "CountryEn": "Bolivia,Brazil,Burkina Faso,Colombia,Ecuador,Peru,South Sudan,Republic of,Venezuela",
+      "ISO2": "BO",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-15",
+      "Summary": "  \r美洲玻利維亞、巴西、哥倫⽐亞、厄⽠多、秘魯及委內瑞拉等6 國截⾄11/28累計報告111例病例及53例死亡(CFR:48%)，病例數較2025年(348例)減少68%；以哥倫⽐亞60例病例及28例死亡最多。病例多為男性，且多數無疫苗接種紀錄。今年下半年起，部分過去無傳播紀錄的地區出現病例，PAHO呼籲⾵險地區的疫苗接種涵蓋率應達95%以上，旅客應於出發前⾄少10天接種疫苗。 \r⾮洲今年截⾄11/15累計10國報告3,053例及73例死亡。布吉納法索今年11⽉初爆發疫情，累計報告28例及8例死亡(CFR:29%)，9成病例具鄰國旅遊史。 \r南蘇丹耶伊河郡(Yei River)及莫羅博郡(Morobo)今年截⾄12/7累計報告40例病例、8例死亡，其中10例為確定病例(7例死亡)。確定病例中9例為男性，且多為農⺠，均無疫苗接種紀錄，7例死亡個案皆出現出⾎症狀。最後1例確定病例於11/16發病，11/26後無新增病例。WHO評估當地公衛⾵險為⾼，因2021年疫苗接種涵蓋率僅25-30%，且有斑蚊分布；該國已於12/2向國際協調⼩組(ICG)申請逾75萬劑疫苗，預計於12/15-24針對9個⽉⾄60歲⺠眾辦理緊急接種。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NWyud661MRMTt5Gj_wt2YA",
+      "id": "NWyud661MRMTt5Gj_wt2YA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "玻利維亞",
+          "countryEn": "Bolivia",
+          "iso2": "BO"
+        },
+        {
+          "country": "巴西",
+          "countryEn": "Brazil",
+          "iso2": "BR"
+        },
+        {
+          "country": "布吉納法索",
+          "countryEn": "Burkina Faso",
+          "iso2": "BF"
+        },
+        {
+          "country": "哥倫比亞",
+          "countryEn": "Colombia",
+          "iso2": "CO"
+        },
+        {
+          "country": "厄瓜多",
+          "countryEn": "Ecuador",
+          "iso2": "EC"
+        },
+        {
+          "country": "秘魯",
+          "countryEn": "Peru",
+          "iso2": "PE"
+        },
+        {
+          "country": "南蘇丹共和國",
+          "countryEn": "South Sudan",
+          "iso2": "SS"
+        },
+        {
+          "country": "委內瑞拉",
+          "countryEn": "Republic of",
+          "iso2": "VE"
+        }
+      ],
+      "iso2s": [
+        "BO",
+        "BR",
+        "BF",
+        "CO",
+        "EC",
+        "PE",
+        "SS",
+        "VE"
+      ],
+      "body": "美洲玻利維亞、巴西、哥倫⽐亞、厄⽠多、秘魯及委內瑞拉等6 國截⾄11/28累計報告111例病例及53例死亡(CFR:48%)，病例數較2025年(348例)減少68%；以哥倫⽐亞60例病例及28例死亡最多。病例多為男性，且多數無疫苗接種紀錄。今年下半年起，部分過去無傳播紀錄的地區出現病例，PAHO呼籲⾵險地區的疫苗接種涵蓋率應達95%以上，旅客應於出發前⾄少10天接種疫苗。\n⾮洲今年截⾄11/15累計10國報告3,053例及73例死亡。布吉納法索今年11⽉初爆發疫情，累計報告28例及8例死亡(CFR:29%)，9成病例具鄰國旅遊史。\n南蘇丹耶伊河郡(Yei River)及莫羅博郡(Morobo)今年截⾄12/7累計報告40例病例、8例死亡，其中10例為確定病例(7例死亡)。確定病例中9例為男性，且多為農⺠，均無疫苗接種紀錄，7例死亡個案皆出現出⾎症狀。最後1例確定病例於11/16發病，11/26後無新增病例。WHO評估當地公衛⾵險為⾼，因2021年疫苗接種涵蓋率僅25-30%，且有斑蚊分布；該國已於12/2向國際協調⼩組(ICG)申請逾75萬劑疫苗，預計於12/15-24針對9個⽉⾄60歲⺠眾辦理緊急接種。",
+      "diseaseId": "disease.yellow-fever",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-16T02:12:20.822Z",
+        "by": "ci",
+        "hash": "1d9ndb7boc9"
+      }
+    },
+    {
+      "sent": "2026-12-15T08:24:44+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-15T08:24:44+08:00",
+      "expires": "2027-03-15T08:24:44+08:00",
+      "senderName": "疾病管制署",
+      "headline": "哥斯⼤黎加-屈公病",
+      "description": " \r\r哥斯⼤黎加疫情上升，今年截⾄第46週累計報告1,543例，該國⾃2017年後即無病毒活躍傳播，惟今年開始出現境外移⼊病例。當局已啟動病例主動搜尋、疫情調查及病媒防治，並呼籲⺠眾於出遊前做好防蚊措施及清除積⽔容器。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=E66a5meEdVN6SD_tkXs9CA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "屈公病",
+      "areaDesc": "哥斯大黎加",
+      "areaDesc_EN": "Costa Rica",
+      "circle": "10.44,-84.22",
+      "ISO3166": "CR",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "屈公病",
+      "Country": "哥斯大黎加",
+      "CountryEn": "Costa Rica",
+      "ISO2": "CR",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-15",
+      "Summary": " \r\r哥斯⼤黎加疫情上升，今年截⾄第46週累計報告1,543例，該國⾃2017年後即無病毒活躍傳播，惟今年開始出現境外移⼊病例。當局已啟動病例主動搜尋、疫情調查及病媒防治，並呼籲⺠眾於出遊前做好防蚊措施及清除積⽔容器。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=E66a5meEdVN6SD_tkXs9CA",
+      "id": "E66a5meEdVN6SD_tkXs9CA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "哥斯大黎加",
+          "countryEn": "Costa Rica",
+          "iso2": "CR"
+        }
+      ],
+      "iso2s": [
+        "CR"
+      ],
+      "body": "哥斯⼤黎加疫情上升，今年截⾄第46週累計報告1,543例，該國⾃2017年後即無病毒活躍傳播，惟今年開始出現境外移⼊病例。當局已啟動病例主動搜尋、疫情調查及病媒防治，並呼籲⺠眾於出遊前做好防蚊措施及清除積⽔容器。",
+      "diseaseId": "disease.chikungunya",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-16T02:12:20.822Z",
+        "by": "ci",
+        "hash": "6yrccsfohe"
+      }
+    },
+    {
+      "sent": "2026-12-15T08:18:38+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-15T08:18:38+08:00",
+      "expires": "2027-03-15T08:18:38+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-登⾰熱",
+      "description": "  \r美國佛羅⾥達州今年截⾄12/5累計報告707例本⼟病例及535例境外移⼊病例；今年本⼟病例數已達近年⾼峰(2023年199例)的3倍以上，為該州⾃1930年以來最⼤規模疫情。專家評估病例激增可能與⺠眾對快速擴散的第2型⾎清型病毒缺乏免疫⼒有關。另關島今年截⾄12/9報告今年⾸例確定病例，經疫調判定為本⼟感染，惟未公布個案資料。關島雖⾮登⾰熱流⾏地區，但當地有可傳播病毒的病媒蚊，當局呼籲⺠眾做好防蚊措施並清除積⽔容器。 \r泰國今年截⾄12/9累計報告4萬1,515例病例及56例死亡，雖多數地區⾬季已近尾聲，惟曼⾕、中部及南部地區疫情呈上升趨勢，以10-14歲族群感染率最⾼，死亡則以⻑者為多，曼⾕亦為全國死亡數最多地區。 \r越南多樂省(Dak Lak) 今年截⾄12/8累計報告1萬5,043例及4例死亡，計發⽣ 585 起疫情，其中 83 起疫情仍處於活躍狀態；流⾏⾎清型以第1、2型為主。當局於12/12辦理全省孳⽣源清除⾏動。另該國今年截⾄第45週(11/8)累計報告逾19萬例病例及21例死亡，較去年同期增加29.6%。 \r多明加疫情持續，第46週(11/15-21)新增56例確定病例，今年累計報告767例，累計發⽣率為每10萬⼈⼝7.86。病例以拉阿爾塔拉西亞省(La Altagracia)353例、聖多明哥省(SantoDomingo)86例及拉羅⾺納省(La Romana)48例為多；並以男性(54.8%)、10-19歲(41.2%)為主要感染族群。 \r萬那杜今年累計報告565例，其中18例住院，均已康復出院，無重症及死亡病例，疫情於第42週(10/12-18)達⾼峰後逐漸趨緩。病患多為男性，年齡以5-15歲(40%)及16-25歲(32%)為多。當局表⽰多個省份仍有傳播，將持續加強監測、病媒防治及⾵險溝通等措施。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Kdp-EQB5AgsOR_f8en37UA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "登革熱",
+      "areaDesc": "多明尼加,泰國,美國,萬那杜,越南",
+      "areaDesc_EN": "Dominican Rep.,Thailand,USA,Vanuatu,Vietnam",
+      "circle": "18.89,-70.53",
+      "ISO3166": "DO,TH,US,VU,VN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "登革熱",
+      "Country": "多明尼加,泰國,美國,萬那杜,越南",
+      "CountryEn": "Dominican Rep.,Thailand,USA,Vanuatu,Vietnam",
+      "ISO2": "DO",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-15",
+      "Summary": "  \r美國佛羅⾥達州今年截⾄12/5累計報告707例本⼟病例及535例境外移⼊病例；今年本⼟病例數已達近年⾼峰(2023年199例)的3倍以上，為該州⾃1930年以來最⼤規模疫情。專家評估病例激增可能與⺠眾對快速擴散的第2型⾎清型病毒缺乏免疫⼒有關。另關島今年截⾄12/9報告今年⾸例確定病例，經疫調判定為本⼟感染，惟未公布個案資料。關島雖⾮登⾰熱流⾏地區，但當地有可傳播病毒的病媒蚊，當局呼籲⺠眾做好防蚊措施並清除積⽔容器。 \r泰國今年截⾄12/9累計報告4萬1,515例病例及56例死亡，雖多數地區⾬季已近尾聲，惟曼⾕、中部及南部地區疫情呈上升趨勢，以10-14歲族群感染率最⾼，死亡則以⻑者為多，曼⾕亦為全國死亡數最多地區。 \r越南多樂省(Dak Lak) 今年截⾄12/8累計報告1萬5,043例及4例死亡，計發⽣ 585 起疫情，其中 83 起疫情仍處於活躍狀態；流⾏⾎清型以第1、2型為主。當局於12/12辦理全省孳⽣源清除⾏動。另該國今年截⾄第45週(11/8)累計報告逾19萬例病例及21例死亡，較去年同期增加29.6%。 \r多明加疫情持續，第46週(11/15-21)新增56例確定病例，今年累計報告767例，累計發⽣率為每10萬⼈⼝7.86。病例以拉阿爾塔拉西亞省(La Altagracia)353例、聖多明哥省(SantoDomingo)86例及拉羅⾺納省(La Romana)48例為多；並以男性(54.8%)、10-19歲(41.2%)為主要感染族群。 \r萬那杜今年累計報告565例，其中18例住院，均已康復出院，無重症及死亡病例，疫情於第42週(10/12-18)達⾼峰後逐漸趨緩。病患多為男性，年齡以5-15歲(40%)及16-25歲(32%)為多。當局表⽰多個省份仍有傳播，將持續加強監測、病媒防治及⾵險溝通等措施。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Kdp-EQB5AgsOR_f8en37UA",
+      "id": "Kdp-EQB5AgsOR_f8en37UA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "多明尼加",
+          "countryEn": "Dominican Rep.",
+          "iso2": "DO"
+        },
+        {
+          "country": "泰國",
+          "countryEn": "Thailand",
+          "iso2": "TH"
+        },
+        {
+          "country": "美國",
+          "countryEn": "USA",
+          "iso2": "US"
+        },
+        {
+          "country": "萬那杜",
+          "countryEn": "Vanuatu",
+          "iso2": "VU"
+        },
+        {
+          "country": "越南",
+          "countryEn": "Vietnam",
+          "iso2": "VN"
+        }
+      ],
+      "iso2s": [
+        "DO",
+        "TH",
+        "US",
+        "VU",
+        "VN"
+      ],
+      "body": "美國佛羅⾥達州今年截⾄12/5累計報告707例本⼟病例及535例境外移⼊病例；今年本⼟病例數已達近年⾼峰(2023年199例)的3倍以上，為該州⾃1930年以來最⼤規模疫情。專家評估病例激增可能與⺠眾對快速擴散的第2型⾎清型病毒缺乏免疫⼒有關。另關島今年截⾄12/9報告今年⾸例確定病例，經疫調判定為本⼟感染，惟未公布個案資料。關島雖⾮登⾰熱流⾏地區，但當地有可傳播病毒的病媒蚊，當局呼籲⺠眾做好防蚊措施並清除積⽔容器。\n泰國今年截⾄12/9累計報告4萬1,515例病例及56例死亡，雖多數地區⾬季已近尾聲，惟曼⾕、中部及南部地區疫情呈上升趨勢，以10-14歲族群感染率最⾼，死亡則以⻑者為多，曼⾕亦為全國死亡數最多地區。\n越南多樂省(Dak Lak) 今年截⾄12/8累計報告1萬5,043例及4例死亡，計發⽣ 585 起疫情，其中 83 起疫情仍處於活躍狀態；流⾏⾎清型以第1、2型為主。當局於12/12辦理全省孳⽣源清除⾏動。另該國今年截⾄第45週(11/8)累計報告逾19萬例病例及21例死亡，較去年同期增加29.6%。\n多明加疫情持續，第46週(11/15-21)新增56例確定病例，今年累計報告767例，累計發⽣率為每10萬⼈⼝7.86。病例以拉阿爾塔拉西亞省(La Altagracia)353例、聖多明哥省(SantoDomingo)86例及拉羅⾺納省(La Romana)48例為多；並以男性(54.8%)、10-19歲(41.2%)為主要感染族群。\n萬那杜今年累計報告565例，其中18例住院，均已康復出院，無重症及死亡病例，疫情於第42週(10/12-18)達⾼峰後逐漸趨緩。病患多為男性，年齡以5-15歲(40%)及16-25歲(32%)為多。當局表⽰多個省份仍有傳播，將持續加強監測、病媒防治及⾵險溝通等措施。",
+      "diseaseId": "disease.dengue",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-16T02:12:20.822Z",
+        "by": "ci",
+        "hash": "2bj6rksldx2"
+      }
+    },
     {
       "sent": "2026-12-14T08:11:50+08:00",
       "Source": "CDC",
