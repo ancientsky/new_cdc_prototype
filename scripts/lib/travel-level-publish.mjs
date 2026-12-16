@@ -177,10 +177,10 @@ export function planLevelChanges(opt) {
       row && dm && areaName
         ? ((row.Diseases ?? []).find((d) => sameDisease(d) && d.Area === areaName) ?? null)
         : row && dm
-        ? ((row.Diseases ?? []).find((d) => d.Disease === diseaseRaw) ??
-          (row.Diseases ?? []).find((d) => mapDisease(d.Disease, masters.diseases)?.id === dm.id) ??
-          null)
-        : null;
+          ? ((row.Diseases ?? []).find((d) => d.Disease === diseaseRaw) ??
+            (row.Diseases ?? []).find((d) => mapDisease(d.Disease, masters.diseases)?.id === dm.id) ??
+            null)
+          : null;
     const from = entry ? Number(entry.LevelCode) || 0 : 0;
     const base = {
       index,

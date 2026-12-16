@@ -92,8 +92,11 @@ function build(ctx) {
           links: [
             tv('tv-ch-h', t('nav.panel.changes')),
             tv('tv-nw-h', t('nav.panel.news')),
-            quarantineTopic ? { href: hrefFor(ctx, quarantineTopic), label: t('nav.panel.quarantine.topic'), pro: true }
-              : quarantineDoc ? { href: url('/documents/'), label: t('nav.panel.quarantine.pro'), pro: true } : null,
+            quarantineTopic
+              ? { href: hrefFor(ctx, quarantineTopic), label: t('nav.panel.quarantine.topic'), pro: true }
+              : quarantineDoc
+                ? { href: url('/documents/'), label: t('nav.panel.quarantine.pro'), pro: true }
+                : null,
           ].filter(Boolean),
         },
       ],
