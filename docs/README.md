@@ -48,7 +48,7 @@
 | [git-as-cms.md](git-as-cms.md) | 為什麼用 Git＋CI 而不是傳統後台上架系統，以及資訊室要維運什麼 |
 | [git-platform-choice.md](git-platform-choice.md) | Git 平台怎麼選（Gitea／Forgejo、GitLab、GitHub Enterprise）與要回答的四題 |
 | [ci-cd-overview.md](ci-cd-overview.md) | 從按下送出到上線的每一道關卡、基準數字與常見質疑（拿去談的版本） |
-| [ci-scaling.md](ci-scaling.md) | 內容越來越多 CI 會不會變慢：實測、推估與分層對策 |
+| [ci-scaling.md](ci-scaling.md) | 內容越來越多 CI 會不會變慢：實測、推估與分層對策；第 8 節是 12 月程式 PR 變慢的原因與平行化（第九十七輪） |
 | [performance-lighthouse.md](performance-lighthouse.md) | Lighthouse 效能檢測（第七十二輪）：量法、15 頁結果、逐項處置與不改的理由、CSS 壓縮與快取規則、答案頁為什麼要看 `perf:ask`、`npm run perf:lighthouse` |
 | [admin-auth.md](admin-auth.md) | 後台登入設計：機關 SSO＋MFA、角色×單位對照、離職調動清單 |
 | [attack-surface.md](attack-surface.md) | 攻擊面縮小：正式部署產物白名單、內部站拆分、對外資產清冊 |

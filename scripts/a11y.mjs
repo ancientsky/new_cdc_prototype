@@ -17,6 +17,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,45 +159,84 @@ async function main() {
   const focusFull = []; // { page, vp, el }
   const focusPart = []; // { page, vp, el }
   let runs = 0;
+  // 第九十七輪：平行掃描。每一格（視窗 × 頁面）彼此獨立（各開一個分頁；Playwright 對每個分頁都模擬「有焦點」，焦點走查互不干擾），
+  // 以 A11Y_CONCURRENCY 個工作者從同一佇列取格子；結果先放進各格自己的位置，最後依原本「視窗 → 頁面」的順序攤平，報告順序與逐一掃描時相同。
+  // 實測（第九十七輪）：逐一掃描時 CPU 只用到約三分之一，其餘是等 networkidle、等答案渲染、逐鍵 Tab 的來回；4 個工作者把等待重疊掉。
+  const CONC = Math.max(1, Number(process.env.A11Y_CONCURRENCY) || Math.min(4, os.availableParallelism()));
+  const cells = [];
+  const contexts = [];
   try {
     for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-      for (const p of PAGES_RUN) {
-        // 全文搜尋的「有結果」畫面要 Pagefind 索引；用 PAGEFIND=off 建置的 dist（本機快速檢查）沒有索引，列為略過而不是逾時失敗。CI 的 dist 一定有索引。
-        const noIndex = p.includes('/search/?q=') && !fs.existsSync(path.join(DIST, 'pagefind'));
-        if (noIndex || !exists(p)) { if (!skipped.includes(p)) skipped.push(p); continue; }
-        const page = await ctx.newPage();
-        page.on('response', (r) => {
-          const u = r.url();
-          const rel = u.slice(`http://127.0.0.1:${port}`.length).split('?')[0];
-          if (r.status() === 404 && u.startsWith(`http://127.0.0.1:${port}/`) && !rel.startsWith(`${BASE}/api/`)) missing.push({ page: p, vp: vp.name, url: u.slice(`http://127.0.0.1:${port}`.length) });
-        });
-        try {
-          const resp = await page.goto(`${origin}${p}`, { waitUntil: 'networkidle' });
-          // 第五十六輪：BASE_PATH 對不上時伺服器回 404.html，axe 會掃到錯誤頁卻顯示通過；主文件不是 2xx 就當整個檢測失敗
-          if (!resp || resp.status() >= 400) throw new Error(`${p}：HTTP ${resp ? resp.status() : '無回應'}（BASE_PATH「${BASE}」與 DIST_DIR 的建置是否一致？）`);
-          if (vp.fontScale) await page.evaluate((pct) => { document.documentElement.style.fontSize = `${pct}%`; }, vp.fontScale);
-          if (p.includes('/ask/?q=')) await page.waitForSelector('#answer[aria-busy="false"]', { timeout: 15000 }); // 答案由前端引擎渲染，等到有內容才掃（逾時 ⇒ 失敗，比掃到空畫面誠實）
-          if (p.includes('/search/?q=')) await page.waitForSelector('#search-results li', { timeout: 15000 }); // 全文搜尋：等 Pagefind 載入並畫出結果才掃（逾時 ⇒ 例外 ⇒ 整個檢測失敗，比掃到空畫面誠實）
-          await page.waitForTimeout(300);
-          const res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-          runs++;
-          for (const v of res.violations) {
-            findings.push({ page: p, vp: vp.name, rule: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, nodes: v.nodes.map((n) => ({ target: n.target.join(' '), html: short(n.html) })) });
-          }
-          const fw = await focusWalk(page);
-          const bw = await focusWalk(page, FOCUS_BACK_TABS, { back: true });
-          for (const el of new Set([...fw.fully, ...bw.fully])) focusFull.push({ page: p, vp: vp.name, el });
-          for (const el of new Set([...fw.partly, ...bw.partly])) focusPart.push({ page: p, vp: vp.name, el });
-          if (vp.width <= 390) {
-            const w = await page.evaluate(/* eslint-disable-line no-undef -- 在瀏覽器裡執行 */() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
-            if (w.s > w.c) overflow.push({ page: p, vp: vp.name, scrollWidth: w.s, clientWidth: w.c });
-          }
-        } finally { await page.close(); }
-      }
-      await ctx.close();
+      contexts.push(ctx);
+      for (const p of PAGES_RUN) cells.push({ vp, p, ctx });
     }
-  } finally { await browser.close(); server.close(); }
+    const results = new Array(cells.length);
+    const scanCell = async ({ vp, p, ctx }) => {
+      const out = { ran: 0, skipped: null, findings: [], overflow: [], missing: [], focusFull: [], focusPart: [] };
+      // 全文搜尋的「有結果」畫面要 Pagefind 索引；用 PAGEFIND=off 建置的 dist（本機快速檢查）沒有索引，列為略過而不是逾時失敗。CI 的 dist 一定有索引。
+      const noIndex = p.includes('/search/?q=') && !fs.existsSync(path.join(DIST, 'pagefind'));
+      if (noIndex || !exists(p)) { out.skipped = p; return out; }
+      const page = await ctx.newPage();
+      page.on('response', (r) => {
+        const u = r.url();
+        const rel = u.slice(`http://127.0.0.1:${port}`.length).split('?')[0];
+        if (r.status() === 404 && u.startsWith(`http://127.0.0.1:${port}/`) && !rel.startsWith(`${BASE}/api/`)) out.missing.push({ page: p, vp: vp.name, url: u.slice(`http://127.0.0.1:${port}`.length) });
+      });
+      try {
+        const resp = await page.goto(`${origin}${p}`, { waitUntil: 'networkidle' });
+        // 第五十六輪：BASE_PATH 對不上時伺服器回 404.html，axe 會掃到錯誤頁卻顯示通過；主文件不是 2xx 就當整個檢測失敗
+        if (!resp || resp.status() >= 400) throw new Error(`${p}：HTTP ${resp ? resp.status() : '無回應'}（BASE_PATH「${BASE}」與 DIST_DIR 的建置是否一致？）`);
+        if (vp.fontScale) await page.evaluate((pct) => { document.documentElement.style.fontSize = `${pct}%`; }, vp.fontScale);
+        if (p.includes('/ask/?q=')) await page.waitForSelector('#answer[aria-busy="false"]', { timeout: 15000 }); // 答案由前端引擎渲染，等到有內容才掃（逾時 ⇒ 失敗，比掃到空畫面誠實）
+        if (p.includes('/search/?q=')) await page.waitForSelector('#search-results li', { timeout: 15000 }); // 全文搜尋：等 Pagefind 載入並畫出結果才掃（逾時 ⇒ 例外 ⇒ 整個檢測失敗，比掃到空畫面誠實）
+        // 第九十七輪：後台頁沒登入時，前端會 location.replace 到登入頁。逐一掃描時這個轉址幾乎都在 networkidle 前做完；
+        // 平行掃描讓 CPU 變忙，轉址可能晚到 axe 執行中（「Execution context was destroyed」）。遇到時等新頁面安定後重掃，最多 3 次。
+        // 只在真的遇到轉址時才多等（等新頁面 load 再停 500 ms）；平常路徑與逐一掃描完全相同，不另加 networkidle 等待
+        // （第一版每次都再等一次 networkidle，在 /diseases/ 逾時——有些頁面載入後還會陸續抓資料）。
+        let res;
+        await page.waitForTimeout(300);
+        for (let attempt = 1; ; attempt++) {
+          try {
+            res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+            break;
+          } catch (e) {
+            if (attempt >= 3 || !/Execution context was destroyed|navigat/i.test(String(e?.message))) throw e;
+            await page.waitForLoadState('load').catch(() => {});
+            await page.waitForTimeout(500);
+          }
+        }
+        out.ran = 1;
+        for (const v of res.violations) {
+          out.findings.push({ page: p, vp: vp.name, rule: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, nodes: v.nodes.map((n) => ({ target: n.target.join(' '), html: short(n.html) })) });
+        }
+        const fw = await focusWalk(page);
+        const bw = await focusWalk(page, FOCUS_BACK_TABS, { back: true });
+        for (const el of new Set([...fw.fully, ...bw.fully])) out.focusFull.push({ page: p, vp: vp.name, el });
+        for (const el of new Set([...fw.partly, ...bw.partly])) out.focusPart.push({ page: p, vp: vp.name, el });
+        if (vp.width <= 390) {
+          const w = await page.evaluate(/* eslint-disable-line no-undef -- 在瀏覽器裡執行 */() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
+          if (w.s > w.c) out.overflow.push({ page: p, vp: vp.name, scrollWidth: w.s, clientWidth: w.c });
+        }
+      } finally { await page.close(); }
+      return out;
+    };
+    let next = 0;
+    let failed = null;
+    const worker = async () => {
+      while (!failed && next < cells.length) {
+        const i = next++;
+        try { results[i] = await scanCell(cells[i]); } catch (e) { failed ??= new Error(`${cells[i].p}（${cells[i].vp.name}）：${e?.message ?? e}`, { cause: e }); }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(CONC, cells.length) }, worker));
+    if (failed) throw failed; // 與逐一掃描相同：任一格例外 ⇒ 整個檢測失敗（exit 2）
+    for (const r of results) {
+      runs += r.ran;
+      if (r.skipped && !skipped.includes(r.skipped)) skipped.push(r.skipped);
+      findings.push(...r.findings); overflow.push(...r.overflow); missing.push(...r.missing); focusFull.push(...r.focusFull); focusPart.push(...r.focusPart);
+    }
+  } finally { for (const c of contexts) await c.close().catch(() => {}); await browser.close(); server.close(); }
 
   const blocking = findings.filter((f) => BLOCKING.has(f.impact));
   const nBlock = blocking.length + overflow.length + missing.length + focusFull.length + focusPart.length;
@@ -204,7 +244,7 @@ async function main() {
   const nWarn = warn.length;
   const md = [];
   md.push('## 無障礙檢測（axe-core）', '');
-  md.push(`- 掃描：${runs} 次（${PAGES_RUN.length - skipped.length} 頁 × ${VIEWPORTS.map((v) => v.name).join('、')}）；規則集：${TAGS.join(', ')}`);
+  md.push(`- 掃描：${runs} 次，${CONC} 個平行工作者（${PAGES_RUN.length - skipped.length} 頁 × ${VIEWPORTS.map((v) => v.name).join('、')}）；規則集：${TAGS.join(', ')}`);
   if (skipped.length) md.push(`- 略過（dist 內沒有）：${skipped.join('、')}`);
   md.push(`- 焦點遮蔽走查（WCAG 2.4.11 AA＋2.4.12 AAA 選做）：每頁每視窗 Tab 最多 ${FOCUS_TABS} 下、從頁尾 Shift+Tab 最多 ${FOCUS_BACK_TABS} 下；完全遮蔽 ${focusFull.length}、部分遮蔽 ${focusPart.length}（兩者都擋）`);
   md.push(`- 結果：**${nBlock} 項阻擋**（serious／critical${overflow.length ? '＋橫向捲動' : ''}${missing.length ? '＋同站資源 404' : ''}${focusFull.length ? '＋焦點被完全遮蔽' : ''}${focusPart.length ? '＋焦點部分遮蔽' : ''}）、${nWarn} 項警告（moderate／minor）`);
