@@ -15,6 +15,8 @@
 //   (a) createBrowserBackend：資料與「模擬收件匣」只存在這個瀏覽器的 localStorage，什麼都不送出（GitHub Pages 上就是這個）。
 //   (b) createHttpBackend：呼叫 /api/subscriptions*（本機 node scripts/serve.mjs 的模擬後端，信件寫成 .eml）；正式寄信服務也走同一份契約。
 // detectBackend()：先探 /api/health（1.5 秒內回得出 service 名稱才算），否則退回 (a)；網址加 ?backend=browser 可強制用 (a)。
+//   第九十八輪（#211）：只在本機（localhost／127.x／[::1]，也就是 scripts/serve.mjs）才探測。GitHub Pages 等靜態主機必定 404，
+//   瀏覽器會把 404 記成主控台錯誤，干擾監控與 WAF 紀錄；正式站則由建置時的 forms.newsletter.endpoint（data-endpoint）決定，不探測。
 // 安全：所有顯示一律用 textContent 與 DOM API 組畫面（不拼 HTML 字串）；token 只出現在信件連結與記憶體，讀完立刻從網址列移除。
 import { t as i18nT } from './i18n.runtime.js';
 import { TOPIC_IDS, composeMail, validateSubscription, validatePreferences, emailProblem, normalizeEmail } from './subscribe-rules.js';
@@ -23,6 +25,8 @@ import { createService, DEFAULT_LIMITS } from './subscribe-service.js';
 const STORE_KEY = 'cdc.subscribe.mock.v1';
 const HEALTH_SERVICE = 'cdc-prototype-subscriptions';
 const INBOX_MAX = 20;
+/** 只有這些主機名稱才可能有 scripts/serve.mjs 的模擬後端（同 answer/log.js 的判斷） */
+export const LOOPBACK_HOST = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
 
 const curLang = () => (typeof document !== 'undefined' && document.documentElement.lang) || 'zh-TW';
 const T = (k, v) => i18nT(curLang(), k, v);
@@ -89,9 +93,9 @@ export function createHttpBackend({ base = '', fetchFn = (...a) => globalThis.fe
   };
 }
 
-/** 偵測：有 HTTP 模擬後端用 (b)，否則 (a)。force：'browser' 強制 (a)。 */
-export async function detectBackend({ base = '', force = '', fetchFn = (...a) => globalThis.fetch(...a), timeoutMs = 1500, makeBrowser }) {
-  if (force !== 'browser') {
+/** 偵測：有 HTTP 模擬後端用 (b)，否則 (a)。force：'browser' 強制 (a)。hostname 不是本機 ⇒ 不探測，直接 (a)（#211）。 */
+export async function detectBackend({ base = '', force = '', fetchFn = (...a) => globalThis.fetch(...a), timeoutMs = 1500, makeBrowser, hostname = globalThis.location?.hostname ?? 'localhost' }) {
+  if (force !== 'browser' && LOOPBACK_HOST.test(hostname)) {
     try {
       const ctl = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
