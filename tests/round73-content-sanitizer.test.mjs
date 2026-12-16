@@ -146,18 +146,22 @@ test('模板：疾病頁 materials 的 javascript: 連結輸出為 href="#"', ()
 
 // ── F-2：answer 引擎輸入長度上限 ──
 test('text.js：5 萬字輸入在 100 ms 內返回；短輸入行為不變', () => {
+  // 第九十七輪：防的是「輸入沒截斷 ⇒ 正規式回溯隨長度爆炸」。只看絕對毫秒會被 CI 的負載左右（npm test 與 axe 同時跑後，
+  // 平常約 27 ms 的這題在 runner 上連量 3 次最快仍 100 ms）。改成同一時刻再量一次「2,000 字」（MAX_IN，已截斷的工作量）當基準：
+  // 有截斷 ⇒ 5 萬字與 2,000 字一樣快；截斷失效 ⇒ 5 萬字至少慢 25 倍（線性）甚至數百倍（回溯）。
+  // 通過條件：5 萬字 < 100 ms（機器閒時的原門檻），或 < 基準的 4 倍；任何情況都不得超過 2 秒。各取 3 次中最快。
   const cases = [
-    () => parseTimeRange('一十'.repeat(25000) + '萬'),
-    () => numbersByUnit('1'.repeat(50000)),
-    () => maskPII('1.'.repeat(25000)),
-    () => maskPIIDetailed('09'.repeat(25000)),
+    [(k) => parseTimeRange('一十'.repeat(k) + '萬'), 'parseTimeRange'],
+    [(k) => numbersByUnit('1'.repeat(k * 2)), 'numbersByUnit'],
+    [(k) => maskPII('1.'.repeat(k)), 'maskPII'],
+    [(k) => maskPIIDetailed('09'.repeat(k)), 'maskPIIDetailed'],
   ];
-  // 第九十七輪：取 3 次中最快的一次。這條防的是正規式災難性回溯（5 萬字會是數秒、每次都慢）；平常約 27 ms。
-  // CI 讓 npm test 與 axe 同時跑後，單次量測曾因搶 CPU 跳到 127 ms——那是機器忙，不是程式變慢；取最小值濾掉這種雜訊，門檻不放寬。
-  for (const f of cases) {
-    let ms = Infinity;
-    for (let i = 0; i < 3 && ms >= 100; i++) { const t0 = performance.now(); f(); ms = Math.min(ms, performance.now() - t0); }
-    assert.ok(ms < 100, `${f} 3 次中最快仍花了 ${ms.toFixed(1)} ms`);
+  const best = (fn) => { let ms = Infinity; for (let i = 0; i < 3; i++) { const t0 = performance.now(); fn(); ms = Math.min(ms, performance.now() - t0); } return ms; };
+  for (const [f, name] of cases) {
+    const big = best(() => f(25000)); // 5 萬字
+    const base = best(() => f(1000)); // 2,000 字
+    assert.ok(big < 2000, `${name}：5 萬字花了 ${big.toFixed(1)} ms（上限 2 秒）`);
+    assert.ok(big < 100 || big < base * 4, `${name}：5 萬字 ${big.toFixed(1)} ms，2,000 字 ${base.toFixed(1)} ms——長輸入沒有被截斷？`);
   }
   assert.deepEqual(parseTimeRange('近 3 年的登革熱病例'), parseTimeRange('近 3 年的登革熱病例'.slice(0, 2000)));
   assert.equal(maskPII('我的電話 0912345678'), maskPII('我的電話 0912345678'.slice(0, 2000)));
