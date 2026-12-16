@@ -89,6 +89,7 @@
   "series": {
     "label": "類流感門急診就診率（週）",
     "unit": "%",
+    "measure": "rate",
     "granularity": "week",
     "points": [
       {

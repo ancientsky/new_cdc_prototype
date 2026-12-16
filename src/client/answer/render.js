@@ -292,35 +292,9 @@ export function verdictBlock(result) {
   </section>`;
 }
 
-/** 元件 9：數字的來源卡 */
-export function numberSource(src) {
-  const formats = (src.formats ?? []).join(' / ');
-  return `<details class="c-number-source c-source-card" open><summary>${esc(L('numberSource'))}</summary><dl class="c-deflist c-deflist--sm">
-    <div><dt>${esc(L('canonical'))}</dt><dd>${link(src.url, src.title)}</dd></div>
-    <div><dt>${esc(L('dataDate'))}</dt><dd>${esc(src.dataDate ?? src.reviewedAt ?? '')}</dd></div>
-    <div><dt>${esc(L('dataOwner'))}</dt><dd>${esc(ownerLabel(src))}</dd></div>
-    <div><dt>${esc(L('license'))}</dt><dd>${esc(LICENSE_LABEL[src.license] ?? src.license ?? '')}</dd></div>
-    <div><dt>${esc(L('formats'))}</dt><dd>${esc(formats || 'CSV / JSON')} · ${link(src.url, 'CSV')} · ${link(src.url, 'JSON')} · ${link(src.apiUrl ?? '/v1/datasets.json', 'API')}</dd></div>
-    ${src.provenance?.mode ? `<div><dt>provenance</dt><dd>${esc(src.provenance.mode)} · ${esc(src.provenance.fetchedAt ?? '')}</dd></div>` : ''}
-  </dl>${src.note ? `<p class="muted">${esc(src.note)}</p>` : ''}</details>`;
-}
-
-/** 統計結果：數字磚＋長條圖＋數字的來源卡 */
-export async function statsBlock(result) {
-  const st = result.stats; const src = result.sources?.[0];
-  if (!st) return '';
-  const fmt = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : String(v));
-  const agg = st.aggregate;
-  const tile = agg ? `<div class="c-stat-tile"><span class="c-stat-tile__label">${esc(L(agg.kind === 'sum' ? 'total' : agg.kind))}${agg.t ? ` · ${esc(agg.t)}` : ''}</span><span class="c-stat-tile__num">${esc(fmt(agg.value))}</span><span class="c-stat-tile__sub">${esc(st.unit)}</span></div>`
-    : `<div class="c-stat-tile"><span class="c-stat-tile__label">${esc(st.points.at(-1).t)}</span><span class="c-stat-tile__num">${esc(fmt(st.points.at(-1).v))}</span><span class="c-stat-tile__sub">${esc(st.unit)}</span></div>`;
-  const chart = await barChart(st.points.map((p) => Number(p.v)), { labels: st.points.map((p) => String(p.t)), unit: st.unit, title: st.label, width: 520, height: 180 });
-  return `<section class="c-answer__stats" aria-labelledby="stats-h"><h2 id="stats-h">${esc(L('statsH'))}：${esc(st.label)}</h2>
-    <div class="c-answer__stats-row">${tile}<div class="c-answer__chart">${chart}</div></div>
-    <table class="c-table c-table--sm"><caption class="sr-only">${esc(st.label)}</caption><thead><tr><th scope="col">${esc(st.granularity ?? '')}</th><th scope="col">${esc(st.unit)}</th></tr></thead><tbody>${st.points.map((p) => `<tr><th scope="row">${esc(p.t)}</th><td>${esc(fmt(p.v))}</td></tr>`).join('')}</tbody></table>
-    <p class="c-answer__nopredict">${esc(L('noPredict'))}${st.notes?.length ? ` ${esc(st.notes.join('；'))}` : ''}</p>
-    ${src ? numberSource(src) : ''}
-  </section>`;
-}
+/** 元件 9：數字的來源卡＋統計結果。第一百輪（#241）：畫面搬到統計分支 route-stats.js（只有統計答案用得到；答出統計時引擎已載入該分支） */
+const statsHelpers = () => ({ L, esc, link, ownerLabel, LICENSE_LABEL, barChart, lang: LANG });
+export async function statsBlock(result) { return result.stats ? (await import('./route-stats.js')).statsView(result, statsHelpers()) : ''; }
 
 /** 第二十八輪：連到 /search/?q=（Pagefind 全文搜尋）。答案頁的關鍵字清單是「最接近的幾筆」，全文搜尋才是「所有含這個詞的頁面＋篩選」。 */
 export function fullTextLink(q) {

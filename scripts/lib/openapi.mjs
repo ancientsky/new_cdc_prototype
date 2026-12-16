@@ -207,7 +207,7 @@ export const ENDPOINTS = [
   // 第四十九輪：答案頁用的精簡副本（與完整檔相同但去掉 i18n／languages；見 emit-api.mjs、docs/deploy.md §20.3）。一般 API 使用者請用完整檔
   ['/v1/answer/services.json', 'content', '答案引擎用：申請／服務（與 /v1/services.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('Service'))],
   ['/v1/answer/media.json', 'content', '答案引擎用：影音宣導素材（與 /v1/media.json 相同、不含譯文欄位）', arr(withApi('Media'))],
-  ['/v1/answer/datasets.json', 'data', '答案引擎用：資料目錄（與 /v1/datasets.json 相同、不含譯文欄位）', arr(withApi('Dataset'))],
+  ['/v1/answer/datasets.json', 'data', '答案引擎用：資料目錄（與 /v1/datasets.json 相同、不含譯文欄位；第一百輪起不含 resources，改帶 downloads（只有驗證過的檔案）與 expectedBy）', arr(withApi('Dataset'))],
   ['/v1/answer/faq.json', 'content', '答案引擎用：Q&A（與 /v1/faq.json 相同、不含譯文欄位）', arr(withApi('Faq'))],
   ['/v1/answer/vaccines.json', 'content', '答案引擎用：疫苗頁（與 /v1/vaccines.json 相同、不含譯文欄位）', arr(withApi('Vaccine'))],
   ['/v1/answer/clarifications.json', 'content', '答案引擎用：謠言澄清（與 /v1/clarifications.json 相同，但 i18n 只留 languages 標為 reviewed 的語言）', arr(withApi('Clarification'))],

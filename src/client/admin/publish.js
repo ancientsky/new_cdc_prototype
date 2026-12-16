@@ -914,7 +914,7 @@ async function llmOne(lang) {
       const sentences = P.splitSentences(`${f.title}。${f.body}`).map((t, i) => ({ text: t, cite: [`draft#${i}`] }));
       const res = await mod.llmTranslate({ sentences }, { lang, glossary: A.M.glossary });
       if (res?.llmError) throw new Error(res.llmError.message || res.llmError.kind);
-      llmDrafts[lang] = { text: (res?.sentences ?? []).map((s) => (s.translationDropped ? `【數字不符，請人工翻譯】${s.original}` : s.text)).join('\n') };
+      llmDrafts[lang] = { text: (res?.sentences ?? []).map((s) => (s.translationDropped ? `【機器翻譯未通過檢查（${s.translationDropped}），請人工翻譯】${s.original}` : s.text)).join('\n') };
     } else { llmDrafts[lang] = { error: '答案引擎尚未提供翻譯函式（略過）' }; }
   } catch (err) { llmDrafts[lang] = { error: String(err?.message ?? err).slice(0, 120) }; }
   paintResultKeepFocus();

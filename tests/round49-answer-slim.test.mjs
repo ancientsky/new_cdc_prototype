@@ -35,8 +35,11 @@ test('精簡副本 ＝ 完整 API 去掉 i18n／languages（其他欄位與順�
     // 第九十八輪（#203／#205）：datasets 副本另外拿掉引擎用不到的 DCAT 欄位（accessURL／downloadURL／mediaType／isLandingPage）與 governance.dataFreshness／licenseStatus
     const stripDs = (x) => {
       const r = strip(x);
-      if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _p, ...k }) => k);
-      if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+      // 第一百輪（#241）：resources 整個拿掉，只留驗證過的下載檔（downloads，通常沒有）與最晚應更新日（expectedBy）
+      const downloads = (r.resources ?? []).filter((d) => d.downloadURL).map((d) => ({ format: d.format, url: d.downloadURL }));
+      delete r.resources;
+      if (downloads.length) r.downloads = downloads;
+      if (r.governance) { const { dataFreshness: f, licenseStatus: _s, ...g } = r.governance; r.governance = g; if (f?.expectedBy) r.expectedBy = f.expectedBy; }
       return r;
     };
     assert.deepEqual(slim, full.map(n === 'datasets' ? stripDs : strip), n);

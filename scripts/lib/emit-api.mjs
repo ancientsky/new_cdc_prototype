@@ -522,8 +522,12 @@ export function emitApi(fullSite, write) {
   // 第九十八輪：答案引擎用不到 DCAT 欄位與 dataFreshness／licenseStatus（引擎讀 lastUpdated、license、formats），答案頁資料預算很緊（en 455/460 KB），這裡拿掉
   const forAnswerDataset = (x) => {
     const r = forAnswer([x])[0];
-    if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _l, ...rest }) => rest);
-    if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+    // 第一百輪（#241）：統計答案要標「下載」只能用驗證過的檔案網址（downloadURL），介紹頁不算；所以只留 downloads[]（通常是空的），resources 整個拿掉（引擎從沒讀過）。
+    //   新鮮度只帶 expectedBy（最晚應更新日），引擎以當天日期判斷逾期——建置後隔幾週才看，也不會一直顯示建置當天的「未逾期」
+    const downloads = (r.resources ?? []).filter((d) => d.downloadURL).map((d) => ({ format: d.format, url: d.downloadURL }));
+    delete r.resources;
+    if (downloads.length) r.downloads = downloads;
+    if (r.governance) { const { dataFreshness: f, licenseStatus: _s, ...g } = r.governance; r.governance = g; if (f?.expectedBy) r.expectedBy = f.expectedBy; }
     return r;
   };
   put('v1/answer/datasets.json', published(c.datasets).map(strip).map(forAnswerDataset), {}, {}, '答案引擎用：資料集（不含譯文；完整版見 datasets.json）');

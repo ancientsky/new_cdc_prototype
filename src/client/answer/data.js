@@ -111,8 +111,8 @@ export function loadEngine(view = 'public', { allLangs = false } = {}) {
   const p = (async () => {
     const core = loadCore();
     // 第四十八輪：當頁語言的拒答文案拆檔（建置時產出，見 i18n-split.mjs emitRefusalBundles；後台評估重跑要全部語言）。
-    // 開發時（未建置）檔案不存在，rules.js 本來就齊全，載入失敗不影響
-    const refusal = Promise.all(['ja', 'tl', 'vi', 'id', 'th'].filter((l) => allLangs || l === LANG).map((l) => import(`./refusal-i18n.${l}.js`).then((m) => registerRefusalText(l, m.default), () => {})));
+    // 開發時（未建置）檔案不存在，rules.js 本來就齊全，載入失敗不影響。第一百輪：中文、英文頁也載自己的 refusal-i18n.<lang>.js（文案搬出引擎；載入失敗仍有拒答卡與 119／1922 按鈕）
+    const refusal = Promise.all(['zh-TW', 'en', 'ja', 'tl', 'vi', 'id', 'th'].filter((l) => allLangs || l === LANG).map((l) => import(`./refusal-i18n.${l}.js`).then((m) => registerRefusalText(l, m.default), () => {})));
     const [[index, indexPro], primary, secondary] = await Promise.all([
       Promise.all(indexesFor(view, allLangs)),
       Promise.all(PRIMARY.map(([n, fb]) => v1(n, fb))),
