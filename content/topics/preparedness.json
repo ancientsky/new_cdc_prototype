@@ -1,0 +1,114 @@
+{
+  "id": "topic.preparedness",
+  "type": "topic",
+  "title": "應變整備專區",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "防疫物資整備、生物病原災害防救、傳染病防治醫療網、生物恐怖攻擊應變及防護。",
+  "keywords": [
+    "應變整備",
+    "防疫物資",
+    "生物病原災害",
+    "傳染病防治醫療網",
+    "生物恐怖攻擊"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「應變整備專區」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/CKUj1F_woc-K_eZZ51jcQQ",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/CKUj1F_woc-K_eZZ51jcQQ"
+  ],
+  "slug": "preparedness",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "面對新興傳染病與生物病原災害，疾管署平時就整備防疫物資、維持傳染病防治醫療網，並訂定生物恐怖攻擊應變機制。\n\n一般民眾的防災避難衛生須知請看[防災避難須知](/topics/disaster-evacuation/)；疫情指揮運作請看[國家衛生指揮中心](/topics/nhcc/)。",
+  "links": [
+    {
+      "label": "防疫物資整備",
+      "href": "https://www.cdc.gov.tw/Category/MPage/Tng4KAsICeRzB_fADKZ60A",
+      "status": "unchecked"
+    },
+    {
+      "label": "生物病原災害防救",
+      "href": "https://www.cdc.gov.tw/Category/Page/K85tJhVzylWL7ikgvuxz7Q",
+      "status": "unchecked"
+    },
+    {
+      "label": "傳染病防治醫療網",
+      "href": "https://www.cdc.gov.tw/Category/List/fY9jTMS2jaT53eeNMl2iLw",
+      "status": "unchecked"
+    },
+    {
+      "label": "生物恐怖攻擊應變及防護",
+      "href": "https://www.cdc.gov.tw/Category/List/rK3JR7RH1PbjezqnYY7I0A",
+      "status": "unchecked"
+    },
+    {
+      "label": "國家衛生指揮中心（NHCC）",
+      "href": "/topics/nhcc/"
+    },
+    {
+      "label": "防災避難須知",
+      "href": "/topics/disaster-evacuation/"
+    }
+  ],
+  "contentIds": [
+    "topic.disaster-evacuation"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Emergency preparedness",
+      "summary": "Stockpiles, biological disaster response, the communicable disease control medical network and bioterrorism preparedness."
+    }
+  }
+}

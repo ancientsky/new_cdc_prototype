@@ -243,12 +243,13 @@
       "key": "vaccines-medications",
       "oldTitle": "國際預防接種及藥物",
       "oldPath": "國際旅遊與健康／旅遊醫學／國際預防接種及藥物",
-      "oldUrl": "https://www.cdc.gov.tw/Category/MPage/6786",
-      "oldType": "page",
+      "oldUrl": "https://www.cdc.gov.tw/Category/ListPage/YipvR33b32K-dsMI2eIrIg",
+      "oldType": "list",
       "verified": false,
-      "status": "pending",
+      "status": "migrated",
+      "target": "topic.travel-vaccines-medications",
       "owner": "unit.quarantine",
-      "note": "黃熱病、流腦、傷寒疫苗主檔尚無，待新增 vaccine 主檔與頁面；瘧疾用藥併入瘧疾頁　【匯入 2026-10-03】草稿 page.x-vaccines-medications（信心 1）"
+      "note": "黃熱病、流腦、傷寒疫苗主檔尚無，待新增 vaccine 主檔與頁面；瘧疾用藥併入瘧疾頁　【匯入 2026-10-03】草稿 page.x-vaccines-medications（信心 1）　第九十三輪：舊網址改為 2026-12-15 自現行官網讀到的實際網址（原 MPage/6786 為推測）；先搬成專區 /topics/travel-vaccines-medications/，七個子頁暫連現行官網，疫苗主檔與個別頁面仍待檢疫組"
     },
     {
       "key": "yellow-fever-certificate",

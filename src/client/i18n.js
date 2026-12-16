@@ -869,7 +869,7 @@ const ROWS_C2 = {
   'topic.endedlist': ['已結束的專區（{n}）', 'Ended topics ({n})'],
   'topic.until': ['至 {date}', 'Until {date}'],
   'topic.links': ['相關連結', 'Links'], 'topic.links.note': ['外部連結由系統定期檢查；失效時自動通知權責單位。', 'External links are checked regularly; the owner is notified automatically when one breaks.'],
-  'topic.link.ext': ['外部', 'External'], 'topic.link.int': ['本站', 'This site'], 'topic.link.ok': ['連結正常', 'link OK'], 'topic.link.broken': ['連結失效，已通知權責單位', 'Link broken; the owner has been notified'], 'topic.link.checked': ['最後檢查 {date}', 'Last checked {date}'],
+  'topic.link.ext': ['外部', 'External'], 'about.s.topics': ['重大政策與防疫體系', 'Policies and response system'], 'footer.egov': ['我的E政府', 'Taiwan e-Government'], 'topic.link.legacy': ['現行官網', 'Current site'], 'topic.link.legacy.t': ['搬遷過渡期：', 'During migration:'], 'topic.link.legacy.note': ['本專區有 {n} 個連結暫時連到現行官網，內容搬到新站後會改連新頁。', '{n} links here still point to the current CDC site; they will be switched to new pages once the content moves.'], 'topic.links.count': ['{n} 筆', '{n} items'], 'topic.links.jump': ['快速跳到連結分組', 'Jump to link group'], 'topic.link.int': ['本站', 'This site'], 'topic.link.ok': ['連結正常', 'link OK'], 'topic.link.broken': ['連結失效，已通知權責單位', 'Link broken; the owner has been notified'], 'topic.link.checked': ['最後檢查 {date}', 'Last checked {date}'],
   'topic.related': ['相關內容', 'Related content'],
 
   /* 應用專區 */

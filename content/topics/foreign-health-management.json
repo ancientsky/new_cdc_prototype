@@ -1,0 +1,149 @@
+{
+  "id": "topic.foreign-health-management",
+  "type": "topic",
+  "title": "外國人健康管理",
+  "owner": "unit.quarantine",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "受聘僱外國人、外籍人士（含陸配）居留、外籍學位生與短期研修生健康檢查，指定醫院名單、法規與衛教資源。",
+  "keywords": [
+    "外國人健康檢查",
+    "移工健檢",
+    "居留健檢",
+    "外籍學生健檢",
+    "指定醫院",
+    "雇主"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「外國人健康管理」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/-AWq9qHaYEuu9DvgrF4ebw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/-AWq9qHaYEuu9DvgrF4ebw"
+  ],
+  "slug": "foreign-health-management",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "來臺工作、居留或就學的外國人，依身分需要接受健康檢查。**雇主與仲介最常用的是[定期健檢日期查詢](/foreign-workers/health-check/)**：輸入入國日期，就能算出第 6、18、30 個月的檢查期間，並加入行事曆。",
+  "links": [
+    {
+      "label": "受聘僱外國人定期健檢日期查詢（七種語言）",
+      "href": "/foreign-workers/health-check/",
+      "group": "常用工具"
+    },
+    {
+      "label": "新住民與移工健康專區",
+      "href": "/topics/new-residents-migrant-health/",
+      "group": "常用工具"
+    },
+    {
+      "label": "受聘僱外國人健檢",
+      "href": "https://www.cdc.gov.tw/Category/List/l6T8pVjv0k0v-te2bhntRw",
+      "status": "unchecked",
+      "group": "依身分看健檢"
+    },
+    {
+      "label": "外籍人士(含陸配)居留健檢",
+      "href": "https://www.cdc.gov.tw/Category/MPage/stSVgprnEAjd3LmsXeCTLA",
+      "status": "unchecked",
+      "group": "依身分看健檢"
+    },
+    {
+      "label": "外籍學位生(含陸生)健檢",
+      "href": "https://www.cdc.gov.tw/Category/MPage/NUbynnEb1y3sP6gVFFhDSg",
+      "status": "unchecked",
+      "group": "依身分看健檢"
+    },
+    {
+      "label": "外籍短期研修生(含陸生)健檢",
+      "href": "https://www.cdc.gov.tw/Category/MPage/nrbBMmzmDq3ntpCtW4MTDQ",
+      "status": "unchecked",
+      "group": "依身分看健檢"
+    },
+    {
+      "label": "外國人健檢指定與認可醫院名單",
+      "href": "https://www.cdc.gov.tw/Category/List/T3AjAikVx0j-UHICKB1VMw",
+      "status": "unchecked",
+      "group": "醫院、法規與衛教"
+    },
+    {
+      "label": "外國人健檢相關法規",
+      "href": "https://www.cdc.gov.tw/Category/MPage/bxh3b7QePnaNF9_WffRKMQ",
+      "status": "unchecked",
+      "group": "醫院、法規與衛教"
+    },
+    {
+      "label": "外籍人士衛教資源",
+      "href": "https://www.cdc.gov.tw/Category/List/3HaGDWv9ZjDa5kccqTeaHA",
+      "status": "unchecked",
+      "group": "醫院、法規與衛教"
+    },
+    {
+      "label": "外國人健康管理最新消息",
+      "href": "https://www.cdc.gov.tw/Category/MPage/BVx0uslQM3udFex1m1U2hQ",
+      "status": "unchecked",
+      "group": "醫院、法規與衛教"
+    }
+  ],
+  "contentIds": [
+    "faq.tb-foreigner-health-check",
+    "topic.new-residents-migrant-health"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Health management of foreign nationals",
+      "summary": "Health checks for migrant workers, residents, degree students and short-term trainees; designated hospitals, regulations and resources."
+    }
+  }
+}
