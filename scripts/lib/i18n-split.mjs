@@ -88,7 +88,7 @@ export function emitI18nBundles(distDir) {
 
 /**
  * 第四十八輪：答案引擎的拒答文案（日、他加祿、越、印尼、泰）依語言拆檔，與上面的介面字串同一個做法。
- * dist 的 answer/refusal-i18n.js 換成空物件（rules.js 照舊 import，中文與英文仍在 rules.js 裡當退回文案），
+ * dist 的 answer/refusal-i18n.js 換成空物件（rules.js 照舊 import；第一百輪起中文、英文也在這裡拆檔，外語檔併入英文退回文案），
  * 每種語言另寫 answer/refusal-i18n.<lang>.js；答案頁 data.js 只動態載入當頁語言那一份。js-budget 把這一份算進該頁的引擎合計。
  * 回傳 { lang: bytes }
  */
@@ -97,7 +97,11 @@ export function emitRefusalBundles(distDir) {
   const head = '// 自動產生（scripts/lib/i18n-split.mjs），請勿手改；來源 src/client/answer/refusal-i18n.js\n';
   fs.writeFileSync(path.join(dir, 'refusal-i18n.js'), `${head}export const REFUSAL_TEXT_I18N = {};\n`);
   const sizes = {};
-  for (const [lang, text] of Object.entries(REFUSAL_TEXT_I18N)) {
+  // 第一百輪：中文、英文也拆檔。外語（ja、tl、vi、id、th）只譯了部分 kind，其餘本來退回英文——直接把英文併進該語檔案，
+  // 外語頁就不必另外下載整份英文；中文頁不需要英文（中文退回中文）
+  const EN = REFUSAL_TEXT_I18N.en;
+  for (const [lang, own] of Object.entries(REFUSAL_TEXT_I18N)) {
+    const text = lang === 'zh-TW' || lang === 'en' ? own : { ...EN, ...own };
     const src = `${head}export default ${JSON.stringify(text)};\n`;
     fs.writeFileSync(path.join(dir, `refusal-i18n.${lang}.js`), src);
     sizes[lang] = Buffer.byteLength(src);

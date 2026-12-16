@@ -4,7 +4,7 @@
   "title": "聯絡我們",
   "owner": "unit.pr",
   "publishedAt": "2026-10-01",
-  "reviewedAt": "2026-10-01",
+  "reviewedAt": "2026-12-15",
   "reviewPeriodMonths": 12,
   "status": "published",
   "audience": [
@@ -43,7 +43,7 @@
       "status": "none"
     }
   },
-  "summary": "疾管署地址：100008 臺北市中正區林森南路 6 號；總機 02-2395-9825；防疫專線 1922（0800-001922）；聽語障傳真 0800-655955；各區管制中心聯絡方式。",
+  "summary": "疾管署地址：100008 臺北市中正區林森南路 6 號；總機 02-2395-9825；防疫專線 1922（0800-001922）；聽語障服務傳真 0800-655955、電子郵件 cdc1922@cdc.gov.tw；各區管制中心聯絡方式。",
   "keywords": [
     "聯絡我們",
     "地址",
@@ -59,14 +59,15 @@
     "hotline": "1922",
     "hotlineTollFree": "0800-001922",
     "hotlineIntl": "+886-800-001922",
-    "ttyFax": "0800-655955"
+    "ttyFax": "0800-655955",
+    "ttyEmail": "cdc1922@cdc.gov.tw"
   },
-  "bodyMarkdown": "## 疾病管制署\n- **地址**：100008 臺北市中正區林森南路 6 號\n- **總機**：02-2395-9825（上班時間）\n- **防疫專線**：**1922**（手機、市話皆可撥打；免付費 0800-001922；國外 +886-800-001922）\n- **聽語障人士傳真**：0800-655955\n\n## 我該找誰？\n| 我想… | 管道 |\n| --- | --- |\n| 詢問防疫、疫苗、旅遊健康 | 撥 **1922** |\n| 通報疑似群聚 | 撥 **1922** 或轄區衛生局 |\n| 對政策提出建議或陳情 | **署長信箱**（/contact/mailbox/） |\n| 回報網頁內容錯誤 | 各頁「回報錯誤」 |\n| 回報 AI 問答錯誤 | 答案頁「回報」鍵 |\n| 媒體採訪 | 公關室：媒體採訪申請（/apply/media-interview-request/） |\n\n## 各區管制中心\n| 區管制中心 | 轄區 | 電話 |\n| --- | --- | --- |\n| 臺北區管制中心 | 臺北市、新北市、基隆市、宜蘭縣、金門縣、連江縣 | (02) 2085-xxxx（示意） |\n| 北區管制中心 | 桃園市、新竹市、新竹縣、苗栗縣 | (03) 398-xxxx（示意） |\n| 中區管制中心 | 臺中市、彰化縣、南投縣 | (04) 2473-xxxx（示意） |\n| 南區管制中心 | 雲林縣、嘉義市、嘉義縣、臺南市 | (06) 269-xxxx（示意） |\n| 高屏區管制中心 | 高雄市、屏東縣、澎湖縣 | (07) 557-xxxx（示意） |\n| 東區管制中心 | 花蓮縣、臺東縣 | (03) 822-xxxx（示意） |\n\n區管中心電話為示意。",
+  "bodyMarkdown": "## 疾病管制署\n- **地址**：100008 臺北市中正區林森南路 6 號\n- **總機**：02-2395-9825（上班時間）\n- **防疫專線**：**1922**（手機、市話皆可撥打；免付費 0800-001922；國外 +886-800-001922）\n- **聽語障服務（非語音）**：免付費傳真 0800-655955；電子郵件 cdc1922@cdc.gov.tw（非即時回覆，緊急請撥 119 或就醫；請勿附不必要的個人資料）\n\n## 我該找誰？\n| 我想… | 管道 |\n| --- | --- |\n| 詢問防疫、疫苗、旅遊健康 | 撥 **1922** |\n| 通報疑似群聚 | 撥 **1922** 或轄區衛生局 |\n| 對政策提出建議或陳情 | **署長信箱**（/contact/mailbox/） |\n| 回報網頁內容錯誤 | 各頁「回報錯誤」 |\n| 回報 AI 問答錯誤 | 答案頁「回報」鍵 |\n| 媒體採訪 | 公關室：媒體採訪申請（/apply/media-interview-request/） |\n\n## 各區管制中心\n| 區管制中心 | 轄區 | 電話 |\n| --- | --- | --- |\n| 臺北區管制中心 | 臺北市、新北市、基隆市、宜蘭縣、金門縣、連江縣 | (02) 2085-xxxx（示意） |\n| 北區管制中心 | 桃園市、新竹市、新竹縣、苗栗縣 | (03) 398-xxxx（示意） |\n| 中區管制中心 | 臺中市、彰化縣、南投縣 | (04) 2473-xxxx（示意） |\n| 南區管制中心 | 雲林縣、嘉義市、嘉義縣、臺南市 | (06) 269-xxxx（示意） |\n| 高屏區管制中心 | 高雄市、屏東縣、澎湖縣 | (07) 557-xxxx（示意） |\n| 東區管制中心 | 花蓮縣、臺東縣 | (03) 822-xxxx（示意） |\n\n區管中心電話為示意。",
   "i18n": {
     "en": {
       "title": "Contact us",
-      "summary": "Taiwan CDC, No. 6 Linsen S. Rd., Zhongzheng Dist., Taipei 100008; switchboard +886-2-2395-9825; hotline 1922 (+886-800-001922 from abroad); TTY fax 0800-655955.",
-      "bodyMarkdown": "## Taiwan Centers for Disease Control\n- **Address**: No. 6, Linsen South Road, Zhongzheng District, Taipei 100008\n- **Switchboard**: 02-2395-9825 (office hours)\n- **Hotline**: **1922** (from mobile or landline; toll-free 0800-001922; from abroad +886-800-001922)\n- **Fax for people with hearing or speech disabilities**: 0800-655955\n\n## Who should I contact?\n| I want to… | Channel |\n| --- | --- |\n| Ask about disease prevention, vaccines or travel health | Call **1922** |\n| Report a suspected cluster of illness | Call **1922** or the local health bureau |\n| Make a suggestion or petition about policy | [Director-General's mailbox](/en/contact/mailbox/) |\n| Report an error on a web page | \"Report an error\" on each page |\n| Report an error in an AI answer | The \"Report\" button on the answer page |\n| Media interviews | Public Relations Office: [media interview request](/en/apply/media-interview-request/) |\n\n## Regional centers\n| Regional center | Jurisdiction | Telephone |\n| --- | --- | --- |\n| Taipei Regional Center | Taipei City, New Taipei City, Keelung City, Yilan County, Kinmen County, Lienchiang County | (02) 2085-xxxx (illustrative) |\n| Northern Regional Center | Taoyuan City, Hsinchu City, Hsinchu County, Miaoli County | (03) 398-xxxx (illustrative) |\n| Central Regional Center | Taichung City, Changhua County, Nantou County | (04) 2473-xxxx (illustrative) |\n| Southern Regional Center | Yunlin County, Chiayi City, Chiayi County, Tainan City | (06) 269-xxxx (illustrative) |\n| Kaoping Regional Center | Kaohsiung City, Pingtung County, Penghu County | (07) 557-xxxx (illustrative) |\n| Eastern Regional Center | Hualien County, Taitung County | (03) 822-xxxx (illustrative) |\n\nRegional center telephone numbers are illustrative.",
+      "summary": "Taiwan CDC, No. 6 Linsen S. Rd., Zhongzheng Dist., Taipei 100008; switchboard +886-2-2395-9825; hotline 1922 (+886-800-001922 from abroad); fax for people with hearing or speech disabilities 0800-655955, email cdc1922@cdc.gov.tw.",
+      "bodyMarkdown": "## Taiwan Centers for Disease Control\n- **Address**: No. 6, Linsen South Road, Zhongzheng District, Taipei 100008\n- **Switchboard**: 02-2395-9825 (office hours)\n- **Hotline**: **1922** (from mobile or landline; toll-free 0800-001922; from abroad +886-800-001922)\n- **For people with hearing or speech disabilities (non-voice)**: toll-free fax 0800-655955; email cdc1922@cdc.gov.tw (not answered in real time — in an emergency call 119 or go to hospital; do not send personal data you do not need to share)\n\n## Who should I contact?\n| I want to… | Channel |\n| --- | --- |\n| Ask about disease prevention, vaccines or travel health | Call **1922** |\n| Report a suspected cluster of illness | Call **1922** or the local health bureau |\n| Make a suggestion or petition about policy | [Director-General's mailbox](/en/contact/mailbox/) |\n| Report an error on a web page | \"Report an error\" on each page |\n| Report an error in an AI answer | The \"Report\" button on the answer page |\n| Media interviews | Public Relations Office: [media interview request](/en/apply/media-interview-request/) |\n\n## Regional centers\n| Regional center | Jurisdiction | Telephone |\n| --- | --- | --- |\n| Taipei Regional Center | Taipei City, New Taipei City, Keelung City, Yilan County, Kinmen County, Lienchiang County | (02) 2085-xxxx (illustrative) |\n| Northern Regional Center | Taoyuan City, Hsinchu City, Hsinchu County, Miaoli County | (03) 398-xxxx (illustrative) |\n| Central Regional Center | Taichung City, Changhua County, Nantou County | (04) 2473-xxxx (illustrative) |\n| Southern Regional Center | Yunlin County, Chiayi City, Chiayi County, Tainan City | (06) 269-xxxx (illustrative) |\n| Kaoping Regional Center | Kaohsiung City, Pingtung County, Penghu County | (07) 557-xxxx (illustrative) |\n| Eastern Regional Center | Hualien County, Taitung County | (03) 822-xxxx (illustrative) |\n\nRegional center telephone numbers are illustrative.",
       "machineTranslatedAt": "2026-10-14",
       "machineFields": [
         "bodyMarkdown"

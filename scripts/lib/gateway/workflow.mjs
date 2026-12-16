@@ -195,6 +195,74 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
   function contactsOf(sub) { const a = sub.editors.filter((e) => !e.handedOver); return a.length ? a : sub.editors; }
   const isSoleContact = (sub, p) => { const c = sub.editors.filter((e) => !e.handedOver); return c.length === 1 && c[0].account === p.account; };
 
+  /*
+   * 第一百輪（#234）：核准之後只說得出「做到哪一步、有什麼證據」。
+   *   核准（approvals）→ 合併（delivery.merged：併入網站版本的時間與合併提交）→ 部署（delivery.deploy：pending 待確認｜success｜failure｜scheduled 排程上線）
+   *   通知（notice）：none 沒有收件人｜outbox 只寫入送件匣（原型；正式環境由郵件主機寄出）｜queued 已排入傳送（Google Chat 非同步）｜failed 傳送失敗。
+   * 「已上線」只在部署回報成功後才說；通知只說「已排入／已寫入送件匣」，不說「對方已收到」。通知失敗不影響核准、合併或部署。
+   */
+  const NOTICE_LABEL = { none: '沒有收件人，未通知', outbox: '已寫入通知送件匣（原型不會真的寄出）', queued: '通知已排入傳送', failed: '通知傳送失敗（核准不受影響，請另行告知）' };
+  const DEPLOY_LABEL = { pending: '已核准並併入網站版本，等待部署確認', success: '已部署上線', failure: '部署失敗（內容已併入網站版本，尚未出現在網站上）', scheduled: '已核准，排程上線' };
+  /** 送通知並記下可證的狀態；notifier 丟例外或之後非同步失敗都只改通知狀態、記稽核，不往外丟 */
+  function notify(sub, kind, nctx, keep = true) {
+    const rec = { kind, at: iso(), state: 'none' };
+    try {
+      const r = notifier.send(kind, { ...nctx, onFailed: (e) => {
+        const fresh = store.get(sub.id);
+        if (keep && fresh?.notice?.at === rec.at && fresh.notice.kind === kind) { fresh.notice = { ...fresh.notice, state: 'failed', error: String(e?.channel ?? 'notify') }; store.put(fresh); }
+      } });
+      rec.state = r?.state ?? (nctx.to?.length ? 'outbox' : 'none');
+    } catch (e) {
+      rec.state = 'failed';
+      audit.write('notify-failed', { result: 'error', detail: { submission: sub.id, kind, reason: String(e?.message ?? e).slice(0, 200) } });
+    }
+    if (keep) sub.notice = rec;
+    return rec;
+  }
+  function deliveryView(sub) {
+    const d = sub.delivery;
+    const n = sub.notice;
+    return {
+      // 不用 merged 這種 Git 字眼（回應不帶 Git 用語，round30／round50 擋）：「已併入網站版本」的時間
+      inSiteVersion: d?.merged ? { at: d.merged.at } : null,
+      deploy: d?.deploy ? { state: d.deploy.state, label: DEPLOY_LABEL[d.deploy.state], at: d.deploy.at ?? null } : null,
+      notice: n ? { kind: n.kind, state: n.state, label: NOTICE_LABEL[n.state], at: n.at } : null,
+    };
+  }
+  /** 狀態文字：published 只有在部署回報成功（或第一百輪以前就上線、沒有部署紀錄）時才叫「已上線」 */
+  function statusLabelOf(sub, st) {
+    const dep = sub.delivery?.deploy?.state;
+    if (st === 'published' && dep === 'pending') return '已核准，待部署';
+    if (st === 'published' && dep === 'failure') return '部署失敗';
+    if (st === 'published' && dep === 'scheduled') return '已到排程時間，待部署確認';
+    return STATUS[st];
+  }
+
+  /**
+   * 部署回報（CI 部署完成或失敗後呼叫；index.mjs 的 POST /deploy-status，以 GATEWAY_DEPLOY_TOKEN 驗證）。
+   * sha＝這次部署的網站版本（合併提交）；合併提交就是它、或是它的祖先（git.isAncestor，有的轉接器才比）的送審件都更新。
+   * @param {{ sha: string, state: 'success'|'failure', at?: string, url?: string }} args
+   */
+  async function recordDeploy({ sha, state, at, url } = /** @type {any} */ ({})) {
+    if (!/^[0-9a-f]{7,64}$/i.test(String(sha ?? '')) || !['success', 'failure'].includes(state)) throw new GatewayError(400, 'bad_deploy', '部署回報格式不對（要有 sha 與 state: success|failure）');
+    return queue(async () => {
+      const updated = [];
+      for (const sub of store.all()) {
+        const m = sub.delivery?.merged?.sha;
+        if (!m || !['pending', 'failure', 'scheduled'].includes(sub.delivery.deploy?.state)) continue;
+        const hit = m === sha || m.startsWith(sha) || (git.isAncestor ? await git.isAncestor(m, sha) : false);
+        // 排程上線：排程時間還沒到的部署不算（建置會把未到時間的內容排除）
+        if (!hit || (sub.delivery.deploy.state === 'scheduled' && (publishAtMs(sub.publishAt) ?? 0) > now())) continue;
+        sub.delivery.deploy = { state, at: at ?? iso(), sha, ...(url ? { url: String(url).slice(0, 300) } : {}) };
+        sub.history.push({ at: iso(), action: 'deploy', label: DEPLOY_LABEL[state], account: 'system', name: '部署回報' });
+        store.put(sub);
+        updated.push(sub.id);
+      }
+      audit.write('deploy', { result: state === 'success' ? 'ok' : 'error', detail: { sha, state, submissions: updated } });
+      return { updated };
+    });
+  }
+
   /* ───────── 對外呈現（不含任何 Git 字眼） ───────── */
   function effectiveStatus(sub) {
     if (sub.status === 'approved' && sub.publishAt && (publishAtMs(sub.publishAt) ?? 0) <= now()) return 'published';
@@ -206,7 +274,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
     const eb = p ? editBlock(p, authorityOf(sub)) : null;
     return {
       id: sub.id, contentId: sub.contentId, type: sub.type, title: sub.title, owner: sub.owner, ownerName: unitName(sub.owner), isNew: sub.isNew,
-      status: st, statusLabel: STATUS[st], createdAt: sub.createdAt, updatedAt: sub.updatedAt, submittedAt: sub.submittedAt ?? null,
+      status: st, statusLabel: statusLabelOf(sub, st), delivery: deliveryView(sub), createdAt: sub.createdAt, updatedAt: sub.updatedAt, submittedAt: sub.submittedAt ?? null,
       editors: sub.editors.map(({ account, name, handedOver }) => ({ account, name, ...(handedOver ? { handedOver: true } : {}) })), contacts: contactsOf(sub).map(({ account, name }) => ({ account, name })), approvals: sub.approvals.map(({ account, name, at }) => ({ account, name, at })),
       requiredApprovals: sub.lane?.requiredApprovals ?? 1, laneLabel: sub.lane?.label ?? null, laneNotes: sub.lane?.reasons ?? [],
       comments: sub.comments, history: sub.history, publishAt: sub.publishAt ?? null, scheduledFor: sub.publishAt ? taipeiTime(publishAtMs(sub.publishAt) ?? 0) : null,
@@ -687,9 +755,10 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
       // 自動上線車道（送審人在授權名單）：CI 就是審核者，直接上線；上線後由指定單位複核
       await publish(sub, p, [], ctx);
       const pr = sub.lane.postPublishReview;
-      if (pr) notifier.send('post-publish', { to: directory.reviewersFor([pr.unit], [p.account]), title: sub.title, unitName: unitName(sub.owner), editorName: p.name, hours: pr.hours, link: link(ctx, 'review', sub.id) });
+      // 上線後複核的通知寄給複核單位，不蓋掉給承辦人的「核准」通知狀態
+      if (pr) notify(sub, 'post-publish', { to: directory.reviewersFor([pr.unit], [p.account]), title: sub.title, unitName: unitName(sub.owner), editorName: p.name, hours: pr.hours, link: link(ctx, 'review', sub.id) }, false);
     } else {
-      notifier.send('submitted', { to: directory.reviewersFor([authorityOf(sub), ...sub.lane.reviewers], sub.editors.map((e) => e.account)), title: sub.title, unitName: unitName(sub.owner), editorName: p.name, reReview: rr, comment: sub.reReviewNote ?? undefined, link: link(ctx, 'review', sub.id) });
+      notify(sub, 'submitted', { to: directory.reviewersFor([authorityOf(sub), ...sub.lane.reviewers], sub.editors.map((e) => e.account)), title: sub.title, unitName: unitName(sub.owner), editorName: p.name, reReview: rr, comment: sub.reReviewNote ?? undefined, link: link(ctx, 'review', sub.id) });
     }
     store.put(sub);
     return view(sub, p);
@@ -710,7 +779,8 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
         sub.history.push({ at: iso(), action: 'return', label: '退回修改', account: p.account, name: p.name });
         store.put(sub);
         audit.write('return', { actor: p, detail: { submission: sub.id, contentId: sub.contentId, review: sub.reviewId, commentChars: text.length, ...(sub.kind === 'rereview' ? { kind: 'rereview' } : {}) } });
-        notifier.send('returned', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: p.name, comment: text, link: link(ctx, 'publish', sub.id) });
+        notify(sub, 'returned', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: p.name, comment: text, link: link(ctx, 'publish', sub.id) });
+        store.put(sub);
         return view(sub, p);
       } catch (e) { auditFail('return', p, e, { submission: submissionId }); throw e; }
     });
@@ -732,7 +802,7 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
         if (sub.approvals.length >= sub.lane.requiredApprovals) await publish(sub, p, sub.approvals, ctx);
         else {
           sub.updatedAt = iso();
-          notifier.send('partial', { to: contactsOf(sub), title: sub.title, actorName: p.name, approvals: sub.approvals.length, required: sub.lane.requiredApprovals, link: link(ctx, 'publish', sub.id) });
+          notify(sub, 'partial', { to: contactsOf(sub), title: sub.title, actorName: p.name, approvals: sub.approvals.length, required: sub.lane.requiredApprovals, link: link(ctx, 'publish', sub.id) });
         }
         store.put(sub);
         return view(sub, p);
@@ -802,9 +872,10 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
     sub.publishedAt = iso(); sub.updatedAt = iso(); sub.reviewedAt = today;
     // 第五十二輪：上線紀錄（之前／之後的版本碼、改了哪些欄位）——別人存檔時版本不符，用它說明「誰、何時、改了什麼」
     sub.published = { at: iso(), before: contentVersion(before), after: contentVersion(final), fields: fieldsOf(before, final) };
-    sub.history.push({ at: iso(), action: 'publish', label: scheduled ? `已核准，排程 ${taipeiTime(publishAtMs(final.publishAt) ?? 0)} 上線` : rr ? `已重新審閱，最後審閱日更新為 ${today}` : '已上線', account: p.account, name: p.name });
+    sub.delivery = { merged: { at: iso(), sha: merged.sha }, deploy: { state: scheduled ? 'scheduled' : 'pending', at: null } };
+    sub.history.push({ at: iso(), action: 'publish', label: scheduled ? `已核准，排程 ${taipeiTime(publishAtMs(final.publishAt) ?? 0)} 上線` : rr ? `已重新審閱，最後審閱日更新為 ${today}` : '已核准並併入網站版本（待部署確認）', account: p.account, name: p.name });
     audit.write('publish', { actor: p, detail: { submission: sub.id, contentId: sub.contentId, path, commit: c.sha, merge: merged.sha, approvedBy: approvals.map((a) => a.account), lane: sub.lane.id, ...(rr ? { kind: 'rereview', reviewedAtBefore: cur.reviewedAt ?? null, reviewedAt: today, contentChanged } : {}) } });
-    notifier.send('approved', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: approvals.length ? p.name : '系統（快速上線）', scheduled: scheduled ? taipeiTime(publishAtMs(final.publishAt) ?? 0) : null, reReview: rr, reviewedAt: today, link: link(ctx, rr ? 'due' : 'publish', sub.id) });
+    notify(sub, 'approved', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: approvals.length ? p.name : '系統（快速上線）', scheduled: scheduled ? taipeiTime(publishAtMs(final.publishAt) ?? 0) : null, reReview: rr, reviewedAt: today, link: link(ctx, rr ? 'due' : 'publish', sub.id) });
   }
 
   /**
@@ -827,9 +898,10 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
     const today = taipeiDate(now());
     sub.status = 'published'; sub.publishedAt = iso(); sub.updatedAt = iso(); sub.reviewedAt = today;
     sub.published = { at: iso(), before: contentVersion(before), after: contentVersion(rows), fields: masterFields(sub.master, before, rows) };
-    sub.history.push({ at: iso(), action: 'publish', label: '已上線', account: p.account, name: p.name });
+    sub.delivery = { merged: { at: iso(), sha: merged.sha }, deploy: { state: 'pending', at: null } };
+    sub.history.push({ at: iso(), action: 'publish', label: '已核准並併入網站版本（待部署確認）', account: p.account, name: p.name });
     audit.write('publish', { actor: p, detail: { submission: sub.id, contentId: sub.contentId, path: sub.path, commit: null, merge: merged.sha, approvedBy: approvals.map((a) => a.account), lane: sub.lane.id, master: sub.master, rows: sub.published.fields.length } });
-    notifier.send('approved', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: approvals.length ? p.name : '系統（快速上線）', scheduled: null, reReview: false, reviewedAt: today, link: link(ctx, 'publish', sub.id, sub) });
+    notify(sub, 'approved', { to: contactsOf(sub), title: sub.title, unitName: unitName(sub.owner), actorName: approvals.length ? p.name : '系統（快速上線）', scheduled: null, reReview: false, reviewedAt: today, link: link(ctx, 'publish', sub.id, sub) });
   }
 
   function mustReview(p, sid) {
@@ -1040,5 +1112,5 @@ export function createWorkflow({ git, validator, store, audit, notifier, directo
     return d;
   }
 
-  return { saveDraft, submit, reReview, returnForChanges, approve, handover, list, detail, content, contentFor, current, diff, laneFor, reviewBlock, ensureReady, STATUS };
+  return { saveDraft, submit, reReview, returnForChanges, approve, handover, list, detail, content, contentFor, current, diff, laneFor, reviewBlock, ensureReady, recordDeploy, STATUS };
 }

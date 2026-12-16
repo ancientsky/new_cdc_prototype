@@ -333,7 +333,7 @@ test('端到端：/admin/publish/?edit= 不改就存草稿只差狀態與審閱�
     await page.waitForFunction(() => /標題/.test(document.querySelector('#edit-diff')?.textContent ?? '') && /提供語言/.test(document.querySelector('#edit-diff')?.textContent ?? ''), null, { timeout: 15000 });
     assert.deepEqual((await page.getAttribute('#edit-diff', 'data-changed')).split(' ').sort(), ['languages', 'question', 'title']);
     await page.click('#gw-submit');
-    await page.waitForFunction(() => /已送審|已上線/.test(document.querySelector('#gw-status')?.textContent ?? ''), null, { timeout: 15000 });
+    await page.waitForFunction(() => /已送審|併入網站版本/.test(document.querySelector('#gw-status')?.textContent ?? ''), null, { timeout: 15000 });
     const sent = onBranch();
     const diffKeys = Object.keys({ ...live, ...sent }).filter((k) => !P.sameValue(live[k], sent[k])).sort();
     assert.deepEqual(diffKeys, ['languages', 'question', 'reviewedAt', 'status', 'title']);

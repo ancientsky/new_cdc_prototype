@@ -3,7 +3,8 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
 import * as JL from '../../../scripts/lib/jsonld.mjs';
 import { barChartSvg, sparklineSvg } from '../../client/charts.js';
-import { ldFor, pageHead, statusTag, diseaseHref, diseaseName, sitField, unitName, sourceCard, numberSource, trendArrow, sectionHead, feedback, datasetSourceCard, denguemapButton, sitWhen } from './_partials.mjs';
+import { ldFor, pageHead, statusTag, diseaseHref, diseaseName, sitField, unitName, sourceCard, trendArrow, sectionHead, feedback, datasetSourceCard, denguemapButton, sitWhen, sitClassLine } from './_partials.mjs';
+import { sitClassification, sitReleases } from '../../../scripts/lib/situation-provenance.mjs';
 import { DENGUEMAP_OF_DISEASE } from './_denguemap.mjs';
 
 const STATUSES = ['stable', 'rising', 'peak', 'declining'];
@@ -22,18 +23,22 @@ export function render(ctx) {
   const items = sit.items;
   const history = [...(sit.history ?? [])].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const apiUrl = `${origin}/v1/situation.json`;
+  const cls = sitClassification(sit);
   return html`${pageHead(ctx, {
     trail: [{ label: t('nav.situation') }],
     h1: t('nav.situation'),
-    lead: t('situation.lead'),
+    lead: t(sitClassification(sit).approved ? 'situation.lead' : 'situation.lead.proto'),
   })}
 <div class="c-statusmeta">
   <span><b>${t('sit.label.published')}</b> ${fmtDate(sit.publishedAt)}</span>
   <span><b>${t('sit.until')}</b> ${fmtDate(sit.dataDate)}</span>
   <span><b>${t('status.pop.publisher')}</b> ${unitName(ctx, sit.publisher)}</span>
   <span><b>${t('prov.next')}</b> ${fmtDate(sit.nextReviewAt)}</span>
-  <span>${numberSource(ctx, { source: sit.source })}</span>
 </div>
+<dl class="c-deflist c-deflist--row c-sitprov" data-classification="${cls.status}">
+  <div><dt>${t('sit.data.label')}</dt><dd>${sit.source}</dd></div>
+  <div><dt>${t('sit.class.label')}</dt><dd>${sitClassLine(ctx)}</dd></div>
+</dl>
 ${sit.note ? html`<p class="c-alert c-alert--overdue" role="note">${sit.note}</p>` : ''}
 
 <section aria-labelledby="sit-all">
@@ -53,7 +58,7 @@ ${sit.note ? html`<p class="c-alert c-alert--overdue" role="note">${sit.note}</p
           <p class="muted"><b>${t('status.pop.basis')}</b> ${sitField(ctx, it, 'basis')}</p>
           <p class="c-linkrow">${href ? html`<a href="${href}">${t('situation.page')} →</a>` : ''}${ds ? html` ${href ? '· ' : ''}<a href="${url('/data/')}#${ds.id}">${t('disease.dataset')}</a>` : ''}${DENGUEMAP_OF_DISEASE[it.disease]?.card ? html` ${denguemapButton(ctx, { view: 'map', type: 'local', label: t('denguemap.open'), cls: 'c-btn c-btn--ghost c-btn--sm' })}` : ''}</p>
         </div>
-        <figure class="c-sitbig__chart">${it.weekly?.length ? raw(barChartSvg(it.weekly, { labels: it.weeklyLabels, color: `var(--status-${it.status})`, width: 420, height: 170, title: `${diseaseName(ctx, dm)} · ${sitField(ctx, it, 'metricLabel')}` })) : ''}<figcaption class="muted">${t('situation.weekly', { n: it.weekly?.length ?? 0 })}${it.illustrative ? ` · ${t('illustrative')}` : ''} ${it.weekly?.length > 1 ? raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 80, height: 22, title: '' })) : ''}</figcaption></figure>
+        <figure class="c-sitbig__chart">${it.weekly?.length ? raw(barChartSvg(it.weekly, { labels: it.weeklyLabels, missing: t('sit.missing'), color: `var(--status-${it.status})`, width: 420, height: 170, title: `${diseaseName(ctx, dm)} · ${sitField(ctx, it, 'metricLabel')}` })) : ''}<figcaption class="muted">${t('situation.weekly', { n: it.weekly?.length ?? 0 })}${it.illustrative ? ` · ${t('illustrative')}` : ''} ${it.weekly?.length > 1 ? raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 80, height: 22, title: '', missing: t('sit.missing') })) : ''}</figcaption></figure>
       </div>
       ${ds ? datasetSourceCard(ctx, ds) : ''}
     </article>`;
@@ -68,7 +73,8 @@ ${sit.note ? html`<p class="c-alert c-alert--overdue" role="note">${sit.note}</p
     <tbody>${STATUSES.map((s) => html`<tr><th scope="row"><span class="c-status-tag c-status-tag--${s}">${t(`status.${s}`)}</span></th><td>${t(`status.def.${s}`)}</td><td>${t(`status.basis.${s}`)}</td></tr>`)}</tbody>
   </table></div>
   <dl class="c-deflist c-deflist--row">
-    <div><dt>${t('status.pop.publisher')}</dt><dd>${unitName(ctx, sit.publisher)}${sit.approvedBy ? ` · ${sit.approvedBy}` : ''}</dd></div>
+    <div><dt>${t('status.pop.publisher')}</dt><dd>${unitName(ctx, sit.publisher)}${cls.approved ? ` · ${cls.approvedBy}` : ''}</dd></div>
+    <div><dt>${t('sit.class.label')}</dt><dd>${sitClassLine(ctx)}</dd></div>
     <div><dt>${t('prov.next')}</dt><dd>${fmtDate(sit.nextReviewAt)}</dd></div>
     <div><dt>${t('situation.rule')}</dt><dd>${t('situation.rule.d')}</dd></div>
   </dl>
@@ -89,8 +95,7 @@ fetch('${apiUrl}')
 <section aria-labelledby="sit-hist">
   ${sectionHead(ctx, { id: 'sit-hist', title: t('situation.history') })}
   <ul class="c-timeline">
-    <li><time datetime="${sit.publishedAt}">${fmtDate(sit.publishedAt)}</time> <span class="c-pill c-pill--ok">${t('prov.current')}</span> ${items.map((i) => html`<span class="c-status-tag c-status-tag--${i.status}">${diseaseName(ctx, site.diseaseMasterById.get(i.disease))} ${t(`status.${i.status}`)}</span> `)}</li>
-    ${history.map((h) => html`<li><time datetime="${h.publishedAt}">${fmtDate(h.publishedAt)}</time> ${(h.items ?? []).map((i) => html`<span class="c-status-tag c-status-tag--${i.status}">${diseaseName(ctx, site.diseaseMasterById.get(i.disease))} ${t(`status.${i.status}`)}</span> `)}${h.note ? html`<span class="muted">${h.note}</span>` : ''}</li>`)}
+    ${sitReleases(sit).map(({ s: h, v }) => html`<li id="${v.id}"><time datetime="${v.issuedAt}">${fmtDate(h.publishedAt)}</time> ${h === sit ? html`<span class="c-pill c-pill--ok">${t('prov.current')}</span> ` : ''}${v.revision > 1 ? html`<span class="c-pill c-pill--warn">${t('sit.rev', { n: v.revision })}</span> ` : ''}${(h.items ?? []).map((i) => html`<span class="c-status-tag c-status-tag--${i.status}">${diseaseName(ctx, site.diseaseMasterById.get(i.disease))} ${t(`status.${i.status}`)}</span> `)}${h !== sit && h.note ? html`<span class="muted">${h.note}</span>` : ''}${v.correction ? html`<span class="muted">${v.correction}</span>` : ''}</li>`)}
   </ul>
   ${history.length ? '' : html`<p class="muted">${t('situation.history.none')}</p>`}
 </section>

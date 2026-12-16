@@ -80,7 +80,8 @@ test('#193 GA4：page_location／page_referrer 拿掉 q，其他參數保留', (
   assert.equal(gaSafeUrl(`https://www.cdc.gov.tw/ask/?q=${encodeURIComponent(Q)}&view=pro#a`), 'https://www.cdc.gov.tw/ask/?view=pro#a');
   assert.equal(gaSafeUrl('https://www.cdc.gov.tw/diseases/dengue/'), 'https://www.cdc.gov.tw/diseases/dengue/');
   assert.equal(gaSafeUrl(''), '', 'document.referrer 空字串');
-  assert.match(read('src/client/consent.js'), /gtag\('config', id, \{ page_location: gaSafeUrl\(location\.href\), page_referrer: gaSafeUrl\(document\.referrer\) \}\)/);
+  // 第一百輪（#217）：載入改由 applyConsent(choice, id, { w, d }) 負責，window／document 改成可注入（行為測試見 round100-consent-sync）
+  assert.match(read('src/client/consent.js'), /gtag\('config', id, \{ page_location: gaSafeUrl\(w\.location\?\.href \?\? ''\), page_referrer: gaSafeUrl\(d\.referrer\) \}\)/);
 });
 
 // ───────── #211 ─────────

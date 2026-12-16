@@ -35,7 +35,9 @@
         "label": { "type": "string" },
         "unit": { "type": "string" },
         "granularity": { "enum": ["year", "month", "week", "day"] },
-        "points": { "type": "array", "items": { "type": "object", "required": ["t", "v"], "properties": { "t": { "type": "string" }, "v": { "type": "number" } } } },
+        "measure": { "enum": ["count", "rate"], "description": "第一百輪（#240）：count 可加總；rate（率、占比）不可加總，合計／平均只在每期都有 num／den 時算合併率。未填時單位為 %、‰ 或含「率」視為 rate" },
+        "illustrative": { "type": "boolean", "description": "第一百輪（#241）：含示意值（非正式統計）。未填時 note 含「示意」視為 true" },
+        "points": { "type": "array", "items": { "type": "object", "required": ["t", "v"], "properties": { "t": { "type": "string" }, "v": { "type": "number" }, "num": { "type": "number", "description": "分子（rate 用）" }, "den": { "type": "number", "description": "分母（rate 用）" } } } },
         "note": { "type": "string" }
       }
     },

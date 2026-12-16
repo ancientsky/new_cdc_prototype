@@ -92,7 +92,8 @@ test('statusWithDone：可勾的狀態才會變 done；即將與依情況的項�
   assert.equal(statusWithDone(byId('sched.mpox'), 300, done), 'situational');
   assert.equal(statusWithDone(byId('sched.hepatitis-b-1'), 3, ['sched.hepatitis-b-1']), 'done', '也接受陣列');
   assert.equal(statusWithDone(byId('sched.hepatitis-b-1'), 3, null), 'completed-expected');
-  assert.deepEqual(DONE_ELIGIBLE, ['due', 'completed-expected', 'past-limit']);
+  // 第一百輪（#220）：「依資格」（加強型流感）也可勾——打過加強型的人勾掉，同季的一般流感才會改成「本季已接種同類疫苗」
+  assert.deepEqual(DONE_ELIGIBLE, ['due', 'completed-expected', 'past-limit', 'official']);
 });
 
 test('#done= 往返：parseDone／formatDone、buildHash／parseHash；排序穩定、去重、擋掉怪字元、與 #age= 並存', () => {

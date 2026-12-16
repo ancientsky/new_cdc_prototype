@@ -34,9 +34,11 @@ test('parseCaptions：SRT、VTT（含講者、樣式標記）、SBV、純文字�
   assert.equal(t.format, 'text'); assert.equal(t.cues[0].start, null);
 });
 
-test('YouTube 自動字幕的滾動重複只留新增的字；完全相同的段落併掉', () => {
+// 第一百輪（#222）：沒有自動字幕標記的檔案不再自動去重；呼叫端確定是自動滾動字幕（YouTube asr 軌、同事按按鈕）才傳 rolling: true
+test('YouTube 自動字幕的滾動重複只留新增的字；完全相同的段落併掉（呼叫端確定是滾動字幕時）', () => {
   const vtt = 'WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n防疫\n\n00:00:02.000 --> 00:00:03.000\n防疫\n人人有責\n\n00:00:03.000 --> 00:00:04.000\n人人有責\n\n00:00:04.000 --> 00:00:05.000\n人人有責請洗手';
-  assert.deepEqual(C.parseCaptions(vtt).cues.map((c) => c.text), ['防疫', '人人有責', '請洗手']);
+  assert.deepEqual(C.parseCaptions(vtt, '', { rolling: true }).cues.map((c) => c.text), ['防疫', '人人有責', '請洗手']);
+  assert.equal(C.parseCaptions(vtt).cues.length, 4, '沒有明確標記、也沒有人選定 ⇒ 保留原句');
 });
 
 test('一般字幕保留原文：隔開的重複句、SRT 裡相連的重複句、人工 VTT 偶爾一句重複都不截（外部回饋：「先看地圖，再找入口」被截成「，再找入口」）', () => {
@@ -54,9 +56,10 @@ test('一般字幕保留原文：隔開的重複句、SRT 裡相連的重複句�
   assert.equal(h.cues[1].text, '大家好，我是里長');
 });
 
-test('真正的 YouTube 滾動字幕：時間相連、大多數段落重複上一段最後一行 ⇒ 去重，且標記 rolling', () => {
+test('真正的 YouTube 滾動字幕：時間相連、大多數段落重複上一段最後一行 ⇒ 標 rollingSuspect；確定是滾動字幕（rolling: true）才去重並標 rolling', () => {
   const vtt = ['WEBVTT', 'Kind: captions', '', '00:00:00.000 --> 00:00:02.000', '先看地圖', '', '00:00:02.000 --> 00:00:04.000', '先看地圖', '再找入口', '', '00:00:04.000 --> 00:00:06.000', '再找入口', '按下搜尋', '', '00:00:06.000 --> 00:00:08.000', '按下搜尋就好了'].join('\n');
-  const r = C.parseCaptions(vtt, 'auto.vtt');
+  assert.equal(C.parseCaptions(vtt, 'auto.vtt').rollingSuspect, true);
+  const r = C.parseCaptions(vtt, 'auto.vtt', { rolling: true });
   assert.equal(r.rolling, true);
   assert.deepEqual(r.cues.map((c) => c.text), ['先看地圖', '再找入口', '按下搜尋', '就好了']);
   assert.equal(C.cuesToTranscript(r.cues), '[00:00] 先看地圖，再找入口，按下搜尋，就好了。');

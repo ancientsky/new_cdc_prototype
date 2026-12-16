@@ -27,6 +27,22 @@ export function fieldsOf(form) {
   return { fields: out, files };
 }
 
+/*
+ * 第一百輪（#216）：「無法確認收件」之後重送要沿用同一個 submissionId。
+ * 收件端可能其實已經建了案、只是回覆沒回到瀏覽器；頁面請民眾「再按一次送出」，如果每次都換新的識別碼，收件端的去重對不上，就會多一筆案件。
+ * 規則：同一份內容（欄位與附件的指紋相同）在結果不明時重送 ⇒ 同一個 id；內容改了 ⇒ 新 id（那是另一份申請）；
+ * 已確認收到、或收件端明確拒絕（4xx，429 除外）⇒ 這一輪結束，下一次送出用新 id。
+ */
+/** 內容指紋：欄位依名稱排序後序列化；附件只看欄位名、檔名、大小（不讀檔案內容） */
+export function fingerprintOf(fields, files = []) {
+  const keys = Object.keys(fields ?? {}).sort();
+  return JSON.stringify([keys.map((k) => [k, fields[k]]), files.map((f) => [f.field, f.name, f.size])]);
+}
+/** 這次送出用哪個 id：pending 是上一次「結果不明」留下的 { fp, id }；內容相同就沿用 */
+export const submissionFor = (pending, fp) => (pending && pending.fp === fp ? pending : { fp, id: uuid() });
+/** 送出後要不要留著這個 id 等重送：結果不明（unconfirmed、網路錯誤、5xx）與 429（還沒處理）要留；成功或明確拒絕不留 */
+export const keepForRetry = (r) => !r.ok && (r.error === 'unconfirmed' || r.error === 'network' || (r.error === 'http' && (r.status === 429 || r.status >= 500)));
+
 /**
  * 送出。回傳 { ok:true, receiptNo, message } ｜ { ok:false, error:'http', status, message } ｜ { ok:false, error:'unconfirmed', status }（2xx 但沒有 ok: true）｜ { ok:false, error:'network' }。
  * @param {string} endpoint
@@ -65,12 +81,16 @@ function init(form) {
   const status = form.querySelector('[data-fp-status]') ?? form.parentElement?.querySelector('[data-fp-status]');
   const btn = form.querySelector('button[type=submit]');
   const say = (k, v, bad = false) => { if (!status) return; status.textContent = T(k, v); status.dataset.state = bad ? 'error' : 'ok'; status.hidden = false; };
+  let pending = null; // 第一百輪（#216）：上一次結果不明時的 { fp, id }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     if (btn) btn.disabled = true;
     say('form.sending');
-    const r = await sendToEndpoint(form.dataset.endpoint, form, { form: form.dataset.form });
+    const { fields, files } = fieldsOf(form);
+    const sub = submissionFor(pending, fingerprintOf(fields, files));
+    const r = await sendToEndpoint(form.dataset.endpoint, form, { form: form.dataset.form, submissionId: sub.id });
+    pending = keepForRetry(r) ? sub : null;
     if (btn) btn.disabled = false;
     if (r.ok) { form.reset(); say(r.receiptNo ? 'form.sent.no' : 'form.sent', { no: r.receiptNo }); status?.focus?.(); return; }
     if (r.error === 'network') { say('form.fallback'); nativePost(form, form.dataset.endpoint, r.submissionId); return; }

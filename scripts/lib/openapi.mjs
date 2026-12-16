@@ -52,7 +52,7 @@ const META = {
   properties: {
     api: { const: 'v1' }, generatedAt: { type: 'string', format: 'date-time' }, buildDate: { type: 'string', format: 'date' },
     license: { type: 'string' }, licenseUrl: { type: 'string', format: 'uri' }, source: { type: 'string', format: 'uri' }, docs: { type: 'string', format: 'uri' }, openapi: { type: 'string', format: 'uri' },
-    etag: { type: 'string', description: '本檔 data 內容 sha1 前 12 碼（靜態站無法送 ETag header，請以此判斷是否變更）', pattern: '^[0-9a-f]{12}$' },
+    etag: { type: 'string', description: '資料指紋：只對本檔 data 算的 sha1 前 12 碼（不含 meta）。不是 HTTP ETag 標頭，不可放進 If-None-Match；條件式 GET 請用回應標頭 ETag（第一百輪 #228，見 /developers/#cache）', pattern: '^[0-9a-f]{12}$' },
     lastModified: { type: ['string', 'null'], description: '集合內最大 reviewedAt（或資料日）' },
     count: { type: 'integer' }, provenance: { type: 'object' }, aliasOf: { type: 'string' },
     licenseScope: { const: 'response', description: '第九十八輪（#204）：license 指這份 API 回應本身（中繼資料與本站內容）的授權；資料集本身以 data[].license 為準' },
@@ -205,11 +205,11 @@ export const ENDPOINTS = [
   ['/v1/topics.json', 'content', '專區／專題（governance.ended；links[].status 外部連結檢查）', arr(withApi('Topic'))],
   ['/v1/services.json', 'content', '申請／服務（步驟、應備文件、處理天數、表單）', arr(withApi('Service'))],
   // 第四十九輪：答案頁用的精簡副本（與完整檔相同但去掉 i18n／languages；見 emit-api.mjs、docs/deploy.md §20.3）。一般 API 使用者請用完整檔
-  ['/v1/answer/services.json', 'content', '答案引擎用：申請／服務（與 /v1/services.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('Service'))],
-  ['/v1/answer/media.json', 'content', '答案引擎用：影音宣導素材（與 /v1/media.json 相同、不含譯文欄位）', arr(withApi('Media'))],
-  ['/v1/answer/datasets.json', 'data', '答案引擎用：資料目錄（與 /v1/datasets.json 相同、不含譯文欄位）', arr(withApi('Dataset'))],
-  ['/v1/answer/faq.json', 'content', '答案引擎用：Q&A（與 /v1/faq.json 相同、不含譯文欄位）', arr(withApi('Faq'))],
-  ['/v1/answer/vaccines.json', 'content', '答案引擎用：疫苗頁（與 /v1/vaccines.json 相同、不含譯文欄位）', arr(withApi('Vaccine'))],
+  ['/v1/answer/services.json', 'content', '答案引擎用：申請／服務（只含 id、slug、title、serviceType、steps、slaDays、fee、applyUrl、forms；完整欄位見 /v1/services.json）', arr({ type: 'object', required: ['id', 'title'], properties: { id: { type: 'string' }, slug: { type: 'string' }, title: { type: 'string' }, serviceType: { type: 'string' }, steps: { type: 'array' }, slaDays: { type: ['number', 'null'] }, fee: { type: 'string' }, applyUrl: { type: 'string' }, forms: { type: 'array' } } })],
+  ['/v1/answer/media.json', 'content', '答案引擎用：影音宣導素材（與 /v1/media.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('AnswerMedia'))],
+  ['/v1/answer/datasets.json', 'data', '答案引擎用：資料目錄（與 /v1/datasets.json 相同、不含 i18n／languages 譯文欄位；第一百輪起不含 resources，改帶 downloads（只有驗證過的檔案）與 expectedBy；governance 不含 dataFreshness／licenseStatus）', arr(withApi('AnswerDataset'))],
+  ['/v1/answer/faq.json', 'content', '答案引擎用：Q&A（與 /v1/faq.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('AnswerFaq'))],
+  ['/v1/answer/vaccines.json', 'content', '答案引擎用：疫苗頁（與 /v1/vaccines.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('AnswerVaccine'))],
   ['/v1/answer/clarifications.json', 'content', '答案引擎用：謠言澄清（與 /v1/clarifications.json 相同，但 i18n 只留 languages 標為 reviewed 的語言）', arr(withApi('Clarification'))],
   ['/v1/publications.json', 'content', '出版品（書目、卷期）；series 為系列分組', arr(withApi('Publication')), { series: arr(ref('PublicationSeries')) }],
   ['/v1/articles.json', 'content', '疫情報導文章（第二十九輪）：全文 sections、作者與單位、頁碼、圖表、引用格式；issue 為所屬卷期摘要', arr({ allOf: [ref('Article'), ref('ApiFields'), { type: 'object', properties: { issue: { type: ['object', 'null'] }, citation: { type: 'string' }, citationEn: { type: 'string' } } }] })],
@@ -267,8 +267,38 @@ const FEEDS = [
   ['/feeds/en/diseases.xml', 'Health topics in English, RSS 2.0'],
 ];
 
+// 第一百輪（#225）：答案引擎用的精簡副本（/v1/answer/*.json）刻意拿掉 i18n／languages（emit-api.mjs forAnswer），
+// 但 OpenAPI 原本直接套完整 schema（ContentCommon 把 languages 列為必填），依 OpenAPI 產生的客戶端會把每一筆都判為不合格。
+// 這裡替精簡投影另建 Answer<名稱> schema：同一份 schema 的深拷貝，只把 ContentCommon 換成不要求 languages 的 ContentCommonAnswer，
+// 並明寫 i18n／languages 不會出現。schema 只描述、不改輸出，答案頁的資料預算不受影響。tests/round100-openapi.test.mjs 用實際產出檔驗證。
+export const ANSWER_PROJECTIONS = ['Dataset', 'Service', 'Media', 'Vaccine', 'Faq'];
+function answerComponents(schemas) {
+  const out = {};
+  const common = schemas.ContentCommon;
+  if (!common) return out;
+  out.ContentCommonAnswer = {
+    ...structuredClone(common),
+    description: '答案引擎精簡副本的共同欄位：與 ContentCommon 相同，但不含 i18n／languages（譯文請讀完整端點）',
+    required: (common.required ?? []).filter((k) => k !== 'languages'),
+  };
+  const swap = (node) => {
+    if (Array.isArray(node)) return node.map(swap);
+    if (!node || typeof node !== 'object') return node;
+    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === '$ref' && v === '#/components/schemas/ContentCommon' ? '#/components/schemas/ContentCommonAnswer' : swap(v)]));
+  };
+  for (const name of ANSWER_PROJECTIONS) {
+    if (!schemas[name]) continue;
+    out[`Answer${name}`] = {
+      allOf: [swap(schemas[name]), { type: 'object', properties: { i18n: false, languages: false } }],
+      description: `答案引擎用精簡投影（${name}）：去掉 i18n／languages；只給答案頁使用，一般 API 使用者請用完整端點`,
+    };
+  }
+  return out;
+}
+
 export function buildOpenApi(site) {
-  const schemas = { ...schemaComponents(), ...EXTRA };
+  const base = { ...schemaComponents(), ...EXTRA };
+  const schemas = { ...base, ...answerComponents(base) };
   const paths = {};
   for (const [p, tag, summary, data, top] of ENDPOINTS) {
     const params = [];
@@ -304,7 +334,7 @@ export function buildOpenApi(site) {
       summary: '單一 v1、JSON、靜態檔案；變更事件以 RSS 提供。',
       description: [
         '內容與資料只存一份（content/），本 API 為建置產生的靜態 JSON。',
-        '- 每個檔案外殼 `{ meta, data }`；`meta.etag` 為 data 內容雜湊、`meta.lastModified` 為集合最大審閱日（靜態站無法送 ETag／Last-Modified header）。',
+        '- 每個檔案外殼 `{ meta, data }`；`meta.etag` 為只對 data 算的資料指紋（不是 HTTP ETag，不能放進 If-None-Match）、`meta.lastModified` 為集合最大審閱日。條件式 GET 請用伺服器回應標頭的 `ETag`／`Last-Modified`（見 /developers/#cache）。',
         '- 每筆內容附 `governance`：權責單位、審閱日、下次審閱日、是否現行版、AI 白名單與不生效原因、自動加註。',
         '- 失效版本 `isCurrent:false`，請改用 `supersededBy`／`families[].current`；舊網址對照見 `/v1/redirects.json` 與精簡版 `/v1/legacy-map.json`；伺服器對照檔：`/redirects/nginx.map`、`/redirects/web.config.rewritemap.xml`、`/redirects/_redirects`。',
         '- 短網址（第七十八輪）：`/v1/shortlinks.json`；at.cdc.gov.tw 轉址原站用的對照檔在 `/redirects/at/`（302 轉址、未知與退役碼 410），每個碼的 QR code 在 `/qr/{token}.svg`。',

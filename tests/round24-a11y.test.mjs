@@ -39,9 +39,10 @@ test('#32 輪播圓點：點擊區 24px、間距 8px；/data/ 端點連結列至
 });
 
 test('#39 世界地圖 svg 用 role="group"（內有可聚焦連結，不可是 img）', () => {
-  const h = page('/travel/');
+  // 第一百輪（#244）：地圖從 /travel/ 搬到獨立頁 /travel/map/
+  const h = page('/travel/map/');
   const svg = h.match(/<svg[^>]*class="wm-svg"[^>]*>/)?.[0];
-  assert.ok(svg, '/travel/ 應有世界地圖');
+  assert.ok(svg, '/travel/map/ 應有世界地圖');
   assert.match(svg, /role="group"/);
   assert.ok(!/role="img"/.test(svg));
 });

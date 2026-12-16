@@ -15,6 +15,17 @@
 // requires 中的內容不存在 → 該題 skipped（不計分，報告列出），避免內容尚未建置時誤擋上線。
 import { createEngine } from '../src/client/answer/core.js';
 import { scoreEvalSet, THRESHOLDS, judge, groundingOf } from '../src/client/answer/judge.js';
+import { isDownloadUrl } from '../scripts/lib/dataset-meta.mjs';
+
+/** 第一百輪（#241）：與 emit-api forAnswerDataset 同形——只留驗證過的下載檔（downloads）與最晚應更新日（expectedBy） */
+function answerDataset(d) {
+  const { resources, ...r } = d;
+  const downloads = (resources ?? []).filter((x) => isDownloadUrl(x.url)).map((x) => ({ format: x.format, url: x.url }));
+  if (downloads.length) r.downloads = downloads;
+  const exp = d.gov?.dataFreshness?.expectedBy;
+  if (exp) r.expectedBy = exp;
+  return r;
+}
 
 export { scoreEvalSet, THRESHOLDS, judge, groundingOf };
 
@@ -37,7 +48,7 @@ export function engineFromSite(site, extra = {}) {
       ...(site.collections.vaccines ?? []).filter((p) => !(site.master.vaccines ?? []).some((v) => v.id === p.id)).map((p) => ({ id: p.id, slug: p.slug, name: p.title, nameEn: p.nameEn, aliases: p.aliases, diseases: p.diseases, whereUrl: p.whereUrl })),
     ],
     countries: site.master.countries ?? [],
-    datasets: (site.collections.datasets ?? []).filter((d) => d.series && d.status === 'published').map((d) => ({ ...d, ownerName: unitName(d.owner) })),
+    datasets: (site.collections.datasets ?? []).filter((d) => d.series && d.status === 'published').map((d) => answerDataset({ ...d, ownerName: unitName(d.owner) })), // 第一百輪：與 v1/answer/datasets.json 同形（expectedBy、downloads）
     faq: (site.collections.faq ?? []).filter((f) => f.status === 'published').map((f) => ({ id: f.id, question: f.question, diseases: f.diseases, tasks: f.tasks, whitelist: f.gov?.whitelist?.effective !== false && !f.gov?.stale?.length })),
     units: site.master.units,
     travel: [...(site.snapshots?.countryLevels?.data ?? []), ...(site.snapshots?.travelAlerts?.data ?? [])],

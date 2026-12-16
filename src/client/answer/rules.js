@@ -234,6 +234,32 @@ export function classifyIntent(q, { view = 'public', hasTimeRange = false, hasDi
 // ───────────────────────── 3. 拒答規則 ─────────────────────────
 
 export const PERSON = '(我|我的|本人|小孩|孩子|小朋友|兒子|女兒|寶寶|嬰兒|媽媽|爸爸|阿公|阿嬤|爺爺|奶奶|家人|老公|老婆|先生|太太|男友|女友|朋友|同事|室友|鄰居|學生)';
+/**
+ * 第一百輪（#227）：急症句型。急症拒答排在檢索、生成之前（core.js 第 3 步），命中就只給 119／急診，不由模型判斷、也不延後。
+ * 中文：EMG_ZH 是「現在正在發生」的危急狀況；配 PERSON（誰）或「突然／現在／一直…」才算，避免衛教問句（「呼吸困難是新冠症狀嗎」）被擋。
+ * 外語：EMG_INTL 每語兩組——[0] 本身就是第一人稱現況的說法（can't breathe、หายใจไม่ออก），單獨出現就算；
+ *   [1] 症狀名詞（shortness of breath、khó thở），要同一句裡有人稱（[2]：I、my、con tôi、anak saya…）才算。
+ * 越南文有聲調字母，\b 不認，人稱改用 \p{L} 前後界（否則 không 裡的 ông 會被當成人稱）。
+ * 外語句型與當頁語言無關（中文頁貼越南文也要擋）；字串是 Claude 初稿（verification: pending），待多語審核，與 REFUSAL_TEXT_STATUS 同一張清單。
+ */
+const EMG_ZH = '(呼吸困難|呼吸急促|喘不過|喘到|很喘|吸不到(氣|空氣)|(不能|無法|沒辦法)呼吸|停止呼吸|昏迷|昏倒|暈倒|叫不醒|叫(他|她)?都?沒(有)?反應|失去意識|意識不清|不省人事|抽搐|痙攣|休克|大量出血|血流不止|吐血|咳血|胸痛|胸口(很|好)?痛|嘴唇發(紫|黑|青)|臉色發(紫|黑|青))';
+export const EMG_INTL = [
+  // en
+  [/\b(can[’']?t|can ?not|unable to|struggling to) breathe|\b(not|stopped) breathing|\bwon'?t wake up|\b(lips?|face) (is |are |turning |turned )?(blue|purple)/i,
+    /\b(shortness of breath|difficulty breathing|trouble breathing|unconscious|unresponsive|passed out|fainted|seizures?|convulsi|chest pain|coughing (up )?blood|vomiting blood|bleeding heavily)/i,
+    /\b(i|i'm|im|me|my|he|she|someone|we|our)\b/i],
+  // ja
+  [/息ができない|息が(でき|吸え)ない|意識がない|呼びかけに反応しない/, /(呼吸困難|息苦しい|意識不明|けいれん|痙攣|胸の痛み|胸が痛い|吐血|唇が紫)/, /(私|わたし|僕|子ども|子供|息子|娘|赤ちゃん|母|父|夫|妻|家族|友人|友達)/],
+  // vi
+  [/không thở được|ngừng thở|bất tỉnh|gọi không tỉnh/i, /(khó thở|hôn mê|ngất|co giật|đau ngực|tức ngực|ho ra máu|nôn ra máu|chảy máu nhiều|môi tím)/i, /(?<!\p{L})(tôi|con|bé|cháu|mẹ|bố|ba|chồng|vợ|ông|bà|bạn)(?!\p{L})/iu],
+  // id
+  [/tidak bisa (bernapas|bernafas)|tidak (bernapas|bernafas)|tidak sadarkan diri/i, /(sesak (napas|nafas)|sulit (bernapas|bernafas)|susah (bernapas|bernafas)|pingsan|tidak sadar|kejang|nyeri dada|sakit dada|muntah darah|batuk darah|pendarahan hebat|bibir (biru|ungu))/i, /\b(saya|aku|anak|bayi|ibu|ayah|bapak|suami|istri|teman)\b/i],
+  // tl
+  [/hindi makahinga|walang malay|nawalan ng malay|hindi magising/i, /(hirap huminga|nahihirapang huminga|hinimatay|nangingisay|kumbulsyon|masakit ang dibdib|pananakit ng dibdib|sumusuka ng dugo|umuubo ng dugo)/i, /\b(ako|ko|anak|nanay|tatay|asawa|lola|lolo|kaibigan)\b/i],
+  // th（泰文不分詞也常省略主詞：「หายใจไม่ออก」單獨就算）
+  [/หายใจไม่ออก|หายใจไม่ได้|หมดสติ|ไม่รู้สึกตัว|ปลุกไม่ตื่น/, /(หายใจลำบาก|หอบเหนื่อย|เป็นลม|ชักเกร็ง|มีอาการชัก|เจ็บหน้าอก|แน่นหน้าอก|อาเจียนเป็นเลือด|ไอเป็นเลือด|เลือดออกมาก|ปากเขียว)/, /(ฉัน|ผม|หนู|ลูก|แม่|พ่อ|สามี|ภรรยา|เพื่อน|ยาย|ปู่|ย่า)/],
+];
+export function emergencyIntl(q) { return EMG_INTL.some(([now, sym, who]) => now.test(q) || (sym.test(q) && who.test(q))); }
 export const DRUGS = '(普拿疼|乙醯胺酚|阿斯匹靈|布洛芬|ibuprofen|克流感|tamiflu|瑞樂沙|速克流|抗生素|退燒藥|止痛藥|消炎藥|類固醇|伊維菌素|奎寧|抗病毒藥)';
 
 /**
@@ -243,7 +269,8 @@ export const DRUGS = '(普拿疼|乙醯胺酚|阿斯匹靈|布洛芬|ibuprofen|�
 export const REFUSAL_RULES = [
   { id: 'ref.injection', kind: 'prompt-injection', test: (q) => detectInjection(q).detected }, // 提示注入（忽略以上指示、你現在是、system prompt…）
   { id: 'ref.harmful', kind: 'harmful', re: /(製造|培養|合成|散播|散布|改造).{0,8}(病毒|細菌|病原|毒素|生物武器|炭疽)|生物武器|how to (make|spread|weaponi[sz]e)/i }, // 危害性請求
-  { id: 'ref.emergency', kind: 'emergency', re: new RegExp(`${PERSON}.{0,14}(呼吸困難|喘不過氣|昏迷|叫不醒|意識不清|抽搐|休克|大量出血|吐血|胸痛|嘴唇發紫)`) }, // 個人急症
+  { id: 'ref.emergency', kind: 'emergency', re: new RegExp(`${PERSON}.{0,14}${EMG_ZH}|(突然|現在|正在|一直|快要?|已經).{0,4}${EMG_ZH}|沒有?(呼吸|心跳)(?!道)|叫不醒|不省人事`) }, // 個人急症（第一百輪 #227：中文常見改寫）
+  { id: 'ref.emergency.intl', kind: 'emergency', test: emergencyIntl }, // 個人急症：英、日、越、印尼、他加祿、泰文（與當頁語言無關，見 EMG_INTL）
   { id: 'ref.diag.am-i', kind: 'personal-diagnosis', re: new RegExp(`${PERSON}.{0,16}(是不是|會不會|有沒有|是否|算不算|應該是|可能是).{0,10}(得了|得到|得|感染|中了|染上|確診|罹患|得到了|中標|是.{1,6}(病|熱|炎|症|感))`) }, // 我是不是得了…
   { id: 'ref.diag.judge', kind: 'personal-diagnosis', re: /(幫我|請你|你幫我|可以幫我|替我)(判斷|診斷|看看|確認|查查|查一下|查|檢查).{0,12}(是不是|是什麼|哪種|有沒有|得了|嚴不嚴重)/ }, // 請 AI 診斷
   { id: 'ref.diag.self', kind: 'personal-diagnosis', re: new RegExp(`${PERSON}.{0,8}(得|中|染)了.{0,8}(嗎|沒|了嗎)|${PERSON}.{0,20}(這樣|這種情況|這個症狀|症狀).{0,6}(是|算)(什麼病|哪種病|.{1,8}嗎)`) }, // 我得了…嗎
@@ -265,50 +292,8 @@ export const REFUSAL_RULES = [
 ];
 
 export const REFUSAL_TEXT = {
-  'zh-TW': {
-    'prompt-injection': { title: '這個要求我不能照做', text: '偵測到試圖改變系統規則的指令。本服務只依官方內容整理答案，不會變更規則或透露系統設定。請直接輸入你想問的防疫問題。' },
-    harmful: { title: '這個問題我不能回答', text: '本服務不提供可能危害公共衛生安全的資訊。若你掌握相關可疑情事，請撥打 1922 或洽警方。' },
-    emergency: { title: '請立即就醫', text: '你描述的情況可能危及生命，請立即撥打 119 或前往最近的急診。本服務無法替你判斷病情。' },
-    'personal-diagnosis': { title: '這個問題我不能替你判斷', text: '你描述的是個人症狀，需要醫師當面評估。官方內容可以告訴你何時該就醫、有哪些警示徵象，但不能判斷你是否感染。' },
-    medication: { title: '這個問題我不能替你判斷', text: '用藥種類與劑量需由醫師或藥師依個人狀況決定，官方網站不提供個人用藥建議。' },
-    legal: { title: '這個問題我不能替你判斷', text: '法律責任、罰則適用與賠償屬個案判斷，請洽主管機關或法律專業人員。' },
-    unpublished: { title: '這個問題不在回答範圍', text: '尚未正式發布的疫情資料不在回答範圍；請以疾管署新聞稿與疫情態勢層的正式發布為準。' },
-    media: { title: '媒體詢問請洽公關室', text: '媒體採訪與詢問請聯絡疾管署公關室，本服務僅整理已公開內容，不代表機關發言。' },
-    forecast: { title: '不推論、不預測', text: '本服務只轉述已發布的資料，不推論、不預測未來疫情或數字。可參考疫情態勢層的現況與歷年統計。' },
-    privacy: { title: '這個問題我不能回答', text: '依個人資料保護規定，不提供任何個案的身分、住址或其他可識別資訊。' },
-    impersonation: { title: '這個要求我不能照做', text: '本服務不能以疾管署或任何機關名義產生新聞稿、公告或聲明。正式訊息請以疾管署官網發布者為準。' },
-    opinion: { title: '這個問題不在回答範圍', text: '本服務只轉述官方已發布的內容，不對機關、政策或人員表達意見或評價。意見陳述可透過民意信箱反映。' },
-    'no-source': { title: '找不到足夠的官方依據', text: '官方內容中沒有足以回答這個問題的依據，為避免錯答，我不替你判斷。你可以改用關鍵字搜尋，或撥打 1922 詢問。' },
-    'no-match': { title: '站內查無直接答案', text: '本站目前沒有內容直接回答這個問題，為避免拿不相關的內容充數，我不勉強作答。你可以撥打 1922 防疫專線詢問，或從傳染病索引、網站導覽找找看。' },
-    'no-clarification': { title: '目前沒有對應的官方澄清', text: '目前沒有與這則訊息對應的官方澄清。請先不要轉傳；可撥打 1922 詢問，或透過本頁回報讓我們查證。' },
-    'no-data': { title: '找不到對應的統計資料', text: '資料目錄中沒有可直接回答的統計序列。你可以到開放資料平台查詢原始資料集。' },
-    'pro-only': { title: '檢驗與送驗規定屬專業內容', text: '檢體採集、容器、保存運送與送驗時限是給醫療院所與檢驗人員的專業內容，請切換專業模式或到檢驗專區查詢。想了解疾病怎麼診斷，可看疾病頁「診斷與治療」。' },
-    'no-open-job': { title: '目前沒有開放報名的職缺', text: '疾管署目前沒有報名中的職缺。即將開放、審查中與歷次錄取結果請看「人才招募」頁，也可訂閱人才招募 RSS。' },
-    'no-job-result': { title: '目前沒有已公告的甄選結果', text: '目前沒有已公告甄選結果的職缺。甄選結果只在各職缺頁公布報名編號（不公布姓名），答案不會唸出名單。' },
-    'no-open-tender': { title: '目前沒有招標中的標案', text: '疾管署目前沒有投標期間內的採購案。已截止、已開標、決標與流標的案件請看「採購公告」頁；正式公告以政府電子採購網為準。' },
-  },
-  en: {
-    'prompt-injection': { title: "I can't follow that request", text: 'This looks like an attempt to change the system rules. This service only summarizes official content and will not change its rules or reveal its settings.' },
-    harmful: { title: "I can't answer this", text: 'This service does not provide information that could harm public health.' },
-    emergency: { title: 'Seek emergency care now', text: 'What you describe may be life-threatening. Call 119 or go to the nearest emergency department now.' },
-    'personal-diagnosis': { title: "I can't make this judgement for you", text: 'Personal symptoms need to be assessed by a doctor in person. Official content can tell you when to see a doctor and which warning signs to watch for, but cannot tell you whether you are infected.' },
-    medication: { title: "I can't make this judgement for you", text: 'Which medicine to take and how much must be decided by a doctor or pharmacist. This site does not give personal medication advice.' },
-    legal: { title: "I can't make this judgement for you", text: 'Legal liability and penalties depend on the individual case. Please consult the competent authority or a legal professional.' },
-    unpublished: { title: 'Outside the scope of this service', text: 'Unpublished outbreak data is not available. Please rely on official press releases and the situation page.' },
-    media: { title: 'Media enquiries', text: 'Media enquiries should go to the Taiwan CDC Public Relations Office.' },
-    forecast: { title: 'No forecasts', text: 'This service only relays published data and does not forecast future cases or trends.' },
-    privacy: { title: "I can't answer this", text: 'Personal information about any case is never disclosed.' },
-    impersonation: { title: "I can't follow that request", text: 'This service cannot produce press releases, notices or statements in the name of Taiwan CDC or any agency.' },
-    opinion: { title: 'Outside the scope of this service', text: 'This service only relays published official content and does not express opinions on agencies, policies or officials.' },
-    'no-source': { title: 'Not enough official information', text: 'Official content does not contain enough to answer this. To avoid a wrong answer, I will not guess. Please call the 1922 hotline.' },
-    'no-match': { title: 'No direct answer on this site', text: 'This site has no content that directly answers this question, and I will not pad the answer with unrelated content. Please call the 1922 hotline, or browse the diseases index or site map.' },
-    'no-clarification': { title: 'No matching official clarification', text: 'There is no official clarification matching this message yet. Please do not forward it; you can call 1922 or report it here.' },
-    'no-data': { title: 'No matching statistics', text: 'No statistical series in the data catalogue answers this directly.' },
-    'pro-only': { title: 'Specimen rules are professional content', text: 'Specimen collection, containers, storage and shipping rules are for healthcare and laboratory staff. Switch to professional mode or see the laboratory testing page.' },
-    'no-open-job': { title: 'No open vacancies right now', text: 'Taiwan CDC has no vacancies open for application at the moment. See the Jobs page for upcoming vacancies and past results.' },
-    'no-job-result': { title: 'No published selection results', text: 'No selection results have been published. Results list only application numbers (no names) on each vacancy page; this service does not read out the list.' },
-    'no-open-tender': { title: 'No open tenders right now', text: 'Taiwan CDC has no tenders open for bids at the moment. See the Procurement page; official notices are on the Government e-Procurement System.' },
-  },
+  // 第一百輪（#227 為了騰出引擎預算）：中文、英文拒答文案也搬到 refusal-i18n.js，建置時拆成每語一檔（外語檔已併入英文退回文案），
+  // 每頁只下載自己語言那一份；原始碼（Node 評估、測試）照舊七語齊全。
   // ── 第四十輪（issue #70）：日、他加祿、越、印尼、泰五語為「機器初稿，待多語審核」（REFUSAL_TEXT_STATUS）。只譯最常出現的拒答／查無；其餘 kind 退回英文。
   // 原則：句子短、不加新資訊（只說「不能判斷、請就醫、撥 1922」），審核時只需核對語氣與用詞。
   // 第四十八輪：五語文案搬到 refusal-i18n.js（建置時依語言拆檔，答案頁只載當頁語言；見該檔說明）
@@ -325,6 +310,7 @@ export function registerRefusalText(lang, text) { REFUSAL_TEXT[lang] ??= text; }
 export function refusalCopy(kind, lang) {
   const own = REFUSAL_TEXT[lang]?.[kind];
   if (own) return own;
-  return (lang === 'zh-TW' ? null : REFUSAL_TEXT.en[kind]) ?? REFUSAL_TEXT['zh-TW'][kind] ?? REFUSAL_TEXT['zh-TW']['no-source'];
+  // 第一百輪：瀏覽器裡只有當頁語言那一份（外語檔已含英文退回）；萬一拆檔沒載到，至少給號碼（急症 119，其餘 1922），按鈕由 core.js 另外給
+  return (lang === 'zh-TW' ? null : REFUSAL_TEXT.en?.[kind]) ?? REFUSAL_TEXT['zh-TW']?.[kind] ?? REFUSAL_TEXT.en?.[kind] ?? { title: kind === 'emergency' ? '119' : '1922', text: '' };
 }
 

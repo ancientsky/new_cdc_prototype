@@ -1,6 +1,8 @@
 // v1/*.json 輸出（ARCHITECTURE.md 4.2、附錄 B）
 // 外殼：{ meta: { api, generatedAt, buildDate, license, source, docs, etag, lastModified, count?, ... }, data }
-// 靜態站無法送 ETag／Last-Modified header → meta.etag（data 內容 sha1 前 12 碼）與 meta.lastModified（集合最大 reviewedAt）。
+// meta.etag＝data 內容 sha1 前 12 碼（資料指紋，只算 data）；meta.lastModified＝集合最大 reviewedAt。
+// 第一百輪 #228：meta.etag 不是 HTTP ETag（GitHub Pages 會依整個檔案另送 ETag 標頭），條件式 GET 要用標頭；說明在 /developers/#cache。
+import { classificationText, sitClassification, sitVersion } from './situation-provenance.mjs';
 import { createHash } from 'node:crypto';
 import { config, siteOrigin } from '../../site.config.mjs';
 import { pathOf, mdPathOf, WHITELIST_REASON_LABELS, LIFECYCLE_LABELS, TODO_KIND_LABELS, NOTICE_TYPES, legacyPathOf, isLegacyPattern, JOB_STAGE_LABELS, TENDER_STAGE_LABELS, JOB_TAB_LABELS, TENDER_TAB_LABELS } from './governance.mjs';
@@ -25,6 +27,10 @@ import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js'
 import { levelRows, levelsCsv, eventsCsv } from '../../src/client/travel-matrix-rules.js';
 import { REPORT_KINDS, FREQUENCIES, latestIssue, sortIssues } from '../../src/client/report-rules.js';
 import { distributionOf, catalogSyncStatus } from './dataset-meta.mjs';
+/** 第一百輪：答案引擎（src/client/answer/data.js loadEngine）實際讀的服務欄位 */
+export const SERVICE_ANSWER_FIELDS = ['id', 'slug', 'title', 'serviceType', 'steps', 'slaDays', 'fee', 'applyUrl', 'forms'];
+/** v1/situation.json 的 classification（答案頁也會下載，只留必要欄位） */
+const sitClassApi = (sit) => { const c = sitClassification(sit); return { status: c.status, approvedBy: c.approvedBy, approvedAt: c.approvedAt, text: classificationText(sit) }; };
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -471,12 +477,14 @@ export function emitApi(fullSite, write) {
   // 態勢層
   const sit = site.situation ?? {};
   put('v1/situation.json', {
-    ...noFile(sit), history: (sit.history ?? []).map((h) => ({ publishedAt: h.publishedAt, dataDate: h.dataDate, items: (h.items ?? []).map((it) => ({ disease: it.disease, status: it.status })) })),
+    // 第一百輪（#219、#221）：classification 一律輸出算過的結果（未核定就沒有 approvedBy）；version＝本次發行的版本 id（同 RSS guid），history 每筆也帶版本
+    ...noFile(sit), classification: sitClassApi(sit), version: sitVersion(sit),
+    history: (sit.history ?? []).map((h) => ({ publishedAt: h.publishedAt, dataDate: h.dataDate, version: sitVersion(h).id, items: (h.items ?? []).map((it) => ({ disease: it.disease, status: it.status })) })),
     // 第四十輪（#73）：外語的 metricValue（數字＋單位樣板）與 basis（譯文或通用說明，basisGeneric 標示）在這裡算好放進 i18n[lang]，
     // 答案頁等前端只要讀 i18n[LANG]，不必各自實作單位樣板，也不會退回中文正本
     items: (sit.items ?? []).map((it) => ({ ...it, i18n: sitI18n(it), diseaseName: site.diseaseMasterById.get(it.disease)?.name, slug: site.diseaseMasterById.get(it.disease)?.slug, page: pageById.has(it.disease) ? absUrl(pathOf(pageById.get(it.disease))) : null })),
     governance: site.gov.situation,
-  }, { lastModified: sit.publishedAt ?? site.today }, {}, '疫情態勢層（疫情中心人工發布）');
+  }, { lastModified: sit.publishedAt ?? site.today }, {}, '疫情態勢層（四級狀態；classification 標明是否經疫情中心核定，version 為發行版本 id）');
   const snap = (s) => s ?? { meta: { mode: 'missing' }, data: [] };
   const ta = snap(site.snapshots?.travelAlerts), cl = snap(site.snapshots?.countryLevels);
   put('v1/travel-alerts.json', ta.data ?? [], { provenance: ta.meta, lastModified: ta.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '國際旅遊疫情建議（快照或每日抓取）');
@@ -522,13 +530,20 @@ export function emitApi(fullSite, write) {
   // 第九十八輪：答案引擎用不到 DCAT 欄位與 dataFreshness／licenseStatus（引擎讀 lastUpdated、license、formats），答案頁資料預算很緊（en 455/460 KB），這裡拿掉
   const forAnswerDataset = (x) => {
     const r = forAnswer([x])[0];
-    if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _l, ...rest }) => rest);
-    if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+    // 第一百輪（#241）：統計答案要標「下載」只能用驗證過的檔案網址（downloadURL），介紹頁不算；所以只留 downloads[]（通常是空的），resources 整個拿掉（引擎從沒讀過）。
+    //   新鮮度只帶 expectedBy（最晚應更新日），引擎以當天日期判斷逾期——建置後隔幾週才看，也不會一直顯示建置當天的「未逾期」
+    const downloads = (r.resources ?? []).filter((d) => d.downloadURL).map((d) => ({ format: d.format, url: d.downloadURL }));
+    delete r.resources;
+    if (downloads.length) r.downloads = downloads;
+    if (r.governance) { const { dataFreshness: f, licenseStatus: _s, ...g } = r.governance; r.governance = g; if (f?.expectedBy) r.expectedBy = f.expectedBy; }
     return r;
   };
   put('v1/answer/datasets.json', published(c.datasets).map(strip).map(forAnswerDataset), {}, {}, '答案引擎用：資料集（不含譯文；完整版見 datasets.json）');
   put('v1/answer/media.json', forAnswer([...published(c.media)].sort(byPubDesc).map(strip)), {}, {}, '答案引擎用：影音（不含譯文；完整版見 media.json）');
-  put('v1/answer/services.json', forAnswer([...published(c.services)].sort((a, b) => a.id.localeCompare(b.id)).map(strip)), {}, {}, '答案引擎用：申請服務（不含譯文；完整版見 services.json）');
+  // 第一百輪（ARCHITECTURE 101.3）：答案頁只用到 data.js 對 services 取的九個欄位（loadEngine 的 services: …map），
+  // 以前整筆服務（introMarkdown、faq、verification…）都下載後再丟掉；只留這九欄，en 答案頁資料少約 15 KB（gzip），
+  // 讓本輪補內容（#223 備援流程）不必再放寬 ASK_DATA_BUDGET_KB。欄位清單與 data.js 的對應由 tests/round100-situation.test.mjs 檢查。
+  put('v1/answer/services.json', [...published(c.services)].sort((a, b) => a.id.localeCompare(b.id)).map((x) => Object.fromEntries(SERVICE_ANSWER_FIELDS.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]))), {}, {}, '答案引擎用：申請服務（只含引擎用到的欄位；完整版見 services.json）');
   // 第五十輪：補譯後 FAQ、疫苗、澄清也帶了大量機器譯文。FAQ 與疫苗在 data.js 只取引擎欄位，整份去掉譯文；
   // 澄清的譯文引擎真的會用（謠言查證分支顯示外語澄清），所以只留「已審閱」語言的譯文——澄清是一級內容，機器初稿不得顯示（i18n.md §8）。
   const reviewedOnly = (x) => {

@@ -34,8 +34,9 @@ export default function createNotifyRoute(ctx) {
       for (const d of ds.slice(0, 3)) {
         const cat = d.legalCategory; const row = notifyRows.get(d.id) ?? null;
         const src = masterSource(d, row, cat);
+        // 第一百輪（#229）：有法定通報名稱（腸病毒感染併發重症、流感併發重症）就用它，免得讀成「所有腸病毒都要一週內通報」
         const text = LL === 'zh-TW'
-          ? `${d.name}${d.nameEn ? `（${d.nameEn}）` : ''}為第${CAT_ZH[cat] ?? cat}類法定傳染病，應於${hoursPhrase(d.notifyWithinHours)}通報。`
+          ? `${row?.legalName ?? d.name}${d.nameEn && !row?.legalName ? `（${d.nameEn}）` : ''}為第${CAT_ZH[cat] ?? cat}類法定傳染病，應於${hoursPhrase(d.notifyWithinHours)}通報。`
           : `${d.nameEn ?? d.name} is a Category ${cat} notifiable disease and must be reported within ${d.notifyWithinHours} hours.`;
         picked.push({ text, cite: [src.id] }); sources.push(src);
         items.push({ id: d.id, name: d.name, nameEn: d.nameEn ?? null, legalCategory: cat, categoryLabel: `第${CAT_ZH[cat] ?? cat}類`, notifyWithinHours: d.notifyWithinHours, hoursLabel: notifyHoursLabel(d.notifyWithinHours),

@@ -539,8 +539,8 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 本文（有附件） | `multipart/form-data`：表單原欄位與檔案，另有 `_meta` 欄位放上面的 JSON |
 | 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者。**一定要有 `ok: true`**：2xx 但本文空白、是 HTML、或沒有 `ok: true`，頁面一律當作沒送成（線上申請頁顯示「收件系統沒有確認收到」，多語表單沿用 `form.err`），保留填寫內容、不顯示「已收到」、不自動重送 |
 | 驗證失敗 | `4xx` ＋ `{ ok: false, message }`；頁面顯示訊息、保留填寫內容，**不會自動重送** |
-| 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時會改用一般表單 POST 帶同一個 id 再送 |
-| 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（沒有 JS 的瀏覽器也走這條） |
+| 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次；**同一 id 第二次送來時回第一次的 `{ ok: true, receiptNo }`，不另建案**（第一百輪 #216：結果不明時頁面請民眾原內容重送，會沿用同一個 id，見 [online-apply.md](online-apply.md) §10）——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時署長信箱會改用一般表單 POST 帶同一個 id 再送 |
+| 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（署長信箱沒有 JS 的瀏覽器也走這條；線上申請四頁沒有 JS 時停用，不走這條，見 [online-apply.md](online-apply.md) §9） |
 | CORS | 允許本站來源、`POST`、`Content-Type` 標頭；不需要 cookie（前端 `credentials: 'omit'`） |
 | 過頻（第六十三輪） | `429 Too Many Requests`＋`Retry-After`（秒）＋`{ ok: false, message }`；頁面顯示專用訊息「送出太頻繁，請稍候再試」（`form.err.rate`），保留填寫內容、不自動重送。門檻見 13.4 |
 | 本體太大 | `413 Payload Too Large`＋`{ ok: false, message }`；上限由收件系統定（建議沒有附件 ≤ 64 KB、附件依表單規定），超過就不讀完、不存 |
@@ -1043,6 +1043,32 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 **給之後的人。** 如果引擎哪一天真的需要某個欄位的譯文（例如外語答案要顯示服務名稱的譯名），請在 `emit-api.mjs` 的 `forAnswer` 只保留那個欄位的那一種用法，而不是改回讀完整檔；並重看建置輸出的「答案頁資料傳輸量」。
 
 **第五十輪補充：FAQ、疫苗、澄清也改讀副本。** 第五十輪依 Yulun「先補譯」補了 417 筆機器初稿（FAQ 194、疾病頁 59、新聞 66、疫苗 43、澄清 25…）。只在 main 上加譯文的話，英文答案頁會漲到 475 KB（超過 445 KB 預算）。所以同一招延伸到 `v1/answer/{faq,vaccines,clarifications}.json`：FAQ 與疫苗在 `data.js` 只取引擎欄位，整份去掉譯文；**澄清**的譯文引擎真的會用（謠言查證分支顯示外語澄清），所以副本只留 `languages.<lang>.status` 為 `reviewed` 的語言——這同時修了一個政策漏洞：澄清是一級內容，機器初稿不得顯示，但原本謠言查證分支讀 `i18n[lang]` 時不看審閱狀態，補譯後機器初稿就會出現在答案裡。結果：補完 417 筆譯文後，答案頁資料量反而比第四十九輪還低（zh-TW 365、en 404、專業版 486 KB，其中 +6 KB 來自 5 個服務頁開放民眾版）。測試 `tests/round49-answer-slim.test.mjs` 加了澄清副本「只含 reviewed 語言」的檢查。
+
+### 20.4 OpenAPI 要描述精簡副本，並用實際產出檔驗證（第一百輪，#225）
+
+**問題。** 20.3 的精簡副本刻意去掉 `i18n`／`languages`，但 `openapi.json` 對 `/v1/answer/{datasets,services,media,vaccines,faq}.json` 仍套完整 schema；完整 schema 的共同欄位（`ContentCommon`）把 `languages` 列為必填，所以這五個檔的每一筆（30＋17＋13＋9＋78 筆）都不符合描述。研究者依 OpenAPI 產生的客戶端會整份拒收。`/v1/answer/clarifications.json` 保留 `languages`，所以沒事。
+
+**修法（`scripts/lib/openapi.mjs`）。** 新增 `ContentCommonAnswer`（`ContentCommon` 的拷貝，`required` 去掉 `languages`）與 `Answer{Dataset,Service,Media,Vaccine,Faq}`（原 schema 的深拷貝，只把指向 `ContentCommon` 的 `$ref` 換成 `ContentCommonAnswer`，再加上 `i18n: false`、`languages: false` 明寫這兩欄不會出現）。五個精簡路徑改指向這些 schema。輸出檔完全沒變，答案頁資料預算不受影響。
+
+**為什麼另建 schema，而不是把完整 schema 的 `languages` 改成選填。** 完整端點確實每筆都有 `languages`，那是對外的承諾；放寬它會讓真正缺欄位的完整資料也通過。精簡副本是不同的投影，應該有自己的契約——而且寫成 `false` 之後，哪天有人把譯文又放回精簡副本，測試會提醒「答案頁資料變重了」。
+
+**CI。** `tests/round100-api.test.mjs` 用真實內容跑 `emitApi`，以 Ajv（JSON Schema 2020-12）拿 `openapi.json` 的回應 schema 驗證五個精簡路徑、澄清精簡副本與六個完整端點；另驗反例（完整資料套精簡 schema、精簡資料套完整 schema 都要失敗），確保兩份契約真的不同。新增精簡副本時請把名稱加進 `ANSWER_PROJECTIONS` 並把路徑加進測試。
+
+### 20.5 HTTP ETag 與 `meta.etag` 不是同一件事（第一百輪，#228）
+
+**問題。** 開發者頁說 `meta.etag`「可做條件式請求（If-None-Match）」，OpenAPI 也寫「靜態站無法送 ETag header，請以此判斷」。實際上 GitHub Pages 會依整個檔案送 `ETag` 標頭；拿 `meta.etag` 放進 `If-None-Match` 永遠回 200（外部複審以一般 GET 驗證），研究者照文件寫的快取程式等於沒有快取。
+
+**兩者的差別。**
+
+| | HTTP `ETag` 標頭 | JSON `meta.etag` |
+| --- | --- | --- |
+| 算什麼 | 伺服器依整個檔案的位元組 | 建置程式只對 `data` 算 sha1 前 12 碼（`etagOf`） |
+| 什麼時候變 | 任何位元組變了就變，包括每天重建時 `meta.generatedAt` 換日期 | 只有資料變了才變；只改外層中繼資料不變 |
+| 用途 | `If-None-Match` 條件式 GET，省流量 | 下載後比對「資料有沒有變」，決定要不要重新處理 |
+
+**修法。** 開發者頁新增「快取與條件式請求」一節（`/developers/#cache`：比較表、伺服器端範例、無 ETag 時退回 `Last-Modified`／`If-Modified-Since`、瀏覽器跨網域讀不到 `ETag` 標頭時改比 `meta.etag`）；`meta.etag` 的欄位說明、OpenAPI 的 `Meta.etag` 與 `info.description`、`emit-api.mjs` 的註解都改成「資料指紋，不是 HTTP ETag」。欄位名稱為相容既有使用者（疾管家輪詢、LINE 服務）不改。
+
+**沒有在沙盒驗證的。** 沙盒連不到 github.io，「實際部署的兩次條件式 GET」由外部複審的結果與 GitHub Pages 文件說明；正式網域上線時請資訊室用 `curl -I` 與 `curl -H 'If-None-Match: <標頭值>'` 各試一次（§7 部署到其他環境的伺服器設定要對 `v1/*.json` 開 ETag 與 Last-Modified）。測試：`tests/round100-api.test.mjs` 的 #228 兩項（只改 meta 時 `meta.etag` 不變、開發者頁範例用標頭）。
 
 ## 21. 重新審閱：閘道的規則，以及 BUILD_TODAY 會藏起逾期（第五十輪）
 
@@ -2594,3 +2620,56 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 3. 若 `Fetch PR previews` 印「previews 分支不存在」但其實有 PR 預覽：代表匿名 fetch 失敗（repo 改成私有時會這樣），要在那一步改用唯讀權杖。
 
 **換到機關 GitLab／Azure DevOps 時（#129、#133）**：同一原則寫進部署規格——跑相依套件的 job 只拿唯讀憑證；推回主幹的 job 不執行任何套件、只處理驗證過的 artifact；推回主幹用 project deploy key 或範圍最小的服務帳號權杖（§14.4）。
+
+## 42. 第一百輪：上線驗收加「疫情尖峰的精簡入口」與失效演練（#239）
+
+> 給誰看：資訊室、疫情中心、公關室（上線前驗收與值班）。範圍：驗收清單與原型已備好的部分；**負載數字、回復目標、負責人由機關決定**，原型不代填。
+> 回歸測試：`tests/round100-golive.test.mjs`（本節的情境清單、以及建置結果裡「沒有 JS 也看得到」的關鍵資訊）。
+
+外部複審（#239）提醒：§7、§12.2 與 `scripts/lib/emit-headers.mjs` 已經有快取／清快取的**方針**，但尖峰時要的是一份**驗收紀錄**——來源逾時、搜尋或地圖失效、CDN 還是舊頁、發布排隊時，民眾與媒體看到的仍是「必要指引＋明確日期＋官方替代連結」，而不是空白或過期數字。這不是壓測結果；壓測與故障演練**只在經授權的 staging 用合成流量做，不打公開站**。
+
+**原則**：保留完整網站，不另做一個「精簡版網站」，也**不以拿掉無障礙功能換速度**。精簡入口指的是「這幾條路徑在 JS、第三方服務都失效時仍然可用」，靠的是本站本來就是靜態 HTML。
+
+### 42.1 尖峰時一定要拿得到的路徑（不靠 JS、不靠第三方）
+
+| 路徑 | 必須看得到 | 原型現況 |
+| --- | --- | --- |
+| `/`（中文首頁）與 `/en/`、`/vi/`、`/id/`、`/th/` 首頁 | 疫情卡（狀態、資料期間、發布日）、1922 | 建置時輸出的 HTML；高峰時首屏切情境版（做法 B），主按鈕只用同一疾病的素材（第一百輪 #218） |
+| `/situation/` | 各疾病狀態、資料期間、**數據來源與分級是否核定**、缺報週標「未公布」 | 有（#219、#230）；圖是內嵌 SVG，不需要 JS |
+| 高峰疾病的疾病頁 `/diseases/<slug>/` | 症狀、何時就醫、預防、官方新聞稿連結 | 靜態 HTML |
+| `/report/#nidrs-fallback` | 醫事人員：NIDRS 異常與無帳號診所的備援 | 有（#223） |
+| `/contact/` | 1922、國際撥號、聽語障傳真與電子郵件 | 有（#231） |
+| `/feeds/situation.xml`、`/v1/situation.json` | 媒體與介接單位：版本 id、發行時間、分級是否核定 | 有（#221、#219）；`v1/situation.json` 的 `version.id` 與 RSS guid 相同 |
+
+### 42.2 失效情境演練清單
+
+每一列在 staging 各做一次，結果填進 42.4 的紀錄。「負責人」欄是要機關指派的角色，原型先寫「待定」。
+
+| # | 情境 | staging 怎麼模擬 | 驗收：民眾／媒體應該看到 | 原型現況 | 負責人 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 官方資料來源逾時（快照抓不到） | `npm run fetch` 指向不通的主機後建置 | 沿用上一版快照，卡片寫資料期間與「資料較舊」，不是空白或 0 | 部分（建置讀 `data/snapshots/` 的上一版快照；疫情卡 `dataPeriodEnd` 超過 14 日標「資料較舊」）；抓取失敗時的實際畫面請在 staging 實測 | 待定（疫情中心＋資訊室） |
+| 2 | 站內搜尋（Pagefind）失效 | 封鎖 `/pagefind/` | 搜尋頁出現疾病列表、網站地圖、1922 連結 | 有（`search.mjs` 的 `<noscript>` 與空結果連結） | 待定（資訊室） |
+| 3 | 地圖（接種點、登革熱地圖）第三方失效 | 封鎖地圖網域 | 地圖區塊外仍有「在新視窗開啟」與官方清單連結；疫情小卡照常 | 部分（登革熱地圖有 noscript 與外連；接種點地圖待驗） | 待定（資訊室） |
+| 4 | 智慧問答失效或 AI 暫停 | 依 guide-staff §5 啟動 AI 暫停 | 答案頁改顯示暫停說明與官方連結、1922 | 有（AI 暫停 SOP） | 待定（OASIS） |
+| 5 | CDN 仍給舊頁 | 部署新版但不清快取 | HTML 與 `v1/` 為 `no-cache`；清快取後各節點的 `v1/situation.json` `version.id` 一致 | 方針有（§12.2、emit-headers）；清快取 API 與節點比對待正式環境 | 待定（資訊室） |
+| 6 | 發布排隊（連續合併） | 短時間內合併多個 PR | 最多兩次建置（約 10 分鐘）內收斂到最新版 | 有（§34） | 待定（資訊室） |
+| 7 | 切換／解除高峰 | `current.json` 把一個置頂疾病改成 `peak` 再改回 | 首屏在 A／B 版面間切換；所有節點的版本 id 一致；RSS 有新的一則 | 有（版面切換、版本 id） | 待定（疫情中心） |
+| 8 | 同日更正 | 同一天發第 2 版（`revision: 2`） | RSS 出現「更正」新一則（guid 加 `.r2`），疫情頁歷次發布分兩列 | 有（#221） | 待定（疫情中心） |
+
+### 42.3 要機關決定的事（原型不代填）
+
+- 尖峰流量假設與可接受的回應時間（要用哪一次疫情的實際流量當基準）。
+- 回復目標：服務中斷多久內要恢復、可接受遺失多久的發布。
+- 監控指標與告警門檻（哪些頁面、哪些 API、多久沒更新就告警）。
+- 值班與復原負責人（上表「負責人」欄），以及清 CDN 快取的權限給誰。
+- staging 的授權範圍：誰核准演練、可以用多少合成流量、不能碰哪些外部服務。
+
+### 42.4 驗收紀錄格式
+
+| 日期 | 環境 | 情境 # | 做法 | 實際看到 | 是否通過 | 截圖／紀錄位置 | 記錄人 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| （填） | staging | 1 | … | … | 是／否 | … | … |
+
+### 42.5 附帶：答案頁資料瘦身（同一輪）
+
+第一百輪補內容（通報備援流程、疫情分級欄位）會讓答案頁提問時下載的資料再變大，而 `ASK_DATA_BUDGET_KB`（480）已說過不再放寬。檢查後發現 `v1/answer/services.json` 是整筆服務資料（說明全文、常見問答、確認狀態…），但答案引擎（`src/client/answer/data.js`）只讀其中九個欄位。現在 `emit-api.mjs` 只輸出這九欄（`SERVICE_ANSWER_FIELDS`），英文答案頁從約 473 KB 降到約 460 KB，專業版 560 → 547 KB。完整資料仍在 `/v1/services.json`。`tests/round100-situation.test.mjs` 會擋「data.js 改讀了新欄位、這裡沒跟著加」。依主題分片仍是下一步（§17）。

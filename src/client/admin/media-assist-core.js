@@ -43,9 +43,13 @@ const SBV = /^\s*(\d{1,2}:\d{2}:\d{2}[.,]\d{1,3})\s*,\s*(\d{1,2}:\d{2}:\d{2}[.,]
 /**
  * 字幕檔文字 → { format, cues, errors }。支援 SRT、WebVTT、YouTube SBV；沒有時間碼的純文字也收（cues 的 start 為 null）。
  * YouTube 自動字幕（VTT）常是「滾動式」：每一段緊接上一段、重複上一段的字再多幾個字 ⇒ 確定是滾動字幕（looksRolling）才只留新增的部分；
- * 一般字幕一律保留原文（回傳 rolling 說明有沒有去重）。
+ * 一般字幕一律保留原文（回傳 rolling 說明有沒有去重、rollingSuspect 說明「看起來像滾動但沒去重」）。
+ * opts.rolling：true ＝ 呼叫端已確定是自動滾動字幕；false ＝ 一律不去重；不給 ＝ 只有檔案有自動字幕標記才去重（#222）。
+ * @param {unknown} raw
+ * @param {string} [nameHint]
+ * @param {{rolling?: boolean}} [opts]
  */
-export function parseCaptions(raw, nameHint = '') {
+export function parseCaptions(raw, nameHint = '', opts = {}) {
   const text = String(raw ?? '').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
   const errors = [];
   const ext = (/\.([a-z0-9]+)$/i.exec(nameHint)?.[1] ?? '').toLowerCase();
@@ -71,7 +75,20 @@ export function parseCaptions(raw, nameHint = '') {
     if (!body) continue;
     cues.push({ start, end, text: body });
   }
-  return { format, cues: looksRolling(cues, format) ? dedupeRolling(cues) : cues, errors, rolling: looksRolling(cues, format) };
+  // 第一百輪（#222）：「像滾動」不等於「是滾動」。人工 VTT 也會有相連的「請等一下／請等一下」或共同開頭句，
+  // 猜錯就悄悄改掉播出的話。所以預設不去重，只有兩種情況才去：
+  //   1. 檔案本身有自動字幕的明確標記（逐字時間標記 <00:00:01.120>，人工字幕不會有）且整份符合滾動特徵；
+  //   2. 呼叫端明確指定 rolling: true（YouTube API 回報 trackKind=asr，或同事在畫面上按「去掉滾動重複」）。
+  // rollingSuspect 只是提示「看起來像」，交給人決定。
+  const suspect = looksRolling(cues, format);
+  const marked = format === 'vtt' && hasAutoCaptionMarks(text);
+  const dedupe = opts.rolling === true ? format === 'vtt' : opts.rolling === false ? false : marked && suspect;
+  return { format, cues: dedupe ? dedupeRolling(cues) : cues, errors, rolling: dedupe, rollingSuspect: suspect && !dedupe, autoMarked: marked };
+}
+
+/** 自動字幕的明確標記：字幕內文裡的逐字時間標記（YouTube 自動字幕下載的 VTT 每個字前面都有 <hh:mm:ss.mmm>） */
+export function hasAutoCaptionMarks(text) {
+  return String(text ?? '').split('\n').some((l) => !ARROW.test(l) && /<\d{1,2}:\d{2}(?::\d{2})?\.\d{3}>/.test(l));
 }
 
 // YouTube 自動字幕（VTT）的「滾動式」字幕：下一段緊接上一段（時間相連），並重複上一段最後一行再多幾個字。
@@ -240,17 +257,34 @@ export function summarizeTranscript(md, { title = '', max = 120 } = {}) {
   return { summary, picked, sentences: sents };
 }
 
-const NUM_RE = /\d+(?:\.\d+)?/g;
-/** 模型改寫的摘要：每個數字都要在逐字稿裡出現（避免模型自己生出劑數、天數），超過字數也算不通過 */
-export function guardSummary(summary, transcript, { max = 120 } = {}) {
+// 第一百輪（#224）：數字比對要「整個數值」對「整個數值」，而且只看逐字稿正文。
+// 舊版用 src.includes('2')：逐字稿有 12 就放過摘要的 2；[00:30] 時間碼裡的 30 也被當成正文數量。
+const NUM_RE = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+// 時間碼：[00:30]、**[01:02:03] 章節**、裸的 00:30／1:02:03（逐字稿章節標記與字幕時間），比對前整個拿掉
+const TIMECODE_RE = /\[\s*\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?\s*\]|(?<![\d.])\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?(?![\d.])/g;
+/** 文字裡的完整數值（全形數字轉半形、千分位去掉）：「1,200 人」→ ['1200']；「12」不會產生「2」 */
+export function numbersIn(text, { stripTimecodes = false } = {}) {
+  let t = String(text ?? '').normalize('NFKC');
+  if (stripTimecodes) t = t.replace(TIMECODE_RE, ' ');
+  return [...new Set((t.match(NUM_RE) ?? []).map((n) => n.replace(/,/g, '')))];
+}
+/**
+ * 模型改寫的摘要（與重點 keyPoints）：每個數值都要在逐字稿**正文**出現成完整數值（避免模型自己生出劑數、天數），超過字數也算不通過。
+ * 通過只代表「數字找得到出處」，不代表意思正確（例如把 2 劑寫成 2 週一樣會過）——結果一律標示要人確認。
+ * 中文數字（兩劑、三天）目前不比對，見 docs/media-ai-assist.md。
+ */
+export function guardSummary(summary, transcript, { max = 120, keyPoints = [] } = {}) {
   const s = String(summary ?? '').trim();
-  const src = String(transcript ?? '');
-  const bad = [...new Set(s.match(NUM_RE) ?? [])].filter((n) => !src.includes(n));
+  const src = new Set(numbersIn(transcript, { stripTimecodes: true }));
   const problems = [];
   if (!s) problems.push('摘要是空的');
-  if (bad.length) problems.push(`摘要有逐字稿沒有的數字：${bad.join('、')}`);
+  const bad = numbersIn(s).filter((n) => !src.has(n));
+  if (bad.length) problems.push(`摘要有逐字稿正文沒有的數字：${bad.join('、')}`);
+  const kps = Array.isArray(keyPoints) ? keyPoints.map((k) => String(k ?? '')) : [];
+  const badKp = [...new Set(kps.flatMap((k) => numbersIn(k)).filter((n) => !src.has(n)))];
+  if (badKp.length) problems.push(`重點有逐字稿正文沒有的數字：${badKp.join('、')}`);
   if (s.length > max * 1.25) problems.push(`超過 ${max} 字太多（${s.length} 字）`);
-  return { ok: problems.length === 0, problems, summary: s };
+  return { ok: problems.length === 0, problems, summary: s, keyPoints: kps };
 }
 
 // ───────── 圖片替代文字 ─────────

@@ -3286,3 +3286,64 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **#205**：程式能做的已做完；35 個資源的實際下載網址與資料字典要權責單位提供（docs/open-data-catalog.md §6.3），不由原型捏造。
 - **JS 預算**：補修讓引擎頁提問後合計 240.7 KB，超過 240 KB。沒有放寬，把第四十九輪的 `officialOver`（用藥／法律／媒體拒答前找官方 FAQ）搬成 `route-official.js`，core.js 先判斷命中的拒答規則全是這三種才載入，合計回到 239.6 KB。
 - 測試：`tests/round99-verify.test.mjs`。
+
+## 101. 第一百輪：ChatGPT Dot 複審（#215–#244）
+
+### 101.1 答案引擎：急症多語、統計期間與比率、選用模型的語意後檢（#227、#236、#237、#238、#240、#241）
+
+| 項目 | 做法 |
+| --- | --- |
+| 急症（#227） | `rules.js`：`EMG_ZH` 擴充中文改寫（人稱＋症狀，或「突然／現在／一直」＋症狀，或單獨「沒呼吸／叫不醒」）；`EMG_INTL`＋`emergencyIntl()` 英日越印他泰六語（現況說法單獨即中，症狀名詞須有人稱），與當頁語言無關。仍在拒答第 3 步，早於檢索與生成。按鈕「119（急救）」「1922 防疫專線（非急救）」；日、越文補急症文案（machine-draft）。衛教問句為負例 |
+| 預算 | 中文、英文拒答文案也移入 `refusal-i18n.js`，建置拆成 `refusal-i18n.zh-TW.js`／`.en.js`，外語檔併入英文退回文案（`i18n-split.mjs`）；`data.js` 每頁只載自己語言一份。`refusalCopy` 最後退回只給號碼。引擎頁合計 239.6 → 238.6 KB；答案資料 en 473 KB（未變） |
+| 統計期間（#237） | `route-stats.js`：明確年份／區間對任何粒度都過濾；問的單位比粒度細 ⇒ `stats.gap.kind='granularity'`、比粒度粗 ⇒ 換算並記入 `notes`；篩完無資料 ⇒ `gap.kind='empty'`。都回答「該期間無資料」＋資料涵蓋範圍＋來源，不以其他期間替代。相對期間以資料最新一期為錨（待決定，docs §25.3） |
+| 比率（#240） | `series.measure`（schema 新增 `count`／`rate`；類流感就診率標 `rate`；未填時依單位判斷）。比率的合計／平均只在每期有 `num`／`den` 時算合併率（`aggregate.kind='pooled'`），否則不算並說明 |
+| 新鮮度與下載（#241） | `emit-api` 的 `v1/answer/datasets.json`：去掉 `resources`，加 `expectedBy` 與（只有驗證過檔案才有的）`downloads[]`；`eval/run-eval.mjs` 同形。`qualityOf()` 以引擎 today 判斷逾期，示意看 `series.illustrative`（schema 新增）或 note。標示寫進答案第一句、數字磚與圖表旁；來源卡正本標「資料集介紹頁（非下載檔）」。統計畫面（`statsView`／`numberSourceView`）自 `render.js` 搬進 `route-stats.js` |
+| AI 回答後檢（#238） | `llm.js` `groundingGuard`：與最相近來源句比否定詞個數（`NEG_RE`／`negCount`）、數字與範圍詞／單位的歸屬（`scopedNumbers`／`bindingProblem`）。不通過的高風險句換回官方原句（`verbatim`），其餘刪除 |
+| 機翻後檢（#236） | `translationProblem()`：鎖定佔位符逐個保留且無殘留、數字多重集合、數字與鎖定詞的子句歸屬（交集；同子句擠兩個有歸屬數字視為驗不出）、否定有無、無鎖定詞的多範圍多數字句。不通過顯示「待查證」＋中文原文 |
+| 文件與測試 | docs/ask-search-llm.md §25；`tests/round100-qa-engine.test.mjs`；評估集 `R100-EM*`／`R100-EN*`／`R100-ST*` |
+| 待決定 | 外語急症句型與日越文文案待多語審核；相對期間錨點；比率資料的分子分母需資料提供者；否定比對以個數為準的限制 |
+
+### 101.2 表單送出安全、同意狀態、網址最小化、核准後狀態（#215 #216 #217 #226 #233 #234）
+
+共同的教訓：**畫面說的話要等於可證明的狀態**——結果、識別碼、同意、上線、通知，都不能沿用「上一個狀態」或「預期會發生的事」。
+
+- **#233 個資表單沒有 JS 時安全停用**：線上申請三張表單與進度查詢沒有 `action`，JS 沒載入時瀏覽器以 GET 送回本頁，個資進網址與歷史。改為欄位、按鈕預設 `disabled data-oa-lock`，`online-apply.js` 掛好送出處理後才 `unlock()`；替代路徑（書面申請、衛生局、1922）預設顯示、解鎖時收起。用「預設停用」不用 `<noscript>`：JS 開著但檔案沒載到時 noscript 不出現。同類表單（署長信箱模擬、報名、院所回報、訂閱）列待辦（docs/online-apply.md §9）。
+- **#216 結果不明時重送沿用 submissionId**：`form-post.js` 的 `fingerprintOf`／`submissionFor`／`keepForRetry`——內容沒變就沿用（unconfirmed、網路錯誤、5xx、429），成功或明確拒絕才換新。收件端契約補「同一 id 回第一次的收件編號」（docs/online-apply.md §10、deploy.md §13）。
+- **#217 GA4 同意每次都更新**：`consent.js` 的 `applyConsent` 把「載入標籤（一次）」與「consent update（每次）」分開；第一次拒絕不載入（docs/online-apply.md §11）。
+- **#226 全文搜尋網址最小化**：新檔 `src/client/url-query.js` 的 `urlSafeQuery`（沿用 `pii-mask.js` 遮蔽，再判斷描述句／第一人稱／長串數字）；不適合的查詢只留頁內記憶體，歷史只放代號，分享改為明確的「複製連結」。另開檔是因為 `pii-mask.js` 在引擎閉包裡（引擎頁 239.6／240 KB）；`/ask/` 尚未套用，列待辦（docs/ask-search-llm.md §26）。
+- **#234 核准後分清合併／部署／通知**：送審件記 `delivery.merged`、`delivery.deploy`（pending／success／failure／scheduled）與 `notice`（none／outbox／queued／failed）；狀態欄只有部署回報成功才說「已上線」。通知包在 `notify()`，丟例外或非同步失敗都不撤銷核准。新增 `POST /api/gateway/deploy-status`（`GATEWAY_DEPLOY_TOKEN`，沒設就不開）與本機版本庫的 `isAncestor`（docs/admin-governance.md §8）。
+- **#215 健檢試算舊結果作廢**：`fhc-rules.js` 的 `fhcKeepDate`／`fhcFresh`／`fhcShareUrl`；換身分別（起計日定義不同就清日期）或改日期即收起結果、拿掉網址參數，列印與行事曆按鈕再檢查一次；ICS 連結用這次結果自己組（docs/foreign-worker-health-check.md §4）。
+- 測試：`tests/round100-fhc-stale.test.mjs`、`round100-apply-safety.test.mjs`、`round100-consent-sync.test.mjs`、`round100-search-url.test.mjs`、`round100-review-delivery.test.mjs`；既有 Playwright 測試的「已上線」字樣改為「併入網站版本」／「已核准，待部署」。
+
+### 101.3 疫情態勢的來源與版本、通報時限核對、接種時程互斥、非語音管道（#218 #219 #220 #221 #223 #229 #230 #231 #239）
+
+- **#229（P1，成立）**：通報時限表對疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂，<https://www.cdc.gov.tw/File/Get/Kr81vvRsJv6TALQHoI9Bpg>）逐列核對 73 種：後天免疫缺乏症候群、鉤端螺旋體病、類鼻疽 24 小時，李斯特菌症 72 小時（原型誤植一週）；主檔補「發熱伴血小板減少綜合症」（第四類、24 小時）。時限表與智慧問答顯示法定通報名稱（腸病毒感染併發重症、流感併發重症）。表上方連官方表並寫「原型核對，待疫情中心確認」。教訓：通則（「第三類多為一週」）只能當預設，每列都要對官方表；測試內嵌官方表副本擋回歸。docs/guide-staff.md §11.1。
+- **#223（成立）**：`/report/#nidrs-fallback` 與服務頁依疾管署 NIDRS 專區的系統異常作業流程整理三步（健保 VPN 免帳號入口、資訊室值班、緊急個案報告單送衛生局），表單不再連待補頁；服務頁標 `verification: pending`。§12.1。
+- **#219（成立）**：數據來源與分級判讀／核定分開。`current.json` 的 `classification`（`prototype`／`approved`＋核定者與日期）由 `scripts/lib/situation-provenance.mjs` 單一判斷，首頁、疫情頁、狀態浮層、RSS、API、JSON-LD 共用；未核定不掛疫情中心的名。§4.1。
+- **#221（成立）**：每次核准發行有版本 id（第 1 版沿用 `situation.<日期>`，同日更正 `.r2`…）與帶時區的 `issuedAt`，RSS guid／pubDate 用它；重建同一版輸出不變。§4.1。
+- **#230（成立）**：圖表保留缺報週（`weekly` 填 `null`），長條圖該格標「未公布」、折線斷開、可讀文字寫「未公布」；W48、新冠 12/7 已補位。§4.1。
+- **#218（成立，合成情境）**：高峰首屏只用同一疾病的 Banner（`diseases` 或疫苗對應疾病），沒有就回退疾病頁。guide-staff §22 第 6 點。
+- **#220（成立）**：時程主檔加 `exclusiveGroup`（同季流感擇一，勾一列其他列改「本季已接種同類疫苗」）與 `eligibility: official`（加強型只說「依資格」並連官方公告）；每年一劑的勾選帶季別，下一季不承接。§18.2。
+- **#231（成立）**：聯絡頁（七語）、通報專區民眾提示、外籍旅客指引（四語）補疾管署「與我聯繫」頁列的聽語障服務傳真與電子郵件，寫明非即時、緊急撥 119、勿寄不必要個資、官方未說明受理語言。docs/a11y.md §15。
+- **#239（部分成立，屬上線程序）**：docs/deploy.md §42 驗收清單（八個失效情境、staging 合成流量、負責人與數字待機關決定）；原型能驗的「不靠 JS 的關鍵資訊」與版本 id 一致性入測試。
+- **預算**：本輪內容會讓答案頁資料再長，`ASK_DATA_BUDGET_KB` 不放寬；改成 `v1/answer/services.json` 只輸出答案引擎讀的九個欄位，en 473 → 460 KB、專業版 560 → 547 KB（deploy.md §42.5）。只在接種時程頁用的狀態字串放頁面資料島，不進全站 i18n 拆檔（引擎頁仍 239.6 KB）。
+- 測試：`tests/round100-notify.test.mjs`、`round100-situation.test.mjs`、`round100-home-vax.test.mjs`、`round100-contact.test.mjs`、`round100-golive.test.mjs`。
+
+### 101.4 媒體小幫手、開放 API 契約、外語頁與旅遊頁（#222、#224、#225、#228、#232、#235、#242、#243、#244）
+
+| 議題 | 改了什麼 | 文件 |
+| --- | --- | --- |
+| #222 人工 VTT 去重 | `parseCaptions(raw, name, { rolling })`：預設不去重；只有檔案帶自動字幕逐字時間標記、YouTube 回報 `trackKind=asr`、或同事按「去掉滾動重複」才去。新增 `rollingSuspect`／`autoMarked`；字幕檔的訊息不再稱「YouTube 自動字幕」 | docs/media-ai-assist.md §9.1 |
+| #224 摘要數字檢查 | `numbersIn()` 取完整數值、比對前拿掉時間碼；`guardSummary(..., { keyPoints })` 摘要與重點都查；閘道與 BYOK 兩路同步；通過訊息註明「只核對數字」 | docs/media-ai-assist.md §9.2 |
+| #235 章節焦點 | 示意影片按章節：展開逐字稿、焦點移到對應 `[mm:ss]` 段落（`tabindex=-1`），找不到移到逐字稿本文 | docs/a11y.md §16.1 |
+| #225 OpenAPI 精簡投影 | `ContentCommonAnswer`＋`Answer{Dataset,Service,Media,Vaccine,Faq}`；測試用 Ajv 以實際產出檔驗證五個精簡路徑與完整端點，含反例 | docs/deploy.md §20.4 |
+| #228 ETag | 開發者頁新增 `#cache`：`If-None-Match` 用回應標頭 ETag，`meta.etag` 是只算 data 的資料指紋；OpenAPI 與註解同步更正 | docs/deploy.md §20.5 |
+| #242 退回段落的 lang | `sectionOf()` 回傳 `headingLang`／`markdownLang`；專區 h1、簡介、分段、連結、相關內容用 `Lx()`＋`langOf()` | docs/a11y.md §16.2、docs/i18n.md §9.1 |
+| #243 NHCC 轉址繞回 | 架構圖、空間圖與 9 張照片改逐張連官網 `/Uploads/*.jpg`；`fileKindOf` 標 JPG／PNG；CI 擋「移轉目標的內容連回自己的舊網址」 | docs/topic-hubs.md §6、docs/migration-playbook.md |
+| #244 旅遊頁地圖 | 世界地圖搬到 `/travel/map/`（七語），`/travel/` 留連結與大小；HTML gzip 102,905 → 53,422 B | docs/performance-lighthouse.md §8 |
+| #232 外語首頁外籍人士卡 | vi／id／th／tl：主要入口＝新住民／移工專區本語言版（無版本連英文並標 English），次要＝智慧查詢 | docs/i18n.md §9.2 |
+
+- **JS 預算**：#235 的 ui.js 每頁多約 235 位元組（壓縮後），引擎頁提問後合計 239.86 KB（距 240 KB 剩約 150 位元組）。沒有放寬預算；下一個要動 ui.js 或引擎的人得先把別的東西搬成按需載入（例如影音頁專用的章節／逐字稿互動可以拆成只在 /media/ 載入的檔）。
+- **未改的引擎檔**：本節沒有動 `answer/core.js`、`rules.js`。
+- **待權責單位／資訊室**：NHCC 圖檔搬入新站並驗收（應變處）；新住民／移工專區補健保與就醫通譯段落或決定是否連來台指引（編輯政策）；正式網域實測兩次條件式 GET（資訊室）。
+- **測試**：`tests/round100-media.test.mjs`、`tests/round100-api.test.mjs`、`tests/round100-pages.test.mjs`；調整 `tests/round90-media-ai-assist.test.mjs`、`tests/travel-ui.test.mjs`。

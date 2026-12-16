@@ -1,5 +1,5 @@
 // 第四十九輪：答案引擎改讀 v1/answer/{services,media,datasets}.json（不含譯文的精簡副本，見 scripts/lib/emit-api.mjs、docs/deploy.md §20.3）。
-//   - 精簡副本 ＝ 完整 API 去掉 i18n／languages，其他欄位與順序完全相同（引擎拿到的資料不變，答案不變）
+//   - 精簡副本 ＝ 完整 API 去掉 i18n／languages，其他欄位與順序完全相同（引擎拿到的資料不變，答案不變）；第一百輪起 services 只留引擎讀的欄位
 //   - 答案頁的清單（deps-manifest.js）指向精簡副本，不再下載含七語譯文的完整檔
 //   - 完整的 v1/services.json 等對外 API 仍在、仍含譯文（對外契約不變）
 import { test } from 'node:test';
@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENGINE_PRIMARY, ENGINE_SECONDARY } from '../src/client/answer/deps-manifest.js';
+import { SERVICE_ANSWER_FIELDS } from '../scripts/lib/emit-api.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist');
@@ -35,11 +36,16 @@ test('精簡副本 ＝ 完整 API 去掉 i18n／languages（其他欄位與順�
     // 第九十八輪（#203／#205）：datasets 副本另外拿掉引擎用不到的 DCAT 欄位（accessURL／downloadURL／mediaType／isLandingPage）與 governance.dataFreshness／licenseStatus
     const stripDs = (x) => {
       const r = strip(x);
-      if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _p, ...k }) => k);
-      if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+      // 第一百輪（#241）：resources 整個拿掉，只留驗證過的下載檔（downloads，通常沒有）與最晚應更新日（expectedBy）
+      const downloads = (r.resources ?? []).filter((d) => d.downloadURL).map((d) => ({ format: d.format, url: d.downloadURL }));
+      delete r.resources;
+      if (downloads.length) r.downloads = downloads;
+      if (r.governance) { const { dataFreshness: f, licenseStatus: _s, ...g } = r.governance; r.governance = g; if (f?.expectedBy) r.expectedBy = f.expectedBy; }
       return r;
     };
-    assert.deepEqual(slim, full.map(n === 'datasets' ? stripDs : strip), n);
+    // 第一百輪：services 副本只留答案引擎（data.js）讀的九個欄位（emit-api.mjs 的 SERVICE_ANSWER_FIELDS；deploy.md §42.5）
+    const pickSvc = (x) => Object.fromEntries(SERVICE_ANSWER_FIELDS.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));
+    assert.deepEqual(slim, full.map(n === 'datasets' ? stripDs : n === 'services' ? pickSvc : strip), n);
     assert.ok(slim.every((x) => !('i18n' in x) && !('languages' in x)), `${n} 精簡副本不應含譯文`);
   }
   assert.ok(read('services.json').some((x) => x.i18n), '完整的 services.json 仍應含譯文（對外 API 不變）');

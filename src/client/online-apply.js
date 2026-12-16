@@ -47,6 +47,8 @@ function initWizard(root, cfg) {
   const values = () => valuesFrom(new FormData(form).entries());
   const msgOf = (n, c) => messageOf(spec, n, c);
   let cur = 0;
+  /** 第一百輪（#216）：結果不明時留下的 { fp, id }，只在這個分頁的記憶體裡（不存瀏覽器） */
+  let pending = null;
 
   function go(i, focus = true) {
     cur = i;
@@ -147,13 +149,19 @@ function initWizard(root, cfg) {
       finish(cfg.spec === 'survey' ? '原型模擬：問卷沒有真的送出。正式上線後，評分會進署長信箱的滿意度統計。' : `原型模擬：沒有真的送出。正式上線後，這份申請會送到${to}，並寄確認信到您留的電子郵件${cfg.spec === 'vicp' ? '；衛生局受理後會給您案號（格式如 VICP-115-7K3M-9QX2-0），之後用案號加上剛才設定的查詢密碼查進度' : ''}。`);
       return;
     }
-    const { sendToEndpoint } = await import('./form-post.js');
+    const { sendToEndpoint, fingerprintOf, submissionFor, keepForRetry } = await import('./form-post.js');
     submit.setAttribute('disabled', '');
     status.textContent = '送出中…'; status.hidden = false;
-    const r = await sendToEndpoint(cfg.endpoint, fields, { form: cfg.form });
+    // 第一百輪（#216）：上一次「沒有確認收到」而內容沒改 ⇒ 沿用同一個 submissionId，收件端才能認出是同一份申請
+    const sub = submissionFor(pending, fingerprintOf(fields));
+    const r = await sendToEndpoint(cfg.endpoint, fields, { form: cfg.form, submissionId: sub.id });
+    pending = keepForRetry(r) ? sub : null;
     submit.removeAttribute('disabled');
     if (r.ok) { finish(r.receiptNo ? `已收到，收件編號 ${r.receiptNo}。請記下這個編號。` : '已收到，確認信會寄到您留的電子郵件。'); return; }
-    status.textContent = r.error === 'unconfirmed' ? '收件系統沒有確認收到，申請可能沒有送達。填寫內容還在，請稍後再按一次送出，或撥 1922 確認。' : r.status === 429 ? '送出太頻繁，請稍候再試；填寫內容還在。' : '送出失敗，填寫內容還在，請稍後再試或撥 1922。';
+    // 結果不明（沒有確認、網路中斷、5xx）不說「失敗」也不說「已收到」：收件端可能已經建案。內容不改再按一次，會用同一個識別碼，不會變成兩筆
+    status.textContent = r.status === 429 ? '送出太頻繁，請稍候再試；填寫內容還在。'
+      : keepForRetry(r) ? '收件系統沒有確認收到，申請可能已經送達，也可能沒有。填寫內容還在；內容不改、稍後再按一次送出，系統會認出是同一份申請，不會重複；也可以撥 1922 確認。'
+        : `收件系統沒有受理這份申請${r.message ? `：${r.message}` : ''}。填寫內容還在，請修正後再送出，或撥 1922。`;
     status.dataset.state = 'error'; status.focus();
   });
 }
@@ -210,6 +218,15 @@ function initStatus(root, cfg) {
 }
 
 /** WCAG 2.4.11：Chrome 把多行文字框捲進視窗時只對齊視窗底邊（不理 scroll-padding），手機底部分頁列會蓋住下半部；被蓋到就捲到中間 */
+/**
+ * 第一百輪（#233）：初始化完成（送出處理已掛好）才解鎖欄位、收起「線上填寫目前無法使用」的替代路徑。
+ * 欄位在模板裡預設 disabled：沒有 JS、JS 載入失敗、設定讀不到或初始化中途出錯，表單都維持停用，不會被瀏覽器以 GET 把個資送進網址。
+ */
+export function unlock(root) {
+  for (const el of root.querySelectorAll('[data-oa-lock]')) /** @type {HTMLButtonElement|HTMLFieldSetElement} */ (el).disabled = false;
+  for (const el of root.querySelectorAll('[data-oa-nojs]')) /** @type {HTMLElement} */ (el).hidden = true;
+}
+
 function keepFocusVisible(root) {
   root.addEventListener('focusin', (e) => {
     const el = /** @type {HTMLElement} */ (e.target);
@@ -224,6 +241,9 @@ if (typeof document !== 'undefined') {
     let cfg;
     try { cfg = JSON.parse(root.querySelector('script[data-oa-cfg]')?.textContent ?? ''); } catch { continue; }
     keepFocusVisible(/** @type {HTMLElement} */ (root));
+    // 教學模擬（mode 不是 post）不發任何收件請求；post 模式一定要有端點，否則維持停用
+    if (cfg.mode === 'post' && !cfg.endpoint) continue;
     if (cfg.spec === 'status') initStatus(/** @type {HTMLElement} */ (root), cfg); else initWizard(/** @type {HTMLElement} */ (root), cfg);
+    unlock(/** @type {HTMLElement} */ (root));
   }
 }

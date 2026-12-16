@@ -852,7 +852,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
       related.push({ label: tr(LL, `${d.name}：我該怎麼辦`, `${d.nameEn ?? d.name}: what to do`), href: `/diseases/${d.slug}/#what-to-do` });
     }
     const baseActions = {
-      emergency: [{ label: tr(LL, '撥打 119', 'Call 119'), href: 'tel:119', kind: 'hotline' }, { label: tr(LL, '撥打 1922', 'Call 1922'), href: 'tel:1922', kind: 'hotline' }],
+      emergency: [{ label: tr(LL, '撥打 119（急救）', 'Call 119 (emergency)'), href: 'tel:119', kind: 'hotline' }, { label: tr(LL, '1922 防疫專線（非急救）', '1922 CDC hotline (not emergencies)'), href: 'tel:1922', kind: 'hotline' }], // 第一百輪 #227：119 與 1922 在按鈕上就分清楚
       media: [{ label: tr(LL, '聯絡公關室', 'Public Relations Office'), href: '/about/#pr', kind: 'link' }],
       forecast: [{ label: tr(LL, '看疫情態勢', 'Current situation'), href: '/situation/', kind: 'link' }, { label: tr(LL, '看開放資料與統計', 'Open data & statistics'), href: '/data/', kind: 'link' }],
       'prompt-injection': [{ label: tr(LL, '重新提問', 'Ask again'), href: '/ask/', kind: 'link' }],

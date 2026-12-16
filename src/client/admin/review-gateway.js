@@ -142,11 +142,15 @@ const TYPE = { article: '疫情報導文章', disease: '疾病頁', faq: 'Q&A', 
     }
     current = r.data;
     msg.className = 'adm-green';
-    msg.textContent = kind === 'return' ? `已退回「${current.title}」，承辦人已收到通知。`
-      : current.status === 'published' && current.kind === 'rereview' ? `已核准，「${current.title}」最後審閱日已更新為 ${current.reviewedAt}，網站下次更新後回到 AI 引用範圍；承辦人已收到通知。`
-      : current.status === 'published' ? `已核准，「${current.title}」已上線，承辦人已收到通知。`
-        : current.status === 'approved' ? `已核准，「${current.title}」將於 ${current.scheduledFor} 上線。`
-          : `已核准（${current.approvals.length}／${current.requiredApprovals}），還需要 ${current.requiredApprovals - current.approvals.length} 位審核。`;
+    // 第一百輪（#234）：只說做到哪一步——核准、併入網站版本、部署是否確認、通知是否排入；不說「已上線」（除非部署回報成功）、不說「對方已收到」
+    const dv = current.delivery ?? {};
+    const notice = dv.notice?.label ? `通知承辦人：${dv.notice.label}。` : '';
+    const deploy = dv.deploy?.label ? `${dv.deploy.label}。` : '';
+    msg.textContent = kind === 'return' ? `已退回「${current.title}」。${notice}`
+      : current.status === 'published' && current.kind === 'rereview' ? `已核准，「${current.title}」最後審閱日已更新為 ${current.reviewedAt}；${deploy || '網站下次更新後回到 AI 引用範圍。'}${notice}`
+      : current.status === 'published' ? `已核准「${current.title}」：${deploy || '已上線。'}${notice}`
+        : current.status === 'approved' ? `已核准，「${current.title}」將於 ${current.scheduledFor} 上線（到時仍需部署確認）。${notice}`
+          : `已核准（${current.approvals.length}／${current.requiredApprovals}），還需要 ${current.requiredApprovals - current.approvals.length} 位審核。${notice}`;
     $('#gw-d-meta dd').textContent = current.statusLabel;
     await loadQueue();
   }

@@ -98,6 +98,54 @@ export async function callClaude({ key, model = LLM_DEFAULT_MODEL, system, user,
 const ADVICE_RE = /(你應該(服用|吃|使用)|建議你(吃|服用|使用)|你可以(吃|服用).{0,6}藥|你(就是|應該是|可能是|一定是)(得了|感染)|you should take|you (definitely|probably) have|take \d+ ?mg)/i;
 const NUM_RE = /\d+(?:[.,]\d+)?/g;
 
+// ───────── 第一百輪（ChatGPT Dot #238／#236，ARCHITECTURE 101.1，docs/ask-search-llm.md §25）：有引文不等於改寫正確 ─────────
+// 原本的後檢只看「字詞重疊」與「數字集合」：來源說「不適用」、模型寫「適用」，或把本土、境外的數字對調，字詞與數字集合都一樣，照樣通過。
+// 這裡補兩個「語意結構」檢查，都只比對同一份來源，不需要另一個模型：
+//   1. 否定：模型句與「最相近的來源句」否定詞個數不同 ⇒ 不採用改寫；
+//   2. 數字歸屬：數字要綁在同一個範圍詞（本土／境外、死亡／重症、成人／兒童…）與同一個單位上；來源 12 是本土、模型寫成境外 12 ⇒ 不採用。
+// 不通過且屬高風險句（資格、否定、病例數）⇒ 換回最相近的來源原句（verbatim），不是整題放棄；其餘句子刪掉。
+/** 否定詞（中、英、越、印尼、他加祿、泰、日）；排除常見的非否定複合詞（不適、不明、未滿、非洲…） */
+export const NEG_RE = /(不(?!適(?!用|合)|舒|明|同|少|斷|久|良|僅|論|但|過|一定|易|再|只|得不)|沒|無(?!症狀|論)|未(?!滿|來)|勿|禁止|毋|非(?!洲|常))|\b(not|no|never|none|without|cannot|không|chưa|chẳng|tidak|bukan|belum|jangan|tanpa|hindi|wala|huwag)\b|n't|ไม่|ห้าม|อย่า|ない|ません|ず(?=[、。に])/gi;
+export const negCount = (t) => (String(t).match(NEG_RE) ?? []).length;
+/** 範圍詞：數字最常被對調的欄位 */
+const SCOPE_RE = /(本土|境外|國內|國外|輸入|移入|死亡|重症|確診|疑似|住院|男性|女性|成人|兒童|孕婦|首劑|第一劑|第二劑|第三劑|追加劑|local|imported|domestic|death|severe|adult|child)/gi;
+const CLAUSE_RE = /[，。；、,;:：!?！？\n]/;
+/** [[範圍詞, 數字]]：同一子句裡、數字前最近的範圍詞（子句裡數字前沒有，就取數字後最近的） */
+export function scopedNumbers(text) {
+  const out = [];
+  for (const clause of String(text).split(CLAUSE_RE)) {
+    const scopes = [...clause.matchAll(SCOPE_RE)].map((m) => ({ w: m[0].toLowerCase(), i: m.index }));
+    if (!scopes.length) continue;
+    for (const m of clause.matchAll(NUM_RE)) {
+      const before = scopes.filter((x) => x.i < m.index).at(-1) ?? scopes.find((x) => x.i > m.index);
+      if (before) out.push([before.w, m[0].replace(/,/g, '')]);
+    }
+  }
+  return out;
+}
+/** 數字歸屬是否與來源一致：模型句的（範圍詞, 數字）來源裡有同一個數字但範圍詞都不同 ⇒ 對調；單位亦同（12 例 vs 12 天） */
+export function bindingProblem(text, srcText) {
+  const src = scopedNumbers(srcText);
+  for (const [w, n] of scopedNumbers(text)) {
+    const same = src.filter(([, x]) => x === n);
+    if (same.length && !same.some(([y]) => y === w)) return `scope-swap ${w} ${n}`;
+  }
+  const su = numbersByUnit(srcText); const tu = numbersByUnit(text);
+  for (const [u, vals] of tu) for (const v of vals) if (!su.get(u)?.has(v) && [...su.values()].some((s) => s.has(v))) return `unit-swap ${v}${u}`;
+  return null;
+}
+/** 高風險句：資格、適用範圍、否定、病例數（不通過就換回官方原句，而不是只刪掉） */
+const HIGH_RISK_RE = /(資格|對象|適用|符合|公費|免費|補助|可以申請|不得|禁止|病例|個案|死亡|確診|eligib|qualif|free of charge|cases?\b|deaths?)/i;
+/** 來源裡與模型句最相近的一句（詞彙重疊比例最高） */
+function closestSentence(text, chunks) {
+  const toks = tokenize(text); let best = null; let bestR = -1;
+  for (const c of chunks) for (const s of c.sentences?.length ? c.sentences : String(c.text ?? '').split(/(?<=[。！？!?])/)) {
+    const st = new Set(tokenize(s)); const r = toks.length ? toks.filter((t) => st.has(t)).length / toks.length : 0;
+    if (r > bestR) { bestR = r; best = s.trim(); }
+  }
+  return best;
+}
+
 /**
  * Grounding guard：回傳 { kept[], dropped[{text, reason}] }。conflicts：result.conflicts（§39.5）。
  * chunks：[{id, text, sentences}]；threshold：句子詞彙出現在所引片段的最低比例。
@@ -123,6 +171,14 @@ export function groundingGuard(sentences, chunks, { threshold = 0.5, conflicts =
     const nb = numbersByUnit(text);
     const lost = (conflicts ?? []).find((c) => { const v = nb.get(c.unit); return v && (c.other.values ?? []).some((x) => v.has(x)) && !(c.prefer.values ?? []).some((x) => v.has(x)); });
     if (lost) { dropped.push({ text, reason: `conflict-nonpreferred ${lost.unit}` }); continue; }
+    // 第一百輪（#238）：否定與數字歸屬
+    const cited = cite.map((id) => byId.get(id));
+    const near = closestSentence(text, cited);
+    const problem = (near != null && negCount(text) !== negCount(near) ? 'negation-mismatch' : null) ?? bindingProblem(text, srcText);
+    if (problem) {
+      if (near && (HIGH_RISK_RE.test(text) || HIGH_RISK_RE.test(near) || negCount(near))) { kept.push({ text: near, cite, verbatim: true, reason: problem }); continue; }
+      dropped.push({ text, reason: problem }); continue;
+    }
     kept.push({ text, cite });
   }
   return { kept, dropped };
@@ -169,11 +225,11 @@ export async function llmAnswer(extractive, { key = getKey(), model = getModel()
     return {
       ...base,
       mode: 'llm',
-      sentences: [...sitSents.map((s) => ({ ...s, n: s.cite.map((id) => sitSources.findIndex((x) => x.id === id) + 1) })), ...kept.map((s) => ({ text: s.text, cite: s.cite, n: s.cite.map((id) => nOf.get(id) + offset) }))],
+      sentences: [...sitSents.map((s) => ({ ...s, n: s.cite.map((id) => sitSources.findIndex((x) => x.id === id) + 1) })), ...kept.map((s) => ({ text: s.text, cite: s.cite, n: s.cite.map((id) => nOf.get(id) + offset), ...(s.verbatim ? { verbatim: true } : {}) }))],
       sources: allSources,
       confidence: Math.min(base.confidence ?? 1, typeof json.confidence === 'number' ? json.confidence : 1),
       followUps: (json.followUps ?? []).slice(0, 3),
-      guards: [...(base.guards ?? []), ...dropped.map((d) => ({ kind: 'llm-sentence-dropped', reason: d.reason, text: d.text.slice(0, 40) }))],
+      guards: [...(base.guards ?? []), ...dropped.map((d) => ({ kind: 'llm-sentence-dropped', reason: d.reason, text: d.text.slice(0, 40) })), ...kept.filter((k) => k.verbatim).map((k) => ({ kind: 'llm-sentence-verbatim', reason: k.reason, text: k.text.slice(0, 40) }))],
       disclosure: { mode: 'llm', provider: LLM_PROVIDER, model: served, generatedAt: new Date().toISOString() },
       llm: { model: served, dropped, kept: kept.length },
     };
@@ -210,6 +266,36 @@ export function unlockTerms(text, slots) {
   return out;
 }
 
+/**
+ * 第一百輪（#236）：機翻後檢。回傳問題代碼（null＝通過）：
+ *   placeholder：鎖定詞 ⟦Tn⟧ 每個都要原樣出現、次數相同，譯文不能多出別的 ⟦…⟧（還原後不得殘留）；
+ *   numbers：數字（含日期、電話的每一段）多重集合要相同；
+ *   binding：數字要留在原本的鎖定詞旁——來源同一子句裡跟 12 在一起的是 ⟦T1⟧，譯文裡 12 的子句只剩 ⟦T2⟧ ⇒ 對調。
+ *     比的是「有沒有交集」，所以合法的語序變化（數字在詞前或詞後、子句前後對調）會通過；兩個各有歸屬的數字被併進同一個子句 ⇒ 分不出誰配誰，也不採用；
+ *   negation：原文有否定、譯文沒有（或反過來）⇒ 翻轉；
+ *   high-risk：同一句有兩個以上的範圍詞（本土／境外…）配兩個以上數字，卻沒有鎖定詞可以綁 ⇒ 驗不出歸屬，不採用機翻。
+ */
+export function translationProblem(src, locked, out) {
+  for (const { ph } of locked.slots) if (out.split(ph).length !== locked.text.split(ph).length) return 'placeholder';
+  if ((out.match(/⟦[^⟧]*⟧/g) ?? []).length !== (locked.text.match(/⟦[^⟧]*⟧/g) ?? []).length) return 'placeholder';
+  const nums = (t) => (t.replace(/⟦[^⟧]*⟧/g, ' ').match(NUM_RE) ?? []).map((n) => n.replace(/,/g, '')).sort().join(',');
+  if (nums(locked.text) !== nums(out)) return 'numbers';
+  const bind = (t) => { const m = new Map(); for (const cl of t.split(CLAUSE_RE)) { const phs = cl.match(/⟦T\d+⟧/g) ?? []; for (const n of cl.replace(/⟦[^⟧]*⟧/g, ' ').match(NUM_RE) ?? []) m.set(n, [...(m.get(n) ?? []), ...phs]); } return m; };
+  const bs = bind(locked.text); const bt = bind(out);
+  for (const [n, phs] of bs) { const t = bt.get(n) ?? []; if (phs.length && t.length && !t.some((p) => phs.includes(p))) return 'binding'; }
+  // 譯文把兩個以上「各有不同鎖定詞」的數字擠進同一個子句：分不出誰配誰，視為驗不出（寧可顯示原文待查證）
+  for (const cl of out.split(CLAUSE_RE)) {
+    const ns = (cl.replace(/⟦[^⟧]*⟧/g, ' ').match(NUM_RE) ?? []).filter((n) => bs.get(n)?.length);
+    if (new Set(ns.map((n) => bs.get(n).join())).size >= 2 && new Set(cl.match(/⟦T\d+⟧/g) ?? []).size >= 2) return 'binding-ambiguous';
+  }
+  if (!negCount(src) !== !negCount(out)) return 'negation';
+  const scopes = new Set((src.match(SCOPE_RE) ?? []).map((w) => w.toLowerCase()));
+  if (scopes.size >= 2 && (src.match(NUM_RE) ?? []).length >= 2 && !locked.slots.length) return 'high-risk';
+  return null;
+}
+const PENDING_TEXT = { en: 'Machine translation withheld (failed checks; pending verification). Chinese original:', ja: '機械翻訳は検証で不合格のため表示しません（確認待ち）。中国語の原文：', tl: 'Hindi ipinakita ang machine translation (hindi pumasa sa pagsusuri; hinihintay ang beripikasyon). Orihinal na Chinese:', vi: 'Không hiển thị bản dịch máy (chưa qua kiểm tra; chờ xác minh). Bản gốc tiếng Trung:', id: 'Terjemahan mesin tidak ditampilkan (gagal pemeriksaan; menunggu verifikasi). Teks asli Mandarin:', th: 'ไม่แสดงคำแปลอัตโนมัติ (ไม่ผ่านการตรวจ รอตรวจสอบ) ต้นฉบับภาษาจีน:' };
+const pendingText = (lang) => PENDING_TEXT[lang] ?? PENDING_TEXT.en;
+
 /** 把抽取式（中文）句子機器翻譯成使用者語言；結果標 translationNote:'machine'，原文保留在 sentence.original。 */
 export async function llmTranslate(extractive, { key = getKey(), model = getModel(), lang, glossary = [], fetchImpl, signal } = {}) {
   const base = extractive;
@@ -225,10 +311,9 @@ export async function llmTranslate(extractive, { key = getKey(), model = getMode
     const tr = json.translations ?? [];
     if (tr.length !== base.sentences.length) throw new LlmError('parse', '翻譯句數不符');
     const sentences = base.sentences.map((s, i) => {
-      const text = unlockTerms(tr[i], locked[i].slots);
-      // 數字守門：譯文數字必須與原文一致
-      const a = (s.text.match(NUM_RE) ?? []).sort().join(','), b = (text.match(NUM_RE) ?? []).sort().join(',');
-      return a === b ? { ...s, text, original: s.text } : { ...s, original: s.text, translationDropped: true };
+      const problem = translationProblem(s.text, locked[i], String(tr[i] ?? ''));
+      // 第一百輪（#236）：不通過 ⇒ 不顯示機翻，顯示「譯文待查證」與中文原文（original），不把原文冒充成譯文
+      return problem ? { ...s, text: pendingText(lang), original: s.text, translationDropped: problem } : { ...s, text: unlockTerms(tr[i], locked[i].slots), original: s.text };
     });
     return { ...base, sentences, translationNote: 'machine', disclosure: { ...base.disclosure, mode: base.disclosure?.mode === 'llm' ? 'llm' : 'extractive+translation', provider: LLM_PROVIDER, model: served, generatedAt: new Date().toISOString() } };
   } catch (e) {

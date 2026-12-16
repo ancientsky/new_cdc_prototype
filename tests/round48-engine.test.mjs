@@ -237,7 +237,7 @@ test('拒答文案拆檔：原始碼 REFUSAL_TEXT 七語齊全；建置產出每
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r48-'));
   fs.mkdirSync(path.join(dir, 'assets/js/answer'), { recursive: true });
   const sizes = emitRefusalBundles(dir);
-  assert.deepEqual(Object.keys(sizes).sort(), ['id', 'ja', 'th', 'tl', 'vi']);
+  assert.deepEqual(Object.keys(sizes).sort(), ['en', 'id', 'ja', 'th', 'tl', 'vi', 'zh-TW']); // 第一百輪：中文、英文拒答文案也拆檔
   assert.match(fs.readFileSync(path.join(dir, 'assets/js/answer/refusal-i18n.js'), 'utf8'), /export const REFUSAL_TEXT_I18N = \{\};/);
   const th = fs.readFileSync(path.join(dir, 'assets/js/answer/refusal-i18n.th.js'), 'utf8');
   assert.equal(JSON.parse(th.replace(/^\/\/.*\n/, '').replace(/^export default /, '').replace(/;\s*$/, ''))['no-match'].title, REFUSAL_TEXT_I18N.th['no-match'].title);
