@@ -18,6 +18,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { config } from '../../site.config.mjs';
 import { formOrigins, askLogOrigins } from './forms.mjs';
+import { analyticsOrigins } from './analytics.mjs';
 
 // 第六十三輪（Issue #141）：要「拿掉」的指紋標頭。Server／X-Powered-By／X-AspNet-Version 等標頭說出伺服器軟體與版本，
 // 自動盤點工具（ARTEX 一類）拿來直接比對已知漏洞清單。拿掉它們不會讓伺服器更安全（真正的防線是更新修補），
@@ -99,15 +100,16 @@ export function collectInlineHashes(dist) {
 // 所以 frame-src 字串不變；正式站把地圖放到官方網域子路徑或專用網域時，改設定重建即可（docs/denguemap-integration.md 3.3）。
 // 第三十輪（#55）：formOrigins＝site.config.mjs forms 裡生效中的 post 端點來源（機關個資表單系統）。只加進 connect-src（fetch 送出）與 form-action（不支援 fetch 時的一般表單 POST），其他指令不動。
 // 第四十一輪：askLogOrigins＝site.config.mjs askLog 生效中的 post 端點來源（查詢紀錄收件系統）。fetch／sendBeacon 只受 connect-src 管，所以只加進 connect-src。
-export function securityHeaders({ hashes = [], llmOrigin = 'https://api.anthropic.com', vaxmapOrigin = new URL(config.vaxmapUrl).origin, denguemapOrigin = new URL(config.denguemapUrl).origin, frameAncestors = "'self'", formOrigins: forms = formOrigins(config), askLogOrigins: askLog = askLogOrigins(config) } = {}) {
-  const connect = [...new Set([...forms, ...askLog])];
+export function securityHeaders({ hashes = [], llmOrigin = 'https://api.anthropic.com', vaxmapOrigin = new URL(config.vaxmapUrl).origin, denguemapOrigin = new URL(config.denguemapUrl).origin, frameAncestors = "'self'", formOrigins: forms = formOrigins(config), askLogOrigins: askLog = askLogOrigins(config), analytics = analyticsOrigins(config) } = {}) {
+  // 第九十四輪：GA4 生效時才加 googletagmanager／google-analytics（script、connect、img）；沒設 GA4 編號時一個都不加
+  const connect = [...new Set([...forms, ...askLog, ...analytics.connect])];
   const frames = [...new Set([vaxmapOrigin, denguemapOrigin].filter(Boolean))];
   const csp = [
     "default-src 'self'",
     // 'wasm-unsafe-eval'（第二十八輪）：Pagefind 全文搜尋用 WebAssembly；它只允許編譯 .wasm，不允許 eval() 與 new Function()，所以不等於 'unsafe-eval'
-    `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')}`.trim(),
+    `script-src 'self' 'wasm-unsafe-eval' ${[...analytics.script, ...hashes].join(' ')}`.trim(),
     "style-src 'self' 'unsafe-inline'", // 後台少量 style="" 屬性；正式站可改成 nonce／class 後拿掉 'unsafe-inline'（README 有清單）
-    "img-src 'self' data: https://i.ytimg.com",
+    `img-src 'self' data: https://i.ytimg.com ${analytics.img.join(' ')}`.trim(),
     "font-src 'self'",
     `connect-src 'self' ${llmOrigin} ${connect.join(' ')}`.trim(),
     `frame-src ${frames.join(' ')} https://www.youtube-nocookie.com https://www.youtube.com`,

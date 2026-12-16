@@ -642,3 +642,5 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-pv-frame[data-device="tablet"] > #page-preview { width: 768px; border-width: 14px; }
 .adm-selcol { width: 4.5em; text-align: center; } .adm-selcol input { width: 20px; height: 20px; }
 .adm-audit__detail { max-width: 36em; overflow-wrap: anywhere; font-size: var(--fs-xs); }
+/* 第九十四輪：稽核查詢的期間欄位分組（臺灣檢測碼 HM1130105C 延伸），不改版面 */
+.adm-range{display:contents;border:0;margin:0;padding:0}

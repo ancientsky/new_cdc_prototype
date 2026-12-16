@@ -9,6 +9,7 @@ import { pagefindFor, pagefindMarks } from './public/_pagefind.mjs';
 import { intlTopic } from './public/_international.mjs';
 import { PANEL_OF, navPanelHtml } from './public/_nav-panels.mjs';
 import { themeSlug, themeCssPath } from '../../scripts/lib/theme.mjs';
+import { analyticsSetting, CONSENT_VERSION } from '../../scripts/lib/analytics.mjs';
 import { PATH as RESEARCH_MEDIA } from './public/research-media.mjs';
 
 // 介面（UI 字串）本身的翻譯審核狀態；內容頁則看 item.languages[lang]
@@ -93,6 +94,21 @@ const icon = (n) => raw(`<svg class="c-tabbar__ic" viewBox="0 0 24 24" width="22
  * 第八十輪：頁面裡有縣市選單或地圖面板連結才載入對應模組（不放進每頁都載的 ui.js：答案引擎頁的 JS 預算已滿，且多數頁用不到）。
  * 看的是伺服器端輸出的 body；client 動態插入的地圖連結（答案頁）沒有面板，維持開新視窗。
  */
+/** 第九十四輪（INT-17）：GA4 同意橫幅。統計關閉（預設）⇒ 什麼都不輸出。橫幅在頁面最上方、隨內容捲動，不遮焦點；兩個按鈕同樣大小。 */
+export function consentBanner(ctx) {
+  const a = analyticsSetting(ctx.site?.config?.analytics ? ctx.site.config : config);
+  if (a.active === 'off') return '';
+  const { t, url } = ctx;
+  return html`<section class="consent" aria-labelledby="consent-t" data-consent data-consent-mode="${a.active}" data-consent-version="${CONSENT_VERSION}" data-saved-granted="${t('consent.saved.granted')}" data-saved-denied="${t('consent.saved.denied')}"${a.id ? raw(` data-ga4="${esc(a.id)}"`) : ''} hidden>
+  <div class="wrap consent__in">
+    <h2 class="consent__t" id="consent-t">${t('consent.t')}</h2>
+    <p class="consent__b">${t('consent.body')} <a href="${url('/policy/privacy/')}">${t('consent.more')}</a></p>
+    <p class="consent__acts"><button type="button" class="c-btn" data-consent-choice="granted">${t('consent.yes')}</button><button type="button" class="c-btn" data-consent-choice="denied">${t('consent.no')}</button></p>
+    <p class="consent__status" role="status" aria-live="polite" tabindex="-1" data-consent-status></p>
+  </div>
+</section>`;
+}
+
 export function autoScripts(body, scripts = []) {
   const b = String(body ?? '');
   const out = [];
@@ -128,6 +144,7 @@ export function layout(ctx, { styles = [], title, description, body, jsonLd = []
   // 第六十輪（Issue #127）：節慶主題。只有治理引擎判定「恰好一個生效、且疫情中心沒發布 emergency」時 site.theme.active 才有值；
   // 這時 <html data-theme> 加上主題 slug、多連一支建置產生的小 CSS（只覆寫裝飾 token）。沒有主題 ⇒ 輸出與以前完全相同
   const theme = site?.theme?.active ?? null;
+  const consentOn = analyticsSetting(site?.config?.analytics ? site.config : config).active !== 'off';
   const wide = /\bpage-wide\b|\bpage-home\b/.test(bodyClass);
   const navItems = [
     ['/diseases/', 'nav.diseases'], ['/vaccines/', 'nav.vaccines'], ['/travel/', 'nav.travel'], ['/situation/', 'nav.situation'],
@@ -183,6 +200,7 @@ ${(config.webmcp?.originTrialTokens ?? []).map((tk) => html`<meta http-equiv="or
 <link rel="stylesheet" href="${url('/assets/styles/base.css', { noLang: true })}">
 <link rel="stylesheet" href="${url('/assets/styles/components.css', { noLang: true })}">
 ${(styles ?? []).map((s) => html`<link rel="stylesheet" href="${url(s, { noLang: true })}">`)}
+${consentOn ? html`<link rel="stylesheet" href="${url('/assets/styles/consent.css', { noLang: true })}">` : ''}
 ${theme ? html`<link rel="stylesheet" href="${url(themeCssPath(theme), { noLang: true })}" data-theme-css>` : ''}
 ${ld.map((j) => raw(`<script type="application/ld+json">${jsonScript(j)}</script>`))}
 </head>
@@ -190,6 +208,7 @@ ${ld.map((j) => raw(`<script type="application/ld+json">${jsonScript(j)}</script
 <a class="skip-link" href="#main">${t('skip')}</a>
 <a class="skip-link skip-link--nav" href="#main-nav" data-skip-nav>${t('skip.nav')}</a>
 ${protoBanner(ctx)}
+${consentBanner(ctx)}
 <div class="topbar"><div class="wrap topbar__in">
   <nav class="langs langs--inline" aria-label="${t('lang.label')}">${langLinks}</nav>
   <details class="langmenu">
@@ -220,7 +239,7 @@ ${translationBar(ctx, item, hideTranslationBar)}
     <li><a href="${url('/about/')}">${t('footer.about')}</a></li>${hasIntl ? html`<li><a href="${url('/international/')}">${t('international.title')}</a></li>` : ''}${leadershipLink(ctx)}
     <li><a href="${url('/policy/privacy/')}">${t('footer.privacy')}</a></li><li><a href="${url('/policy/ai/')}">${t('footer.ai')}</a></li><li><a href="${url('/accessibility/')}">${t('footer.a11y')}</a></li>
     <li><a href="${url('/policy/legal/')}">${t('footer.legal')}</a></li><li><a href="${url('/policy/foia/')}">${t('footer.foia')}</a></li><li><a href="${url('/policy/security/')}">${t('footer.security')}</a></li><li><a href="${url('/about/official-site/')}">${t('footer.officialSite')}</a></li><li><a href="${url('/policy/copyright/')}">${t('footer.copyright')}</a></li><li><a href="https://www.gov.tw/" rel="noopener">${t('footer.egov')}<span aria-hidden="true"> ↗</span><span class="sr-only"> (${t('external')})</span></a></li>
-    <li><a href="${url('/guide/')}">${t('footer.guide')}</a></li><li><a href="${url('/sitemap-page/')}">${t('sitemap')}</a></li></ul></nav>
+    ${analyticsSetting(ctx.site?.config?.analytics ? ctx.site.config : config).active !== 'off' ? html`<li><button type="button" class="site-footer__linkbtn" data-consent-open>${t('consent.settings')}</button></li>` : ''}<li><a href="${url('/guide/')}">${t('footer.guide')}</a></li><li><a href="${url('/sitemap-page/')}">${t('sitemap')}</a></li></ul></nav>
   <nav class="site-footer__col" aria-labelledby="ft-dev"><h2 class="site-footer__t" id="ft-dev">${t('footer.group.dev')}</h2><ul>
     <li><a href="${url('/data/')}">${t('nav.data')}</a></li><li><a href="${url('/developers/')}">${t('footer.api')}</a></li><li><a href="${url('/policy/open-data/')}">${t('footer.license')}</a></li><li><a href="${url('/glossary/')}">${t('footer.glossary')}</a></li>
     <li><a href="${url('/transparency/')}">${t('footer.transparency')}</a></li><li><a href="${url('/admin/', { noLang: true })}">${t('footer.admin')}</a></li></ul></nav>
@@ -238,6 +257,7 @@ ${translationBar(ctx, item, hideTranslationBar)}
 </nav>
 ${countiesIsland(ctx)}<script type="module" src="${url(`/assets/js/i18n.${lang}.js`, { noLang: true })}"></script>
 <script type="module" src="${url('/assets/js/ui.js', { noLang: true })}"></script>
+${consentOn ? raw(`<script type="module">import(${JSON.stringify(url('/assets/js/consent.js', { noLang: true }))}).catch(()=>{})</script>`) : ''}
 ${[...scripts, ...autoScripts(body, scripts)].map((s) => html`<script type="module" src="${url(s, { noLang: true })}"></script>`)}
 </body>
 </html>`;

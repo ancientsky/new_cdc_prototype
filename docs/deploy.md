@@ -519,6 +519,10 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 署長信箱 | `forms.directorMailbox` | `FORM_DIRECTOR_MAILBOX_ENDPOINT`、`_MODE`、`FORM_DIRECTOR_MAILBOX_PETITION_URL` | `mock`｜`post`｜`link`（建議） |
 | 電子報 | `forms.newsletter` | `FORM_NEWSLETTER_ENDPOINT`、`FORM_NEWSLETTER_MODE` | `mock`｜`post` |
 | 疫苗地圖院所資訊有誤回報（第八十三輪） | `forms.siteReport`（收件 `unit.it` 資訊室，Yulun 2026-12-15 決定；改收件單位只改 `receiver`） | `FORM_SITE_REPORT_ENDPOINT`、`FORM_SITE_REPORT_MODE` | `mock`｜`post`。**不收個資**（只有院所代碼、錯誤類型、說明），告知區塊不列個資法權利；見 [map-integration.md](map-integration.md) §2.3 |
+| 檔案應用線上申請（第九十四輪） | `forms.archivesApply`（收件 `unit.secretariat` 秘書室，推定待確認） | `FORM_ARCHIVES_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 預防接種受害救濟線上申請（第九十四輪） | `forms.vicpApply`（實際由接種所在地衛生局受理；`receiver` 寫彙辦的急性傳染病組） | `FORM_VICP_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 救濟申請進度查詢（第九十四輪） | `forms.vicpStatus`；端點收 `{ form, caseNo, check }`，回 `{ ok, caseNo, stage, dates[], bureau, note }`，查不到或不符一律 `{ ok:false }` | `FORM_VICP_STATUS_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 署長信箱滿意度問卷（第九十四輪） | `forms.mailboxSurvey`（不收個資） | `FORM_MAILBOX_SURVEY_ENDPOINT`、`_MODE` | `mock`｜`post` |
 
 - 只給 `ENDPOINT`、不給 `MODE` ⇒ 自動為 `post`。端點必須是 `https://`（本機測試可用 `http://localhost`）。設定矛盾（`post` 沒端點、`link` 沒陳情系統網址、有端點卻設 `mock`）會讓建置失敗，不會默默退回模擬。
 - 例：`FORM_DIRECTOR_MAILBOX_MODE=link FORM_DIRECTOR_MAILBOX_PETITION_URL=https://（陳情系統） npm run build`。
@@ -2478,3 +2482,13 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 舊網址帶 `?type=1` 這類參數，轉址比對已含 query string（`legacyKey()` 會保留 `page` 以外的參數）。這 7 筆的舊網址是**實際讀到的**，不是推測；仍標 `verified: false`，等資訊室確認舊站沒有其他 RSS 網址（例如各疾病頁內嵌的頻道）再改。
 
 > 教訓：RSS 閱讀器與轉載網站不會跟著改網址，舊網址一旦 404，訂閱者只會看到「這個頻道不再更新」，不會知道新站有新頻道。RSS 網址要和網頁網址一樣列進移轉清單、一樣 301。
+
+## 38. 第九十四輪：GA4 與同意模式
+
+| 環境變數 | 值 | 說明 |
+| --- | --- | --- |
+| `GA4_MEASUREMENT_ID` | 空（預設）或 `G-XXXXXXX` | 空 ⇒ 不輸出任何統計程式、CSP 不加來源。有值 ⇒ 每頁上方出現同意橫幅，按「同意統計」後才載入 gtag.js；CSP 自動加 `www.googletagmanager.com`（script、connect、img）與 `*.google-analytics.com`、`*.analytics.google.com`（connect、img）。格式錯誤建置失敗。 |
+| `ANALYTICS_CONSENT_DEMO` | `on` | 沒有 GA4 編號也顯示橫幅（給同事看樣子），不載入任何東西。 |
+
+上線前要做：隱私權政策補上「統計用 Cookie」段落（公關室、資訊室），GA4 資源設定關閉 Google 信號與廣告個人化。完整說明見 [online-apply.md](online-apply.md) §5。
+

@@ -75,6 +75,9 @@ function mailFields(ctx) {
     <div class="c-field c-field--check"><label class="c-checkrow"><input type="checkbox" name="consent" required><span>${t('contact.f.consent')}</span></label></div></fieldset>`;
 }
 
+/** 第九十四輪：收到回覆後的滿意度問卷（只有中文頁有問卷，外語頁不出現） */
+const surveyLink = (ctx) => (ctx.lang === 'zh-TW' ? html`<p class="c-mailbox__survey">收到回覆了嗎？<a href="${ctx.url('/contact/survey/')}">填寫一分鐘滿意度問卷 →</a></p>` : '');
+
 /** link／post：不在本站留任何資料（不輸出 data-mailbox，ui.js 的示範不會接手） */
 function mailboxLive(ctx, f, p, body) {
   const { t } = ctx;
@@ -91,6 +94,7 @@ function mailboxLive(ctx, f, p, body) {
     <p class="c-mailform__status" role="status" aria-live="polite" tabindex="-1" data-fp-status hidden></p>
     <p><button type="submit" class="c-btn">${t('form.send')}</button></p>
   </form>`}
+  ${surveyLink(ctx)}
 </section>`;
 }
 
@@ -120,6 +124,7 @@ function mailboxColumn(ctx) {
     <p class="muted" role="status" data-mb-saved>${t('contact.pv.saved')}</p>
   </div>
   <details class="c-source-card" data-mb-log-wrap><summary>${t('contact.log')}</summary><div class="c-source-card__in"><ul class="c-linklist" data-mb-log></ul><p class="muted">${t('contact.log.note')}</p><button type="button" class="c-btn c-btn--sm c-btn--ghost" data-mb-clear>${t('contact.log.clear')}</button></div></details>
+  ${surveyLink(ctx)}
 </section>`;
 }
 
