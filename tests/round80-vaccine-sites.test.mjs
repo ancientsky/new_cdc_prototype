@@ -304,7 +304,9 @@ test('資料目錄：dataset.vaccine-sites（急性傳染病組、twice-daily＝
   assert.equal(after.lastUpdated, '2026-12-15', '臺北日期');
   assert.equal(after.provenance.fetchedAt, '2026-12-14');
   // 治理：落後 2 個日曆日才逾期
+  // 固定 lastUpdated：每日資料快照會把正式檔的 lastUpdated 改成當天，測試不能依賴它（2026-12-16 曾因此失敗）
   const s = loadSite(config);
+  s.collections.datasets.find((d) => d.id === 'dataset.vaccine-sites').lastUpdated = '2026-12-15';
   s.today = '2026-12-17';
   applyGovernance(s);
   const g = s.collections.datasets.find((d) => d.id === 'dataset.vaccine-sites');
