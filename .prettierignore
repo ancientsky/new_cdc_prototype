@@ -171,3 +171,7 @@ eval/**/*.mjs
 !src/client/webmcp.js
 !src/client/webmcp-tools.js
 !tests/webmcp.test.mjs
+# 第九十八輪：答案引擎（ARCHITECTURE 99.2）
+!src/client/answer/route-travel.js
+!src/client/answer/llm-staff.js
+!tests/round98-engine.test.mjs

@@ -139,6 +139,7 @@ async function render(r, deps) {
   }
   for (const n of r.termNotes ?? []) parts.push(`<p class="c-answer__termnote">${esc(L(n.kind === 'typo' ? 'termTypo' : 'termNote', n))}</p>`);
   if (r.rewrite?.note) parts.push(`<p class="c-answer__termnote">${esc(r.rewrite.note)}</p>`);
+  for (const n of r.notes ?? []) parts.push(`<p class="c-answer__termnote" role="note">${esc(n)}</p>`); // 第九十八輪：站內缺這一面的資訊（#199）、旅遊建議過舊（#198）
   if (r.llmError) parts.push(`<p class="c-alert c-alert--overdue c-answer__llm-status">${esc(L('llmError', { m: r.llmError.message }))}</p>`);
   else if (r.fallback === 'extractive') parts.push(`<p class="c-alert c-alert--overdue c-answer__llm-status">${esc(L('llmFallback'))}</p>`);
 
@@ -155,12 +156,15 @@ async function render(r, deps) {
   if (r.stats) parts.push(await statsBlock(r));
   if (r.notify) parts.push(notifyBlock(r));
 
-  if (!r.stats && r.sentences?.length) {
-    const lowRel = isLowRelevance(r);
+  const lowRel = isLowRelevance(r);
+  // 第九十八輪（#199）：相關程度較低 ⇒ 改用「相關頁面」連結清單，不套「回答 · AI 整理」外框（外框本身就在說「這是官方給你的答案」）
+  if (lowRel && !r.stats && r.sentences?.length) {
+    parts.push(`<p class="c-answer__lowrel" role="note">${esc(L('lowRelevance'))}：${esc(L('lowRelevanceSub'))}</p>`);
+    parts.push(traditionalList(r.sources.map((x) => ({ ...x, summary: r.sentences.find((t) => t.n?.includes(x.n))?.text, ownerName: ownerLabel(x), publishedAt: /^(news|letter)$/.test(x.type) && x.publishedAt })), L('relatedListH')));
+  } else if (!r.stats && r.sentences?.length) {
     const tnote = r.translationNote === 'showing-source' ? L('translationSource') : r.translationNote === 'machine' ? L('translationMachine') : '';
     parts.push(`<section class="c-answer__body" aria-labelledby="ans-h">
-      <h2 id="ans-h">${esc(L('answerH'))} <span class="c-answer__sub">· ${esc(lowRel ? L('lowRelevanceSub') : L('answerSub'))}</span> <span class="c-ai-badge">${esc(L('aiBadge'))}</span></h2>
-      ${lowRel ? `<p class="c-answer__lowrel" role="note">${esc(L('lowRelevance'))}</p>` : ''}
+      <h2 id="ans-h">${esc(L('answerH'))} <span class="c-answer__sub">· ${esc(L('answerSub'))}</span> <span class="c-ai-badge">${esc(L('aiBadge'))}</span></h2>
       ${tnote ? `<p class="c-translation-badge">${esc(tnote)}</p>` : ''}
       ${conflictNotes(r)}
       <div${r.translationNote === 'showing-source' ? ' lang="zh-TW"' : ''}>${sentenceList(r, { pro })}</div>
@@ -174,7 +178,7 @@ async function render(r, deps) {
         : a.href?.startsWith('tel:') ? `<a class="c-btn c-btn--primary" href="${esc(a.href)}">${esc(a.label)}</a>`
           : a.href ? link(a.href, a.label, 'c-btn c-btn--ghost') : `<span class="c-tag">${esc(a.label)}</span>`}</li>`).join('')}</ul></section>`);
   }
-  if (!r.stats) parts.push(sourceList(r.sources, { pro }));
+  if (!r.stats && !lowRel) parts.push(sourceList(r.sources, { pro }));
   const rel = [...(r.related ?? []).map((x) => x.q), ...(r.followUps ?? [])].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
   if (rel.length) parts.push(`<section class="c-answer__related" aria-labelledby="rel-h"><h3 id="rel-h">${esc(L('relatedH'))}</h3><ul>${rel.map((q) => `<li><a href="${esc(askHref(q))}" data-ask="${esc(q)}">${esc(q)}</a></li>`).join('')}</ul></section>`);
   if (r.fallbackList && r.list?.length) { parts.unshift(`<p class="c-answer__lowconf">${esc(L('lowConf'))}</p>`); parts.push(traditionalList(r.list, L('moreH'))); }
@@ -239,5 +243,11 @@ function setupAdvanced() {
   purgeLegacyKey();
   const keyBlock = adv.querySelector('[data-llm-staff]');
   if (!staffSessionActive()) { if (keyBlock) keyBlock.remove(); setKey(''); return; }
+<<<<<<< ours
   import('./llm-staff.js').then((m) => m.setupStaffKey(adv, keyBlock, llmEnabled, LLM_ON_KEY)).catch(() => {});
+=======
+  if (keyBlock) keyBlock.hidden = false;
+  // 第九十八輪：金鑰欄位的畫面與事件（只有已登入後台的同事用得到）搬到 llm-staff.js，用到才 import()；一般讀者不下載這段（與 llm.js 同做法）
+  import('./llm-staff.js').then((m) => m.setupStaffKey(adv, llmEnabled, LLM_ON_KEY)).catch(() => {});
+>>>>>>> theirs
 }

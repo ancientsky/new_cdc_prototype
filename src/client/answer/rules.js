@@ -70,6 +70,16 @@ export const QUERY_FACETS = [/(費用|錢|自付|自費|部分負擔|免費|公�
  * 問句點名疾病、又用了該面向的說法（含口語：有藥醫、會癢、傳給、怎麼防）⇒ 那一段就是在回答這題：檢索加權、組句優先、不標低相關（core.js）。
  * 看的是資料結構（段落 key），不是猜標題用字；新增疾病頁只要照固定段落寫，就自動適用。
  */
+// 第九十八輪（#194／#199）：問句類型 → 答案句必須講到的資訊（q 問句、a 答案句；n＝另外還要有天數之類的數字）。
+// 與 QUERY_FACETS 不同：QUERY_FACETS 判斷「答案與問句同一面向」（題目層級），這裡判斷「答案句真的給了這一面的資訊」（句子層級）。評估集 expect.facet 也用這張表（judge.js）。
+// 「自費」不算費用資訊（只說要自己付，沒說多少、去哪裡問），「傳染力強」不算傳染期（沒說多久）
+export const ASK_FACETS = [
+  { key: 'cost', zh: '費用', en: 'cost', q: /(多少錢|費用|價格|價錢|收費|要錢|貴不貴|\bhow much\b|\bcosts?\b|\bprice\b)/i, a: /(\d[\d,]*\s*元|新臺幣|NT\$|免費|公費|免付費|不用錢|不需(付費|費用)|不收費|給付|部分負擔|補助|自付額|\bfree\b|government-funded|publicly funded|\bfees?\b|\bcosts?\b)/i },
+  { key: 'symptom', zh: '症狀', en: 'symptoms', q: /(症狀|徵兆|徵象|前兆|會怎樣|什麼感覺|\bsymptoms?\b)/i, a: /(症狀|發燒|咳嗽|腹瀉|嘔吐|疹|頭痛|肌肉|疲倦|倦怠|喉嚨|流鼻水|腹痛|黃疸|呼吸困難|呼吸急促|喘|結膜|水泡|潰瘍|抽搐|意識|徵象|徵兆|\bsymptoms?\b|fever|cough|rash)/i },
+  { key: 'contagious', zh: '傳染期', en: 'how long it is contagious', q: /((傳染|會傳).{0,3}(多久|幾天|多長)|傳染期|how long .{0,20}(contagious|infectious))/i, a: /(傳染期|具傳染力|可傳染|會傳染|傳染給|排出病毒|排毒|contagious|infectious)/i, n: /\d|[一二三四五六七八九十]\s*(天|日|週|星期|小時|個月)/ },
+  { key: 'disinfect', zh: '消毒方式', en: 'disinfection', q: /(消毒|清消|漂白水|\bdisinfect\w*)/i, a: /(漂白水|稀釋|ppm|次氯酸|酒精|消毒水|消毒.{0,6}(方法|方式|步驟|濃度)|disinfect|bleach)/i },
+];
+export const NO_FACET_INTENTS = /^(apply|notify|lab|notice|careers|procurement|stats|rumor|situation|travel)$/;
 export const DISEASE_FACETS = {
   symptoms: /(症狀|徵兆|徵象|前兆|病徵|不舒服|會怎樣|會怎麼樣|什麼感覺|長什麼樣|癢|發燒|發熱|起疹|出疹|紅疹|疹子|水泡|腹瀉|拉肚子|嘔吐|黃疸)/,
   transmission: /(傳染|傳給|傳人|會傳|傳播|感染途徑|怎麼得|怎麼感染|被傳)/,

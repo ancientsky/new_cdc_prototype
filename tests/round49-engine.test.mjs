@@ -87,11 +87,19 @@ test('常見問題不需要任何分支：症狀、疫苗、咬傷、出國、�
     ['流感疫苗', 'zh-TW'],
     ['流感疫苗去哪裡打', 'zh-TW'],
     ['被狗咬怎麼辦', 'zh-TW'],
-    ['去泰國要注意什麼', 'zh-TW'],
     ['dengue', 'en'],
     ['What are the symptoms of measles?', 'en'],
   ])
     assert.doesNotThrow(() => lazy.answer(q, { lang }), q);
+  // 第九十八輪：點名國家的出國問句改由 route-travel.js 組句（#198 的近期新聞與行前通則，加上原本的旅遊建議句；JS 預算見 docs/ask-search-llm.md §22），
+  // 第一次問會多一個約 5 KB 的請求；answerAsync 照常答得出來，且只需要 travel 這一個分支
+  assert.throws(() => lazy.answer('去泰國要注意什麼'), /route not loaded: travel/);
+});
+test('出國問句只載入 travel 分支就答得出來（第九十八輪）', async () => {
+  const lazy = createEngine(deps(), { lazyRoutes: true });
+  const r = await lazy.answerAsync('去泰國要注意什麼');
+  assert.equal(r.refused, false);
+  assert.ok(r.travel?.length);
 });
 
 test('分工：core.js 不靜態 import 任何 route-*.js；瀏覽器端呼叫 answerAsync；後台評估重跑先全部載入', () => {

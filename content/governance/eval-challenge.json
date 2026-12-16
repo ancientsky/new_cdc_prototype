@@ -8125,6 +8125,36 @@
         ],
         "lowRelevance": false
       }
+    },
+    {
+      "id": "CH-FAQ-novel-influenza-a-human-to-human-1",
+      "category": "faq",
+      "source": "faq.novel-influenza-a-human-to-human",
+      "style": "俗稱",
+      "split": "dev",
+      "q": "鳥流感會不會傳給家人",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-novel-influenza-a-human-to-human-2",
+      "category": "faq",
+      "source": "faq.novel-influenza-a-human-to-human",
+      "style": "口語",
+      "split": "holdout",
+      "q": "H7N9 會在人跟人之間傳染嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "lowRelevance": false
+      }
     }
   ],
   "promoted": [

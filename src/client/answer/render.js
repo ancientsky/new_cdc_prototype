@@ -200,7 +200,7 @@ export { isLowRelevance };
  */
 export function isNoAnswer(result) {
   if (!result || result.paused) return false;
-  return !!result.refused || (!result.sentences?.length && !result.stats && !result.clarification && !result.situation);
+  return !!result.refused || (!result.sentences?.length && !result.stats && !result.clarification && !result.situation) || (isLowRelevance(result) && !result.stats); // 第九十八輪（#199）：低相關改列連結，不算 AI 回答
 }
 
 /** 元件 4＋6：AI 揭露列、有幫助、回報（帶稽核編號）。未產生答案時改為中性說明（稽核編號、回報照留，方便追查拒答是否合理） */
@@ -331,7 +331,7 @@ export function fullTextLink(q) {
 
 export function traditionalList(list, title = L('listH')) {
   if (!list?.length) return '';
-  return `<section class="c-answer__list" aria-labelledby="list-h"><h2 id="list-h">${esc(title)}</h2><ol class="c-result-list">${list.map((x) => `<li>${link(x.url, x.title, 'c-result-list__t')}<p>${esc(x.summary ?? '')}</p><p class="c-provenance">${esc(x.ownerName ?? '')} · ${esc(L('reviewed'))} ${esc(x.reviewedAt ?? '')}</p></li>`).join('')}</ol></section>`;
+  return `<section class="c-answer__list" aria-labelledby="list-h"><h2 id="list-h">${esc(title)}</h2><ol class="c-result-list">${list.map((x) => `<li>${link(x.url, x.title, 'c-result-list__t')}<p>${esc(x.summary ?? '')}</p><p class="c-provenance">${esc(x.ownerName ?? '')}${x.publishedAt ? ` · ${esc(L('publishedOn'))} ${esc(x.publishedAt)}${x.old ? ` <span class="c-tag c-tag--warn">${esc(L('oldNews'))}</span>` : ''}` : ''} · ${esc(L('reviewed'))} ${esc(x.reviewedAt ?? '')}</p></li>`).join('')}</ol></section>`;
 }
 
 /** 共用互動：引用編號浮層（一次一張）、複製、引用本頁、回報表單 */
