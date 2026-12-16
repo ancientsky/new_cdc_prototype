@@ -362,6 +362,7 @@ export function meta(ctx, props = {}) {
     try { if (typeof JL.travelJsonLd === 'function') jl.push(JL.travelJsonLd(ctx, c, targetedOf(travelModel(ctx.site).adv.get(c.iso2)).map((e) => ({ disease: e.disease, level: e.code, levelLabel: ctx.t(`travel.level.${e.code}`), advice: e.summary, publishedAt: e.start ?? undefined })))); } catch { /* optional */ }
     return { ...extra, title: `${cname(ctx, c)} · ${t('nav.travel')}`, description: t('travel.country.desc', { name: cname(ctx, c) }), jsonLd: jl, pagefind: { type: 'travel', audience: ['public'] } };
   }
+  if (props.map) return { ...extra, title: `${t('travel.map.t')} · ${t('nav.travel')}`, description: t('travel.map.desc'), jsonLd: ldFor(ctx, null, [{ label: t('nav.travel'), href: '/travel/' }, { label: t('travel.map.t') }]) };
   return { ...extra, title: t('nav.travel'), description: t('travel.desc'), jsonLd: ldFor(ctx, null, [{ label: t('nav.travel') }]) };
 }
 
@@ -596,7 +597,8 @@ function changeSection(ctx, model) {
 </section>`;
 }
 
-function mapSection(ctx, model) {
+/** 地圖 SVG（世界地圖頁用）；沒有地圖模組回空字串 */
+function mapSvg(ctx, model) {
   const { t, url } = ctx;
   const byIso = new Map();
   for (const [iso, list] of model.adv) { const m = maxLevel(targetedOf(list)); if (m >= 1) byIso.set(iso, { code: m, label: levelName(ctx, m) }); }
@@ -608,8 +610,35 @@ function mapSection(ctx, model) {
       legend: { l1: levelName(ctx, 1), l2: levelName(ctx, 2), l3: levelName(ctx, 3), none: t('travel.map.none') },
     }) ?? '';
   } catch { svg = ''; }
-  if (!String(svg)) return '';
-  return html`<section aria-labelledby="tv-mp-h">${sectionHead(ctx, { id: 'tv-mp-h', title: t('travel.map.t'), note: t('travel.map.note') })}${svg}</section>`;
+  return svg;
+}
+
+/**
+ * 第一百輪（#244）：/travel/ 不再內嵌世界地圖。地圖 SVG 原文約 150 KB（整頁 HTML 585 KB、gzip 約 103 KB），
+ * 行動網路上只想查目的地的人也得先下載完整張地圖；地圖對查詢沒有必要（等級表與目的地查詢是同一份資料的文字版）。
+ * 改成獨立頁 /travel/map/：/travel/ 只留一個普通連結（無 JavaScript 也能用），並標出地圖頁大小讓使用者自己決定要不要開。
+ * 區塊 id tv-mp-h 保留，導覽面板的「世界地圖」錨點不用改。
+ */
+let mapKbCache = null;
+function mapSection(ctx, model) {
+  const { t, url } = ctx;
+  if (typeof TravelMap.worldMap !== 'function') return '';
+  mapKbCache ??= Math.round(Buffer.byteLength(String(mapSvg({ ...ctx, lang: 'zh-TW' }, model))) / 1024);
+  return html`<section aria-labelledby="tv-mp-h">${sectionHead(ctx, { id: 'tv-mp-h', title: t('travel.map.t'), note: t('travel.map.note') })}<p><a class="c-btn c-btn--ghost" href="${url('/travel/map/')}">${t('travel.map.t')} →</a> <span class="muted">(SVG · ~${mapKbCache} KB)</span></p></section>`;
+}
+
+/** /travel/map/：世界地圖＋等級表（地圖的文字替代；地圖 desc 說「完整資料見下方等級表」） */
+function renderMap(ctx, model) {
+  const { t, url } = ctx;
+  const svg = mapSvg(ctx, model);
+  return html`${styleTag({ map: true })}<div class="tv">
+${pageHead(ctx, { trail: [{ label: t('nav.travel'), href: '/travel/' }, { label: t('travel.map.t') }], h1: t('travel.map.title'), lead: t('travel.map.note') })}
+<p><a href="${url('/travel/')}#tv-lookup">← ${t('travel.lookup.t')}</a></p>
+${svg ? html`<section aria-labelledby="tv-mp-h"><h2 id="tv-mp-h" class="sr-only">${t('travel.map.t')}</h2>${svg}</section>` : ''}
+${defsSection(ctx)}
+${levelTable(ctx, model)}
+${provCard(ctx)}
+</div>`;
 }
 
 function backgroundSection(ctx, model) {
@@ -709,8 +738,9 @@ export function render(ctx, props = {}) {
   const { site, t } = ctx;
   const model = travelModel(site);
   if (props.country) return renderCountry(ctx, props.country, model);
+  if (props.map) return renderMap(ctx, model);
   const news = recentNews(site);
-  return html`${styleTag({ map: true })}<div class="tv">
+  return html`${styleTag()}<div class="tv">
 ${pageHead(ctx, { trail: [{ label: t('nav.travel') }], h1: t('nav.travel'), lead: t('travel.lead') })}
 ${lookupSection(ctx, model)}
 ${changeSection(ctx, model)}
@@ -759,7 +789,7 @@ ${feedback(ctx, { page: ctx.path })}</div>`;
 }
 
 export function pages(site) {
-  const out = [{ path: '/travel/', lang: '*', props: {} }];
+  const out = [{ path: '/travel/', lang: '*', props: {} }, { path: '/travel/map/', lang: '*', props: { map: true } }];
   for (const c of site.master.countries ?? []) out.push({ path: `/travel/${c.iso2}/`, lang: '*', props: { country: c } });
   return out;
 }

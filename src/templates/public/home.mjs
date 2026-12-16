@@ -4,7 +4,7 @@ import { config } from '../../../site.config.mjs';
 import { travelStats } from './travel.mjs';
 import { interactivesAt, pickOnThisDay, interactivePath, interactiveSlug, EGG_DEFAULTS } from '../../../scripts/lib/interactives.mjs';
 import { playCard, moduleLangOk } from './play.mjs';
-import { ldFor, pill, askBox, sitCard, statusTag, taskCard, dated, unitName, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, HOME_NEWS_TYPES, titleLink, localText, langSpan, itemPath, fmtDur } from './_partials.mjs';
+import { Lx, langOf, ldFor, pill, askBox, sitCard, statusTag, taskCard, dated, unitName, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, HOME_NEWS_TYPES, titleLink, localText, langSpan, itemPath, fmtDur } from './_partials.mjs';
 
 export function meta(ctx) {
   // 第六十二輪：首頁只在有「歷史上的今天」小卡或彩蛋時多載一支小腳本（依瀏覽器日期換條目、彩蛋觸發）；都關著時 HTML 與以前相同
@@ -217,6 +217,27 @@ function travelSplitCard(ctx, topic) {
 }
 
 /**
+ * 第一百輪（#232）：外語（vi／id／th／tl）首頁「給外籍勞工與居民」卡。以前整張卡連到預填問句的智慧查詢，
+ * 結果是中文引用、也沒有直接的在地語服務入口。改成兩個入口：主要＝新住民／移工健康專區（人工編審的在地語頁；
+ * 該語言沒有版本就連英文版並明寫 English），次要＝智慧查詢（保留原本的預填問句）。都是普通連結，不需要 JavaScript。
+ */
+export const migrantTopic = (site) => (site.collections.topics ?? []).find((x) => x.slug === 'new-residents-migrant-health' && x.status === 'published') ?? null;
+export function foreignCard(ctx, topic) {
+  const { t, url } = ctx;
+  const askHref = `${url('/ask/')}?q=${encodeURIComponent(t('home.foreign.q'))}`;
+  if (!topic) return taskCard(ctx, null, { foreign: true });
+  const has = langOk(ctx.site, topic, ctx.lang);
+  const path = itemPath(topic);
+  const href = has ? url(path) : makeUrl('en')(path);
+  const enTitle = topic.i18n?.en?.title ?? ((topic.sourceLang ?? 'zh-TW') === 'en' ? topic.title : null);
+  const tx = has ? Lx(ctx, topic, 'title') : { text: enTitle ?? topic.title, lang: enTitle ? 'en' : topic.sourceLang ?? 'zh-TW' };
+  return html`<div class="c-task c-task--split c-task--foreign"><strong class="c-task__t">${t('home.foreign.label')}</strong><span class="c-task__zh" lang="zh-TW">${t('home.foreign.zh')}</span>
+  <a class="c-task__half" href="${href}"${has ? '' : raw(' hreflang="en"')}><span class="c-task__h"${langOf(ctx, tx)}>${tx.text}${has ? '' : html` <span lang="en">(English)</span>`}</span><span class="c-task__s">${t('home.foreign.sub')}</span></a>
+  <a class="c-task__half" href="${askHref}"><span class="c-task__h">${t('search.empty.ask')}</span><span class="c-task__s">${t('home.foreign.q')}</span></a>
+</div>`;
+}
+
+/**
  * 第四十輪（#74）：從「沒有本語言版本的頁」切語言過來時的提示（語言選單帶 ?from=…&alts=…，見 layout.mjs）。
  * 為什麼「建置時預留區塊＋前端只填網址」而不是全部交給前端：提示文字要七語，放前端就得把字串塞進 i18n.<lang>.js（每頁都載）；
  * 預先渲染成 hidden 區塊，文字在 HTML 裡、零額外字串，前端只驗證 from 是站內路徑、填 href、取消 hidden（十幾行）。
@@ -251,7 +272,7 @@ export function render(ctx) {
   // 以前這張卡只通到國人出國的目的地查詢。中文首頁維持原卡（中文讀者以出國為主，來台頁仍可從 /topics/ 與答案頁找到）。
   const visiting = visitingTopic(site);
   const tasks = config.tasks.map((task, i) => {
-    if (migrant && i === config.tasks.length - 1) return taskCard(ctx, task, { foreign: true });
+    if (migrant && i === config.tasks.length - 1) return foreignCard(ctx, migrantTopic(site));
     if (task.key === 'travel' && visiting && lang !== 'zh-TW') return travelSplitCard(travelCtx, visiting);
     return taskCard(task.key === 'travel' ? travelCtx : ctx, task);
   });
