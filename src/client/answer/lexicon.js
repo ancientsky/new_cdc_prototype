@@ -13,7 +13,7 @@ export const CROSS_LANG = [
   [/\bvaccin\w*|immuni[sz]\w*|vắc[\s-]?xin|tiêm/i, '疫苗 接種'], [/\btravel\w*|abroad|overseas|du lịch|nước ngoài/i, '出國 旅遊'],
   [/\bborn\b|sinh năm/i, '出生'], [/\badults?\b|người lớn/i, '成人'], [/\bchild(ren)?\b|kids?\b|trẻ em/i, '幼兒 兒童'],
   [/\bmosquito\w*|muỗi/i, '病媒蚊 防蚊'], [/\bstanding water|water containers?|nước đọng/i, '積水容器'],
-  [/\bfree\b|publicly funded|miễn phí/i, '公費'], [/\bwho (can|should|is eligible)|eligib\w*|đối tượng/i, '對象'],
+  [/\bfree\b|publicly funded|miễn phí/i, '公費'], [/\bhow much\b|\bcosts?\b|\bprice\b|bao nhiêu tiền/i, '費用 公費'], [/\bwho (can|should|is eligible)|eligib\w*|đối tượng/i, '對象'],
   [/\bhotline\b|đường dây nóng/i, '1922'], [/\bscam|lừa đảo/i, '詐騙'], [/\binvest\w*|đầu tư/i, '投資'],
   [/\bcases?\b|số ca/i, '病例'], [/\blocal\b|nội địa/i, '本土'], [/\bweeks?\b|tuần|\bminggu\b|สัปดาห์|週間/i, '週'], [/\bdays?\b|ngày/i, '天'],
   [/\bhours?\b|giờ/i, '小時'], [/\bdengue\b|sốt xuất huyết/i, '登革熱'], [/\bmeasles\b|sởi/i, '麻疹'], [/\binfluenza|\bflu\b|cúm/i, '流感'],
@@ -117,6 +117,7 @@ export function withFolk(glossary) {
   return (Array.isArray(glossary) ? glossary : []).map((g) => (g?.folk?.length ? { ...g, aliases: [...(g.aliases ?? []), ...g.folk.map((f) => f.text).filter(Boolean)] } : g));
 }
 
+const SUBJECT_STOP = /[的了是在有和與及或得被讓給我你他她它們這那哪什麼怎會要能可該去到從對就也都還很太多少個種位隻感染防抗殺滅除益細病無說叫]/;
 export function buildLexicon({ diseases = [], glossary = [], vaccines = [], units = [] } = {}) {
   const lexicon = new Map(); // 小寫名稱 → { canon, kind }；kind：disease／vaccine／unit／term
   const termCanon = new Map(); // 小寫名稱 → 詞彙主檔正名（同義形式查詢用）
@@ -220,7 +221,24 @@ export function buildLexicon({ diseases = [], glossary = [], vaccines = [], unit
     if (hits.length && hits.every((h) => h.canon === hits[0].canon)) { fixes.push({ from: hits[0].from, to: hits[0].to }); text = text.replace(hits[0].from, hits[0].to); }
     return fixes.length ? { text, fixes } : null;
   }
-  return { names, wholeHit, phrasesIn, falseTokensFor, expandable, segment, chunkHay, nearMiss, info: (n) => lexicon.get(lc(n)), size: lexicon.size };
+  /**
+   * 第九十八輪（#194／#199）：問句點名、但詞典裡沒有的病原或主題（諾羅病毒、黴漿菌、頭蝨）。只認病原字尾（病毒、菌、蝨、蟎），
+   * 往前取最多 5 個中文字、遇到功能字或已知名詞就停（「得了諾羅病毒」→ 諾羅病毒；「流感病毒」的流感是已知病名 ⇒ 不算）；
+   * 前綴是某個已知名稱的開頭（結核菌 → 結核病）也不算。回傳 { name, forms }，forms 是片段裡要找的寫法；沒有 ⇒ null
+   */
+  function unknownSubject(q) {
+    const lq = lc(q); const spans = []; for (const n of names) for (const i of positions(lq, n)) spans.push([i, i + n.length]);
+    const known = (k) => spans.some(([s, e]) => k >= s && k < e);
+    for (const m of String(q).matchAll(/(病毒|桿菌|球菌|黴菌|菌|蝨|蟎)/g)) {
+      const i = m.index; let j = i;
+      while (j > 0 && i - j < 5 && /[一-鿿]/.test(q[j - 1]) && !SUBJECT_STOP.test(q[j - 1]) && !known(j - 1)) j--;
+      const pre = q.slice(j, i); const name = pre + m[0];
+      if (!pre || known(i) || names.some((n) => n.startsWith(pre.length > 1 ? pre : name))) continue;
+      return { name, forms: m[0] === '病毒' && pre.length > 1 ? [name, pre] : [name] };
+    }
+    return null;
+  }
+  return { names, wholeHit, phrasesIn, falseTokensFor, expandable, segment, chunkHay, nearMiss, unknownSubject, info: (n) => lexicon.get(lc(n)), size: lexicon.size };
 }
 
 // 第四十輪（Issue #80）：名稱比對器加「必要子字串」預篩。

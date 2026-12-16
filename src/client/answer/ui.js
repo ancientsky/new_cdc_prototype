@@ -3,7 +3,7 @@
 import { loadEngine, prefetchEngine, currentView, url, esc, v1, LANG } from './data.js';
 import { L, link, setUnits, ownerLabel, isLowRelevance, sentenceList, sourceList, disclosureRow, refusalCard, situationCards, verdictBlock, statsBlock, traditionalList, fullTextLink, wireInteractions, ensureStyles, notifyBlock, conflictNotes } from './render.js';
 import './inline.js'; // 頁內問題框（#ask-inline／[data-ask-inline]）→ /ask/
-import { getKey, setKey, getModel, setModel, llmModels, purgeLegacyKey, staffSessionActive } from './llm-key.js';
+import { getKey, setKey, purgeLegacyKey, staffSessionActive } from './llm-key.js';
 // 第三十四輪：提示詞、後檢、呼叫 API 的 llm.js 只在 LLM 模式真的要用時才以 import() 載入（民眾端不下載）。
 
 ensureStyles();
@@ -139,6 +139,7 @@ async function render(r, deps) {
   }
   for (const n of r.termNotes ?? []) parts.push(`<p class="c-answer__termnote">${esc(L(n.kind === 'typo' ? 'termTypo' : 'termNote', n))}</p>`);
   if (r.rewrite?.note) parts.push(`<p class="c-answer__termnote">${esc(r.rewrite.note)}</p>`);
+  for (const n of r.notes ?? []) parts.push(`<p class="c-answer__termnote" role="note">${esc(n)}</p>`); // 第九十八輪：站內缺這一面的資訊（#199）、旅遊建議過舊（#198）
   if (r.llmError) parts.push(`<p class="c-alert c-alert--overdue c-answer__llm-status">${esc(L('llmError', { m: r.llmError.message }))}</p>`);
   else if (r.fallback === 'extractive') parts.push(`<p class="c-alert c-alert--overdue c-answer__llm-status">${esc(L('llmFallback'))}</p>`);
 
@@ -155,12 +156,15 @@ async function render(r, deps) {
   if (r.stats) parts.push(await statsBlock(r));
   if (r.notify) parts.push(notifyBlock(r));
 
-  if (!r.stats && r.sentences?.length) {
-    const lowRel = isLowRelevance(r);
+  const lowRel = isLowRelevance(r);
+  // 第九十八輪（#199）：相關程度較低 ⇒ 改用「相關頁面」連結清單，不套「回答 · AI 整理」外框（外框本身就在說「這是官方給你的答案」）
+  if (lowRel && !r.stats && r.sentences?.length) {
+    parts.push(`<p class="c-answer__lowrel" role="note">${esc(L('lowRelevance'))}：${esc(L('lowRelevanceSub'))}</p>`);
+    parts.push(traditionalList(r.sources.map((x) => ({ ...x, summary: r.sentences.find((t) => t.n?.includes(x.n))?.text, ownerName: ownerLabel(x), publishedAt: /^(news|letter)$/.test(x.type) && x.publishedAt })), L('relatedListH')));
+  } else if (!r.stats && r.sentences?.length) {
     const tnote = r.translationNote === 'showing-source' ? L('translationSource') : r.translationNote === 'machine' ? L('translationMachine') : '';
     parts.push(`<section class="c-answer__body" aria-labelledby="ans-h">
-      <h2 id="ans-h">${esc(L('answerH'))} <span class="c-answer__sub">· ${esc(lowRel ? L('lowRelevanceSub') : L('answerSub'))}</span> <span class="c-ai-badge">${esc(L('aiBadge'))}</span></h2>
-      ${lowRel ? `<p class="c-answer__lowrel" role="note">${esc(L('lowRelevance'))}</p>` : ''}
+      <h2 id="ans-h">${esc(L('answerH'))} <span class="c-answer__sub">· ${esc(L('answerSub'))}</span> <span class="c-ai-badge">${esc(L('aiBadge'))}</span></h2>
       ${tnote ? `<p class="c-translation-badge">${esc(tnote)}</p>` : ''}
       ${conflictNotes(r)}
       <div${r.translationNote === 'showing-source' ? ' lang="zh-TW"' : ''}>${sentenceList(r, { pro })}</div>
@@ -174,7 +178,7 @@ async function render(r, deps) {
         : a.href?.startsWith('tel:') ? `<a class="c-btn c-btn--primary" href="${esc(a.href)}">${esc(a.label)}</a>`
           : a.href ? link(a.href, a.label, 'c-btn c-btn--ghost') : `<span class="c-tag">${esc(a.label)}</span>`}</li>`).join('')}</ul></section>`);
   }
-  if (!r.stats) parts.push(sourceList(r.sources, { pro }));
+  if (!r.stats && !lowRel) parts.push(sourceList(r.sources, { pro }));
   const rel = [...(r.related ?? []).map((x) => x.q), ...(r.followUps ?? [])].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
   if (rel.length) parts.push(`<section class="c-answer__related" aria-labelledby="rel-h"><h3 id="rel-h">${esc(L('relatedH'))}</h3><ul>${rel.map((q) => `<li><a href="${esc(askHref(q))}" data-ask="${esc(q)}">${esc(q)}</a></li>`).join('')}</ul></section>`);
   if (r.fallbackList && r.list?.length) { parts.unshift(`<p class="c-answer__lowconf">${esc(L('lowConf'))}</p>`); parts.push(traditionalList(r.list, L('moreH'))); }
@@ -233,41 +237,12 @@ async function renderSide(r, deps) {
 // ───────── 進階：BYOK ─────────
 function setupAdvanced() {
   const adv = document.getElementById('ask-advanced');
-  let keyInput = document.getElementById('llm-key');
   if (!adv) return;
   purgeLegacyKey();
   // 第二十三輪（26.4）：金鑰欄位只給已登入後台的同事；一般讀者看不到「進階」裡的金鑰區（揭露表仍顯示）
   const keyBlock = adv.querySelector('[data-llm-staff]');
   if (!staffSessionActive()) { if (keyBlock) keyBlock.remove(); setKey(''); return; }
   if (keyBlock) keyBlock.hidden = false;
-  const body = adv.querySelector('.c-advanced__body') ?? adv;
-  if (!keyInput) {
-    body.insertAdjacentHTML('afterbegin', '<p><label for="llm-key"><b>Anthropic API key</b></label><br><input id="llm-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" class="c-input"></p>');
-    keyInput = document.getElementById('llm-key');
-  }
-  const has = !!getKey();
-  if (has) keyInput.value = '••••••••••••';
-  keyInput.insertAdjacentHTML('afterend', `
-    <span class="c-llm-ctl">
-      <button type="button" class="c-btn c-btn--sm" data-llm="save">儲存</button>
-      <button type="button" class="c-btn c-btn--sm c-btn--ghost" data-llm="clear">清除</button>
-      <label>模型 <select data-llm="model">${llmModels().map((m) => `<option value="${m}"${m === getModel() ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
-      <label><input type="checkbox" data-llm="enabled"${llmEnabled() ? ' checked' : ''}> 使用 LLM 模式</label>
-    </span>
-    <span class="c-llm-note muted" role="status">${has ? '已設定 key（只存在這個分頁，關閉即清除）' : '未設定：使用抽取式整理（不呼叫任何模型）'}</span>
-    <small class="c-llm-privacy">同事示範用。key 只存在這個分頁的工作階段（sessionStorage <code>cdc.llmKey</code>），關閉分頁即清除；由瀏覽器直接呼叫 api.anthropic.com，不經過本站伺服器；送出前問題已遮蔽個資，只送出官方片段。用完請按「清除」。</small>`);
-  const note = adv.querySelector('.c-llm-note');
-  adv.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-llm]'); if (!b) return;
-    if (b.dataset.llm === 'save') {
-      const v = keyInput.value.trim();
-      if (v && !v.startsWith('••')) { setKey(v); try { sessionStorage.setItem(LLM_ON_KEY, '1'); } catch { /* ignore */ } keyInput.value = '••••••••••••'; note.textContent = '已儲存。重新提問即使用 LLM 模式。'; adv.querySelector('[data-llm="enabled"]').checked = true; }
-    }
-    if (b.dataset.llm === 'clear') { setKey(''); keyInput.value = ''; note.textContent = '已清除 key，回到抽取式整理。'; adv.querySelector('[data-llm="enabled"]').checked = false; }
-  });
-  adv.addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.dataset?.llm === 'model') setModel(t.value);
-    if (t.dataset?.llm === 'enabled') { try { sessionStorage.setItem(LLM_ON_KEY, t.checked ? '1' : '0'); } catch { /* ignore */ } }
-  });
+  // 第九十八輪：金鑰欄位的畫面與事件（只有已登入後台的同事用得到）搬到 llm-staff.js，用到才 import()；一般讀者不下載這段（與 llm.js 同做法）
+  import('./llm-staff.js').then((m) => m.setupStaffKey(adv, llmEnabled, LLM_ON_KEY)).catch(() => {});
 }

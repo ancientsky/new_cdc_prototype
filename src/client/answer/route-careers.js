@@ -58,5 +58,14 @@ export default function createCareersRoute(ctx) {
       daysLeft: c.deadlineAt ? Math.round((Date.parse(c.deadlineAt) - Date.parse(todayRt())) / 864e5) : null, url: c.url, applyHref: c.applyHref ?? null, applyExternal: !!c.applyExternal, stage: jobStageNow(c) })) };
     return structuredFinish(result, picked, list, { required: ['deadline'], markClosed: true });
   }
-  return { noticeTopicMiss, careersAnswer };
+  /** 第九十八輪自 core.js actionsBase 搬來（程式碼未改）：招募問題的「接下來可以」。招募問題一定先走 careersAnswer，所以本分支此時已載入 */
+  function actions(result, a) {
+    const LL = result.lang;
+    const jobSrc = (result.sources ?? []).find((s) => s.type === 'job');
+    if (jobSrc?.jobStage === 'open' && jobSrc.applyHref) a.push({ label: tr(LL, jobSrc.applyExternal ? '前往報名網站' : '線上報名', 'Apply'), href: jobSrc.applyHref, kind: /^https?:/.test(jobSrc.applyHref) ? 'external' : 'link' });
+    if (jobSrc) a.push({ label: tr(LL, '看職缺詳情', 'Vacancy details'), href: String(jobSrc.url).replace(/#.*$/, ''), kind: 'link' });
+    a.push({ label: tr(LL, '看全部職缺', 'All vacancies'), href: '/careers/', kind: 'link' });
+    return a.slice(0, 4); // 招募問題不附 1922
+  }
+  return { noticeTopicMiss, careersAnswer, actions };
 }

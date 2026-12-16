@@ -26,7 +26,7 @@
 import { CLUSTER_DESC_RE, CROSS_LANG, PARAPHRASE, topicAnchorsOf, buildLexicon, withFolk, latinStems, lc, matcherFor, ownerNameOf, tr, unwrap } from './lexicon.js';
 import { ANTIVIRAL_RE, CLOSED_MARK, NOTICE_TYPES, SCHEDULE_VACCINE_RE, VAXMAP_GROUP_OF, VAXMAP_GROUP_OF_DISEASE, WHICH_VACCINE_RE, ageHashOf, ageProfileOf, mmssOf, normTravel, normalizeNotifyTable, vaxmapHref, denguemapHref } from './structured.js';
 import { EN_STOP, VI_STOP, bigrams, detectInjection, maskPII, maskPIIDetailed, parseTimeRange, rocDate, tokenize } from './text.js';
-import { ANIMAL_RE, BITE_RE, CAREERS_DETAIL_RE, DRUGS, EXPLAIN_RE, HISTORICAL_WEIGHT, LAB_DETAIL_RE, LAB_PROCESS_RE, LAB_PUBLIC_RE, MEDIA_CUE, NEWS_CUE, OPEN_CUE, PROCUREMENT_CUE, PROCUREMENT_DETAIL_RE, PUB_CUE, QUERY_FACETS, QUERY_FUNC_RE, DISEASE_FACETS, facetsOf, RECORD_RE, RECRUIT_CUE, REFUSAL_RULES, RELEVANCE, VAX_WHERE_RE, RESEARCH_CUE, TRAVEL_CHANGE_RE, classifyIntent, focusOf, isLowRelevance, refusalCopy, titleHits } from './rules.js';
+import { ANIMAL_RE, BITE_RE, CAREERS_DETAIL_RE, DRUGS, EXPLAIN_RE, HISTORICAL_WEIGHT, LAB_DETAIL_RE, LAB_PROCESS_RE, LAB_PUBLIC_RE, MEDIA_CUE, NEWS_CUE, OPEN_CUE, PROCUREMENT_CUE, PROCUREMENT_DETAIL_RE, PUB_CUE, QUERY_FACETS, QUERY_FUNC_RE, ASK_FACETS, NO_FACET_INTENTS, DISEASE_FACETS, facetsOf, RECORD_RE, RECRUIT_CUE, REFUSAL_RULES, RELEVANCE, VAX_WHERE_RE, RESEARCH_CUE, TRAVEL_CHANGE_RE, classifyIntent, focusOf, isLowRelevance, refusalCopy, titleHits } from './rules.js';
 
 // 第四十輪（issue #77）：補接種問句（漏打、錯過、延遲、忘了打、補打）。命中就不給年齡時程表，改由檢索找補接種 FAQ
 // 第四十八輪（issue #94）：加「晚了兩個月才打」「延後接種」這類口語
@@ -56,6 +56,8 @@ const ROUTES = {
   procurement: () => import('./route-procurement.js'),
   notice: () => import('./route-notice.js'),
   'travel-changes': () => import('./route-travel-changes.js'),
+  // 第九十八輪：出國問句（travel 意圖且點名國家）的組句——旅遊建議句、近 30 天提到該國的新聞稿、行前接種通則、過舊建議的年份提醒（#198）
+  travel: () => import('./route-travel.js'),
   // 第六十五輪：同音字／注音文／鍵盤亂碼（docs/ask-search-llm.md §19）。不是意圖分支，是「照原字查不到」或問句帶注音時才載入的容錯層
   phonetic: () => import('./route-phonetic.js'),
   // 第八十輪：問句帶縣市字樣時才載入（疫苗接種點加 city=、登革熱地圖加 county=）
@@ -82,6 +84,7 @@ const FACET_CUE = /^(症狀|警示徵象|潛伏期)$/;
 /**
  * engineOpts.lazyRoutes：true ＝ 只用本引擎以 loadRoute()／answerAsync() 載入過的分支（測試用：在 Node 模擬瀏覽器第一次提問、分支都還沒下載的情況）。
  */
+
 export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
   const deps = Object.fromEntries(Object.entries(rawDeps).map(([k, v]) => [k, unwrap(v)]));
   const {
@@ -764,6 +767,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
   }
   /** 第七輪：職缺／標案階段以引擎 today 再算一次（索引建置日可能較舊）；與治理引擎 jobStageOf／tenderStageOf 同規則 */
   function todayRt() { return today ?? now().toISOString().slice(0, 10); }
+  const ageDays = (d) => (Date.parse(todayRt()) - Date.parse(d)) / 864e5;
   function jobStageNow(c) {
     if (c.manualStatus) return c.manualStatus;
     if (c.hasResult) return 'result';
@@ -851,65 +855,6 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
   }
 
   // ── 旅遊疫情建議等級（結構化快照，只轉述不推論） ──
-  const LEVEL_LABEL = { 1: '注意（Watch）', 2: '警示（Alert）', 3: '警告（Warning）' };
-  const LEVEL_ZH = { 1: '一', 2: '二', 3: '三' };
-  function travelFor(entities) {
-    // 等級一律以「依國家彙整」的等級表（country-epid-level，Diseases[]）為準；近 30 天消息只當新聞，不拿來推等級。
-    const out = [];
-    for (const c of entities.countries) {
-      const iso = String(c.id ?? '').toUpperCase();
-      const hits = travelItems.filter((t) => t.iso2 === iso || (t.name && t.name === c.name));
-      const table = hits.filter((h) => h.aggregate);
-      const news = hits.filter((h) => !h.aggregate);
-      if (!hits.length) continue;
-      let entries; let background = [];
-      if (table.length) {
-        const row = table[0];
-        // 背景提醒（ARCHITECTURE 12.1：同病同級涵蓋 ≥ 50% 國家，如新冠併發重症第一級）不逐病列，另成一句全球背景提醒
-        const details = row.details ?? [];
-        background = details.filter((d) => d.background).map((d) => ({ level: d.level, levelLabel: d.levelLabel, disease: d.disease, date: d.date }));
-        entries = details.filter((d) => !d.background).map((d) => ({ level: d.level, levelLabel: d.levelLabel, diseaseNames: [d.disease].filter(Boolean), date: d.date, advice: d.advice ?? null, area: d.area ?? null }));
-        if (!entries.length) entries = [{ level: 0, levelLabel: row.targetedLevelLabel ?? '無針對性旅遊疫情建議', diseaseNames: [], date: row.date, advice: null, none: true, targeted: true }];
-      } else {
-        entries = news.map((h) => ({ level: h.level, levelLabel: h.levelLabel, diseaseNames: h.diseaseNames, date: h.date, advice: h.advice }));
-      }
-      out.push({ iso2: iso, name: (table[0] ?? news[0]).name ?? c.name, entries, background, news });
-    }
-    return out;
-  }
-  function travelSentences(tr, lang) {
-    const sents = []; const srcs = new Map();
-    for (const c of tr) {
-      const id = `travel#${c.iso2}`;
-      const date = c.entries.map((e) => e.date).filter(Boolean).sort().at(-1) ?? null;
-      srcs.set(id, { id, contentId: `travel.${c.iso2}`, type: 'travel', title: `旅遊疫情建議 · ${c.name}`, url: `/travel/${c.iso2.toUpperCase()}/`, owner: 'unit.epidemic-intelligence', ownerName: ownerNameOf(units, 'unit.epidemic-intelligence'), reviewedAt: date, isCurrent: true, license: 'OGDL-1.0', lang: 'zh-TW' });
-      for (const e of c.entries.slice(0, 4)) {
-        if (e.none || !(Number(e.level) > 0)) {
-          sents.push({ text: lang === 'zh-TW' ? `${c.name}目前無針對性旅遊疫情建議，請遵守一般預防措施（勤洗手、防蚊、注意飲食衛生）。` : `${c.name}: no targeted travel health notice at present; follow general precautions.`, cite: [id], slot: 0, score: 9 });
-          continue;
-        }
-        const lvl = e.levelLabel ? `「${e.levelLabel}」` : e.level != null ? `第 ${e.level} 級${LEVEL_LABEL[e.level] ? `「${LEVEL_LABEL[e.level]}」` : ''}` : '';
-        const dz = e.diseaseNames.join('、') + (e.area ? `，${e.area}` : '');
-        sents.push({ text: lang === 'zh-TW' ? `${c.name}${dz ? `（${dz}）` : ''}：旅遊疫情建議${lvl}${e.date ? `，發布日 ${e.date}` : ''}。` : `${c.name}${dz ? ` (${dz})` : ''}: travel notice level ${e.level ?? '-'}${e.date ? `, issued ${e.date}` : ''}.`, cite: [id], slot: 0, score: 9 });
-        if (e.advice && lang === 'zh-TW') sents.push({ text: e.advice, cite: [id], slot: 0, score: 8 });
-      }
-    }
-    // 全球背景提醒：各國共通，只說一次（放在逐國句之後；answer() 會保留這一句）
-    const bg = new Map();
-    for (const c of tr) for (const b of c.background ?? []) if (!bg.has(`${b.disease}|${b.level}`)) bg.set(`${b.disease}|${b.level}`, b);
-    if (bg.size && tr[0]) {
-      const id = `travel#${tr[0].iso2}`;
-      const list = [...bg.values()];
-      sents.push({
-        background: true, cite: [id], slot: 0, score: 7,
-        text: lang === 'zh-TW'
-          ? `全球背景提醒：${list.map((b) => `${b.disease}第${LEVEL_ZH[b.level] ?? b.level}級${LEVEL_LABEL[b.level] ? `「${LEVEL_LABEL[b.level]}」` : ''}${b.date ? `（${b.date} 起，多數國家皆列）` : ''}`).join('、')}，遵守一般預防措施即可。`
-          : `Global background notice: ${list.map((b) => `${b.disease} level ${b.level}`).join(', ')} applies to most countries; follow usual precautions.`,
-      });
-    }
-    return { sentences: sents, sources: srcs };
-  }
-
   // ── 第七輪：職缺／標案的概要片段（意圖判定「指名某職缺」也要用，所以留在本檔；結構化回答在 route-careers.js／route-procurement.js） ──
   function overviewChunks(type, view) {
     const seen = new Set();
@@ -1031,26 +976,9 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
         a.push({ label: tr(LL, '檢驗委託申請', 'Request lab testing'), href: '/apply/', kind: 'link' });
         break;
       }
-      case 'notice': {
-        const open = (result.sources ?? []).find((s) => NOTICE_TYPES.includes(s.newsType) && !s.closed && s.applyUrl);
-        a.push({ label: tr(LL, '看全部公告', 'All notices'), href: '/notices/', kind: 'link' });
-        if (open) a.push({ label: tr(LL, open.newsType === 'procurement' ? '前往投標網站' : '前往報名網站', 'Apply / bid'), href: open.applyUrl, kind: /^https?:/.test(open.applyUrl) ? 'external' : 'link' });
-        break;
-      }
-      case 'careers': {
-        const jobSrc = (result.sources ?? []).find((s) => s.type === 'job');
-        if (jobSrc?.jobStage === 'open' && jobSrc.applyHref) a.push({ label: tr(LL, jobSrc.applyExternal ? '前往報名網站' : '線上報名', 'Apply'), href: jobSrc.applyHref, kind: /^https?:/.test(jobSrc.applyHref) ? 'external' : 'link' });
-        if (jobSrc) a.push({ label: tr(LL, '看職缺詳情', 'Vacancy details'), href: String(jobSrc.url).replace(/#.*$/, ''), kind: 'link' });
-        a.push({ label: tr(LL, '看全部職缺', 'All vacancies'), href: '/careers/', kind: 'link' });
-        return a.slice(0, 4); // 招募問題不附 1922
-      }
-      case 'procurement': {
-        const tSrc = (result.sources ?? []).find((s) => s.type === 'tender');
-        if (tSrc) a.push({ label: tr(LL, '看標案詳情', 'Tender details'), href: String(tSrc.url).replace(/#.*$/, ''), kind: 'link' });
-        if (tSrc?.pccUrl && tSrc.tenderStage === 'open') a.push({ label: tr(LL, '政府電子採購網', 'Government e-Procurement System'), href: tSrc.pccUrl, kind: 'external' });
-        a.push({ label: tr(LL, '看全部採購公告', 'All procurement notices'), href: '/procurement/', kind: 'link' });
-        return a.slice(0, 4);
-      }
+      case 'notice': a.push(...route('notice').actions(result)); break;
+      case 'careers': return route('careers').actions(result, a); // 第九十八輪：搬到 route-careers.js（招募問題一定先載入該分支）
+      case 'procurement': return route('procurement').actions(result, a);
       case 'stats':
         if (result.stats) a.push({ label: tr(LL, '下載資料集', 'Download dataset'), href: result.sources[0]?.url, kind: 'external' });
         a.push({ label: tr(LL, '開放資料與統計', 'Open data & statistics'), href: '/data/', kind: 'link' });
@@ -1085,14 +1013,18 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     const model = bm25For(pool.key, pool.chunks);
     const expanded = expandQuery(q, lang);
     const qw = queryWeights(q, expanded);
-    const all = model.docs.map((d) => ({ c: d.c, s: bm25Score(model, d, qw) })).sort((a, b) => b.s - a.s);
+    // 第九十八輪（#202）：新聞稿／致醫界通函依發布日衰減（剛發布 ×1、30 天約 ×0.85、半年以上趨近 ×0.5），同主題的較新一則排前面，
+    // 兩個月前的「流感仍處流行期」不再排第一；常設內容（疾病頁、FAQ）不衰減。old＝發布逾 30 天，畫面標「舊聞」
+    const news = (c) => /^(news|letter)$/.test(c.type) && c.publishedAt;
+    const all = model.docs.map((d) => ({ c: d.c, s: bm25Score(model, d, qw) * (news(d.c) ? 0.5 + 0.5 * 2 ** (-Math.max(0, ageDays(d.c.publishedAt)) / 60) : 1) })).sort((a, b) => b.s - a.s);
     const topS = all[0]?.s ?? 0;
     const scored = all.filter((x) => x.s > 0.5 && x.s >= topS * 0.25);
     const out = []; const seen = new Set();
     for (const { c, s } of scored) {
       if (seen.has(c.contentId) || c.isCurrent === false) continue;
       seen.add(c.contentId);
-      out.push({ id: c.contentId, title: c.docTitle ?? c.title.split(' · ')[0], summary: c.summary ?? c.sentences?.[0] ?? '', url: c.url.replace(/#.*$/, ''), reviewedAt: c.reviewedAt, ownerName: c.ownerName, type: c.type, score: Math.round(s * 100) / 100 });
+      out.push({ id: c.contentId, title: c.docTitle ?? c.title.split(' · ')[0], summary: c.summary ?? c.sentences?.[0] ?? '', url: c.url.replace(/#.*$/, ''), reviewedAt: c.reviewedAt, ownerName: c.ownerName, type: c.type, score: Math.round(s * 100) / 100,
+        ...(news(c) ? { publishedAt: c.publishedAt, old: ageDays(c.publishedAt) > 30 } : {}) });
       if (out.length >= n) break;
     }
     return out;
@@ -1192,7 +1124,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     if (!routeReady(name)) throw new RouteNotLoaded(name);
     api = ROUTE_MODS[name].default({
       clarifications, datasets, diseases, diseaseById, notifyRows, scheduleItems, travelItems, today, now, units, vaccines,
-      actionsFor, closedNow, finalizeSentences, jobStageNow, overviewChunks, poolFor, relatedQuestions, setRefusal, sourceOf, tenderStageNow, todayRt,
+      actionsFor, ageDays, closedNow, finalizeSentences, jobStageNow, overviewChunks, poolFor, relatedQuestions, setRefusal, sourceOf, tenderStageNow, todayRt,
       lex, seen: seenZh,
     });
     routeApis.set(name, api);
@@ -1259,7 +1191,8 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     const pii = maskPIIDetailed(String(rawQuery ?? '').trim().slice(0, 500));
     // 第五十三輪：病名／咬傷動物的錯字（疱疹性咽喉炎→咽峽炎、被舌咬→被蛇咬），規則與護欄見 lexicon.js nearMiss；畫面上以 termNotes 告知
     const nm = lang === 'zh-TW' ? lex.nearMiss(pii.text, seenZh) : null;
-    const q = nm ? nm.text : pii.text;
+    // 第九十八輪（#200）：英文口語「flu shot／jab」＝vaccine。同語言檢索只認字面，原本 shot 撞不到英文片段、退回中文的接種對象清單（#75 的測試只用了 vaccine 這個字）
+    const q = lang === 'en' ? (nm ? nm.text : pii.text).replace(/\b(shot|jab)s?\b/gi, 'vaccine') : nm ? nm.text : pii.text;
     const result = {
       query: pii.text, lang, view, intent: 'unknown', intentReasons: [], intentScores: {}, refused: false, disease: null, diseases: [], entities: { diseases: [], vaccines: [], countries: [] },
       termNotes: [], sentences: [], sources: [], actions: [], related: [], guards: [], confidence: 0, relevance: null, completeness: null,
@@ -1287,9 +1220,10 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     result.entities = entities;
     result.diseases = entities.diseases.map((d) => d.id);
     result.disease = entities.diseases.find((d) => !d.preset && !d.derived)?.id ?? entities.diseases.find((d) => !d.derived)?.id ?? null;
-    // 出國：目的地旅遊疫情建議列出的疾病，也作為檢索實體（問泰國 → 帶出登革熱的預防內容）
+    // 出國：目的地旅遊疫情建議列出的疾病，也作為檢索實體（問泰國 → 帶出登革熱的預防內容）。
+    // 第九十八輪：travelFor 搬到 route-travel.js（點名國家的問句才載入；這類問句幾乎都是 travel 意圖，同一題也會用到它組句）
     if (entities.countries.length && !entities.diseases.length) {
-      for (const c of travelFor(entities)) for (const e of c.entries) for (const dn of e.diseaseNames) {
+      for (const c of route('travel').travelFor(entities)) for (const e of c.entries) for (const dn of e.diseaseNames) {
         for (const d of detectEntities(dn).diseases) if (!entities.diseases.some((x) => x.id === d.id)) entities.diseases.push({ ...d, pos: 900, derived: true });
       }
     }
@@ -1494,6 +1428,17 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
       if (kept.length < chunks.length) { result.guards.push({ kind: 'code-focus', codes, dropped: chunks.length - kept.length }); kept.qWeights = chunks.qWeights; kept.model = chunks.model; chunks = kept; }
       for (const id of ids) anchorIds.add(id); // 代號對上的單元＝主題錨點（主題已確認、涵蓋率以它計、FAQ／服務頁算切題）
     }
+    // 第九十八輪（#194／#199）：問句點名的病原不在詞彙主檔（諾羅病毒、黴漿菌、頭蝨）⇒ 引擎不知道它是哪個疾病，也就不會用疾病 ID 篩片段；
+    // 原本是「會傳染多久」這類問句骨架撞到麻疹 FAQ、再由疾病投票把麻疹當主導疾病，拼出「諾羅病毒…出疹前 4 天…可經空氣傳播」。
+    // 改為只留寫到這個名稱的片段；一塊都沒有 ＝ 站上沒有這個主題 ⇒ 查無（不拿「處理天數」之類字面撞到的句子回答）。
+    // 這個病原日後收進詞彙主檔（有疾病頁），就改由疾病實體處理（retrieve 已排除別的疾病的片段），這裡自然不再介入
+    const subj = lang === 'zh-TW' && !entities.diseases.some((d) => !d.derived) ? lex.unknownSubject(q) : null;
+    if (subj && chunks.length) {
+      const kept = chunks.filter((c) => subj.forms.some((f) => hayOf(c).includes(f)));
+      result.guards.push({ kind: 'subject-focus', subject: subj.name, dropped: chunks.length - kept.length });
+      if (!kept.length) { result.relevance = 0; return setRefusal(result, 'no-match', 'ref.no-match', noMatchActions(LL)); }
+      kept.qWeights = chunks.qWeights; kept.model = chunks.model; chunks = kept;
+    }
     // 第四十八輪（issue #94／#101）：前 3 塊有主題錨點命中的內容（被鼬獾咬、晚了兩個月才打 → 漏打、外語「被狗咬」→ 動物咬傷）＝主題已確認，
     // 不因問句口語、字面涵蓋率低而判查無
     if (chunks.slice(0, 3).some((c) => anchorIds.has(c.contentId) || c._cue)) topicConfirmed = true; // 第四十九輪：問句型態錨點同理
@@ -1612,7 +1557,8 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     }
 
     // 態勢（只讀結構化欄位）
-    const sit = (result.intent === 'situation' || (result.disease && ['symptoms', 'vaccine', 'unknown'].includes(result.intent))) ? situationFor(entities, result.intent) : null;
+    // 第九十八輪（#200）：問「去哪裡打」要的是地點，疫情態勢卡不排在答案前面（#75 只擋了態勢句，卡片仍先出現）
+    const sit = (result.intent === 'situation' || (result.disease && ['symptoms', 'vaccine', 'unknown'].includes(result.intent) && !result.whereAsk)) ? situationFor(entities, result.intent) : null;
     if (sit) { result.situation = sit; result.peak = sit.items.some((i) => i.status === 'peak'); }
 
     // 信心：查詢詞被最佳片段涵蓋的比例 ＋ 實體吻合
@@ -1643,16 +1589,10 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     }
 
     if (result.intent === 'travel' && entities.countries.length) {
-      const tr = travelFor(entities);
+      const tr = route('travel').travelFor(entities);
       if (tr.length) {
         result.travel = tr;
-        const ts = travelSentences(tr, lang);
-        for (const [id, src] of ts.sources) sourceMap.set(id, src);
-        // 全球背景提醒：目的地沒有針對性建議時緊接在「目前無針對性建議」之後；有針對性建議時排在最後（有空位才出現）
-        const bgS = ts.sentences.filter((x) => x.background);
-        const main = ts.sentences.filter((x) => !x.background).slice(0, 2);
-        const noneOnly = tr.every((c) => c.entries.every((e) => e.none));
-        picked = (noneOnly ? [...main, ...bgS, ...picked] : [...main, ...picked, ...bgS]).slice(0, 4);
+        picked = route('travel').travelCompose({ q, lang, LL, view, entities, tr, picked, chunks, sourceMap, result });
         result.confidence = Math.max(result.confidence, 0.7);
       }
     } else if (result.intent === 'travel') {
@@ -1682,6 +1622,11 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
       result.list = traditionalList(q, view, lang, 8);
       result.fallbackList = true;
     }
+    // 第九十八輪（#194／#199）：問句類型（ASK_FACETS）的資訊不在已選的句子裡，先從同一批片段（已依疾病／主題篩過）找一句補在最前面，找不到才算缺口（下方處理）
+    const hasFacet = (f, t) => f.a.test(t) && (!f.n || f.n.test(t));
+    let gap = !NO_FACET_INTENTS.test(result.intent) && ASK_FACETS.find((f) => f.q.test(q) && !picked.some((p) => hasFacet(f, p.text)));
+    const fill = gap && chunks.find((c) => (c.sentences ?? []).some((t) => hasFacet(gap, t)));
+    if (fill) { sourceMap.set(fill.id, sourceOf(fill)); picked = [{ text: fill.sentences.find((t) => hasFacet(gap, t)), cite: [fill.id], chunk: fill }, ...picked].slice(0, view === 'pro' ? 5 : 4); gap = null; }
     picked = noteConflicts(picked, result);
     picked = markNotices(picked, result);
     finalizeSentences(result, picked, sourceMap);
@@ -1699,6 +1644,23 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     if (isLowRelevance(result) && c0 && (generic ? !d1 || !c0.diseases?.length || c0.diseases.includes(d1) : (c0.diseases ?? []).includes(d1))
       && (QUERY_FACETS.some((re) => re.test(q) && re.test(`${c0.question ?? c0.title} ${p0.text}`)) || (p0.facet && (c0.diseases ?? []).includes(d1)) || (generic && (anchorIds.has(c0.contentId) || (labProc && c0._cue) || formMatch(q, c0.question ?? c0.title, [...(c0.diseases ?? []), d1]))))) {
       result.topicMatch = generic ? c0.type : 'disease'; result.guards.push({ kind: 'topic-match', id: c0.id });
+    }
+    // 第九十八輪（#194／#199）：問句類型（費用、症狀、傳染期、消毒）要有答案句講到；都沒有 ⇒ 明說「站內沒有○○的費用資訊」，不讓旁邊的句子冒充答案。
+    // 症狀、傳染期、消毒問的就是那一面，缺了 ⇒ 整題查無並連到最相關的頁面；費用缺口在主題對（句子出自問句點名的疾病／疫苗、相關度不低）時照答，句子前加說明
+    if (gap) {
+      const V = vaccines.find((v) => v.id === entities.vaccines[0]?.id); const D = diseaseById.get(result.disease);
+      const X = LL === 'zh-TW' ? (V?.name ?? D?.name ?? subj?.name ?? '這個主題') : (V?.nameEn ?? (D ? `${D.nameEn}${result.intent === 'vaccine' ? ' vaccine' : ''}` : ''));
+      const text = tr(LL, `站內沒有${X}的${gap.zh}資訊，${gap.key === 'cost' ? '費用請洽接種院所或' : '請'}撥 1922 洽詢。`, `This site has no information on ${gap.en}${X ? ` for ${X}` : ''}. Please ${gap.key === 'cost' ? 'ask the clinic or ' : ''}call 1922.`);
+      result.guards.push({ kind: 'facet-gap', facet: gap.key });
+      const about = !(D || V) || picked.some((p) => (p.chunk?.diseases ?? []).includes(D?.id) || (p.chunk?.vaccines ?? []).includes(V?.id));
+      // 只有「費用」缺口在主題對時照答加註（狂犬病疫苗的劑數、對象仍有用）；症狀、傳染期、消毒是問題本身，缺了就查無
+      if (gap.key !== 'cost' || subj || isLowRelevance(result) || !about) {
+        const top = chunks[0];
+        setRefusal(result, 'no-match', 'ref.no-match.facet', [...(top ? [{ label: tr(LL, `看最相關的頁面：${top.docTitle ?? top.title.split(' · ')[0]}`, `Closest page: ${top.docTitle ?? top.title}`), href: top.url.replace(/#.*$/, ''), kind: 'link' }] : []), ...noMatchActions(LL)]);
+        result.refusal.text = text; result.facetGap = gap.key;
+        return result;
+      }
+      result.facetGap = gap.key; result.notes = [text];
     }
     result.completeness = completenessOf(result.intent, result.sentences, { situation: !!sit, q });
     result.actions = actionsFor(result, entities, sit);
