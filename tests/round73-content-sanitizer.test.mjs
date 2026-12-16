@@ -152,9 +152,12 @@ test('text.js：5 萬字輸入在 100 ms 內返回；短輸入行為不變', () 
     () => maskPII('1.'.repeat(25000)),
     () => maskPIIDetailed('09'.repeat(25000)),
   ];
+  // 第九十七輪：取 3 次中最快的一次。這條防的是正規式災難性回溯（5 萬字會是數秒、每次都慢）；平常約 27 ms。
+  // CI 讓 npm test 與 axe 同時跑後，單次量測曾因搶 CPU 跳到 127 ms——那是機器忙，不是程式變慢；取最小值濾掉這種雜訊，門檻不放寬。
   for (const f of cases) {
-    const t0 = performance.now(); f(); const ms = performance.now() - t0;
-    assert.ok(ms < 100, `${f} 花了 ${ms.toFixed(1)} ms`);
+    let ms = Infinity;
+    for (let i = 0; i < 3 && ms >= 100; i++) { const t0 = performance.now(); f(); ms = Math.min(ms, performance.now() - t0); }
+    assert.ok(ms < 100, `${f} 3 次中最快仍花了 ${ms.toFixed(1)} ms`);
   }
   assert.deepEqual(parseTimeRange('近 3 年的登革熱病例'), parseTimeRange('近 3 年的登革熱病例'.slice(0, 2000)));
   assert.equal(maskPII('我的電話 0912345678'), maskPII('我的電話 0912345678'.slice(0, 2000)));
