@@ -930,7 +930,7 @@ async function llmSummary(btn) {
     const r = await modelSummary({ title: val('#f-title'), transcript });
     if (!r) { note().textContent = '沒有可用的模型服務（示範站：到 /ask/「進階」輸入自己的金鑰；正式環境由閘道提供）。目前的摘要是抽取式，可直接編輯。'; return; }
     sel.summary = r.summary; autosave();
-    const msg = r.provider === 'llm' ? `已換成模型改寫的摘要（${r.model || r.via}），數字都核對過出現在逐字稿。請確認語意正確再送出。` : (r.note || '目前是抽取式摘要。');
+    const msg = r.provider === 'llm' ? `已換成模型改寫的摘要（${r.model || r.via}），摘要裡的數字都能在逐字稿正文找到（只核對數字有出處，不代表意思已查證）。請對照逐字稿確認語意正確再送出。` : (r.note || '目前是抽取式摘要。');
     paintResultKeepFocus();
     note().textContent = msg;
   } catch (e) { note().textContent = `產生失敗：${e?.message ?? e}`; } finally { const b = $('#sum-llm'); if (b) b.disabled = false; }

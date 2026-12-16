@@ -64,6 +64,8 @@ export function initMediaAssist(opts) {
   const result = $('#x-txa-result');
   const opts3 = ['#x-txa-cap', '#x-txa-yt', '#x-txa-video'].map((s) => $(s));
   let undo = null, cancelled = false;
+  /** 上一次上傳、看起來像滾動但沒去重的字幕檔（#222：讓同事自己決定要不要去重） */
+  let capFile = null;
 
   const say = (t, tone = '') => { msg.textContent = t; msg.className = `adm-txa__msg${tone ? ` is-${tone}` : ''}`; };
   function busy(label) {
@@ -97,6 +99,7 @@ export function initMediaAssist(opts) {
     $('#x-txa-restitle').textContent = `已填入逐字稿：${md.length.toLocaleString('en-US')} 字`;
     $('#x-txa-resdetail').textContent = `${detail}${simp.length ? `。偵測到簡體字「${simp.slice(0, 8).join('')}」，請改成繁體` : ''}${machine ? '。這是機器產生的，校對後請勾選下方「我已逐句校對」' : '。請對照影片快速看一次'}。`;
     $('#x-txa-undo').hidden = !undo.md.trim();
+    $('#x-txa-dedupe').hidden = !capFile;
     say(`已填入逐字稿 ${md.length} 字。${simp.length ? '有簡體字要改。' : ''}`, '');
     opts.onChange?.();
     return true;
@@ -117,11 +120,21 @@ export function initMediaAssist(opts) {
     const r = C.parseCaptions(raw, f.name);
     if (!r.cues.length) { say('這個檔案讀不到字幕內容（支援 .srt、.vtt、.sbv、純文字）。', 'err'); return; }
     const lang = C.captionLangFrom(f.name, raw);
-    if (apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${f.name}：${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}${r.rolling ? '，已去掉 YouTube 自動字幕的滾動重複' : ''}${lang ? `，已勾選字幕語言 ${lang}` : ''}`) && lang) {
+    // #222：手動上傳的檔案預設保留原句；只有檔案帶自動字幕的逐字時間標記才自動去重。「看起來像滾動」只提示，由同事按鈕決定
+    capFile = r.rollingSuspect ? { raw, name: f.name } : null;
+    const rollNote = r.rolling ? '，檔案帶自動字幕的逐字時間標記，已去掉滾動重複' : r.rollingSuspect ? '。有些相連段落重複上一段；已保留原句，若確定是自動滾動字幕可按「去掉滾動重複」' : '';
+    if (apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${f.name}：${r.format.toUpperCase()} ${r.cues.length} 段${r.errors.length ? `，${r.errors.length} 段格式有誤已略過` : ''}${rollNote}${lang ? `，已勾選字幕語言 ${lang}` : ''}`) && lang) {
       const cb = document.querySelector(`input[name="captions"][value="${lang}"]`);
       if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
     }
   }
+  $('#x-txa-dedupe').addEventListener('click', () => {
+    if (!capFile) return;
+    const r = C.parseCaptions(capFile.raw, capFile.name, { rolling: true });
+    const name = capFile.name;
+    capFile = null;
+    apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), 'captions-file', `${name}：依你的選擇當作自動滾動字幕，已去掉滾動重複（剩 ${r.cues.length} 段）。可按「復原」回到保留原句的版本`);
+  });
   $('#x-txa-cap').addEventListener('click', () => $('#x-txa-capfile').click());
   $('#x-txa-capfile').addEventListener('change', (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) fromCaptionFile(f); });
 
@@ -136,8 +149,11 @@ export function initMediaAssist(opts) {
     try {
       const res = await gw.post('/ai/youtube-captions', { youtubeId: id });
       if (!res.ok) throw fail(res);
-      const r = C.parseCaptions(res.data.text, 'x.vtt');
       const asr = res.data.track?.kind === 'asr';
+      // #222：只有 YouTube 回報是自動字幕軌（asr）才去重；人工上傳到 YouTube 的字幕軌保留原句
+      const r0 = C.parseCaptions(res.data.text, 'x.vtt', { rolling: false });
+      const r = asr && r0.rollingSuspect ? C.parseCaptions(res.data.text, 'x.vtt', { rolling: true }) : r0;
+      capFile = null;
       apply(C.cuesToTranscript(r.cues, { chapters: opts.getChapters() }), asr ? 'youtube-asr' : 'youtube-captions', `字幕軌：${res.data.track?.name || res.data.track?.language || '—'}${asr ? '（YouTube 自動字幕）' : ''}${res.data.provider === 'mock' ? '（示範資料）' : ''}`);
     } catch (e) { say(e.message, 'err'); } finally { busy(''); }
   });
@@ -214,9 +230,9 @@ export async function modelSummary({ title, transcript }) {
   }
   if (!byokKey()) return null;
   const { json, model } = await byokCall({ system: C.SUMMARY_SYSTEM_PROMPT, user: C.summaryUserText({ title, transcript }), schema: C.SUMMARY_SCHEMA, maxTokens: 1024 });
-  const g = C.guardSummary(json?.summary, transcript);
+  const g = C.guardSummary(json?.summary, transcript, { keyPoints: json?.keyPoints });
   if (!g.ok) return { summary: C.summarizeTranscript(transcript, { title }).summary, provider: 'extractive', model, note: `模型摘要未通過檢查（${g.problems.join('；')}），改用抽取式摘要` };
-  return { summary: g.summary, keyPoints: json.keyPoints ?? [], provider: 'llm', model, via: 'BYOK' };
+  return { summary: g.summary, keyPoints: g.keyPoints, provider: 'llm', model, via: 'BYOK' };
 }
 /** 摘要改寫按鈕要不要出現：有閘道且接了模型、或有 BYOK 金鑰 */
 export async function canModelSummary() {

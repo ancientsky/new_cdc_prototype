@@ -466,9 +466,17 @@ document.addEventListener('click', (e) => {
   const box = document.querySelector('[data-player]');
   const t0 = Number(seek.dataset.seek) || 0;
   if (box && loadPlayer(box, t0)) { box.scrollIntoView({ block: 'center', behavior: scrollBehavior() }); return; }
-  // 示意影片：展開逐字稿
+  // 示意影片（沒有可播放的影片）：展開逐字稿，焦點移到該章節的逐字稿段落「[mm:ss] …」（找不到就移到逐字稿本文開頭）。
+  // 第一百輪 #235：只捲動不移焦點，鍵盤使用者的焦點會留在已捲出畫面的章節按鈕，下一個 Tab 也落在視窗外。
   const tr = document.getElementById('transcript');
-  if (tr) { tr.open = true; tr.scrollIntoView({ block: 'start', behavior: scrollBehavior() }); }
+  if (!tr) return;
+  tr.open = true;
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = `[${pad(Math.floor(t0 / 60))}:${pad(t0 % 60)}]`;
+  const to = [...tr.querySelectorAll('strong')].find((x) => x.textContent.startsWith(stamp))?.parentElement ?? tr.lastElementChild;
+  to.tabIndex = -1;
+  to.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+  to.focus({ preventScroll: true });
 });
 /* #t=秒（答案頁引用連結）：捲到對應章節、標示，並讓播放器之後從該秒開始 */
 function applyHashTime() {
