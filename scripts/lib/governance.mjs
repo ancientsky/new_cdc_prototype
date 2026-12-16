@@ -75,6 +75,7 @@ import { siteOrigin } from '../../site.config.mjs';
 import { loadLanes, laneOfItem, isScheduled, isPublic, nowOf, publishAtMs, taipeiDate, taipeiTime } from './lanes.mjs';
 import { themeState, windowOf } from './theme.mjs';
 import { interactivesState, interactiveStatus } from './interactives.mjs';
+import { DATASET_FREQ_DAYS, datasetFreshness, licenseStatus, catalogSyncStatus } from './dataset-meta.mjs';
 
 // ───────────────────────── 常數與對照表 ─────────────────────────
 
@@ -134,6 +135,7 @@ export const TODO_KIND_LABELS = {
   'content-conflict-fix': '說法不一致已判定，待修正內容',
   'content-unverified': '內容待權責單位確認',
   'intl-feed-held': '國際疫情匯入整批保留',
+  'catalog-sync-failed': '資料目錄自動同步失敗',
   'intl-feed-unmapped': '國際疫情對不上主檔',
   // 第七十八輪：短網址（docs/shortlinks.md；scripts/lib/shortlinks.mjs 在治理之後以 addLateTodos 加入）
   'shortlink-broken': '短網址目標失效',
@@ -195,7 +197,8 @@ export const SEVERITY_RANK = { high: 0, medium: 1, low: 2 };
 /** 資料集更新頻率容許天數（含緩衝）。
  * 第八十輪：twice-daily＝1.5 天（36 小時），與疫苗地圖 freshness.yml、v1/vaccine-sites 元件的 36 小時門檻同一個數字
  * （docs/vaxmap-integration.md 2.3「時效告警對齊」）。lastUpdated 只到日，所以實際是「落後 2 個日曆日」才逾期；小時級的判斷在元件端。 */
-export const DATASET_FREQ_DAYS = { 'twice-daily': 1.5, daily: 2, weekly: 10, monthly: 40, quarterly: 100, yearly: 380, irregular: Infinity };
+// 第九十八輪（#203）：數字與判斷搬到 dataset-meta.mjs（datasetFreshness），網頁、API、待辦共用同一個函式；這裡轉出維持既有 API
+export { DATASET_FREQ_DAYS };
 /** 正本修訂 → 民眾端衍生內容完成期限（7.7） */
 export const BASIS_REVISION_DAYS = 7;
 /** 中文更新 → 譯文複核期限 */
@@ -866,16 +869,29 @@ export function applyGovernance(site) {
 
   // ── R6 資料集時效與授權 ──
   for (const ds of site.collections.datasets ?? []) {
-    const limit = DATASET_FREQ_DAYS[ds.updateFrequency] ?? Infinity;
-    ds.gov.datasetLagDays = ds.lastUpdated ? daysBetween(ds.lastUpdated, today) : null;
-    ds.gov.datasetDueAt = ds.lastUpdated && limit !== Infinity ? addDays(ds.lastUpdated, Math.floor(limit)) : null;
-    ds.gov.datasetOverdue = ds.gov.datasetLagDays != null && limit !== Infinity ? ds.gov.datasetLagDays > limit : false;
+    // 第九十八輪（#203）：/data/ 的「逾期」、API governance.dataFreshness、這裡的待辦都讀同一個 datasetFreshness()
+    const fresh = datasetFreshness(ds, today);
+    ds.gov.dataFreshness = fresh;
+    ds.gov.datasetLagDays = fresh.lagDays;
+    ds.gov.datasetDueAt = fresh.expectedBy;
+    ds.gov.datasetOverdue = fresh.stale;
     ds.gov.licenseStandard = cfg.licenses.allowed.includes(ds.license);
+    ds.gov.licenseStatus = licenseStatus(ds, cfg.licenses.allowed); // #204：ok／nonstandard／pending
     if (ds.status !== 'published') continue;
     if (ds.gov.datasetOverdue) addTodo({ id: `dataset-overdue:${ds.id}`, kind: 'dataset-overdue', item: ds, dueAt: ds.gov.datasetDueAt, severity: 'medium',
       text: `資料集「${ds.title}」更新頻率 ${ds.updateFrequency}，最後更新 ${ds.lastUpdated}（已 ${ds.gov.datasetLagDays} 日），逾期未更新` });
     if (!ds.gov.licenseStandard) addTodo({ id: `license-missing:${ds.id}`, kind: 'license-missing', item: ds, dueAt: ds.reviewedAt, severity: 'medium',
       text: `資料集「${ds.title}」授權「${ds.license ?? '未標示'}」非標準授權（${cfg.licenses.allowed.join('、')}）${ds.licenseNote ? `；說明：${ds.licenseNote}` : ''}` });
+  }
+
+  // 第九十八輪（#203）：CKAN 目錄自動同步失敗 ⇒ 資訊室待辦（每日待辦彙整也會列出）。以前 npm run fetch 失敗只在 Actions 記錄裡一行
+  //「fetch failed」，步驟又設 continue-on-error，兩個半月沒人發現目錄停在 10/1 的示意快照。
+  const ckanSync = catalogSyncStatus(site.snapshots?.ckan);
+  if (ckanSync.failing) {
+    const at = ckanSync.lastAttempt?.date ?? today;
+    addTodo({ id: 'catalog-sync-failed', kind: 'catalog-sync-failed', itemId: 'snapshot.ckan-packages', itemType: 'snapshot', itemTitle: '資料目錄（CKAN）', owner: 'unit.it',
+      dueAt: addDays(at, 1), severity: 'high', href: '/data/', reason: ckanSync.lastAttempt?.reason ?? null,
+      text: `資料目錄（data.cdc.gov.tw CKAN）${at} 自動同步失敗（${ckanSync.lastAttempt?.reason ?? '原因不明'}），目錄停在 ${ckanSync.syncedAt ?? '—'} 的${ckanSync.live ? '' : '示意'}快照。請確認 GitHub Actions 能否連到 data.cdc.gov.tw（docs/open-data-catalog.md §2）` });
   }
 
   // ── 態勢層 ──

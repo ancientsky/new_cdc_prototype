@@ -204,7 +204,7 @@ export function render(ctx) {
       <section class="pf-card" aria-labelledby="sit-h">
         <h2 id="sit-h" style="font-size:var(--fs-lg);margin:0">${T.sit}</h2>
         ${sitItems.length ? html`
-        <div class="pf-table-wrap"><table class="pf-table">
+        <div class="pf-table-wrap" role="region" tabindex="0" aria-label="${en ? 'Outbreak table (scrolls sideways)' : '疫情表（表格，可左右捲動）'}"><table class="pf-table">
           <thead><tr><th scope="col">${en ? 'Disease' : '疾病'}</th><th scope="col">${T.status}</th><th scope="col">${T.metric}</th></tr></thead>
           <tbody>${sitItems.map((i) => {
             const d = site.diseaseMasterById?.get(i.disease);

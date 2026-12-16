@@ -19,6 +19,7 @@ import { config, siteOrigin } from '../../site.config.mjs';
 import { mdToText } from './markdown.mjs';
 import { pathOf, mdPathOf } from './governance.mjs';
 import { toIsoDateTimeTW as dt } from './dates.mjs';
+import { distributionOf } from './dataset-meta.mjs';
 
 /** cdc: 詞彙前綴；說明在 /developers/#vocab-<term> */
 export const CDC_VOCAB = () => `${siteOrigin()}/developers/#vocab-`;
@@ -386,8 +387,10 @@ function audienceOf(item) {
 export function datasetJsonLd(ctx, item) {
   const pts = item.series?.points ?? [];
   const temporal = pts.length ? `${pts[0].t}/${pts.at(-1).t}` : item.publishedAt ? `${item.publishedAt}/..` : undefined;
-  const dists = (item.resources?.length ? item.resources : (item.formats ?? []).map((f) => ({ format: f, url: item.canonicalUrl })))
-    .map((r) => clean({ '@type': 'DataDownload', name: r.name, encodingFormat: r.format, contentUrl: r.url ?? item.canonicalUrl }));
+  // 第九十八輪（#205）：DataDownload.contentUrl 必須是檔案。以前沒有檔案網址時用 canonicalUrl（資料集介紹頁）充數，
+  // 搜尋引擎與 AI 代理會把一頁 HTML 當成 CSV 下載。現在只輸出確定是檔案的（isDownloadUrl），encodingFormat 用 IANA media type
+  const dists = (item.resources ?? []).map(distributionOf).filter((r) => r.downloadURL)
+    .map((r) => clean({ '@type': 'DataDownload', name: r.name, encodingFormat: r.mediaType ?? r.format, contentUrl: linkAbs(ctx, r.downloadURL) }));
   return clean({
     ...baseOf(ctx, item, 'Dataset'), url: item.canonicalUrl ?? abs(ctx, pathOf(item)),
     name: tr(ctx, item, 'title'), description: tr(ctx, item, 'summary'),
@@ -396,7 +399,7 @@ export function datasetJsonLd(ctx, item) {
     spatialCoverage: TAIWAN, temporalCoverage: temporal,
     dateModified: dt(item.lastUpdated ?? item.reviewedAt),
     creator: unitOrg(ctx, item.owner), isAccessibleForFree: true,
-    sameAs: item.mirrors ?? [], distribution: dists,
+    sameAs: item.mirrors ?? [], distribution: dists.length ? dists : undefined,
     includedInDataCatalog: { '@type': 'DataCatalog', name: '疾病管制署資料開放平臺', url: config.openDataOrigin },
     measurementTechnique: item.series?.label,
     'cdc:updateFrequency': item.updateFrequency, 'cdc:category': item.category, 'cdc:datasetOverdue': !!item.gov?.datasetOverdue,

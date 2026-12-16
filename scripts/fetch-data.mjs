@@ -34,6 +34,7 @@ import { LEVEL_TEXT, LEVEL_NONE, pick, normalizeLevel, toISODate, normalizeTrave
 import { importDenguemap, taipeiMinute } from './lib/denguemap.mjs';
 import { importVaxmap } from './lib/vaxmap.mjs';
 import { config as siteConfig } from '../site.config.mjs';
+import { describeFetchError, reportFetchResults } from './lib/fetch-report.mjs';
 
 // 欄位正規化移到 scripts/lib/travel-normalize.mjs（第四十三輪：國際疫情匯入器也要用，避免循環匯入）；這裡轉出維持既有 API
 export { LEVEL_TEXT, LEVEL_NONE, normalizeLevel, toISODate, normalizeTravelRow };
@@ -52,6 +53,10 @@ const VAXMAP_ONLY = args.has('--vaxmap');
 const UA = 'cdc-ai-ready-prototype/0.2 (+github pages build)';
 const TIMEOUT_MS = 20000;
 const log = (...m) => console.log('[fetch]', ...m);
+// 第九十八輪（#203）：每個來源的成敗，結束時寫進 GitHub Actions 執行摘要並發 ::warning::（scripts/lib/fetch-report.mjs）
+/** @type {{ label: string, ok: boolean, detail?: string|null }[]} */
+const RESULTS = [];
+const record = (label, ok, detail = null) => RESULTS.push({ label, ok, detail });
 
 // ── HTTP ─────────────────────────────────────────────
 async function getJSON(url, extraHeaders = {}) {
@@ -62,6 +67,10 @@ async function getJSON(url, extraHeaders = {}) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     return JSON.parse(text.replace(/^﻿/, ''));
+  } catch (e) {
+    // 第九十八輪（#203）：「fetch failed」補上 e.cause（ECONNRESET／ENOTFOUND／逾時…），快照的 lastLiveAttempt.reason 才看得出是被擋還是 DNS
+    if (e?.cause) throw new Error(describeFetchError(e));
+    throw e;
   } finally { clearTimeout(timer); }
 }
 
@@ -73,6 +82,9 @@ function writeSnapshot(file, meta, data) {
   const prev = readSnapshot(file)?.meta ?? {};
   const out = { meta: { ...prev, ...meta, mode: 'live', fetchedAt: new Date().toISOString(), count: Array.isArray(data) ? data.length : null }, data };
   delete out.meta.note; // live 資料不沿用快照的「示意」說明
+  // 第九十八輪（#203）：成功就把上一次失敗紀錄換掉；以前 ...prev 會把舊的 ok:false 一直帶著，後台永遠顯示「同步失敗」
+  out.meta.lastLiveAttempt = { at: out.meta.fetchedAt, ok: true };
+  record(meta.label, true, `${out.meta.count ?? '?'} 筆`);
   if (DRY) { log(`(dry) 不寫入 ${file}：${out.meta.count ?? '?'} 筆`); return; }
   fs.mkdirSync(SNAPSHOTS, { recursive: true });
   fs.writeFileSync(path.join(SNAPSHOTS, file), JSON.stringify(out, null, 2) + '\n');
@@ -81,6 +93,7 @@ function writeSnapshot(file, meta, data) {
 function keepSnapshot(file, s, err) {
   const exists = fs.existsSync(path.join(SNAPSHOTS, file));
   log(`✗ ${s.label}（${err.message}）→ ${exists ? '沿用既有快照' : '建立空快照'}`);
+  record(s.label, false, err.message);
   if (exists && !DRY) {
     // 保留 data；只在 meta 記錄這次 live 失敗／被拒的原因，後台「資料目錄」可顯示。
     const snap = readSnapshot(file);
@@ -760,6 +773,7 @@ export function syncDenguemapDataset(snapshot, { dry = false, datasetsDir = DATA
 }
 async function refreshDenguemap() {
   const r = await importDenguemap({ config: siteConfig, snapshotsDir: SNAPSHOTS, dry: DRY, logger: log });
+  record('登革熱地圖疫情摘要', r.ok, r.ok ? null : r.error);
   if (r.ok && !NO_SYNC) { const d = syncDenguemapDataset(r.snapshot, { dry: DRY }); if (d.length) log(`  資料目錄 ${DENGUEMAP_DATASET_FILE}：${d.join('、')}${DRY ? '（dry，未寫入）' : ''}`); }
 }
 
@@ -781,6 +795,7 @@ export function syncVaxmapDataset(snapshot, { dry = false, datasetsDir = DATASET
 async function refreshVaxmap() {
   const counties = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'master', 'counties.json'), 'utf8')).counties;
   const r = await importVaxmap({ config: siteConfig, counties, snapshotsDir: SNAPSHOTS, dry: DRY, logger: log });
+  record('疫苗地圖院所與庫存', r.ok, r.ok ? null : (r.error ?? null));
   if (r.ok && !NO_SYNC) { const d = syncVaxmapDataset(r.snapshot, { dry: DRY }); if (d.length) log(`  資料目錄 ${VAXMAP_DATASET_FILE}：${d.join('、')}${DRY ? '（dry，未寫入）' : ''}`); }
 }
 
@@ -799,7 +814,15 @@ async function main() {
     await refreshDenguemap();
     await refreshVaxmap();
     for (const s of SOURCES) {
-      if (s.importer) { try { await importTravelEpidemic(); } catch (e) { keepSnapshot(s.file, s, e); } continue; }
+      if (s.importer) {
+        try {
+          const r = await importTravelEpidemic();
+          // 連線失敗時 keepSnapshot 已記錄；這裡補「抓到了但整批保留／解析失敗」與成功兩種
+          if (r.ok) record(s.label, true, null);
+          else if (r.plan || !RESULTS.some((x) => x.label.startsWith('國際重要疫情'))) record(s.label, false, r.error ?? '整批保留（見後台國際疫情匯入紀錄）');
+        } catch (e) { keepSnapshot(s.file, s, e); }
+        continue;
+      }
       try { const data = s.pick(await getJSON(s.url)); writeSnapshot(s.file, { sourceUrl: s.url, label: s.label, ...(s.meta?.(data) ?? {}) }, data); s.after?.(data); } catch (e) { keepSnapshot(s.file, s, e); }
     }
     try {
@@ -820,4 +843,9 @@ async function main() {
 }
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isCli) main().catch((e) => { log(`未預期錯誤（${e.message}）→ 保留既有快照`); }).finally(() => { process.exitCode = 0; });
+const reportMode = () => (DENGUEMAP_ONLY || VAXMAP_ONLY ? [DENGUEMAP_ONLY && '--denguemap', VAXMAP_ONLY && '--vaxmap'].filter(Boolean).join(' ') : SYNC_ONLY ? '--sync-only' : 'full');
+if (isCli) main().catch((e) => { log(`未預期錯誤（${e.message}）→ 保留既有快照`); record('fetch-data 主流程', false, e.message); }).finally(() => {
+  // 第九十八輪（#203）：失敗看得見——Actions 執行摘要＋每個失敗來源一則 ::warning::；仍 exit 0（快照照常可用，不讓建置停擺）
+  if (!CHECK_LINKS && !REAGGREGATE) for (const w of reportFetchResults(RESULTS, { mode: reportMode() })) console.log(w);
+  process.exitCode = 0;
+});

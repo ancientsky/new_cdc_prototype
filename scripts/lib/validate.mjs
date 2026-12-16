@@ -23,6 +23,7 @@ import { facilityListProblems } from '../../src/client/facility-rules.js';
 import { reportSeriesProblems } from '../../src/client/report-rules.js';
 import { shortlinkProblems, tokenConflicts } from '../../src/client/shortlink-rules.js';
 import { travelRegionProblems } from '../../src/client/travel-matrix-rules.js';
+import { datasetMetaFindings } from './dataset-meta.mjs';
 
 const SCHEMAS = path.join(ROOT, 'schemas');
 
@@ -88,6 +89,21 @@ export function pendingReviewWarnings(site) {
     if (item.status === 'published' && item.verification?.status === 'pending' && at && at === item.reviewedAt && at === item.publishedAt) out.push(`${item.__file}: ${PENDING_REVIEW_MSG}（publishedAt／reviewedAt／aiWhitelist.approvedAt 都是 ${at}）`);
   }
   return out;
+}
+
+/**
+ * 第九十八輪（#204／#205，docs/open-data-catalog.md）：資料目錄的建置警告（不擋建置）。
+ * 每筆資料集一行，合併該筆的所有問題：資源網址是介紹頁、schemaUrl 是介紹頁、授權待確認。
+ * 不擋建置的原因：真正的檔案網址與授權要由權責單位提供（沙箱連不到 data.cdc.gov.tw，不能自己編網址）；擋下來只會讓整站停擺。
+ * 硬性錯誤另在 validateSite：「未標示」授權卻沒有 licenseNote 說明誰在確認。
+ */
+export function datasetWarnings(site) {
+  const byId = new Map();
+  for (const f of datasetMetaFindings(site.collections.datasets ?? [], site.config.licenses.allowed)) {
+    if (!byId.has(f.id)) byId.set(f.id, { file: f.file, msgs: [] });
+    byId.get(f.id).msgs.push(f.msg);
+  }
+  return [...byId.values()].map((x) => `${x.file}: ${x.msgs.join('；')}`);
 }
 
 // ───────────────────────── 第六十七輪：內容屬單位不屬個人 ─────────────────────────
@@ -204,6 +220,9 @@ export function validateSite(site) {
     for (const ref of item.diseases ?? []) if (!diseaseIds.has(ref)) push(item.__file, `diseases ${ref} 不在傳染病主檔`);
     if (item.type === 'document' && item.supersedes && !ids.has(item.supersedes)) push(item.__file, `supersedes ${item.supersedes} 不存在`);
     if (!site.config.licenses.allowed.includes(item.license) && !item.licenseNote) push(item.__file, `license ${item.license} 非標準授權且未填 licenseNote`);
+    // 第九十八輪（#204）：已發布的資料集授權待確認（未標示／licenseNote 寫待確認），可以上架但要有 licenseNote 寫明「誰在確認」；
+    // 上面那條已擋「非標準且沒說明」，這條補「沒有授權字串」的情形（空字串會被 schema 放過）
+    if (item.type === 'dataset' && item.status === 'published' && !String(item.license ?? '').trim()) push(item.__file, 'license 不可空白；授權未定請填「未標示」並在 licenseNote 寫明待哪個單位確認');
     if (item.type === 'disease' && !diseaseIds.has(item.id)) push(item.__file, `疾病頁 ${item.id} 不在傳染病主檔`);
     if (item.type === 'labtest' && !diseaseIds.has(item.disease)) push(item.__file, `labtest.disease ${item.disease} 不在傳染病主檔`);
     if (item.type === 'media' && !(item.basedOn?.length)) push(item.__file, `影音素材必須填 basedOn（依據正本），見規劃 7.7`);

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { config } from '../site.config.mjs';
 import { loadSite, ROOT } from './lib/load.mjs';
-import { validateSite, contentWarnings, pendingReviewWarnings } from './lib/validate.mjs';
+import { validateSite, contentWarnings, pendingReviewWarnings, datasetWarnings } from './lib/validate.mjs';
 import { applyGovernance, overdueAsOf } from './lib/governance.mjs';
 import { buildSearchIndex } from './lib/index-builder.mjs';
 import { applyConsistency } from './lib/consistency.mjs';
@@ -75,6 +75,7 @@ async function main() {
   for (const w of assetReport.warnings) console.warn('  ⚠ [assets]', w);
   for (const w of contentWarnings(site)) console.warn('  ⚠ [內容]', w);
   for (const w of pendingReviewWarnings(site)) console.warn('  ⚠ [待確認]', w); // 第四十八輪（issue #93）：只警告
+  for (const w of datasetWarnings(site)) console.warn('  ⚠ [資料目錄]', w); // 第九十八輪（#204／#205）：介紹頁當下載、授權待確認；只警告
   for (const w of personalAccountWarnings()) console.warn('  ⚠ [發布名單]', w); // 第六十七輪：名單寫個人帳號，人員異動就過時；只警告
   // 第三十輪（#55）：個資掃描（content/、data/snapshots/、會複製到 dist 的內容附件）。命中就是治理門檻錯誤，--check 與正式建置都會失敗；表單端點設定矛盾（post 沒端點等）也一樣
   const errors = [...validateSite(site), ...assetReport.errors.map((e) => `[assets] ${e}`), ...piiErrors(ROOT), ...formErrors(config), ...askLogErrors(config), ...analyticsErrors(config), ...adminOriginErrors(config)];

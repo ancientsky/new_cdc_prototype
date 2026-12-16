@@ -15,8 +15,19 @@
     "updateFrequency": { "enum": ["twice-daily", "daily", "weekly", "monthly", "quarterly", "yearly", "irregular"] },
     "lastUpdated": { "type": "string", "format": "date" },
     "formats": { "type": "array", "items": { "type": "string" } },
-    "schemaUrl": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" },
-    "resources": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "format": { "type": "string" }, "url": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" } } } },
+    "schemaUrl": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)", "description": "機讀資料字典（建議 Frictionless Table Schema 或 CSVW）；不要填資料集介紹頁（第九十八輪 #205）" },
+    "resources": {
+      "type": "array",
+      "description": "url 請填實際檔案或 CKAN resource 下載網址，不要填資料集介紹頁（第九十八輪 #205，建置會警告）。API 輸出另依 url／format 算 accessURL／downloadURL／mediaType／isLandingPage（DCAT），內容檔不要填",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "format": { "type": "string" },
+          "url": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" }
+        }
+      }
+    },
     "series": {
       "type": "object",
       "description": "已結構化的統計時序（統計問答用）",
