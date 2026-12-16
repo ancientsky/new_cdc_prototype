@@ -142,7 +142,7 @@
 
 | 項目 | 做法 |
 |---|---|
-| 本機儲存一覽 | 登記簿 `src/data/storage-keys.json`：每個 localStorage／sessionStorage／Cookie 一筆（名稱、位置、誰會遇到、用途、何時清除，中英兩語）。政策內文寫 `{{storage-keys}}`，`loadSite()` 時由 `scripts/lib/privacy-registry.mjs` 展開成表格，頁面、`.md` 版、API、答案引擎索引看到的都是展開後的文字。`tests/round98-sec-privacy.test.mjs` 掃 `src/client`：程式用到沒登記的 `cdc.*` 鍵、或登記了卻沒人用，測試就紅。 |
+| 本機儲存一覽 | 登記簿 `src/data/storage-keys.json`：每個 localStorage／sessionStorage／Cookie 一筆（名稱、位置、誰會遇到、用途、何時清除，中英兩語）。政策內文寫 `{{storage-keys}}`，**頁面輸出時**（`src/templates/public/page.mjs` 的 HTML 與 `.md` 版）由 `scripts/lib/privacy-registry.mjs` 展開成表格。content 檔與 `v1/pages.json` 保留佔位符原文：後台「開啟修改、什麼都不改就存」必須與檔案逐位元組相同（`tests/round51-edit-preserve.test.mjs`；第一版在 `loadSite()` 就展開，被這個測試擋下）。`tests/round98-sec-privacy.test.mjs` 掃 `src/client`：程式用到沒登記的 `cdc.*` 鍵、或登記了卻沒人用，測試就紅。 |
 | 問答紀錄保存期限 | 政策寫 `{{ask-log-retention-days}}`，展開成 `site.config.mjs askLog.retentionDays`（`ASK_LOG_RETENTION_DAYS`，預設 90）。改設定，政策自動跟著改。 |
 | 表單 | `FORM_POLICY_TERMS`（同一個模組）登記每個 `forms.*` 在政策裡的名稱；測試要求 `site.config.mjs` 的每一個表單都有登記、且中英政策都提到。**新增表單而沒寫進政策，測試失敗**（選擇測試失敗而不是建置警告：警告沒人看，第九十四輪就是這樣漏的）。 |
 | 線上申請與查詢 | 政策新增第三節：各表單的收件單位、目的、蒐集的資料；救濟申請的健康資料（個資法第 6 條）另段說明；進度查詢的查詢密碼與失敗鎖定（§7）。 |

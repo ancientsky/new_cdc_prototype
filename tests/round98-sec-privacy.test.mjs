@@ -12,8 +12,10 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const site = loadSite(config);
 const page = site.byId.get('page.privacy');
-const zh = page.bodyMarkdown;
-const en = page.i18n.en.bodyMarkdown;
+// 佔位符在頁面輸出時展開（page.mjs）；content 檔與 v1 API 保留原文
+const zh = expandPrivacyText(page.bodyMarkdown, { lang: 'zh-TW', config });
+const en = expandPrivacyText(page.i18n.en.bodyMarkdown, { lang: 'en', config });
+const DIST = path.join(ROOT, 'dist');
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -60,11 +62,25 @@ test('#206 政策的本機儲存表格由登記簿產生（中英兩版），沒
   assert.ok(en.includes(storageKeysMarkdown('en')));
   for (const r of STORAGE_KEYS) assert.ok(zh.includes(`\`${r.key}\``), r.key);
   assert.ok(zh.includes('`cdc.consent.analytics`'), 'GA4 同意紀錄（issue 點名）');
-  // 原始 JSON 仍是佔位符：同仁改政策文字時不會誤改表格
+  // 原始 JSON 與載入後的內容仍是佔位符：同仁改政策文字時不會誤改表格，後台「原樣存回」也與檔案相同
   const rawJson = JSON.parse(read('content/pages/privacy.json'));
   assert.ok(rawJson.bodyMarkdown.includes('{{storage-keys}}') && rawJson.i18n.en.bodyMarkdown.includes('{{storage-keys}}'));
+  assert.equal(page.bodyMarkdown, rawJson.bodyMarkdown);
+  assert.match(read('src/templates/public/page.mjs'), /expandPrivacyText\(/, '頁面輸出時展開');
   // 以前寫「本機儲存記住語言」，實際沒有任何語言鍵（語言由網址決定）
   assert.ok(!/本機儲存（localStorage）記住語言/.test(zh) && !/Language and view preferences are stored/.test(en));
+});
+
+test('#206 建置結果：中英政策頁都有展開後的表格與天數，沒有殘留佔位符（dist 存在時）', (tc) => {
+  if (!fs.existsSync(path.join(DIST, 'policy/privacy/index.html'))) return tc.skip('dist 尚未建置');
+  for (const f of ['policy/privacy/index.html', 'en/policy/privacy/index.html', 'policy/privacy.md']) {
+    const p = path.join(DIST, f);
+    if (!fs.existsSync(p)) continue;
+    const h = fs.readFileSync(p, 'utf8');
+    assert.ok(!h.includes('{{'), `${f} 殘留佔位符`);
+    assert.ok(h.includes('cdc.consent.analytics'), `${f} 缺本機儲存表格`);
+    assert.ok(h.includes(String(config.askLog.retentionDays)), f);
+  }
 });
 
 test('#206 每個 forms.* 表單都寫進政策（新增表單沒寫就紅）；救濟申請說明健康資料', () => {

@@ -1,7 +1,8 @@
 // 第九十八輪（#206）：隱私權政策裡「會跟著程式變」的部分，改由建置時產生，避免政策落後於功能。
 //   {{storage-keys}}           ← src/data/storage-keys.json（所有 localStorage／sessionStorage／Cookie 的登記簿）產生的表格
 //   {{ask-log-retention-days}} ← site.config.mjs askLog.retentionDays（環境變數 ASK_LOG_RETENTION_DAYS，預設 90；docs/ask-log.md §7）
-// 展開發生在 loadSite()（scripts/lib/load.mjs），所以頁面、.md 版、v1 API、答案引擎索引看到的都是同一份展開後的文字。
+// 展開發生在頁面輸出時（src/templates/public/page.mjs 的 HTML 與 .md 版）。content 檔與 v1 API 保留佔位符原文：
+// 後台「開啟修改、什麼都不改就存」要與 content 檔逐位元組相同（tests/round51-edit-preserve.test.mjs），不能在載入時就改寫內文。
 // FORM_POLICY_TERMS：site.config.mjs forms 的每一個表單，在政策內文要出現的名稱；tests/round98-sec-privacy.test.mjs
 // 會擋「新增表單卻沒寫進隱私權政策」（以前第九十四輪的四張表單就是這樣漏掉，#206）。
 import fs from 'node:fs';
@@ -43,12 +44,4 @@ export function storageKeysMarkdown(lang = 'zh-TW', keys = STORAGE_KEYS) {
 export function expandPrivacyText(text, { lang = 'zh-TW', config = {} } = {}) {
   if (typeof text !== 'string') return text;
   return text.replaceAll('{{storage-keys}}', storageKeysMarkdown(lang)).replaceAll('{{ask-log-retention-days}}', String(config.askLog?.retentionDays ?? 90));
-}
-
-/** loadSite 用：展開 pages 集合裡所有含佔位符的內文（含 i18n 譯文） */
-export function expandPrivacyPlaceholders(pages, config) {
-  for (const p of pages) {
-    if (typeof p.bodyMarkdown === 'string' && p.bodyMarkdown.includes('{{')) p.bodyMarkdown = expandPrivacyText(p.bodyMarkdown, { lang: p.sourceLang ?? 'zh-TW', config });
-    for (const [lang, tr] of Object.entries(p.i18n ?? {})) if (typeof tr?.bodyMarkdown === 'string' && tr.bodyMarkdown.includes('{{')) tr.bodyMarkdown = expandPrivacyText(tr.bodyMarkdown, { lang, config });
-  }
 }

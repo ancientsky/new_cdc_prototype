@@ -3,6 +3,7 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { md } from '../../../scripts/lib/markdown.mjs';
 import { langAvailable } from '../../../scripts/lib/pages.mjs';
 import { ldFor, breadcrumb, provenance, alerts, pageData, feedback, translationBadge, L, PAGE_PATHS, itemPath, imgSrc } from './_partials.mjs';
+import { expandPrivacyText } from '../../../scripts/lib/privacy-registry.mjs';
 import { isIntlPage, intlSubPath, intlTopic, seriesNav, seriesPager, authorityNote } from './_international.mjs';
 import { badgeKind } from './_listing.mjs';
 import { leadOf } from './_partials.mjs';
@@ -94,9 +95,12 @@ export function meta(ctx, { item }) {
   return { title, description: L(ctx, item, 'summary'), item, jsonLd: ld };
 }
 
+/** 第九十八輪（#206）：政策內文的佔位符（{{storage-keys}} 等）在輸出時展開；content 檔與 v1 API 保留佔位符（後台編輯「原樣存回」要逐位元組相同） */
+const bodyOf = (ctx, item) => expandPrivacyText(L(ctx, item, 'bodyMarkdown') ?? item.bodyMarkdown ?? '', { lang: item.i18n?.[ctx.lang]?.bodyMarkdown ? ctx.lang : (item.sourceLang ?? 'zh-TW'), config: ctx.site.config });
+
 export function render(ctx, { item }) {
   const { lang } = ctx;
-  const body = L(ctx, item, 'bodyMarkdown') ?? item.bodyMarkdown ?? '';
+  const body = bodyOf(ctx, item);
   const langStatus = item.languages?.[lang]?.status;
   const intl = isIntlPage(item) ? intlTopic(ctx.site) : null;
   const idx = item.profile ? leadershipIndex(ctx.site) : null;
@@ -124,7 +128,7 @@ export function markdown(ctx, { item }) {
   const lines = [`# ${L(ctx, item, 'title')}`, '', `> 權責單位：${ctx.site.unitById.get(item.owner)?.name ?? item.owner} · 最後審閱：${item.reviewedAt} · 下次審閱：${item.gov?.nextReviewAt ?? ''} · 授權：${item.license} · ID：${item.id}`];
   for (const a of item.gov?.annotations ?? []) lines.push(`> ⚠ ${a.text}`);
   if (item.profile) { const pr = item.profile; lines.push('', `**${roleLine(ctx, pr)}　${pName(ctx, pr)}**${pr.nameEn && ctx.lang === 'zh-TW' ? `（${pr.nameEn}）` : ''}${pr.since ? ` · ${ctx.t('profile.since')} ${pr.since}` : ''}`); }
-  lines.push('', L(ctx, item, 'bodyMarkdown') ?? item.bodyMarkdown ?? '');
+  lines.push('', bodyOf(ctx, item));
   if (item.profileIndex) { lines.push('', `## ${ctx.t('profile.index.h2')}`, ''); for (const p of leadershipProfiles(ctx.site)) lines.push(`- [${roleLine(ctx, p.profile)} ${pName(ctx, p.profile)}](${standalonePath(p)})`); }
   if (item.profile || item.profileIndex) lines.push('', `> ${ctx.t('profile.scope')}`);
   return lines.join('\n') + '\n';

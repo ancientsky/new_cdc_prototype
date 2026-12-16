@@ -5,7 +5,6 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { normalizeCategory, DEFAULT_CATEGORIES } from '../../src/client/bulletin-rules.js';
-import { expandPrivacyPlaceholders } from './privacy-registry.mjs';
 import { sourcePickOf } from '../../src/client/source-pick.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -87,9 +86,6 @@ export function loadSite(config) {
     reports: readDirJSON(path.join(CONTENT, 'reports')), // 第八十九輪：定期報告與公開揭露系列
   };
   for (const list of Object.values(collections)) for (const item of list) item.sourceHash = sourceHashOf(item);
-  // 第九十八輪（#206）：隱私權政策的本機儲存表格、問答紀錄保存天數由登記簿與設定產生（scripts/lib/privacy-registry.mjs）。
-  // 在 sourceHash 之後展開：登記簿變動不會讓譯文被標成過期（表格本身兩種語言同時產生）。
-  expandPrivacyPlaceholders(collections.pages, config);
 
   const situation = readJSON(path.join(CONTENT, 'situation/current.json'));
   situation.history = readDirJSON(path.join(CONTENT, 'situation/history'));
