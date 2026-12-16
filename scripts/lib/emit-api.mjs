@@ -1,6 +1,7 @@
 // v1/*.json 輸出（ARCHITECTURE.md 4.2、附錄 B）
 // 外殼：{ meta: { api, generatedAt, buildDate, license, source, docs, etag, lastModified, count?, ... }, data }
-// 靜態站無法送 ETag／Last-Modified header → meta.etag（data 內容 sha1 前 12 碼）與 meta.lastModified（集合最大 reviewedAt）。
+// meta.etag＝data 內容 sha1 前 12 碼（資料指紋，只算 data）；meta.lastModified＝集合最大 reviewedAt。
+// 第一百輪 #228：meta.etag 不是 HTTP ETag（GitHub Pages 會依整個檔案另送 ETag 標頭），條件式 GET 要用標頭；說明在 /developers/#cache。
 import { createHash } from 'node:crypto';
 import { config, siteOrigin } from '../../site.config.mjs';
 import { pathOf, mdPathOf, WHITELIST_REASON_LABELS, LIFECYCLE_LABELS, TODO_KIND_LABELS, NOTICE_TYPES, legacyPathOf, isLegacyPattern, JOB_STAGE_LABELS, TENDER_STAGE_LABELS, JOB_TAB_LABELS, TENDER_TAB_LABELS } from './governance.mjs';

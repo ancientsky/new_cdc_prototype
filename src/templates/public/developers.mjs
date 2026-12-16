@@ -75,7 +75,7 @@ function sampleJson(site, ep) {
   let data;
   try { data = ep.pick(site); } catch { data = null; }
   if (data == null) return null;
-  const meta = { api: 'v1', generatedAt: `${site.today}T03:00:00Z`, license: 'OGDL-1.0', source: `${siteOrigin()}/`, docs: `${siteOrigin()}/developers/`, etag: '"…"', lastModified: `${site.today}T03:00:00Z` };
+  const meta = { api: 'v1', generatedAt: `${site.today}T03:00:00Z`, license: 'OGDL-1.0', source: `${siteOrigin()}/`, docs: `${siteOrigin()}/developers/`, etag: '0123456789ab', lastModified: `${site.today}T03:00:00Z` };
   return JSON.stringify({ meta, data: slim(data) }, null, 2);
 }
 
@@ -126,7 +126,7 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
   <p class="lead">內容只存一份；網頁、API、機讀版、AI 索引都是它的消費者。這裡說明怎麼取用、怎麼引用，以及每個欄位的意思。</p>
   <p class="muted" data-dev-backlink>${ctx.t('dev.backlink')} <a href="${url(RESEARCH_MEDIA)}">${ctx.t('nav.research')} →</a></p>
   <nav aria-label="本頁目錄"><ul class="pf-pills">
-    ${[['quick', '快速開始'], ['meta', 'meta 外殼'], ['endpoints', '端點'], ['openapi', 'OpenAPI'], ['limits', '限流與金鑰'], ['events', '變更事件'], ['machine', '機讀版'], ['vocab', 'cdc: 詞彙表'], ['license', '授權與引用'], ['embed', '嵌入範例'], ['vaxmap', '相關服務：接種點地圖'], ['denguemap', '相關服務：登革熱地圖'], ['redirects', '舊網址對照']].map(([id, label]) => html`<li><a class="pf-btn" href="#${id}">${label}</a></li>`)}
+    ${[['quick', '快速開始'], ['meta', 'meta 外殼'], ['cache', '快取與 ETag'], ['endpoints', '端點'], ['openapi', 'OpenAPI'], ['limits', '限流與金鑰'], ['events', '變更事件'], ['machine', '機讀版'], ['vocab', 'cdc: 詞彙表'], ['license', '授權與引用'], ['embed', '嵌入範例'], ['vaxmap', '相關服務：接種點地圖'], ['denguemap', '相關服務：登革熱地圖'], ['redirects', '舊網址對照']].map(([id, label]) => html`<li><a class="pf-btn" href="#${id}">${label}</a></li>`)}
   </ul></nav>
 
   <section id="quick" aria-labelledby="quick-h">
@@ -143,11 +143,40 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
       <tr><th scope="row"><code>meta.api</code></th><td>API 版本，目前 <code>v1</code>。破壞性變更會開 <code>v2</code>，v1 至少並行一年。</td></tr>
       <tr><th scope="row"><code>meta.generatedAt</code></th><td>這份檔案的產生時間（UTC）。每日排程重建，所以最久不超過一天。</td></tr>
       <tr><th scope="row"><code>meta.license</code></th><td>授權代碼，預設 <code>OGDL-1.0</code>；個別資料集例外時在 data 內另有 <code>license</code>。</td></tr>
-      <tr><th scope="row"><code>meta.etag</code></th><td>內容雜湊。內容沒變就不變，可做條件式請求（<code>If-None-Match</code>）。</td></tr>
+      <tr><th scope="row"><code>meta.etag</code></th><td><strong>資料指紋</strong>：只對 <code>data</code> 算的 sha1 前 12 碼（不含 <code>meta</code>）。用來在下載後比對「資料有沒有變」。它<strong>不是</strong> HTTP 回應標頭的 <code>ETag</code>，不能放進 <code>If-None-Match</code>（伺服器會回 200）。見下方「<a href="#cache">快取與條件式請求</a>」。</td></tr>
       <tr><th scope="row"><code>meta.lastModified</code></th><td>資料內容最後變動時間，不等於產生時間。</td></tr>
       <tr><th scope="row"><code>meta.source</code>、<code>meta.docs</code></th><td>正本網站與本文件的網址。</td></tr>
     </tbody></table></div>
-    <p class="muted">原型現況：<code>generatedAt</code>、<code>license</code>、<code>source</code>、<code>docs</code> 已輸出；<code>etag</code>、<code>lastModified</code> 隨 API 輸出模組補齊（GitHub Pages 也會在 HTTP 標頭送出 ETag 與 Last-Modified）。下方範例的時間為建置日 ${fmtDate(site.today)}，屬示意。</p>
+    <p class="muted">下方範例的時間與指紋為建置日 ${fmtDate(site.today)} 的示意值。</p>
+  </section>
+
+  <section id="cache" aria-labelledby="cache-h">
+    <h2 id="cache-h">快取與條件式請求：HTTP ETag 與 meta.etag 不一樣</h2>
+    <p>兩個名字都叫 etag，但算的東西不同，用途也不同（第一百輪 #228）：</p>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="HTTP ETag 與 meta.etag 比較（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">項目</th><th scope="col">HTTP 回應標頭 <code>ETag</code></th><th scope="col">JSON 內的 <code>meta.etag</code></th></tr></thead><tbody>
+      <tr><th scope="row">誰產生</th><td>網頁伺服器（原型是 GitHub Pages）依整個檔案的位元組</td><td>本站建置程式，只算 <code>data</code></td></tr>
+      <tr><th scope="row">什麼時候會變</th><td>檔案任何一個位元組變了就變，包括每天重建時 <code>meta.generatedAt</code> 換日期</td><td>只有 <code>data</code> 內容變了才變；只改外層中繼資料（產生時間、說明文字）<strong>不會</strong>變</td></tr>
+      <tr><th scope="row">怎麼用</th><td>放進 <code>If-None-Match</code> 做條件式 GET，沒變回 <code>304</code>、省流量</td><td>下載後和上次記下的值比對，決定要不要重新處理資料</td></tr>
+      <tr><th scope="row">格式</th><td>帶引號的字串，可能有 <code>W/</code> 前綴；照原樣送回，不要自己組</td><td>12 個小寫十六進位字元，沒有引號</td></tr>
+    </tbody></table></div>
+    <pre tabindex="0"><code>// 伺服器端程式（Node、Python 等）：條件式 GET 一律用回應標頭的 ETag
+let saved = { httpEtag: null, lastModified: null, dataEtag: null };
+const headers = {};
+if (saved.httpEtag) headers['If-None-Match'] = saved.httpEtag;            // 標頭原樣送回
+else if (saved.lastModified) headers['If-Modified-Since'] = saved.lastModified; // 沒有 ETag 標頭時退回 Last-Modified
+const res = await fetch('${abs('/v1/situation.json')}', { headers });
+if (res.status === 304) { /* 檔案沒變，用快取 */ }
+else {
+  const { meta, data } = await res.json();
+  saved = { httpEtag: res.headers.get('ETag'), lastModified: res.headers.get('Last-Modified'), dataEtag: saved.dataEtag };
+  if (meta.etag !== saved.dataEtag) { /* 資料真的變了，重新處理 data */ saved.dataEtag = meta.etag; }
+  // 檔案變了但 meta.etag 沒變 ＝ 只是重建日期等中繼資料更新，資料不用重算
+}</code></pre>
+    <ul>
+      <li>在瀏覽器裡用 <code>fetch</code> 時，瀏覽器的 HTTP 快取會自己帶條件式請求，不必手動處理；跨網域的頁面通常也讀不到 <code>ETag</code> 標頭（不在 CORS 預設可讀的標頭內），這時就下載後比 <code>meta.etag</code>。</li>
+      <li>伺服器或代理沒有送 <code>ETag</code> 時，改用 <code>Last-Modified</code>／<code>If-Modified-Since</code>；兩者都沒有就以 <code>meta.etag</code> 判斷資料是否變動。</li>
+      <li>正式網域的伺服器要對 <code>/v1/*.json</code> 開啟 ETag 與 Last-Modified（部署說明 deploy.md）；<code>meta.etag</code> 的名稱為了相容既有使用者保留，意思以本節為準。</li>
+    </ul>
   </section>
 
   <section id="endpoints" aria-labelledby="ep-h">
@@ -172,7 +201,7 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
   <section id="limits" aria-labelledby="lim-h">
     <h2 id="lim-h">限流與金鑰</h2>
     <dl class="pf-dl">
-      <dt>原型</dt><dd>免金鑰、免註冊。靜態檔案由 GitHub Pages 與 CDN 提供，沒有應用層限流；請善意使用，建議快取並以 <code>ETag</code> 做條件式請求，輪詢間隔不低於 1 小時（資料每日重建一次）。</dd>
+      <dt>原型</dt><dd>免金鑰、免註冊。靜態檔案由 GitHub Pages 與 CDN 提供，沒有應用層限流；請善意使用，建議快取並以回應標頭的 <code>ETag</code> 做條件式請求（不是 <code>meta.etag</code>，見<a href="#cache">快取與條件式請求</a>），輪詢間隔不低於 1 小時（資料每日重建一次）。</dd>
       <dt>正式環境（規劃）</dt><dd>匿名存取維持開放；大量取用者可申請 API 金鑰（<code>X-API-Key</code>），用於聯絡與通知破壞性變更，而不是設門檻。超量時回 <code>429</code> 並附 <code>Retry-After</code>。</dd>
       <dt>穩定性承諾</dt><dd>已發布欄位不改名、不改型別；新增欄位視為相容變更。計畫下架的端點至少提前 90 天在此頁與變更 feed 公告。</dd>
     </dl>
