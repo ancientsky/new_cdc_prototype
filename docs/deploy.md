@@ -2493,6 +2493,39 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 
 上線前要做：隱私權政策補上「統計用 Cookie」段落（公關室、資訊室），GA4 資源設定關閉 Google 信號與廣告個人化。完整說明見 [online-apply.md](online-apply.md) §5。
 
+## 39. 2026-12-15～16 主站建置失敗的三個教訓：子路徑連結、兩個人同時修 main、每日快照改寫的欄位
+
+> 給誰看：資訊室、接手的廠商、任何會合併 PR 的人。這一節沒有新功能，記的是 12/15～16 主站連續紅燈的原因與以後怎麼避免。
+> 相關 PR：#179、#180、#181、#182（子路徑連結與修 main 撞車）、#189（每日快照讓測試壞掉）。
+
+### 39.1 站內連結漏了 basePath：PR 綠燈、主站紅燈
+
+**發生什麼事。** 第八十輪（PR #175）新增資料集 `dataset.vaccine-sites`，資源網址寫成 `/v1/vaccine-sites/summary.json`，資料目錄頁（`src/templates/public/data.mjs`）原樣輸出。PR 的檢查全綠，合併後 `pages.yml` 卻從 80a551f 起建置失敗、沒有部署：連結檢查（`scripts/lib/check-internal-links.mjs`）判為 `missing-basepath` 共 7 處。
+
+**為什麼 PR 沒擋到。** 主站部署在子路徑 `/new_cdc_prototype/`，以 `/` 開頭卻不在子路徑底下的連結，正式上線會 404，所以主站建置把它當錯誤。PR 的預覽建置雖然也用子路徑（`/new_cdc_prototype/preview/pr-N`），但刻意設了 `LINK_CHECK: warn`（`content-pr.yml`：「預覽不因連結檢查卡住，主站建置仍是 error 閘門」），所以只在建置紀錄裡出現警告，PR 仍是綠的；本機與測試常用 `BASE_PATH=''` 建置，這時每個 `/…` 都「在子路徑底下」，連警告都沒有。
+
+**修法。** 站內路徑一律經過 `ctx.url()` 產生（會加上 basePath 與語言前綴），外部網址照舊（#179、#182 的 `resHref`）。
+
+**以後怎麼做（為什麼比較好）：**
+
+- 動到模板裡的站內連結、或新增資料集與資源網址時，合併前在本機用主站的參數建置一次：`BASE_PATH=/new_cdc_prototype npm run build`，看連結檢查的 error 是 0。這比等主站紅燈再修快：主站紅燈期間其他人合併的內容也都上不去。
+- 審 PR 時看一下預覽建置紀錄有沒有 `missing-basepath` 警告；有就當錯誤處理。
+- 正式環境若不是部署在子路徑，這類錯誤不會出現在正式站，但示範站與預覽仍會壞，所以規則一樣適用。
+
+### 39.2 兩個人同時修 main：各刪一份，結果兩份都沒了
+
+**發生什麼事。** #178 與 #179 合併後 `data.mjs` 出現兩份 `resHref`，lint 失敗。兩個 thread 幾乎同時各開一個修正 PR（#180、#181），各自刪掉其中一份；兩個都合併後，兩份都不見了，main 再壞一次，最後由 #182 補回。
+
+**以後怎麼做：** main 壞掉時**只由一個人（一個 thread）負責修**，其他人等它合併再更新自己的分支。修正 PR 合併前先 `git fetch origin main` 看有沒有人已經修了；把 main 合進自己的分支後，**重跑 lint 與 typecheck** 再推（合併衝突自動解開的結果常常是重複或遺失的函式）。為什麼不各修各的：兩個「看起來都對」的修正疊在一起，結果不一定對，而且每一輪都要等一次完整 CI。
+
+### 39.3 每日快照會改寫的欄位，不能當測試的固定值
+
+**發生什麼事。** 每天的「官方資料快照更新」排程會把 `content/datasets/vaccine-sites.json` 的 `lastUpdated` 改成當天。`tests/round80-vaccine-sites.test.mjs` 用固定的「今天」判斷資料是否逾期，卻直接讀檔案裡的 `lastUpdated`，快照一更新測試就失敗，2026-12-16 主站驗證因此紅燈（#189）。
+
+**修法：** 測試裡自己固定 `lastUpdated`，不讀會被排程改寫的值。
+
+**以後怎麼做：** 寫測試前先查這個檔會不會被排程改（`npm run fetch` 會改 `data/snapshots/` 與 `content/datasets/` 的 `lastUpdated`、`provenance`，見 §29 快照回寫與 run #328 的教訓）。會被改的欄位，測試要自己帶值；要驗證「真實資料新不新」的，是部署後的監控，不是單元測試。
+
 ## 40. AI 輔助端點：影音逐字稿、摘要、圖片替代文字（第九十輪）
 
 寫入閘道新增 `/api/gateway/ai/*`。沒設任何服務時全部為 `off`（後台按鈕會引導改用字幕檔或手動填寫），所以**不設也能上線**；要啟用時設下列環境變數（祕密放金鑰保管服務，不進 Git）：

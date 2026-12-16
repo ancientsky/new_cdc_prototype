@@ -21,7 +21,7 @@
 
 | 子系統 | 現在的規則在哪一節 | 主要程式檔 | 主要測試檔 | 相關 docs | 最後一次大改 |
 | --- | --- | --- | --- | --- | --- |
-| 內容模型 | §2；§11（第二輪新型別）、§15（`job`／`tender`）、§63（`theme`）、§66（`interactive`）、§70（單位裁撤） | `schemas/*.json`（共用欄位 `_common.json`）、`scripts/lib/load.mjs`、`scripts/lib/validate.mjs` | `governance.test.mjs`、`units.test.mjs`、`sourcelang.test.mjs`、`round67-handover.test.mjs` | governance-model.md、deploy.md §3–§4 | 第六十七輪（§70：`unit.retiredAt`／`successor`） |
+| 內容模型 | §2；§11（第二輪新型別）、§15（`job`／`tender`）、§63（`theme`）、§66（`interactive`）、§70（單位裁撤）、§90（`facilitylist`）、§91（`reportseries`） | `schemas/*.json`（共用欄位 `_common.json`）、`scripts/lib/load.mjs`、`scripts/lib/validate.mjs` | `governance.test.mjs`、`units.test.mjs`、`sourcelang.test.mjs`、`round67-handover.test.mjs` | governance-model.md、deploy.md §3–§4 | 第六十七輪（§70：`unit.retiredAt`／`successor`） |
 | 治理引擎 | §3；§11、§13、§17、§39、§53、§70（規則 30、31） | `scripts/lib/governance.mjs`、`scripts/lib/consistency.mjs`、`scripts/lib/dates.mjs` | `governance.test.mjs`、`governance-r2.test.mjs`、`round33-consistency.test.mjs`、`round50-rereview.test.mjs` | governance-model.md | 第六十七輪（§70） |
 | 建置與輸出 | §4；§29（JS 預算）、§40（拆檔壓縮）、§52（精簡副本）、§58（成長曲線）、§67（產物白名單） | `scripts/build.mjs`、`scripts/lib/emit-api.mjs`、`emit-seo.mjs`、`emit-headers.mjs`、`js-budget.mjs`、`dist-profile.mjs` | `api.test.mjs`、`emit-r2.test.mjs`、`seo.test.mjs`、`links.test.mjs`、`round49-answer-slim.test.mjs`、`round63-attack-surface.test.mjs` | deploy.md、ci-scaling.md、attack-surface.md | 第六十三輪（§67） |
 | 答案引擎 | §5；§28、§37、§40、§45、§46、§51、§52、§55、§56、§68、§69 | `src/client/answer/core.js`、`rules.js`、`text.js`、`lexicon.js`、`route-*.js`、`scripts/lib/index-builder.mjs`、`eval/` | `answer.test.mjs`、`round49-engine.test.mjs`～`round53-engine.test.mjs`、`round65-ask-weakspots.test.mjs`、`round66-ask-when.test.mjs` | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md | 第六十六輪（§69） |
@@ -37,6 +37,16 @@
 | 互動與主題 | §63（節慶主題）、§66（互動模組，含 §66.1 第六十四輪） | `scripts/lib/theme.mjs`、`scripts/lib/interactives.mjs`、`src/templates/public/play.mjs`、`src/client/play.js` | `round60-theme.test.mjs`、`round62-interactives.test.mjs` | interactives.md | 第六十四輪（§66.1） |
 | 短網址 | §79 | `src/client/shortlink-rules.js`、`scripts/lib/shortlinks.mjs`、`scripts/lib/import-shortlinks.mjs`、`src/templates/admin/shortlinks.mjs`、`content/shortlinks/` | `shortlinks.test.mjs` | shortlinks.md、migration-playbook.md §12、guide-staff.md §63 | 第七十八輪（§79） |
 | WebMCP 唯讀工具 | §80 | `src/client/webmcp.js`（偵測後才由 `ui.js` 以 `import()` 載入；工具登錄與頁面對應）、`src/client/webmcp-tools.js`（執行，第一次呼叫才載入）、`site.config.mjs` 的 `webmcp.originTrialTokens` | `webmcp.test.mjs` | webmcp.md、mcp.md（後端 MCP 的差別） | 第七十九輪（§80） |
+| 示範時鐘 | §82 | `scripts/lib/demo-clock.mjs`（`DEMO_TODAY`） | `governance.test.mjs` | demo-clock.md、data-refresh-2026-12.md、architecture-decisions.md §63 | 第八十五輪（日期改 12-15） |
+| 地圖整合（登革熱、疫苗） | §60；§81（不離站、我的縣市、附近接種點）、§83（登革熱同步）、§84（疫苗地圖嵌入、院所回報） | `src/client/county-pref.js`、`county-boot.js`、`map-sheet.js`、`vaxsites.js`、`denguemap-sync.js`、`vaxmap-sync.js`、`scripts/lib/vaxmap.mjs`、`content/master/counties.json` | `round80-vaccine-sites.test.mjs`、`round80-county.test.mjs`、`round82-denguemap-sync.test.mjs`、`round83-vaxmap-sync.test.mjs`、`round83-site-report.test.mjs` | map-integration.md、denguemap-integration.md、vaxmap-integration.md | 第八十三輪（§84） |
+| 影音與圖片 AI 輔助 | §85 | `src/client/admin/media-assist-core.js`、`media-assist.js`、`scripts/lib/gateway/ai-assist.mjs` | `round90-media-ai-assist.test.mjs` | media-ai-assist.md、deploy.md §40、guide-staff.md §64 | 第九十輪（§85） |
+| 通知與推播 | §88 | `scripts/lib/gateway/notify.mjs`、`scripts/lib/letter-push.mjs`、`scripts/lib/admin-digest.mjs` | `round86-chat-letterpush.test.mjs`、`round92-admin-governance.test.mjs` | deploy.md §36、admin-governance.md §5 | 第九十二輪（§94 每日待辦） |
+| RSS 與舊網址 | §89；§91（每系列 RSS） | `scripts/lib/feeds-extra.mjs`、`content/migration/legacy-services.json` | `round87-feeds.test.mjs` | deploy.md §37、migration-playbook.md | 第八十九輪（§91） |
+| 院所名單、定期報告 | §90（`facilitylist`）、§91（`reportseries`） | `src/client/facility-rules.js`、`src/client/report-rules.js`、`src/templates/{public,admin}/facilities.mjs`、`reports.mjs`、`periodic-reports.mjs` | `round88-facilities.test.mjs`、`round89-reports.test.mjs` | facilities.md、reports.md | 第八十九輪（§91） |
+| 旅遊等級後台 | §78（寫入路徑）、§93（矩陣、預約、中英、CSV） | `scripts/lib/travel-level-publish.mjs`、`travel-level-schedule.mjs`、`src/client/travel-matrix-rules.js`、`src/client/admin/travel-levels.js` | `round77-travel-levels.test.mjs`、`round91-travel-matrix.test.mjs` | travel-levels-admin.md、mcp.md | 第九十一輪（§93） |
+| 後台治理工具 | §94 | `src/client/admin/audit.js`、`audit-rules.js`、`ods.js`、`due.js`、`auth-rules.js`（`CONSENT_VERSION`） | `round92-admin-governance.test.mjs` | admin-governance.md | 第九十二輪（§94） |
+| 線上申請與統計同意 | §96 | `src/client/online-apply-rules.js`、`online-apply.js`、`form-post.js`、`consent.js`、`scripts/lib/analytics.mjs`、`scripts/lib/forms.mjs` | `round94-online-apply.test.mjs` | online-apply.md、deploy.md §13、§38 | 第九十四輪（§96） |
+| 舊站移轉 | §95（專區）、§97（移交文件）；短網址見上 | `content/migration/`、`content/topics/`、`src/styles/topics.css` | `round93-topic-hubs.test.mjs`、`round95-migration-docs.test.mjs`、`import-legacy.test.mjs` | migration-handover.md、migration-playbook.md、topic-hubs.md、legacy-import.md | 第九十五輪（§97） |
 | 導覽與版面 | §7、§8；§20（頁尾分組）、§27（無障礙）、§50（主選單面板）、§65（研究與媒體入口）、§73 | `src/templates/layout.mjs`、`src/templates/public/_nav-panels.mjs`、`_partials.mjs`、`src/styles/{tokens,base,components}.css`、`src/client/ui.js` | `round24-a11y.test.mjs`、`round47-nav-panels.test.mjs`、`round48-ui.test.mjs`、`round61-research-media.test.mjs` | navigation.md、a11y.md | 第六十一輪（§65）；第七十一輪（§72）再調 skip link、頁尾服務欄與字級 token |
 
 - **§11 起的輪次章節是變更脈絡**：記的是「為什麼當時這樣做」、當時的數字與教訓，不會回頭改寫；同一件事後來又改過，以較晚的章節為準。
@@ -3020,6 +3030,16 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 
 教訓：引擎頁預算已滿，兩位實作者各自量都過、合併後超出 0.2 KB；之後並行開發碰到共用預算，要以合併後的產物為準。
 
+## 82. 第八十一輪：示範時鐘與示範資料更新到 2026-12-14（2026-12-14；本節 2026-12-16 補寫）
+
+設計與理由在 `docs/demo-clock.md` 與 `docs/architecture-decisions.md` §63；官方來源與端點在 `docs/data-refresh-2026-12.md`。原本沒有寫進本檔，§82 因此空號，2026-12-16 文件盤點時補上。
+
+| 項目 | 契約 |
+| --- | --- |
+| 凍結日期 | `scripts/lib/demo-clock.mjs` 的 `DEMO_TODAY` 是唯一來源（第八十五輪改為 2026-12-15）；`BUILD_TODAY=demo` 讀它，CI 預覽與主站同一個日期 |
+| 換日 | 審閱週期用「到期日重新審閱」逐筆處理，不整批平移日期（architecture-decisions §63）；示範內容的 `publishedAt`／`reviewedAt`／`postPublishReview.reviewedAt` 不得晚於示範日（`governance.test.mjs` 擋） |
+| 資料來源 | 沙盒自 2026-12-14 可直連 `www.cdc.gov.tw`（列表頁、ExportJSON）；`data.cdc.gov.tw`、`od.cdc.gov.tw` 仍不通，見 data-refresh-2026-12.md |
+
 ## 83. 第八十二輪：嵌入的登革熱地圖雙向同步縣市（2026-12-15）
 
 設計與理由在 `docs/map-integration.md` §2.2；地圖端協定在 denguemap `docs/embedding.md` §3（PR #21）。
@@ -3063,3 +3083,138 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 | 資料模型 | `schemas/media.json` 新增 `transcriptSource`（manual／captions-file／youtube-captions／youtube-asr／asr）、`transcriptProofread`；`buildExport` 人工輸入不寫來源；`mediaChecks` 機器來源未校對＝error；`validate.mjs` 已發布＋機器來源＋未校對 ⇒ 建置失敗 |
 | 摘要 | publish 預處理：影音沒有內文時 `summary0` 改用 `summarizeTranscript`；摘要區 `#sum-llm`（只在影音）→ `modelSummary` |
 | 測試 | `tests/round90-media-ai-assist.test.mjs`（16 項：格式、去重、逐字稿、摘要、數字檢查、替代文字、WAV／切段、治理、建置驗證、YouTube／ASR／模型路徑以假 fetch、HTTP 層） |
+
+
+## 86. 第八十四輪：首頁疫情卡數值括號移到標籤後（2026-12-15）
+
+| 項目 | 契約 |
+| --- | --- |
+| 拆值 | `src/templates/public/_partials.mjs` `splitMetricValue(v)`：`metricValue` 結尾的括號說明拆成 `valueNote`（「282 例（境外移入 250 例）」→ 大字「282 例」，補充接在標籤後；外語同樣適用），放在 `metricLabel` 之後；大字只留數字，四張卡的大字高度一致 |
+| 版型 | 登革熱卡的地圖連結放在「建議」上方，「建議」用 `margin-top:auto` 貼卡底，四張卡的建議列對齊 |
+| 預算 | `components.css` 距 120 KB 預算只剩約 45 B；之後的元件樣式要另開檔（第九十三輪的 `topics.css` 即照此做） |
+| 測試 | `tests/situation-card.test.mjs` |
+
+## 87. 第八十五輪與第九十六輪：加強型流感疫苗（2026-12-15、12-16）
+
+內容與理由在 README 第八十五、九十六輪；同事操作在 `docs/guide-staff.md` §18 第 7 點。
+
+| 項目 | 契約 |
+| --- | --- |
+| 內容 | 3 則 FAQ（`faq.flu-enhanced-vaccine-{what,who,safety}`）、新聞稿、`content/vaccines/influenza.json` 一節、Banner 副標、時程列 `sched.influenza-older-enhanced`（時程主檔 43 列）、詞彙 `term.enhanced-flu-vaccine` |
+| 引擎 | `src/client/answer/rules.js` 的用藥劑量拒答（`ref.med.dose`）略過「高劑量」「抗原劑量」：產品名不是用藥劑量問題 |
+| 預算 | `scripts/lib/js-budget.mjs` `DEFAULT_ASK_DATA_KB` 445 → 460。下一次超出要做 `docs/deploy.md` §17 的依主題分片，不再調高 |
+| 劑次欄位（第九十六輪） | 時程答案把同一疫苗各列的 `dose` 接在一起念、不念 `note`，所以互斥資訊（擇一、本季只打 1 劑）寫在 `dose`；評估集 R85-09 擋「每季 1 劑」 |
+| 測試 | 評估集 R85-01～09、挑戰集 12 題；`round36-vaxschedule`、`round40-vaxschedule`、`vaccine-schedule-ui` 隨列數更新 |
+
+## 88. 第八十六輪：審核通知改走 Google Chat；致醫界通函推播短版（2026-12-15）
+
+設計與理由在 `docs/deploy.md` §36。
+
+| 項目 | 契約 |
+| --- | --- |
+| 通知 | `scripts/lib/gateway/notify.mjs`：`parseChatWebhook`（只收 `https://chat.googleapis.com/v1/spaces/…/messages?key=…&token=…`，其他拒絕啟動）、`buildChatMessage`、`chatRequest`（討論串鍵放本體 `thread.threadKey`，網址只加 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`）、`createNotifier`；`GOOGLE_CHAT_WEBHOOK` 空白＝只寫 `.local/outbox/gchat/*.json`；送失敗記稽核 `notify-failed`，不擋送審。取代第三十輪的 Teams Adaptive Card |
+| 推播欄位 | `schemas/news.json` 選填 `push { title ≤40, body ≤200, sendAt }`；後台通函表單兩格 |
+| API | `scripts/lib/letter-push.mjs` `letterPush(item)`：沒填 `push` 時去掉「致醫界通函第 N 號：」前綴並截短，標 `pushSource: "auto"`；`/v1/letters-push.json` 近 30 則、新到舊，外殼同其他 `/v1`（`meta.etag`），OpenAPI 已登錄 |
+| 測試 | `tests/round86-chat-letterpush.test.mjs`、`round30-gateway.test.mjs` |
+
+## 89. 第八十七輪：每個疾病一個 RSS、英文 RSS、澄清專區頻道、舊 RSS 網址 301（2026-12-15）
+
+設計與理由在 `docs/deploy.md` §37。
+
+| 項目 | 契約 |
+| --- | --- |
+| 頻道 | `scripts/lib/feeds-extra.mjs` `buildExtraFeeds`：`/feeds/diseases/{slug}.xml`（依 `diseases[]` 篩，`DISEASE_FEED_LIMIT` 30）、`/feeds/diseases.xml`、`/feeds/clarifications.xml`（`clarificationFeed`，照現行官網澄清 RSS 結構，`CLARIFICATION_FEED_LIMIT` 20）、`/feeds/en/news.xml`、`/feeds/en/diseases.xml` |
+| 轉址 | `LEGACY_RSS` 7 筆進 `content/migration/legacy-services.json`（舊網址實際讀到，仍 `verified: false`），和其他舊網址一起輸出伺服器轉址檔 |
+| 前台 | 疾病頁側欄「訂閱這個疾病的更新（RSS）」、訂閱頁「更多頻道」自動列出 |
+| 測試 | `tests/round87-feeds.test.mjs` |
+
+## 90. 第八十八輪：院所名單型別 `facilitylist`（2026-12-15）
+
+設計與理由在 `docs/facilities.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 型別 | `schemas/facilitylist.json`，內容放 `content/facilities/<slug>.json`；整份替換（正本是承辦人的 Excel）；審閱週期預設 6 個月（`review-periods.json`），一般車道（`lanes.json`） |
+| 規則 | `src/client/facility-rules.js`（前後台與建置共用）：`FACILITY_KINDS`、`FACILITY_COLUMNS`（中英欄名）、`FACILITY_LIMITS`、`parseFacilityCsv`、`rowProblems`（電話只檢查主號碼 8–11 碼）、`facilityListProblems`、`facilityCsv`、`filterFacilities` |
+| 輸出 | `/facilities/<slug>/`（整張表在 HTML、篩選只是隱藏）、`/facilities/<slug>.csv`、`/v1/facilities.json`、`/v1/facilities/<slug>.json` |
+| 後台 | `/admin/facilities/`（`src/templates/admin/facilities.mjs`、`src/client/admin/facilities.js`）：上傳 CSV → 逐列檢查 → 新增／移除／修改統計，移除超過三成提醒 |
+| 測試 | `tests/round88-facilities.test.mjs`；`A11Y_ONLY=facilities npm run a11y` |
+
+## 91. 第八十九輪：定期報告與公開揭露型別 `reportseries`（2026-12-15）
+
+設計與理由在 `docs/reports.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 型別 | `schemas/reportseries.json`，一個系列一筆（`content/reports/<slug>.json`），期數放 `issues[]`；`kind: periodic-report \| disclosure` 共用同一型別 |
+| 規則 | `src/client/report-rules.js`：`epiWeekStart`／`epiWeekOf`（週日到週六，第 1 週含 1 月 4 日）、`issueFor`（找涵蓋某天的那一期）、`nextIssueSuggestion`、`overdueDays`（`OVERDUE_DAYS` 門檻比週期寬）、`reportSeriesProblems` |
+| 輸出 | `/reports/<slug>/`、`/feeds/reports/<slug>.xml`（20 期）、`/v1/reports/<slug>.json` |
+| 後台 | `/admin/periodic-reports/`（`/admin/reports/` 早已是錯答回報頁；模板依檔名自動註冊，同名會覆蓋） |
+| 測試 | `tests/round89-reports.test.mjs`；`A11Y_ONLY=reports npm run a11y` |
+
+## 92. 第九十輪（舊站缺口）：受聘僱外國人定期健檢日期查詢（2026-12-15）
+
+與 §85 同為「第九十輪」：兩個 PR 平行時各自編號，合併後才發現撞號；程式、測試檔名都已用 `round90-*`，所以不改號，以內容區分（見 README「輪次編號對照」）。設計與理由在 `docs/foreign-worker-health-check.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 規則 | `src/client/fhc-rules.js`：`FHC_MONTHS` [6, 18, 30]、`FHC_WINDOW_DAYS` 30、`addMonths`（月底無相當日取月末，對齊民法第 121 條；舊站 `setMonth()` 會溢位，待檢疫組確認）、`fhcSchedule`、`fhcIcs` |
+| 頁面 | `/foreign-workers/health-check/`（七語，模板 `foreign-worker-health-check.mjs`、`src/client/fhc.js`）；「今天」用瀏覽器真實日期，不跟示範時鐘 |
+| 轉址 | 舊 `/Foreigner/Index/…` 列入 `legacy-services.json` |
+| 測試 | `tests/round90-fhc.test.mjs`；`A11Y_ONLY=foreign-workers npm run a11y` |
+
+## 93. 第九十一輪：旅遊疫情等級矩陣批次編輯、預約上架、中英同編、開放資料 CSV（2026-12-15）
+
+設計與理由在 `docs/travel-levels-admin.md`；寫入路徑沿用 §78 的 `scripts/lib/travel-level-publish.mjs`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 後台 | `/admin/travel-levels/`（`src/templates/admin/travel-levels.mjs`、`src/client/admin/travel-levels.js`、`src/styles/travel-admin.css`）；送出兩步：閘道試算 → 確認送出 N 項 |
+| 規則 | `src/client/travel-matrix-rules.js`：`matrixFor`、`groupMembers`、`buildChanges`、`previewChanges`、`travelRegionProblems`、`levelsCsv`／`eventsCsv` |
+| 中英同編 | 閘道 `changes[].summaryEn`（≤300 字、不得有中文、掃個資）寫入等級表 `SummaryEn`；過渡期 `fetch-data.mjs` 重算會蓋掉 |
+| 預約 | `scripts/lib/travel-level-schedule.mjs`：存 `data/snapshots/travel-level-scheduled.json`（不把未來日期寫進等級表）、`SCHEDULE_MAX_DAYS` 90、`runDueSchedules` 走同一條 `publishLevelChanges`；`serve.mjs` 每小時跑（`TRAVEL_LEVEL_SCHEDULER=off` 關），正式環境排程 `npm run travel-levels:due`；`X-CDC-Agent` 帶 `scheduledFor` 一律 403 |
+| 主檔 | `content/master/travel-regions.json`（`schemas/master.json#/$defs/travelRegions`；群組與中、美行政區，`verified: false`）；同國同病只能一筆 |
+| 開放資料 | `/travel/levels.csv`、`/travel/level-changes.csv`（UTF-8 BOM、防公式注入）；不放 `/v1/`（那裡一律 JSON 外殼） |
+| 測試 | `tests/round91-travel-matrix.test.mjs` |
+
+## 94. 第九十二輪：後台治理——稽核查詢、首次登入同意、ODS、批次操作、裝置預覽、每日待辦（2026-12-15）
+
+設計與理由在 `docs/admin-governance.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 稽核查詢 | `/admin/audit/`；閘道 `GET /api/gateway/audit`（limit ≤200，每次 `verifyAudit` 驗雜湊鏈，查詢本身記 `audit-query`）；權限 `PAGE_RULES.audit`／`canQueryAudit`（平台管理、治理幕僚）；沒有修改或刪除 API |
+| 首次登入同意 | `auth-rules.js` `CONSENT_VERSION`、`CONSENT_TERMS`、`hasConsent`；原生 `<dialog>`；閘道 `POST /api/gateway/consent`（AI 代理人 403）；只在登入時檢查，正式環境應在 SSO 回呼擋 |
+| ODS | `src/client/admin/ods.js` `downloadOds(檔名, sheets)`（沿用 `zip-store.js`，`mimetype` 第一個且不壓縮）；目前用在資料目錄與稽核 |
+| 批次 | `/admin/due/` 批次重新審閱（逐筆 `POST /rereview`）與封存（逐筆 `status: archived` → `POST /submit`，原因寫進 `note`，`workflow.mjs`）；不做批次核准（四眼原則） |
+| 每日待辦 | `scripts/lib/admin-digest.mjs`、`npm run digest:daily`（預設只寫檔，`--send` 才送；`GOOGLE_CHAT_DIGEST_WEBHOOKS` 依單位）；沒有待辦的單位不發 |
+| 預覽寬度 | `/admin/publish/` 桌機／平板 768／手機 390 |
+| 測試 | `tests/round92-admin-governance.test.mjs` |
+
+## 95. 第九十三輪：舊站欄目搬成十個專區（2026-12-16）
+
+設計與理由在 `docs/topic-hubs.md`。
+
+| 項目 | 契約 |
+| --- | --- |
+| 內容 | 沿用 `topic` 型別，`content/topics/` 新增 10 筆（`verification.status: pending`，權責單位依職掌推定）；移轉清單 `content/migration/topic-hubs.json` |
+| 分組 | `schemas/topic.json` `links[].group`：同組須相鄰（測試檢查）；「快速跳到」膠囊、第五組起 `<details>`；機讀版 `.md` 依組輸出 `###` |
+| 標示 | `.pdf` 連結加「PDF」與螢幕閱讀器文字；連到 `www.cdc.gov.tw` 標「現行官網」取代「外部」 |
+| 樣式 | `src/styles/topics.css`（只在分組專區載入；`components.css` 已到預算） |
+| 測試 | `tests/round93-topic-hubs.test.mjs` |
+
+## 96. 第九十四輪：線上申請與 GA4 同意模式（2026-12-16）
+
+設計與理由在 `docs/online-apply.md`；環境變數在 `docs/deploy.md` §38。
+
+| 項目 | 契約 |
+| --- | --- |
+| 頁面 | `/apply/archives-application/online/`、`/apply/vaccine-injury-compensation/{online,status}/`、`/contact/survey/`（只有中文；模板 `online-apply.mjs`、`src/client/online-apply.js`、`src/styles/apply-online.css`） |
+| 規格 | `src/client/online-apply-rules.js` 一份規格（`SPECS`：欄位、必填、格式、訊息），模板、檢查、確認清單、送出內容共用；`PERSONAL_RE` 擋身分證號與 12 碼健保卡號；不寫 localStorage |
+| 送出 | `site.config.mjs` `forms` 的 `archivesApply`／`vicpApply`／`vicpStatus`／`mailboxSurvey`（`FORM_*_ENDPOINT`）；`form-post.js` 只有 2xx 且本文 `ok: true` 才算收到（2026-12-16 修正，署長信箱、院所回報共用） |
+| GA4 | `scripts/lib/analytics.mjs`（`GA4_RE`、`CONSENT_VERSION`、`analyticsOrigins` 加進 CSP）；沒設 `GA4_MEASUREMENT_ID` 不輸出任何程式；有設時 inline import `src/client/consent.js`（不進引擎頁 JS 預算），同意後才載 gtag.js，廣告類一律 denied；`ANALYTICS_CONSENT_DEMO=on` 只顯示橫幅 |
+| 測試 | `tests/round94-online-apply.test.mjs` |
+
+## 97. 第九十五輪：搬遷與移交文件（2026-12-16）
+
+文件為主：`docs/migration-handover.md`（現行官網 55 項選單 → 新站位置、舊資料欄位對照、個資封存與銷毀、排程清單、移交清單骨架），`docs/navigation.md` 依現行官網實際選單改寫。程式只動 `_nav-panels.mjs` 與 `i18n.js` 的導覽字串；`tests/round95-migration-docs.test.mjs` 檢查 55 項選單都有新站去處、舊網址是實際網址、新站路徑在建置結果裡存在（沒有 dist 時略過），以及文件不含金額，避免文件與網站脫節。
