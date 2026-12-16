@@ -438,7 +438,7 @@ test('工作流程：草稿 → 送審 → 退回（意見必填）→ 修改再
   await assert.rejects(W.approve(reviewer, { submissionId: s1.id }), (e) => e.status === 403 && /四眼原則/.test(e.message));
   // 公關室總編輯（一般車道審核單位）核准 ⇒ 上線
   const done = await W.approve(pr, { submissionId: s1.id, comment: '可' }, { origin: 'http://localhost:4173', basePath: '' });
-  assert.equal(done.status, 'published'); assert.equal(done.statusLabel, '已上線');
+  assert.equal(done.status, 'published'); assert.equal(done.statusLabel, '已核准，待部署', '第一百輪（#234）：合併不等於上線，部署回報前只說待部署');
   const onMain = JSON.parse(gitOut(repo, ['show', `main:${'content/faq/' + item.id.replace('faq.', '')}.json`]));
   assert.equal(onMain.status, 'published');
   assert.match(onMain.answerMarkdown, /掛急診/);
@@ -685,7 +685,7 @@ test('端到端：承辦人存草稿 → 送審 → 審核人退回 → 承辦�
     await rv.waitForSelector('#gw-diff .gw-change');
     assert.match(await rv.locator('#gw-diff').innerText(), /警示徵象/);
     await rv.click('#gw-approve');
-    await rv.waitForFunction(() => /已上線/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 15000 });
+    await rv.waitForFunction(() => /併入網站版本/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 15000 });
 
     const onMain = JSON.parse(gitOut(repo, ['show', `main:content/faq/${contentId.replace('faq.', '')}.json`]));
     assert.equal(onMain.status, 'published');
@@ -699,7 +699,7 @@ test('端到端：承辦人存草稿 → 送審 → 審核人退回 → 承辦�
     assert.equal(verifyAudit(fs.readFileSync(path.join(d, 'audit.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))).ok, true);
     // ⑥ 承辦人頁面也看到已上線
     await ed.reload();
-    await ed.waitForFunction(() => document.querySelector('#gw-state')?.textContent === '已上線', null, { timeout: 15000 });
+    await ed.waitForFunction(() => document.querySelector('#gw-state')?.textContent === '已核准，待部署', null, { timeout: 15000 });
     const edAxe = await new AxeBuilder({ page: ed }).include('#gw-panel').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     assert.deepEqual(edAxe.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => v.id), []);
     // ⑦ 沒有閘道（GitHub Pages）時維持瀏覽器示範：面板不出現、原本的「確認並送複核」還在

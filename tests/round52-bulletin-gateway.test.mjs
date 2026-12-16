@@ -521,7 +521,7 @@ test(
       await pr.goto(`${base}/admin/review/?item=${sidB}`);
       await pr.waitForFunction(() => !document.querySelector('#gw-approve')?.disabled, null, { timeout: 20000 });
       await pr.click('#gw-approve');
-      await pr.waitForFunction(() => /已上線/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
+      await pr.waitForFunction(() => /併入網站版本/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
       assert.match(JSON.parse(show(repo, 'main', ART_REL)).title, /B 改/);
       await pb.context().close();
 
@@ -672,7 +672,7 @@ test(
       await pr.waitForFunction(() => /疫調專題/.test(document.querySelector('#gw-diff-cats')?.textContent ?? ''), null, { timeout: 20000 });
       await pr.waitForFunction(() => !document.querySelector('#gw-approve')?.disabled, null, { timeout: 20000 });
       await pr.click('#gw-approve');
-      await pr.waitForFunction(() => /已上線/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
+      await pr.waitForFunction(() => /併入網站版本/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
       const m = JSON.parse(show(repo, 'main', ART_REL));
       assert.equal(m.articleType, NEW_CAT.key);
       assert.match(m.title, /B 改/);

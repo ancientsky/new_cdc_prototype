@@ -539,8 +539,8 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 本文（有附件） | `multipart/form-data`：表單原欄位與檔案，另有 `_meta` 欄位放上面的 JSON |
 | 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者。**一定要有 `ok: true`**：2xx 但本文空白、是 HTML、或沒有 `ok: true`，頁面一律當作沒送成（線上申請頁顯示「收件系統沒有確認收到」，多語表單沿用 `form.err`），保留填寫內容、不顯示「已收到」、不自動重送 |
 | 驗證失敗 | `4xx` ＋ `{ ok: false, message }`；頁面顯示訊息、保留填寫內容，**不會自動重送** |
-| 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時會改用一般表單 POST 帶同一個 id 再送 |
-| 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（沒有 JS 的瀏覽器也走這條） |
+| 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次；**同一 id 第二次送來時回第一次的 `{ ok: true, receiptNo }`，不另建案**（第一百輪 #216：結果不明時頁面請民眾原內容重送，會沿用同一個 id，見 [online-apply.md](online-apply.md) §10）——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時署長信箱會改用一般表單 POST 帶同一個 id 再送 |
+| 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（署長信箱沒有 JS 的瀏覽器也走這條；線上申請四頁沒有 JS 時停用，不走這條，見 [online-apply.md](online-apply.md) §9） |
 | CORS | 允許本站來源、`POST`、`Content-Type` 標頭；不需要 cookie（前端 `credentials: 'omit'`） |
 | 過頻（第六十三輪） | `429 Too Many Requests`＋`Retry-After`（秒）＋`{ ok: false, message }`；頁面顯示專用訊息「送出太頻繁，請稍候再試」（`form.err.rate`），保留填寫內容、不自動重送。門檻見 13.4 |
 | 本體太大 | `413 Payload Too Large`＋`{ ok: false, message }`；上限由收件系統定（建議沒有附件 ≤ 64 KB、附件依表單規定），超過就不讀完、不存 |

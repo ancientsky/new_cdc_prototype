@@ -157,6 +157,9 @@ export function configFromEnv(env = process.env) {
     // 「ip:240/60,auth:20/60,write:60/60」逐項覆寫。來源 IP 只在連線來自 GATEWAY_TRUSTED_PROXIES 時才採信 X-Forwarded-For（rate-limit.mjs clientKey）。
     // 被擋 ⇒ 429 { error:'rate_limited' }＋Retry-After，稽核記 rate_limited { ip, path, scope }（每次開始被擋記一筆，不記本體）。
     rateLimit: rateLimitFromEnv(env.GATEWAY_RATE_LIMIT),
+    // 第一百輪（#234）：CI 部署完成／失敗後回報（POST /api/gateway/deploy-status，Authorization: Bearer <token>）。空白＝不開這個端點，
+    // 後台核准後一律顯示「待部署確認」。token 只放 CI 的祕密變數與閘道環境變數。
+    deployToken: env.GATEWAY_DEPLOY_TOKEN || '',
   };
 }
 
@@ -337,6 +340,13 @@ export function createGatewayApi(opts = {}) {
     if (limited('ip', key, ip, req, res, sub)) return true;
     if ((sub === '/login' || sub === '/login/callback' || sub === '/logout') && limited('auth', key, ip, req, res, sub)) return true;
     if (sub === '/health' && method === 'GET') return send(res, 200, { ok: true, service: SERVICE_NAME, auth: auth.mode });
+    // 第一百輪（#234）：部署回報。不是同事操作（沒有 SSO 身分），改用 CI 專用 token；沒設 token ⇒ 端點不存在
+    if (sub === '/deploy-status' && method === 'POST' && cfg.deployToken) {
+      const got = Buffer.from(String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, ''));
+      const want = Buffer.from(cfg.deployToken);
+      if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) { if (limited('auth', key, ip, req, res, sub)) return true; audit.write('deploy', { result: 'denied', detail: { reason: 'token' } }); return err(res, 401, 'token', '部署回報的 token 不對'); }
+      try { const b = await readBody(req, 4096); return send(res, 200, await workflow.recordDeploy({ sha: String(b.sha ?? ''), state: b.state, url: typeof b.url === 'string' ? b.url : undefined })); } catch (e) { if (e instanceof GatewayError) return err(res, e.status, e.code, e.message); throw e; }
+    }
     // Google（或其他需要閘道自己跑授權碼流程的轉接器）：登入、回呼、登出
     if (auth.loginRedirect && method === 'GET' && sub === '/login') {
       const r = auth.loginRedirect(String(searchParams.get('next') ?? '/admin/'));

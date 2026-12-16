@@ -573,7 +573,7 @@ test(
       await pc.goto(`${base}/admin/review/?item=${sidB}`);
       await pc.waitForFunction(() => !document.querySelector('#gw-approve')?.disabled, null, { timeout: 15000 });
       await pc.click('#gw-approve');
-      await pc.waitForFunction(() => /已上線/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 15000 });
+      await pc.waitForFunction(() => /併入網站版本/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 15000 });
       assert.match(onMain(repo).title, /B 改/);
 
       // ②' 網站（API）還沒跟上：這時才開修改頁的人，一開啟就看到「網站上有更新的版本」，按一下載入最新版

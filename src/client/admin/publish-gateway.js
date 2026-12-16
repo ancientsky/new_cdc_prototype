@@ -262,7 +262,7 @@ export async function initPublishGateway(api) {
       current = r.data; remember(); showErrors([]); clear(sync);
       if (current.contentHash) tracked = { sid: current.id, hash: current.contentHash };
       paint(); api.onSaved?.(current);
-      say(kind === 'save' ? `已儲存草稿（${fmtTime(current.updatedAt)}）。同單位的同事也看得到這一版。` : current.status === 'published' ? '已上線。' : `已送審，已通知審核人。需要 ${current.requiredApprovals} 位核准。`, 'green');
+      say(kind === 'save' ? `已儲存草稿（${fmtTime(current.updatedAt)}）。同單位的同事也看得到這一版。` : current.status === 'published' ? `${current.delivery?.deploy?.label ?? '已上線'}。` : `已送審，${current.delivery?.notice?.state === 'failed' ? '通知審核人失敗（請另行告知）' : '通知審核人已排入'}。需要 ${current.requiredApprovals} 位核准。`, 'green');
     } else {
       paint();
       showErrors(r.data?.fields ?? []);

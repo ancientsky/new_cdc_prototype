@@ -830,7 +830,7 @@ async function startE2E(t, marker) {
     const text = await pr.textContent('#gw-diff');
     await pr.waitForFunction(() => !document.querySelector('#gw-approve')?.disabled, null, { timeout: 20000 });
     await pr.click('#gw-approve');
-    await pr.waitForFunction(() => /已上線/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
+    await pr.waitForFunction(() => /併入網站版本/.test(document.querySelector('#gw-act-msg')?.textContent ?? ''), null, { timeout: 20000 });
     await pr.context().close();
     return text;
   }
