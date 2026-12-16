@@ -2,6 +2,7 @@
 // 與 /ask/（智慧查詢）分工：/ask/ 給「整理好、附來源的一句答案」，/search/ 給「在所有頁面文字裡找關鍵字、可篩選、可依日期排序」。
 // 版面骨架由伺服器端輸出（表單、篩選容器、狀態列、結果清單），src/client/search.js 才動態載入 Pagefind 並填入選項與結果。
 // 篩選選項由 Pagefind 索引決定（只列該語言索引內真的有的值），所以這裡只輸出空的容器；單位代碼 → 顯示名稱的對照放 data-units。
+// 第一百輪（#226）：[data-search-private] 是「這次的查詢沒有放進網址」的說明與明確的「複製含搜尋字詞的連結」按鈕（search.js 控制顯示）。
 // 第五十一輪：data-bestbets 是這個語言的「疾病／疫苗名稱 → 一級頁面」對照（_bestbet.mjs），查詢點名疾病或疫苗時 search.js 在清單上方放一張精選結果卡（#search-best）。
 import { html } from '../../../scripts/lib/render.mjs';
 import { ldFor, pageHead, unitName } from './_partials.mjs';
@@ -45,6 +46,7 @@ export function render(ctx) {
   </form>
   ${note}
   <p class="c-search__status" id="search-status" role="status" aria-live="polite">${t('search.status.idle')}</p>
+  <p class="muted" data-search-private hidden>${t('srchpriv.note')} <button type="button" class="c-btn c-btn--ghost c-btn--sm" data-search-share data-done="${t('srchpriv.done')}">${t('srchpriv.copy')}</button></p>
   <section class="c-search__best" id="search-best" aria-labelledby="search-best-h" data-zh-note="${t('translation.none')}" hidden>
     <h2 class="c-search__best-h" id="search-best-h">${t('search.best.h')}</h2>
     <p class="c-search__best-note muted">${t('search.best.note')}</p>

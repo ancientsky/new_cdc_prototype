@@ -6,6 +6,8 @@
 // 網址參數：q、type（逗號分隔）、audience（逗號分隔）、unit、year、current（1＝只看現行內容，第三十三輪）、sort（new|old|空＝相關度）；/ask/ 的「用全文搜尋找…」連到 ?q=。
 import { rankedSearch, despaceExcerpt, hasLongCjk, shorterQueries } from './search-query.js';
 import { matchBestBets } from './search-bestbet.js';
+import { maskPII } from './pii-mask.js';
+import { urlSafeQuery } from './url-query.js';
 
 const root = typeof document !== 'undefined' ? document.querySelector('[data-search]') : null;
 if (root) init();
@@ -48,31 +50,49 @@ function init() {
   let featured = 0; // Pagefind 結果裡、已經放在精選結果卡的頁數（計數照算，清單不重複列）
 
   /* ───────── 狀態 ↔ 網址 ───────── */
+  // 第一百輪（#226）：不適合放進網址的查詢（url-query.js 的 urlSafeQuery）只留在這個 Map（頁內記憶體）；
+  // 歷史紀錄裡只放一個代號 { sq: 's3' }，上一頁／下一頁靠它找回查詢，重新整理後代號就找不到了（刻意的：不落地）。
+  const memo = new Map();
+  const priv = root.querySelector('[data-search-private]');
+  const share = root.querySelector('[data-search-share]');
   const csv = (s) => (s ? s.split(',').filter(Boolean) : []);
   function readUrl() {
     const p = new URLSearchParams(location.search);
-    return { q: (p.get('q') ?? '').trim(), type: csv(p.get('type')), audience: csv(p.get('audience')), unit: p.get('unit') ?? '', year: p.get('year') ?? '', current: p.get('current') === '1', sort: ['new', 'old'].includes(p.get('sort')) ? p.get('sort') : '' };
+    return { q: (memo.get(history.state?.sq) ?? p.get('q') ?? '').trim(), type: csv(p.get('type')), audience: csv(p.get('audience')), unit: p.get('unit') ?? '', year: p.get('year') ?? '', current: p.get('current') === '1', sort: ['new', 'old'].includes(p.get('sort')) ? p.get('sort') : '' };
   }
   function readForm() {
     const checked = (name) => [...root.querySelectorAll(`input[type=checkbox][name="${name}"]:checked`)].map((c) => c.value);
     return { q: input.value.trim(), type: checked('type'), audience: checked('audience'), unit: unitSel.value, year: yearSel.value, current: !!currentCb?.checked, sort: sortSel.value };
   }
-  function writeUrl(st, push) {
+  /** 網址查詢字串（不含 q）；q 由呼叫端決定要不要放 */
+  function filterParams(st) {
     const p = new URLSearchParams();
-    if (st.q) p.set('q', st.q);
     if (st.type.length) p.set('type', st.type.join(','));
     if (st.audience.length) p.set('audience', st.audience.join(','));
     if (st.unit) p.set('unit', st.unit);
     if (st.year) p.set('year', st.year);
     if (st.current) p.set('current', '1');
     if (st.sort) p.set('sort', st.sort);
-    const qs = p.toString();
+    return p;
+  }
+  const withQ = (p, q) => { const o = new URLSearchParams(); if (q) o.set('q', q); for (const [k, v] of p) o.append(k, v); return o.toString(); };
+  function writeUrl(st, push) {
+    const safe = urlSafeQuery(st.q);
+    const fp = filterParams(st);
+    // 網址、語言切換、中文版連結、「改用智慧查詢」連結都只帶可以留的查詢（遮蔽後）；其他查詢只在頁內
+    const qs = withQ(fp, safe.keep ? safe.q : '');
     const href = `${location.pathname}${qs ? `?${qs}` : ''}`;
-    try { history[push ? 'pushState' : 'replaceState'](null, '', href); } catch { /* 預覽／sandbox 環境不能改網址就算了 */ }
+    let state = null;
+    if (!safe.keep) { state = { sq: `s${memo.size + 1}` }; memo.set(state.sq, st.q); }
+    try { history[push ? 'pushState' : 'replaceState'](state, '', href); } catch { /* 預覽／sandbox 環境不能改網址就算了 */ }
     const ask = root.querySelector('[data-search-ask]');
-    if (ask) ask.href = `${BASE}${LANG_PATH}/ask/${st.q ? `?q=${encodeURIComponent(st.q)}` : ''}`;
+    if (ask) ask.href = `${BASE}${LANG_PATH}/ask/${safe.keep && safe.q ? `?q=${encodeURIComponent(safe.q)}` : ''}`;
     const zh = root.querySelector('[data-search-zh]');
     if (zh) zh.href = `${BASE}/search/${qs ? `?${qs}` : ''}`;
+    // ui.js 在頁面載入時把當時的查詢字串接到語言切換連結後面；這裡跟著換成目前的（已最小化的）版本
+    for (const a of document.querySelectorAll('a[data-lang-path][data-same="1"]')) { const u = new URL(/** @type {HTMLAnchorElement} */ (a).href); u.search = qs; /** @type {HTMLAnchorElement} */ (a).href = u.href; }
+    if (priv) priv.hidden = safe.keep || !st.q;
+    if (share) share.dataset.q = safe.keep ? '' : safe.q;
   }
   function applyToForm(st) {
     input.value = st.q;
@@ -317,6 +337,12 @@ function init() {
     const st = { ...readForm(), type: [], audience: [], unit: '', year: '', current: false, sort: '' };
     applyToForm(st); writeUrl(st, false); run(st);
     input.focus();
+  });
+  // 明確的分享動作：使用者按了才把（遮蔽後的）查詢放進連結並複製；網址列與瀏覽紀錄仍不含它
+  share?.addEventListener('click', async () => {
+    const q = maskPII(share.dataset.q ?? '');
+    const qs = withQ(filterParams(readForm()), q);
+    try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`); share.textContent = share.dataset.done ?? share.textContent; } catch { /* 不支援剪貼簿：不做事 */ }
   });
   moreBtn.addEventListener('click', () => { renderMore(true).catch((e) => console.error('[search]', e)); });
   window.addEventListener('popstate', () => { const st = readUrl(); applyToForm(st); run(st); });
