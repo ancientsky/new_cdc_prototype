@@ -24,6 +24,7 @@ import { letterPush } from './letter-push.mjs';
 import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js';
 import { levelRows, levelsCsv, eventsCsv } from '../../src/client/travel-matrix-rules.js';
 import { REPORT_KINDS, FREQUENCIES, latestIssue, sortIssues } from '../../src/client/report-rules.js';
+import { distributionOf, catalogSyncStatus } from './dataset-meta.mjs';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
 export const etagOf = (data) => createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('hex').slice(0, 12);
@@ -40,8 +41,10 @@ export function lastModifiedOf(data) {
 /** { indent }：預設 2（對外 API 好讀）；0 ＝ 精簡（第四十輪：只給程式讀的分片） */
 export function wrap(site, data, extra = {}, top = {}, { indent = 2 } = {}) {
   site.generatedAt ??= new Date().toISOString();
+  // 第九十八輪（#204）：meta.license 是「這份 API 回應本身」（中繼資料與本站內容）的授權（licenseScope: response）；
+  // 資料集本身以 data[].license 為準（見 v1/datasets.json 的 meta.licenseNote）
   const meta = {
-    api: 'v1', generatedAt: site.generatedAt, buildDate: site.today, license: 'OGDL-1.0', licenseUrl: 'https://data.gov.tw/license',
+    api: 'v1', generatedAt: site.generatedAt, buildDate: site.today, license: 'OGDL-1.0', licenseUrl: 'https://data.gov.tw/license', licenseScope: 'response',
     source: `${siteOrigin()}/`, docs: `${siteOrigin()}/developers/`, openapi: `${siteOrigin()}/openapi.json`,
     etag: etagOf(data), lastModified: lastModifiedOf(data) ?? site.today,
     ...(Array.isArray(data) ? { count: data.length } : {}),
@@ -70,6 +73,8 @@ export function govSummary(item) {
     ...(g.jobStage ? { jobStage: g.jobStage, jobStageLabel: g.jobStageLabel, jobTab: g.jobTab, archivedStage: g.archivedStage, resultOverdue: g.resultOverdue, resultDueAt: g.resultDueAt, applyHref: g.applyHref } : {}),
     ...(g.tenderStage ? { tenderStage: g.tenderStage, tenderStageLabel: g.tenderStageLabel, tenderTab: g.tenderTab, awardOverdue: g.awardOverdue, awardDueAt: g.awardDueAt } : {}),
     license: item.license, licenseNote: item.licenseNote ?? null, sensitivity: item.sensitivity, sourceHash: item.sourceHash,
+    // 第九十八輪：資料集才有。dataFreshness 與 /data/ 的「逾期」同一個函式（#203）；licenseStatus ok／nonstandard／pending（#204）
+    ...(g.dataFreshness ? { dataFreshness: g.dataFreshness, licenseStatus: g.licenseStatus } : {}),
     languages: item.languages, translationStale: g.translationStale, renderableLangs: g.renderableLangs,
   };
 }
@@ -81,6 +86,8 @@ export function apiItem(item) {
   const md = mdPathOf(item);
   // 第八輪（16.1）：assets 每筆加公開網址（/files/{id}/{file}，不含語言前綴）
   if (Array.isArray(rest.assets)) rest.assets = rest.assets.map((a) => (a?.file ? { ...a, url: absUrl(assetUrl(item, a)) } : a));
+  // 第九十八輪（#205）：資料集資源對齊 DCAT——accessURL 一律有、downloadURL 只在確定是檔案時給、mediaType；url 保留（向下相容）
+  if (item.type === 'dataset' && Array.isArray(rest.resources)) rest.resources = rest.resources.map((r) => { const d = distributionOf(r); return { ...d, accessURL: absUrl(d.accessURL), downloadURL: absUrl(d.downloadURL) }; });
   return { ...rest, url: absUrl(path), path, md: md ? absUrl(md) : null, governance: govSummary(item) };
 }
 const strip = apiItem;
@@ -481,7 +488,12 @@ export function emitApi(fullSite, write) {
   write('travel/level-changes.csv', eventsCsv(ce));
   put('v1/country-changes.json', ce.data ?? [], { provenance: ce.meta, changeSummary30: cl.meta?.changeSummary30 ?? null, lastModified: ce.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '旅遊疫情建議變化事件（新增、調升、調降、解除、重發；依日期降冪）');
   put('v1/country-background.json', cl.meta?.background ?? [], { backgroundRule: cl.meta?.backgroundRule ?? null, provenance: { mode: cl.meta?.mode ?? 'missing', fetchedAt: cl.meta?.fetchedAt ?? null, dataDate: cl.meta?.dataDate ?? null, sourceUrl: cl.meta?.sourceUrl ?? null }, lastModified: cl.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '全球背景提醒（同一疾病同一等級涵蓋 ≥ 50% 國家者，不逐國列出）');
-  put('v1/datasets.json', published(c.datasets).map(strip), {}, {}, '資料目錄（CKAN 快照＋治理欄位）');
+  // 第九十八輪（#203／#204）：meta 加目錄同步狀態與授權範圍說明
+  const datasetsMeta = {
+    licenseNote: 'meta.license 是本回應（中繼資料）的授權；各資料集本身的授權以 data[].license 為準。governance.licenseStatus 為 pending 者授權待權責單位確認，暫不建議再利用。',
+    catalogSync: catalogSyncStatus(site.snapshots?.ckan),
+  };
+  put('v1/datasets.json', published(c.datasets).map(strip), datasetsMeta, {}, '資料目錄（CKAN 快照＋治理欄位）');
   // 第八十輪：疫苗地圖院所＋庫存（唯讀切片，正本在 vaxmap；docs/map-integration.md §2）。summary 一份、每縣市一檔（精簡 JSON，只給程式讀）。
   // 快照不存在 ⇒ summary.state＝missing、count 0、不輸出縣市檔，疫苗頁元件只留地圖按鈕。
   if (site.counties?.length) {
@@ -507,7 +519,14 @@ export function emitApi(fullSite, write) {
   // 第四十九輪替服務、影音、資料集補了機器翻譯後，整份 gzip 多了約 25 KB，而答案頁其實不讀這些譯文（引擎只用中文欄位組句、
   // 譯文只在各自頁面顯示）。所以另出一份去掉 i18n／languages 的副本給答案頁下載；公開 API 契約不變。清單見 deps-manifest.js。
   const forAnswer = (arr) => arr.map((x) => { const { i18n: _i, languages: _l, ...rest } = x; return rest; });
-  put('v1/answer/datasets.json', forAnswer(published(c.datasets).map(strip)), {}, {}, '答案引擎用：資料集（不含譯文；完整版見 datasets.json）');
+  // 第九十八輪：答案引擎用不到 DCAT 欄位與 dataFreshness／licenseStatus（引擎讀 lastUpdated、license、formats），答案頁資料預算很緊（en 455/460 KB），這裡拿掉
+  const forAnswerDataset = (x) => {
+    const r = forAnswer([x])[0];
+    if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _l, ...rest }) => rest);
+    if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+    return r;
+  };
+  put('v1/answer/datasets.json', published(c.datasets).map(strip).map(forAnswerDataset), {}, {}, '答案引擎用：資料集（不含譯文；完整版見 datasets.json）');
   put('v1/answer/media.json', forAnswer([...published(c.media)].sort(byPubDesc).map(strip)), {}, {}, '答案引擎用：影音（不含譯文；完整版見 media.json）');
   put('v1/answer/services.json', forAnswer([...published(c.services)].sort((a, b) => a.id.localeCompare(b.id)).map(strip)), {}, {}, '答案引擎用：申請服務（不含譯文；完整版見 services.json）');
   // 第五十輪：補譯後 FAQ、疫苗、澄清也帶了大量機器譯文。FAQ 與疫苗在 data.js 只取引擎欄位，整份去掉譯文；

@@ -317,7 +317,7 @@ export function buildFeeds(fullSite) {
   const pubs = [sit, ...(sit.history ?? [])].filter((s) => s.publishedAt);
   const seen = new Set();
   const sitItems = pubs.filter((s) => (seen.has(s.publishedAt) ? false : seen.add(s.publishedAt))).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).map((s) => ({
-    title: `疫情態勢更新（資料日 ${s.dataDate ?? s.publishedAt}）`, link: absUrl('/situation/'), guid: `situation.${s.publishedAt}`, date: s.publishedAt, categories: ['situation'],
+    title: `疫情態勢更新（${s.publishedAt} 發布，資料截至 ${s.dataDate ?? s.publishedAt}）`, link: absUrl('/situation/'), guid: `situation.${s.publishedAt}`, date: s.publishedAt, categories: ['situation'],
     description: (s.items ?? []).map((it) => `${site.diseaseMasterById.get(it.disease)?.name ?? it.disease}：${{ stable: '平穩', rising: '上升', peak: '高峰', declining: '下降' }[it.status] ?? it.status}${it.metricValue ? `（${it.metricLabel ?? ''} ${it.metricValue}）` : ''}`).join('；'),
   }));
   const sitXml = rss({ title: `${config.name} 疫情態勢`, link: absUrl('/situation/'), self: apiUrl('/feeds/situation.xml'), description: '疫情中心人工發布的各疾病態勢（四級）。', lastBuild: sit.publishedAt ?? site.today, items: sitItems });

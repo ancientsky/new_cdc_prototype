@@ -1296,6 +1296,8 @@ export function liveItem(item) {
   const o = {};
   for (const [k, v] of Object.entries(item)) if (!API_ONLY_KEYS.has(k) && !k.startsWith('__')) o[k] = v;
   if (Array.isArray(o.assets)) o.assets = o.assets.map((a) => { if (!a || typeof a !== 'object') return a; const { url, ...rest } = a; return rest; });
+  // 第九十八輪（#205）：資料集資源的 DCAT 欄位是 API 依 url／format 算出來的（scripts/lib/dataset-meta.mjs distributionOf），不寫回內容檔
+  if (o.type === 'dataset' && Array.isArray(o.resources)) o.resources = o.resources.map((r) => { if (!r || typeof r !== 'object') return r; const { accessURL, downloadURL, mediaType, isLandingPage, ...rest } = r; return rest; });
   return clone(o);
 }
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));

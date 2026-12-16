@@ -66,7 +66,7 @@
 //  另：白名單型別政策（allowedTypes 民眾＋專業、allowedTypesPro 只進專業）、失效版仍被引用、態勢層逾期。
 import { createHash } from 'node:crypto';
 import { addMonths, daysBetween } from './render.mjs';
-import { jobPiiErrors } from './validate.mjs';
+import { jobPiiErrors, diseaseCoverageOf } from './validate.mjs';
 import { jobStageOf, tenderStageOf, resultTakenDown, resultHasList, RESULT_UNPUBLISH_NOTICE_DAYS } from '../../src/client/careers-rules.js';
 import { setAssetRegistry } from './markdown.mjs';
 import { articlePath } from '../../src/client/bulletin-rules.js';
@@ -75,6 +75,7 @@ import { siteOrigin } from '../../site.config.mjs';
 import { loadLanes, laneOfItem, isScheduled, isPublic, nowOf, publishAtMs, taipeiDate, taipeiTime } from './lanes.mjs';
 import { themeState, windowOf } from './theme.mjs';
 import { interactivesState, interactiveStatus } from './interactives.mjs';
+import { DATASET_FREQ_DAYS, datasetFreshness, licenseStatus, catalogSyncStatus } from './dataset-meta.mjs';
 
 // ───────────────────────── 常數與對照表 ─────────────────────────
 
@@ -115,6 +116,7 @@ export const TODO_KIND_LABELS = {
   'reverse-audit': '反向稽核命中',
   'superseded-still-linked': '仍連結失效版本',
   'situation-overdue': '態勢層逾期未更新',
+  'situation-newer-news': '態勢待更新（有較新的新聞稿）',
   'media-outdated': '影音依據已修訂',
   'media-no-transcript': '影音缺逐字稿',
   'link-broken': '外部連結失效',
@@ -134,6 +136,7 @@ export const TODO_KIND_LABELS = {
   'content-conflict-fix': '說法不一致已判定，待修正內容',
   'content-unverified': '內容待權責單位確認',
   'intl-feed-held': '國際疫情匯入整批保留',
+  'catalog-sync-failed': '資料目錄自動同步失敗',
   'intl-feed-unmapped': '國際疫情對不上主檔',
   // 第七十八輪：短網址（docs/shortlinks.md；scripts/lib/shortlinks.mjs 在治理之後以 addLateTodos 加入）
   'shortlink-broken': '短網址目標失效',
@@ -143,6 +146,8 @@ export const TODO_KIND_LABELS = {
  *  後台 /admin/intl-epidemic/：匯入狀態、退回與對不上清單、手動匯入。 */
 export const INTL_ADMIN_HREF = '/admin/intl-epidemic/';
 export const INTL_UNMAPPED_FIX_DAYS = 14;
+/** 第九十八輪（#197）：態勢卡資料期間結束日距今超過幾日標「資料較舊」（週資料：兩週沒更新就落後一個以上的週報） */
+export const SITUATION_STALE_DAYS = 14;
 /** 第二十八輪：verification.status:pending 的待辦期限（自 reviewedAt 起算，日）。一級緊急就醫內容不宜長期掛「待確認」 */
 export const UNVERIFIED_FIX_DAYS = 14;
 /** 排程發布（publishAt 未到）的生命週期顯示文字（lifecycle 仍為 scheduled，與文件「尚未生效」共用代碼） */
@@ -195,7 +200,8 @@ export const SEVERITY_RANK = { high: 0, medium: 1, low: 2 };
 /** 資料集更新頻率容許天數（含緩衝）。
  * 第八十輪：twice-daily＝1.5 天（36 小時），與疫苗地圖 freshness.yml、v1/vaccine-sites 元件的 36 小時門檻同一個數字
  * （docs/vaxmap-integration.md 2.3「時效告警對齊」）。lastUpdated 只到日，所以實際是「落後 2 個日曆日」才逾期；小時級的判斷在元件端。 */
-export const DATASET_FREQ_DAYS = { 'twice-daily': 1.5, daily: 2, weekly: 10, monthly: 40, quarterly: 100, yearly: 380, irregular: Infinity };
+// 第九十八輪（#203）：數字與判斷搬到 dataset-meta.mjs（datasetFreshness），網頁、API、待辦共用同一個函式；這裡轉出維持既有 API
+export { DATASET_FREQ_DAYS };
 /** 正本修訂 → 民眾端衍生內容完成期限（7.7） */
 export const BASIS_REVISION_DAYS = 7;
 /** 中文更新 → 譯文複核期限 */
@@ -866,16 +872,29 @@ export function applyGovernance(site) {
 
   // ── R6 資料集時效與授權 ──
   for (const ds of site.collections.datasets ?? []) {
-    const limit = DATASET_FREQ_DAYS[ds.updateFrequency] ?? Infinity;
-    ds.gov.datasetLagDays = ds.lastUpdated ? daysBetween(ds.lastUpdated, today) : null;
-    ds.gov.datasetDueAt = ds.lastUpdated && limit !== Infinity ? addDays(ds.lastUpdated, Math.floor(limit)) : null;
-    ds.gov.datasetOverdue = ds.gov.datasetLagDays != null && limit !== Infinity ? ds.gov.datasetLagDays > limit : false;
+    // 第九十八輪（#203）：/data/ 的「逾期」、API governance.dataFreshness、這裡的待辦都讀同一個 datasetFreshness()
+    const fresh = datasetFreshness(ds, today);
+    ds.gov.dataFreshness = fresh;
+    ds.gov.datasetLagDays = fresh.lagDays;
+    ds.gov.datasetDueAt = fresh.expectedBy;
+    ds.gov.datasetOverdue = fresh.stale;
     ds.gov.licenseStandard = cfg.licenses.allowed.includes(ds.license);
+    ds.gov.licenseStatus = licenseStatus(ds, cfg.licenses.allowed); // #204：ok／nonstandard／pending
     if (ds.status !== 'published') continue;
     if (ds.gov.datasetOverdue) addTodo({ id: `dataset-overdue:${ds.id}`, kind: 'dataset-overdue', item: ds, dueAt: ds.gov.datasetDueAt, severity: 'medium',
       text: `資料集「${ds.title}」更新頻率 ${ds.updateFrequency}，最後更新 ${ds.lastUpdated}（已 ${ds.gov.datasetLagDays} 日），逾期未更新` });
     if (!ds.gov.licenseStandard) addTodo({ id: `license-missing:${ds.id}`, kind: 'license-missing', item: ds, dueAt: ds.reviewedAt, severity: 'medium',
       text: `資料集「${ds.title}」授權「${ds.license ?? '未標示'}」非標準授權（${cfg.licenses.allowed.join('、')}）${ds.licenseNote ? `；說明：${ds.licenseNote}` : ''}` });
+  }
+
+  // 第九十八輪（#203）：CKAN 目錄自動同步失敗 ⇒ 資訊室待辦（每日待辦彙整也會列出）。以前 npm run fetch 失敗只在 Actions 記錄裡一行
+  //「fetch failed」，步驟又設 continue-on-error，兩個半月沒人發現目錄停在 10/1 的示意快照。
+  const ckanSync = catalogSyncStatus(site.snapshots?.ckan);
+  if (ckanSync.failing) {
+    const at = ckanSync.lastAttempt?.date ?? today;
+    addTodo({ id: 'catalog-sync-failed', kind: 'catalog-sync-failed', itemId: 'snapshot.ckan-packages', itemType: 'snapshot', itemTitle: '資料目錄（CKAN）', owner: 'unit.it',
+      dueAt: addDays(at, 1), severity: 'high', href: '/data/', reason: ckanSync.lastAttempt?.reason ?? null,
+      text: `資料目錄（data.cdc.gov.tw CKAN）${at} 自動同步失敗（${ckanSync.lastAttempt?.reason ?? '原因不明'}），目錄停在 ${ckanSync.syncedAt ?? '—'} 的${ckanSync.live ? '' : '示意'}快照。請確認 GitHub Actions 能否連到 data.cdc.gov.tw（docs/open-data-catalog.md §2）` });
   }
 
   // ── 態勢層 ──
@@ -888,6 +907,33 @@ export function applyGovernance(site) {
   };
   if (situationGov.overdue) addTodo({ id: `situation-overdue:${sit.publishedAt}`, kind: 'situation-overdue', itemId: 'situation.current', itemType: 'situation', itemTitle: '疫情態勢層', owner: sit.publisher,
     dueAt: sit.nextReviewAt, href: '/situation/', severity: 'high', text: `疫情態勢層（${sit.publishedAt} 發布、資料日 ${sit.dataDate}）已過下次審閱日 ${sit.nextReviewAt}，請疫情中心重新發布或確認` });
+
+  // 第九十八輪（#197）：每張態勢卡的「資料期間是否太舊」與「之後是否已有新聞稿」。
+  // 態勢卡停在第 47 週、站上 12/15 新聞稿已報第 49 週，卻沒有任何機制提醒——下次審閱日（nextReviewAt）只看時間不看事件。
+  // 規則（結果放 site.gov.situation.cards[disease]，模板只讀不算）：
+  //   stale：資料期間結束日（dataPeriodEnd，沒有就用 sourceDate）距今超過 SITUATION_STALE_DAYS（14）日 ⇒ 卡片標「資料較舊」。
+  //   newerNews：已發布的新聞稿（newsType press）標了這個疾病（diseases）、發布日晚於這張卡的 sourceDate、且不晚於今天
+  //     ⇒ 卡片顯示「有較新的新聞稿 →」，並開一筆「態勢待更新」連動待辦給疫情中心（期限：新聞稿發布後 2 日）。
+  //   只看新聞稿、不看致醫界通函：通函寫給醫師、通常不刊全國統計；把它算進來會讓每張卡都常駐待辦，待辦就沒人看了。
+  situationGov.cards = {};
+  for (const it of sit.items ?? []) {
+    const end = it.dataPeriodEnd ?? it.sourceDate ?? null;
+    const lagDays = end ? daysBetween(end, today) : null;
+    const newer = (site.collections.news ?? [])
+      .filter((n) => n.status === 'published' && (n.newsType ?? 'press') === 'press' && (n.diseases ?? []).includes(it.disease)
+        && it.sourceDate && String(n.publishedAt).slice(0, 10) > it.sourceDate && String(n.publishedAt).slice(0, 10) <= today)
+      .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))[0] ?? null;
+    situationGov.cards[it.disease] = {
+      dataEnd: end, lagDays, staleAfterDays: SITUATION_STALE_DAYS, stale: lagDays != null && lagDays > SITUATION_STALE_DAYS,
+      newerNews: newer ? { id: newer.id, title: newer.title, publishedAt: String(newer.publishedAt).slice(0, 10), path: pathOf(newer) } : null,
+    };
+    if (newer) {
+      const name = site.diseaseMasterById?.get(it.disease)?.name ?? it.disease;
+      addTodo({ id: `situation-newer-news:${it.disease}:${newer.id}`, kind: 'situation-newer-news', itemId: 'situation.current', itemType: 'situation', itemTitle: `疫情態勢層・${name}`, owner: sit.publisher,
+        dueAt: addDays(String(newer.publishedAt).slice(0, 10), 2), href: '/situation/', severity: 'medium', newsId: newer.id,
+        text: `態勢待更新：「${name}」卡片依據 ${it.sourceDate} 的資料，之後 ${String(newer.publishedAt).slice(0, 10)} 已有新聞稿「${newer.title}」提到這個疾病。請疫情中心確認新聞稿是否有新數字，有就更新態勢卡（資料期間、數字、發布日），沒有就在 note 寫明「新聞稿未刊出」` });
+    }
+  }
 
   // ── 第四十三輪：國際重要疫情資訊匯入（docs/intl-epidemic.md 第 5 節；紀錄由 scripts/lib/intl-epidemic.mjs 寫入）──
   const intlRun = site.snapshots?.intlImport?.lastRun;
@@ -932,6 +978,7 @@ export function applyGovernance(site) {
     whitelistCount, totalPublished,
     todos,
     situation: situationGov,
+    diseaseCoverage: diseaseCoverageOf(site),
     families,
     docsByFamily,
     auditRules: rules.map(({ re, ...r }) => r),
@@ -1419,7 +1466,8 @@ function buildNotifyTable(site, labtestsByDisease, currentOfFamily) {
   };
   const groups = new Map();
   for (const d of site.master.diseases ?? []) {
-    const cat = d.legalCategory ?? null;
+    if (d.legalCategory == null) continue; // 第九十八輪：非法定傳染病（諾羅病毒、肺炎黴漿菌）沒有通報時限，不進通報時限表
+    const cat = d.legalCategory;
     if (!groups.has(cat)) groups.set(cat, []);
     const page = site.byId.get(d.id);
     const hasPage = page?.type === 'disease' && page.status === 'published';

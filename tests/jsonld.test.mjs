@@ -42,7 +42,11 @@ test('資料集：data.gov.tw 相容（identifier、keywords、spatialCoverage �
   const pts = site.byId.get('dataset.dengue-daily').series?.points ?? [];
   if (pts.length) assert.equal(ds.temporalCoverage, `${pts[0].t}/${pts.at(-1).t}`); else assert.ok(ds.temporalCoverage);
   assert.equal(ds.isAccessibleForFree, true);
-  assert.ok(ds.distribution.length >= 1);
+  // 第九十八輪（#205）：dengue-daily 沒有檔案網址（只有介紹頁）⇒ 不輸出 DataDownload（以前拿 canonicalUrl 充數）
+  assert.equal(ds.distribution, undefined);
+  const vs = one('dataset.vaccine-sites');
+  assert.ok(vs.distribution.length >= 1);
+  assert.ok(vs.distribution.every((x) => /\.json$/.test(x.contentUrl) && x.encodingFormat === 'application/json'));
 });
 
 test('多語：英文頁取 i18n 標題、inLanguage 與網址帶語言前綴', () => {

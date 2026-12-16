@@ -46,6 +46,24 @@ function itemsTable(ctx, r) {
       <td class="adm-muted">${x.reqs.length ? x.reqs.map((k) => REQ_LABEL[k] ?? k).join('、') : '—'}</td></tr>`)}</tbody></table></div>`;
 }
 
+/**
+ * 第九十八輪（#208）：傳染病主題覆蓋清單——現行官網「傳染病介紹」每一頁在新站的狀態（已搬／待搬／刻意不搬）。
+ * 上面的移轉清單只涵蓋疾病主檔裡的法定傳染病；「其他傳染病」（諾羅病毒、肺炎黴漿菌、疥瘡、頭蝨…）不在主檔就不會被看見，
+ * 所以另外以官網索引頁為準盤點一次。資料：content/governance/disease-coverage.json；統計由 validate.mjs diseaseCoverageOf 算。
+ */
+function coverageCard(ctx) {
+  const c = ctx.site.gov?.diseaseCoverage;
+  if (!c) return '';
+  const cat = (k) => (k === 'other' ? '其他傳染病' : `第${k}類`);
+  return html`<section class="adm-card" aria-labelledby="mg-cov"><h2 id="mg-cov">傳染病主題覆蓋清單</h2>
+  <p class="adm-card__sub">以現行官網<a href="${c.source}" rel="external noopener">「傳染病介紹」</a>索引頁（${c.fetchedAt} 抓取）為準：共 ${c.total} 個疾病頁，新站已有 <strong>${c.migrated}</strong> 頁、待搬 ${c.pending}、刻意不搬 ${c.notMigrating}。「刻意不搬」要由權責單位決定並寫明去向，原型不代填。外語版本一律未提供。</p>
+  <div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table"><caption class="sr-only">依類別的覆蓋情形</caption>
+    <thead><tr><th scope="col">類別</th><th scope="col" class="num">官網頁數</th><th scope="col" class="num">新站已有</th></tr></thead>
+    <tbody>${Object.entries(c.byCategory).map(([k, v]) => html`<tr><th scope="row">${cat(k)}</th><td class="num">${v.total}</td><td class="num">${v.migrated}</td></tr>`)}</tbody></table></div>
+  <p class="adm-muted">逐筆清單：<code>content/governance/disease-coverage.json</code>；新增疾病頁時把該筆改成 migrated 並填 diseaseId，否則建置會擋（清單與實際頁面不一致）。</p>
+</section>`;
+}
+
 export function render(ctx) {
   const { site, url } = ctx;
   const m = migrationData(site);
@@ -125,6 +143,8 @@ export function render(ctx) {
   </table></div>
   <noscript><style>.mg-list__ex[hidden]{display:table-row}</style></noscript>
 </section>
+
+${coverageCard(ctx)}
 
 <section class="adm-card" aria-labelledby="mg-todo"><h2 id="mg-todo">待辦連動</h2>
   ${todos.length ? html`<p>有 <strong>${todos.length}</strong> 則「舊頁待移轉」待辦（每份清單最多一則，依法定類別排優先度）。逐筆決定去向並改狀態後，下次建置待辦自動消失。</p>

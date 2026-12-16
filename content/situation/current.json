@@ -1,21 +1,21 @@
 {
-  "publishedAt": "2026-12-14",
+  "publishedAt": "2026-12-15",
   "publisher": "unit.epidemic-intelligence",
   "approvedBy": "疫情中心狀態發布負責人",
-  "dataDate": "2026-12-08",
+  "dataDate": "2026-12-14",
   "source": "疾管署新聞稿（https://www.cdc.gov.tw/Bulletin/List/MmgtpeidAR5Ooai4-fgHzQ）",
-  "nextReviewAt": "2026-12-21",
-  "note": "2026-12-14 資料更新：數字取自疾管署新聞稿原文（各項 sourceUrl／sourceDate），呼吸道為最新公布的第 47 週（11/22–11/28）；狀態依新聞稿用語整理，原型示意、非疫情中心正式發布。第 48、49 週全國數字尚未見於新聞稿（docs/data-refresh-2026-12.md）。",
+  "nextReviewAt": "2026-12-22",
+  "note": "2026-12-15 資料更新（第九十八輪，#197）：流感、新冠取自疾管署 2026-12-15 新聞稿原文，呼吸道週資料為第 49 週（12/6–12/12）、重症為 12/8–12/14；第 48 週（11/29–12/5）全國門急診人次新聞稿未刊出，週序列缺該點、不補不推估。腸病毒 12/15 新聞稿沒有新數字，仍是第 47 週（卡片標「資料較舊」）；登革熱、麻疹沿用 12/8 新聞稿，M痘沿用 12/2 新聞稿。狀態依新聞稿用語整理，原型示意、非疫情中心正式發布（docs/data-refresh-2026-12.md、docs/content-governance-r98.md）。",
   "items": [
     {
       "disease": "disease.influenza",
       "status": "declining",
       "trend": "down",
       "metricLabel": "類流感門急診就診人次（週）",
-      "metricValue": "88,986 人次",
-      "metricNumeric": 88986,
+      "metricValue": "88,122 人次",
+      "metricNumeric": 88122,
       "metricUnit": "visits",
-      "deltaText": "第 47 週較前一週略降 2.0%，研判脫離流行期",
+      "deltaText": "第 49 週較前一週下降 4.8%；國內流感疫情緩降",
       "weekly": [
         139060,
         128847,
@@ -25,7 +25,8 @@
         91879,
         89487,
         89403,
-        88986
+        88986,
+        88122
       ],
       "weeklyLabels": [
         "W39",
@@ -36,40 +37,44 @@
         "W44",
         "W45",
         "W46",
-        "W47"
+        "W47",
+        "W49"
       ],
       "advice": "尚未接種本季流感疫苗的公費對象請儘速接種；出現危險徵兆儘速就醫",
-      "basis": "疾管署 2026-12-01 新聞稿：國內流感疫情緩降，研判脫離流行期；第 47 週（11/22–11/28）類流感門急診 88,986 人次，較前一週略降 2.0%（照錄官方數字）",
+      "basis": "疾管署 2026-12-15 新聞稿：國內流感疫情緩降；第 49 週（12/6–12/12）類流感門急診就診計 88,122 人次，較前一週下降 4.8%；12/8–12/14 新增 61 例流感併發重症、16 例死亡；本季（2026/10/1 起）累計 990 例重症、246 例死亡（照錄官方數字）。第 48 週人次新聞稿未刊出，週序列 W47 之後直接接 W49",
       "dataset": "dataset.ili-weekly",
       "pinned": true,
       "cardStyle": "standard",
       "illustrative": false,
-      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/SBOKjAkpHH3YJrda12d7fw?typeid=9",
-      "sourceDate": "2026-12-01",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+      "sourceDate": "2026-12-15",
+      "dataWeek": 49,
+      "dataPeriodStart": "2026-12-06",
+      "dataPeriodEnd": "2026-12-12",
       "i18n": {
         "en": {
           "metricLabel": "ILI outpatient/ER visits (weekly)",
           "advice": "Eligible people not yet vaccinated this season should get the flu vaccine now; seek care promptly for danger signs",
-          "deltaText": "week 47 down 2.0% on the previous week; assessed to have left the epidemic period",
-          "basis": "Taiwan CDC press release of 1 December 2026: influenza is easing slowly and assessed to have left the epidemic period; 88,986 ILI outpatient/ER visits in week 47 (22–28 Nov), down 2.0% on the previous week (official figures)"
+          "deltaText": "week 49 down 4.8% on the previous week; influenza easing slowly",
+          "basis": "Taiwan CDC press release of 15 December 2026: influenza is easing slowly; 88,122 ILI outpatient/ER visits in week 49 (6–12 Dec), down 4.8% on the previous week; 61 new severe cases and 16 deaths in 8–14 Dec; 990 severe cases and 246 deaths this season (official figures). Week 48 was not published, so the series goes from W47 to W49"
         },
         "vi": {
           "metricLabel": "Số lượt khám hội chứng giống cúm (tuần)",
           "advice": "Người đủ điều kiện chưa tiêm vắc-xin cúm mùa này hãy tiêm ngay; có dấu hiệu nguy hiểm hãy đi khám sớm",
-          "deltaText": "tuần 47 giảm 2,0% so với tuần trước; được đánh giá đã qua thời kỳ dịch",
-          "basis": "Thông cáo báo chí CDC Đài Loan ngày 1/12/2026: dịch cúm giảm chậm, được đánh giá đã qua thời kỳ dịch; tuần 47 có 88.986 lượt khám hội chứng giống cúm, giảm 2,0%"
+          "deltaText": "tuần 49 giảm 4,8% so với tuần trước; dịch cúm giảm chậm",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 15/12/2026: dịch cúm giảm chậm; tuần 49 (6–12/12) có 88.122 lượt khám hội chứng giống cúm, giảm 4,8%; 8–14/12 thêm 61 ca biến chứng nặng, 16 ca tử vong"
         },
         "id": {
           "metricLabel": "Kunjungan penyakit mirip influenza (mingguan)",
           "advice": "Yang memenuhi syarat dan belum vaksin flu musim ini segera vaksin; segera periksa bila ada tanda bahaya",
-          "deltaText": "minggu ke-47 turun 2,0% dari minggu sebelumnya; dinilai sudah keluar dari masa epidemi",
-          "basis": "Siaran pers CDC Taiwan 1 Desember 2026: flu menurun perlahan dan dinilai sudah keluar dari masa epidemi; 88.986 kunjungan pada minggu ke-47, turun 2,0%"
+          "deltaText": "minggu ke-49 turun 4,8% dari minggu sebelumnya; flu menurun perlahan",
+          "basis": "Siaran pers CDC Taiwan 15 Desember 2026: flu menurun perlahan; 88.122 kunjungan pada minggu ke-49 (6–12 Des), turun 4,8%; 61 kasus berat baru dan 16 kematian pada 8–14 Des"
         },
         "th": {
           "metricLabel": "จำนวนผู้ป่วยอาการคล้ายไข้หวัดใหญ่ที่มาพบแพทย์ (รายสัปดาห์)",
           "advice": "ผู้มีสิทธิ์ที่ยังไม่ได้ฉีดวัคซีนไข้หวัดใหญ่ฤดูนี้ควรฉีดโดยเร็ว หากมีอาการอันตรายให้รีบพบแพทย์",
-          "deltaText": "สัปดาห์ที่ 47 ลดลง 2.0% จากสัปดาห์ก่อน ประเมินว่าพ้นช่วงระบาดแล้ว",
-          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 1 ธันวาคม 2026: ไข้หวัดใหญ่ลดลงช้า ๆ ประเมินว่าพ้นช่วงระบาดแล้ว สัปดาห์ที่ 47 มีผู้มาพบแพทย์ 88,986 ครั้ง ลดลง 2.0%"
+          "deltaText": "สัปดาห์ที่ 49 ลดลง 4.8% จากสัปดาห์ก่อน ไข้หวัดใหญ่ลดลงช้า ๆ",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 15 ธันวาคม 2026: ไข้หวัดใหญ่ลดลงช้า ๆ สัปดาห์ที่ 49 (6–12 ธ.ค.) มีผู้มาพบแพทย์ 88,122 ครั้ง ลดลง 4.8% ช่วง 8–14 ธ.ค. มีผู้ป่วยอาการรุนแรงใหม่ 61 ราย เสียชีวิต 16 ราย"
         },
         "ja": {
           "metricLabel": "インフルエンザ様疾患の外来・救急受診数（週）",
@@ -106,6 +111,9 @@
       "illustrative": false,
       "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/kUMW9721akGwud1fgY1FtQ?typeid=9",
       "sourceDate": "2026-12-01",
+      "dataWeek": 47,
+      "dataPeriodStart": "2026-11-22",
+      "dataPeriodEnd": "2026-11-28",
       "i18n": {
         "en": {
           "metricLabel": "Enterovirus outpatient/ER visits (weekly)",
@@ -199,10 +207,10 @@
       "status": "declining",
       "trend": "down",
       "metricLabel": "新冠本土併發重症新增病例（近 7 日）",
-      "metricValue": "5 例",
-      "metricNumeric": 5,
+      "metricValue": "2 例",
+      "metricNumeric": 2,
       "metricUnit": "cases",
-      "deltaText": "第 47 週新冠門急診 1,244 人次，較前一週下降 11.8%",
+      "deltaText": "第 49 週新冠門急診 1,164 人次，較前一週下降 5.4%",
       "weekly": [
         37,
         21,
@@ -212,7 +220,8 @@
         2,
         3,
         6,
-        5
+        5,
+        2
       ],
       "weeklyLabels": [
         "10/5",
@@ -223,40 +232,43 @@
         "11/9",
         "11/16",
         "11/23",
-        "11/30"
+        "11/30",
+        "12/14"
       ],
       "advice": "符合資格者，尤其重症高風險族群，儘早接種新冠疫苗",
-      "basis": "疾管署 2026-12-01 新聞稿：國內新冠疫情持續下降，11/24–11/30 新增 5 例本土重症、2 例死亡；每點為各週新聞稿「上週」（週一至週日）新增本土重症，標籤為該 7 日最後一天",
+      "basis": "疾管署 2026-12-15 新聞稿：國內新冠疫情持續下降，第 49 週（12/6–12/12）新冠門急診 1,164 人次、較前一週下降 5.4%；12/8–12/14 新增 2 例本土重症；本季（2026/10/1 起）累計 95 例本土重症、18 例死亡。每點為各週新聞稿「上週」（週一至週日）新增本土重症，標籤為該 7 日最後一天；12/1–12/7 新聞稿未刊出，序列缺該點",
       "dataset": "dataset.covid-severe-weekly",
       "pinned": true,
       "cardStyle": "standard",
       "illustrative": false,
-      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/SBOKjAkpHH3YJrda12d7fw?typeid=9",
-      "sourceDate": "2026-12-01",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+      "sourceDate": "2026-12-15",
+      "dataPeriodStart": "2026-12-08",
+      "dataPeriodEnd": "2026-12-14",
       "i18n": {
         "en": {
           "metricLabel": "New local severe COVID-19 cases (past 7 days)",
           "advice": "Eligible people, especially those at high risk, should get the COVID-19 vaccine early",
-          "deltaText": "week 47 COVID-19 outpatient/ER visits 1,244, down 11.8%",
-          "basis": "Taiwan CDC press release of 1 December 2026: COVID-19 continues to decline; 5 new local severe cases and 2 deaths in 24–30 Nov. Each point is the 7-day (Mon–Sun) count from that week's press release, labelled with the last day"
+          "deltaText": "week 49 COVID-19 outpatient/ER visits 1,164, down 5.4%",
+          "basis": "Taiwan CDC press release of 15 December 2026: COVID-19 continues to decline; 1,164 outpatient/ER visits in week 49 (6–12 Dec), down 5.4%; 2 new local severe cases in 8–14 Dec; 95 local severe cases and 18 deaths this season. Each point is the 7-day (Mon–Sun) count from that week's press release; 1–7 Dec was not published"
         },
         "vi": {
           "metricLabel": "Ca COVID-19 nặng nội địa mới (7 ngày)",
           "advice": "Người đủ điều kiện, nhất là nhóm nguy cơ cao, hãy tiêm vắc-xin COVID-19 sớm",
-          "deltaText": "tuần 47 có 1.244 lượt khám COVID-19, giảm 11,8%",
-          "basis": "Thông cáo báo chí CDC Đài Loan ngày 1/12/2026: COVID-19 tiếp tục giảm; 24–30/11 có 5 ca nặng nội địa mới"
+          "deltaText": "tuần 49 có 1.164 lượt khám COVID-19, giảm 5,4%",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 15/12/2026: COVID-19 tiếp tục giảm; 8–14/12 có 2 ca nặng nội địa mới"
         },
         "id": {
           "metricLabel": "Kasus COVID-19 berat lokal baru (7 hari)",
           "advice": "Yang memenuhi syarat, terutama kelompok risiko tinggi, segera vaksin COVID-19",
-          "deltaText": "minggu ke-47 ada 1.244 kunjungan COVID-19, turun 11,8%",
-          "basis": "Siaran pers CDC Taiwan 1 Desember 2026: COVID-19 terus menurun; 5 kasus berat lokal baru pada 24–30 November"
+          "deltaText": "minggu ke-49 ada 1.164 kunjungan COVID-19, turun 5,4%",
+          "basis": "Siaran pers CDC Taiwan 15 Desember 2026: COVID-19 terus menurun; 2 kasus berat lokal baru pada 8–14 Desember"
         },
         "th": {
           "metricLabel": "ผู้ป่วยโควิด-19 อาการรุนแรงรายใหม่ในประเทศ (7 วัน)",
           "advice": "ผู้มีสิทธิ์ โดยเฉพาะกลุ่มเสี่ยงสูง ควรฉีดวัคซีนโควิด-19 โดยเร็ว",
-          "deltaText": "สัปดาห์ที่ 47 มีผู้มาพบแพทย์ด้วยโควิด-19 1,244 ครั้ง ลดลง 11.8%",
-          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 1 ธันวาคม 2026: โควิด-19 ลดลงต่อเนื่อง ผู้ป่วยอาการรุนแรงรายใหม่ 5 ราย ช่วง 24–30 พฤศจิกายน"
+          "deltaText": "สัปดาห์ที่ 49 มีผู้มาพบแพทย์ด้วยโควิด-19 1,164 ครั้ง ลดลง 5.4%",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 15 ธันวาคม 2026: โควิด-19 ลดลงต่อเนื่อง ผู้ป่วยอาการรุนแรงรายใหม่ในประเทศ 2 ราย ช่วง 8–14 ธันวาคม"
         },
         "ja": {
           "metricLabel": "COVID-19国内重症新規例（直近7日）",
@@ -285,6 +297,7 @@
       "illustrative": false,
       "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/dmFV0XO6hWSZITOoWb_6uQ?typeid=9",
       "sourceDate": "2026-12-02",
+      "dataPeriodEnd": "2026-12-01",
       "i18n": {
         "en": {
           "metricLabel": "Confirmed mpox cases in 2026 (to 1 Dec)",

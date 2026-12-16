@@ -1,0 +1,81 @@
+{
+  "id": "faq.mycoplasma-transmission",
+  "type": "faq",
+  "title": "肺炎黴漿菌怎麼傳染？潛伏期多久？",
+  "question": "肺炎黴漿菌怎麼傳染？潛伏期多久？",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.mycoplasma-pneumoniae"
+  ],
+  "diseases": [
+    "disease.mycoplasma-pneumoniae"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "經咳嗽、打噴嚏的飛沫人傳人，家戶內最常見；潛伏期約 1–4 週；沒有疫苗，戴口罩、咳嗽禮節、勤洗手。",
+  "keywords": [
+    "黴漿菌",
+    "傳染",
+    "潛伏期",
+    "飛沫",
+    "疫苗"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「肺炎黴漿菌感染症」Q&A 整理",
+    "pendingItems": [
+      "確認 Q&A（2020/8/20）內容是否仍為現行說法"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「肺炎黴漿菌感染症」Q&A",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "肺炎黴漿菌經由**咳嗽或打噴嚏產生的飛沫**人傳人，沒有症狀的人也可能帶菌；**家戶內傳播最常見**，學校、宿舍、軍隊、護理之家及醫院的人風險較高。潛伏期**約 1 至 4 週**。\n\n預防：有呼吸道症狀時戴口罩、遵守咳嗽禮節、用肥皂勤洗手。**目前沒有疫苗**；感染過也不會終生免疫，之後仍可能再感染。"
+}

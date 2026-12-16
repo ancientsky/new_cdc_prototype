@@ -40,7 +40,7 @@ jobs:
           node-version: 26
           check-latest: true
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Install Chromium (Playwright build, same as the other browser checks)
         run: npx playwright install --with-deps chromium
       - name: Build the site for root path

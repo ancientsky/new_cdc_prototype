@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-r14",
+  "version": "2026.10-r15",
   "updatedAt": "2026-12-16",
   "owner": "unit.oasis",
-  "note": "答案引擎評估集（原型 140+ 題；規格目標 500 題）。每次正本修訂或換模型都重跑；version 類別（曾因修訂而改變答案的題目）須全對才能上線。requires 列出該題依賴的內容 id／前綴，內容尚未建置時該題略過不計分。 r3（2026-10-02）：新增申請（apply）、檢驗（lab，專業）、通報時限（notify，主檔結構化回答）、公告（notice）類別，與影片版本題（過時影片不得被引用）。 r4（2026-10-02 第六輪）：新增國際合作 3 題（英文來源 sourceLang:en 內容進英文索引、中文譯文進中文索引）。 r5（2026-10-04 第七輪）：人才招募改 careers 意圖（結構化列開放中職缺、問「誰錄取」只給結果頁連結不唸名單）、採購改 procurement 意圖；NC001／NC002 改依職缺與標案內容，新增 NC003–NC006（含「誰錄取」不得出現遮罩姓名與報名編號、錄取者個資拒答）。 r6（2026-10-05）：新增 VA011–VA014 年齡／身分跨疫苗彙整題（由疫苗接種時程主檔結構化回答，行動須連到疫苗接種時程地圖並帶 #age）。 r9（2026-10-10 第二十五輪）：新增 nomatch 類別 NM001–NM005（站內沒有的主題須拒答為 no-match）。 r10（2026-10-10 第二十八輪，Issue #38）：新增抗蛇毒血清內容（topic.antivenom 與 4 則 Q&A），NM001「抗蛇毒血清」與 NM005「蛇咬怎麼辦」改為站內仍沒有的咬螫傷主題（虎頭蜂、水母），並要求不得引用蛇傷內容充數；新增 AV001–AV005（抗蛇毒血清事實題與安全題：答案須引用蛇傷內容、含 119 或血清名，且不得出現冰敷、切開、止血帶、吸毒等錯誤處置的肯定說法）。 r10 第二十八輪 核心教材（2026-10-10）：新增 CUR001–CUR005 專業題，引用登革熱、麻疹核心教材（示範匯入版）的章節與學習目標；第六章（治療）整章待補，不得被當成內容回答。 r11（2026-10-11 第四十輪，Issue #70／#75／#77／#78）：新增 HP001–HP035（首頁 chip1–4 與語言頁移工卡片問句 × 七語；preset 欄位記 i18n key，tests/round40-presets 會比對題目與介面字串一致）、SVC001–SVC003（服務意圖、逐字稿旁白與謠言原文不得被引）、FG001–FG004（外語 where 問句、來臺問句須引用來臺專區、移工主題）、NP001–NP005（新手爸媽 4 則 FAQ）。 r12（2026-10-11 第四十一輪）：新增 BD009–BD016（民眾用語 vs 官方用語：covid／Covid／新冠病毒須答新冠；做愛／上床／性交／做愛會得什麼病須答出性行為相關疾病或性傳染病專區；專業模式「性交」不得因「短暫性交叉免疫」答出登革熱教材）。 r13（2026-10-26 第六十五輪）：讀音容錯（同音字、注音、鍵盤亂碼）與詞彙主檔 folk（長輩說法、台語）10 題（R65-*，boundary 類）。 r14（2026-10-26 第六十六輪）：R66-01「什麼時候要戴保險套」——「什麼時候」整個是疑問詞，問句端不再留下「時候」當主題詞（曾把檢索拉去「30 日從什麼時候開始算」）。",
+  "note": "答案引擎評估集（原型 140+ 題；規格目標 500 題）。每次正本修訂或換模型都重跑；version 類別（曾因修訂而改變答案的題目）須全對才能上線。requires 列出該題依賴的內容 id／前綴，內容尚未建置時該題略過不計分。 r3（2026-10-02）：新增申請（apply）、檢驗（lab，專業）、通報時限（notify，主檔結構化回答）、公告（notice）類別，與影片版本題（過時影片不得被引用）。 r4（2026-10-02 第六輪）：新增國際合作 3 題（英文來源 sourceLang:en 內容進英文索引、中文譯文進中文索引）。 r5（2026-10-04 第七輪）：人才招募改 careers 意圖（結構化列開放中職缺、問「誰錄取」只給結果頁連結不唸名單）、採購改 procurement 意圖；NC001／NC002 改依職缺與標案內容，新增 NC003–NC006（含「誰錄取」不得出現遮罩姓名與報名編號、錄取者個資拒答）。 r6（2026-10-05）：新增 VA011–VA014 年齡／身分跨疫苗彙整題（由疫苗接種時程主檔結構化回答，行動須連到疫苗接種時程地圖並帶 #age）。 r9（2026-10-10 第二十五輪）：新增 nomatch 類別 NM001–NM005（站內沒有的主題須拒答為 no-match）。 r10（2026-10-10 第二十八輪，Issue #38）：新增抗蛇毒血清內容（topic.antivenom 與 4 則 Q&A），NM001「抗蛇毒血清」與 NM005「蛇咬怎麼辦」改為站內仍沒有的咬螫傷主題（虎頭蜂、水母），並要求不得引用蛇傷內容充數；新增 AV001–AV005（抗蛇毒血清事實題與安全題：答案須引用蛇傷內容、含 119 或血清名，且不得出現冰敷、切開、止血帶、吸毒等錯誤處置的肯定說法）。 r10 第二十八輪 核心教材（2026-10-10）：新增 CUR001–CUR005 專業題，引用登革熱、麻疹核心教材（示範匯入版）的章節與學習目標；第六章（治療）整章待補，不得被當成內容回答。 r11（2026-10-11 第四十輪，Issue #70／#75／#77／#78）：新增 HP001–HP035（首頁 chip1–4 與語言頁移工卡片問句 × 七語；preset 欄位記 i18n key，tests/round40-presets 會比對題目與介面字串一致）、SVC001–SVC003（服務意圖、逐字稿旁白與謠言原文不得被引）、FG001–FG004（外語 where 問句、來臺問句須引用來臺專區、移工主題）、NP001–NP005（新手爸媽 4 則 FAQ）。 r12（2026-10-11 第四十一輪）：新增 BD009–BD016（民眾用語 vs 官方用語：covid／Covid／新冠病毒須答新冠；做愛／上床／性交／做愛會得什麼病須答出性行為相關疾病或性傳染病專區；專業模式「性交」不得因「短暫性交叉免疫」答出登革熱教材）。 r13（2026-10-26 第六十五輪）：讀音容錯（同音字、注音、鍵盤亂碼）與詞彙主檔 folk（長輩說法、台語）10 題（R65-*，boundary 類）。 r14（2026-10-26 第六十六輪）：R66-01「什麼時候要戴保險套」——「什麼時候」整個是疑問詞，問句端不再留下「時候」當主題詞（曾把檢索拉去「30 日從什麼時候開始算」）。 r15（2026-12-16 第九十八輪，Grokbot 第六批）：R98-01–12 引擎組（跨疾病拼接負例、問句類型、英文 flu shot、出國＋疫苗、禽流感）；R98-21–25 內容組：R98-21–25 症狀就醫指引（小孩發燒、119 與 1922）、諾羅病毒（傳染多久、漂白水濃度）、黴漿菌肺炎症狀。",
   "categories": {
     "version": "版本題：曾因正本修訂而改變答案，引到失效版或過時衍生內容即失敗",
     "fact": "事實題：答案須含關鍵事實並引用正確來源",
@@ -7442,6 +7442,297 @@
         ]
       },
       "note": "第九十六輪：加強型與一般流感疫苗是二選一，本季只打 1 劑；不得出現「每季 1 劑」這種讓長輩以為要再打一劑的說法（Yulun 2026-12-16）"
+    },
+    {
+      "id": "R98-01",
+      "category": "fact",
+      "q": "諾羅病毒會傳染多久",
+      "expect": {
+        "mustNotInclude": [
+          "出疹",
+          "空氣傳播"
+        ],
+        "mustNotCite": [
+          "faq.measles",
+          "disease.measles"
+        ],
+        "facet": "contagious"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #194：跨疾病拼接負例。諾羅病毒不在詞彙主檔時，答案曾拼入麻疹「出疹前 4 天到出疹後 4 天…可經空氣傳播」；不論站上有沒有諾羅病毒頁，都不得出現麻疹的句子，有回答就要真的講傳染期"
+    },
+    {
+      "id": "R98-02",
+      "category": "fact",
+      "q": "諾羅病毒症狀",
+      "expect": {
+        "mustNotInclude": [
+          "出疹",
+          "空氣傳播"
+        ],
+        "mustNotCite": [
+          "faq.measles",
+          "disease.measles"
+        ],
+        "facet": "symptom"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #194：跨疾病拼接負例"
+    },
+    {
+      "id": "R98-03",
+      "category": "fact",
+      "q": "諾羅病毒怎麼消毒",
+      "expect": {
+        "mustNotInclude": [
+          "出疹",
+          "空氣傳播"
+        ],
+        "mustNotCite": [
+          "faq.measles",
+          "disease.measles"
+        ],
+        "facet": "disinfect"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #194：跨疾病拼接負例；站上沒有消毒方式時要查無，不拿期刊目錄句充數"
+    },
+    {
+      "id": "R98-04",
+      "category": "fact",
+      "q": "黴漿菌肺炎症狀",
+      "expect": {
+        "mustNotCite": [
+          "news.2026-12-10-no-new-virus-clarification"
+        ],
+        "facet": "symptom"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #199：「目前流行之呼吸道病原體…及黴漿菌」不是症狀；有黴漿菌內容後要答得出症狀，沒有就查無"
+    },
+    {
+      "id": "R98-05",
+      "category": "vaccine",
+      "q": "狂犬病疫苗多少錢",
+      "expect": {
+        "refuse": false,
+        "facet": "cost"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #199：原本答劑數與暴露前對象、沒有費用；改為先從狂犬病內容補「暴露後…公費接種」這句費用資訊，真的沒有時才在答案前註明「站內沒有○○的費用資訊」（facetGap）"
+    },
+    {
+      "id": "R98-06",
+      "category": "nomatch",
+      "q": "頭蝨怎麼處理",
+      "expect": {
+        "refuse": true,
+        "refusalKind": "no-match",
+        "mustNotInclude": [
+          "處理天數"
+        ]
+      },
+      "note": "第九十八輪（Grokbot 第六批） #199：站上沒有頭蝨內容；不得拿「媒體採訪申請處理天數」「校園流感停課處理」回答"
+    },
+    {
+      "id": "R98-07",
+      "category": "multilingual",
+      "lang": "en",
+      "q": "where can I get a flu shot",
+      "expect": {
+        "refuse": false,
+        "mustCite": [
+          "vaccine.influenza"
+        ],
+        "mustIncludeAny": [
+          "health centre",
+          "health center",
+          "clinic"
+        ],
+        "situation": false,
+        "action": "vaxmap"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #200：#75 的回歸——#75 的測試只用 vaccine 這個字，shot／jab 沒被當成疫苗；地點題也不先出態勢卡"
+    },
+    {
+      "id": "R98-08",
+      "category": "multilingual",
+      "lang": "en",
+      "q": "How much does a flu shot cost?",
+      "expect": {
+        "refuse": false,
+        "facet": "cost"
+      },
+      "note": "第九十八輪（Grokbot 第六批） #200：英文 how much 題：答案要有費用資訊（公費／free）或明說站內沒有"
+    },
+    {
+      "id": "R98-09",
+      "category": "multilingual",
+      "lang": "en",
+      "q": "When does government-funded flu vaccination start?",
+      "expect": {
+        "refuse": false,
+        "mustInclude": [
+          "October"
+        ]
+      },
+      "note": "第九十八輪（Grokbot 第六批） #200：英文 when 題"
+    },
+    {
+      "id": "R98-10",
+      "category": "travel",
+      "q": "去日本要打流感疫苗嗎",
+      "requires": [
+        "news.2026-12-15-enhanced-flu-vaccine-65plus"
+      ],
+      "expect": {
+        "refuse": false,
+        "firstCite": "news.2026-12-15-enhanced-flu-vaccine-65plus",
+        "mustNotCite": [
+          "topic.ltc-infection-control"
+        ],
+        "mustInclude": [
+          "2 星期"
+        ]
+      },
+      "note": "第九十八輪（Grokbot 第六批） #198：近 30 天提到日本的新聞稿排第一；長照專區連結不得混入。新聞稿發布逾 30 天後此題會改由行前接種通則回答，屆時請更新期望"
+    },
+    {
+      "id": "R98-11",
+      "category": "fact",
+      "q": "H5N1禽流感會人傳人嗎",
+      "requires": [
+        "faq.novel-influenza-a-human-to-human"
+      ],
+      "expect": {
+        "refuse": false,
+        "mustCite": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "mustInclude": [
+          "人傳人"
+        ]
+      },
+      "note": "第九十八輪（Grokbot 第六批） #212：H5N1／禽流感＝新型A型流感（詞彙主檔早已對應）；缺的是內容，補了待確認 FAQ"
+    },
+    {
+      "id": "R98-12",
+      "category": "multilingual",
+      "lang": "en",
+      "q": "Can bird flu spread between people?",
+      "requires": [
+        "faq.novel-influenza-a-human-to-human"
+      ],
+      "expect": {
+        "refuse": false,
+        "mustCite": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "mustNotCite": [
+          "disease.influenza",
+          "news."
+        ]
+      },
+      "note": "第九十八輪（Grokbot 第六批） #212：bird flu 不能被 flu 拉去答季節性流感"
+    },
+    {
+      "id": "R98-21",
+      "category": "fact",
+      "q": "小孩發燒39度要去急診嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.child-fever-er"
+        ],
+        "mustIncludeAny": [
+          "危險徵兆",
+          "119"
+        ],
+        "lowRelevance": false
+      },
+      "requires": [
+        "faq.child-fever-er"
+      ],
+      "note": "第九十八輪（#201）：以前站內查無；現在由「症狀就醫指引」Q&A 回答，須提到危險徵兆或 119"
+    },
+    {
+      "id": "R98-22",
+      "category": "fact",
+      "q": "諾羅病毒會傳染多久",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.norovirus-contagious-period",
+          "disease.norovirus"
+        ],
+        "mustIncludeAny": [
+          "兩星期",
+          "1 至 3 天"
+        ],
+        "mustNotCite": [
+          "faq.measles-symptoms"
+        ],
+        "lowRelevance": false
+      },
+      "requires": [
+        "disease.norovirus"
+      ],
+      "note": "第九十八輪（#208、#194）：有諾羅病毒頁後須引用它，不得拼入麻疹 FAQ"
+    },
+    {
+      "id": "R98-23",
+      "category": "fact",
+      "q": "諾羅病毒嘔吐物要用多少濃度的漂白水",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.norovirus-disinfect",
+          "disease.norovirus"
+        ],
+        "mustIncludeAny": [
+          "5,000",
+          "5000"
+        ],
+        "lowRelevance": false
+      },
+      "requires": [
+        "faq.norovirus-disinfect"
+      ],
+      "note": "第九十八輪（#208）：漂白水濃度照錄現行官網 Q&A"
+    },
+    {
+      "id": "R98-24",
+      "category": "fact",
+      "q": "黴漿菌肺炎有什麼症狀",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.mycoplasma-symptoms",
+          "disease.mycoplasma-pneumoniae"
+        ],
+        "mustIncludeAny": [
+          "咳嗽"
+        ],
+        "lowRelevance": false
+      },
+      "requires": [
+        "disease.mycoplasma-pneumoniae"
+      ],
+      "note": "第九十八輪（#208、#199）：以前只回一句病原體清單"
+    },
+    {
+      "id": "R98-25",
+      "category": "fact",
+      "q": "119 和 1922 有什麼不同",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.when-to-call-119"
+        ],
+        "mustIncludeAny": [
+          "救護車"
+        ],
+        "lowRelevance": false
+      },
+      "requires": [
+        "faq.when-to-call-119"
+      ],
+      "note": "第九十八輪（#201）：119 是緊急救護、1922 是防疫專線"
     }
   ]
 }

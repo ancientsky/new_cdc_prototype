@@ -8125,6 +8125,563 @@
         ],
         "lowRelevance": false
       }
+    },
+    {
+      "id": "CH-FAQ-novel-influenza-a-human-to-human-1",
+      "category": "faq",
+      "source": "faq.novel-influenza-a-human-to-human",
+      "style": "俗稱",
+      "split": "dev",
+      "q": "鳥流感會不會傳給家人",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-novel-influenza-a-human-to-human-2",
+      "category": "faq",
+      "source": "faq.novel-influenza-a-human-to-human",
+      "style": "口語",
+      "split": "holdout",
+      "q": "H7N9 會在人跟人之間傳染嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.novel-influenza-a-human-to-human"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-child-fever-er-1",
+      "category": "faq",
+      "source": "faq.child-fever-er",
+      "style": "家長",
+      "split": "dev",
+      "q": "寶寶燒到39度半夜要掛急診嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.child-fever-er",
+          "page.symptom-care-guide",
+          "faq.when-to-call-119",
+          "faq.flu-danger-signs",
+          "faq.ev-severe-signs"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-child-fever-er-2",
+      "category": "faq",
+      "source": "faq.child-fever-er",
+      "style": "口語",
+      "split": "holdout",
+      "q": "小朋友發高燒什麼情況要送急診",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.child-fever-er",
+          "page.symptom-care-guide",
+          "faq.when-to-call-119",
+          "faq.flu-danger-signs",
+          "faq.ev-severe-signs"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-when-to-call-119-1",
+      "category": "faq",
+      "source": "faq.when-to-call-119",
+      "style": "短句",
+      "split": "dev",
+      "q": "1922可以叫救護車嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.when-to-call-119",
+          "page.symptom-care-guide"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-when-to-call-119-2",
+      "category": "faq",
+      "source": "faq.when-to-call-119",
+      "style": "口語",
+      "split": "holdout",
+      "q": "什麼狀況要打119",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.when-to-call-119",
+          "page.symptom-care-guide",
+          "faq.child-fever-er"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-contagious-period-1",
+      "category": "faq",
+      "source": "faq.norovirus-contagious-period",
+      "style": "口語",
+      "split": "dev",
+      "q": "諾羅好了之後還會傳染嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-contagious-period-2",
+      "category": "faq",
+      "source": "faq.norovirus-contagious-period",
+      "style": "家長",
+      "split": "holdout",
+      "q": "小孩得諾羅病毒多久不會傳染給弟弟",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-symptoms-1",
+      "category": "faq",
+      "source": "faq.norovirus-symptoms",
+      "style": "短句",
+      "split": "dev",
+      "q": "諾羅症狀",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-symptoms-2",
+      "category": "faq",
+      "source": "faq.norovirus-symptoms",
+      "style": "口語",
+      "split": "holdout",
+      "q": "上吐下瀉是不是諾羅病毒",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-disinfect-1",
+      "category": "faq",
+      "source": "faq.norovirus-disinfect",
+      "style": "口語",
+      "split": "dev",
+      "q": "諾羅病毒用酒精有用嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-norovirus-disinfect-2",
+      "category": "faq",
+      "source": "faq.norovirus-disinfect",
+      "style": "情境",
+      "split": "holdout",
+      "q": "家人吐在地上漂白水要怎麼泡",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-mycoplasma-symptoms-1",
+      "category": "faq",
+      "source": "faq.mycoplasma-symptoms",
+      "style": "俗稱",
+      "split": "dev",
+      "q": "會走路的肺炎是什麼",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-mycoplasma-symptoms-2",
+      "category": "faq",
+      "source": "faq.mycoplasma-symptoms",
+      "style": "家長",
+      "split": "holdout",
+      "q": "小孩咳了三週會不會是黴漿菌",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-mycoplasma-transmission-1",
+      "category": "faq",
+      "source": "faq.mycoplasma-transmission",
+      "style": "短句",
+      "split": "dev",
+      "q": "黴漿菌潛伏期",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-FAQ-mycoplasma-transmission-2",
+      "category": "faq",
+      "source": "faq.mycoplasma-transmission",
+      "style": "口語",
+      "split": "holdout",
+      "q": "黴漿菌會傳染給家人嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-symptoms-1",
+      "category": "disease",
+      "source": "disease.norovirus#symptoms",
+      "style": "口語",
+      "split": "dev",
+      "q": "感染諾羅會怎樣",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-symptoms-2",
+      "category": "disease",
+      "source": "disease.norovirus#symptoms",
+      "style": "長輩",
+      "split": "holdout",
+      "q": "吃了生蚵一直拉肚子吐",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-prevention-1",
+      "category": "disease",
+      "source": "disease.norovirus#prevention",
+      "style": "口語",
+      "split": "dev",
+      "q": "怎麼預防諾羅病毒",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-prevention-2",
+      "category": "disease",
+      "source": "disease.norovirus#prevention",
+      "style": "簡寫",
+      "split": "holdout",
+      "q": "諾羅 預防 洗手",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-vaccine-1",
+      "category": "disease",
+      "source": "disease.norovirus#vaccine",
+      "style": "否定",
+      "split": "dev",
+      "q": "諾羅病毒沒有疫苗嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-vaccine-2",
+      "category": "disease",
+      "source": "disease.norovirus#vaccine",
+      "style": "口語",
+      "split": "holdout",
+      "q": "有諾羅病毒疫苗可以打嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-care-1",
+      "category": "disease",
+      "source": "disease.norovirus#care",
+      "style": "家長",
+      "split": "dev",
+      "q": "諾羅病毒有特效藥嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-norovirus-care-2",
+      "category": "disease",
+      "source": "disease.norovirus#care",
+      "style": "口語",
+      "split": "holdout",
+      "q": "諾羅病毒要看醫生嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.norovirus",
+          "faq.norovirus-contagious-period",
+          "faq.norovirus-symptoms",
+          "faq.norovirus-disinfect"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-symptoms-1",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#symptoms",
+      "style": "簡寫",
+      "split": "dev",
+      "q": "黴漿菌 症狀",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-symptoms-2",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#symptoms",
+      "style": "錯字",
+      "split": "holdout",
+      "q": "霉漿菌肺炎症狀",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-prevention-1",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#prevention",
+      "style": "口語",
+      "split": "dev",
+      "q": "怎麼預防黴漿菌",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-prevention-2",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#prevention",
+      "style": "情境",
+      "split": "holdout",
+      "q": "班上有人黴漿菌要怎麼預防",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-vaccine-1",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#vaccine",
+      "style": "否定",
+      "split": "dev",
+      "q": "黴漿菌沒有疫苗嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-vaccine-2",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#vaccine",
+      "style": "口語",
+      "split": "holdout",
+      "q": "黴漿菌疫苗哪裡打",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-care-1",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#care",
+      "style": "口語",
+      "split": "dev",
+      "q": "黴漿菌要吃抗生素嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-DIS-mycoplasma-pneumoniae-care-2",
+      "category": "disease",
+      "source": "disease.mycoplasma-pneumoniae#care",
+      "style": "否定",
+      "split": "holdout",
+      "q": "黴漿菌藥可以自己停嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.mycoplasma-pneumoniae",
+          "faq.mycoplasma-symptoms",
+          "faq.mycoplasma-transmission"
+        ],
+        "lowRelevance": false
+      }
     }
   ],
   "promoted": [

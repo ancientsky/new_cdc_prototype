@@ -78,13 +78,18 @@ function promoSlide(ctx, b, i, n, { eager = false } = {}) {
   const href = isExternal(cta.url) ? cta.url : url(cta.url);
   const head = localText(ctx, b, b.headline ? 'headline' : 'title');
   const sub = b.subline ? localText(ctx, b, 'subline') : null;
+  // 第九十八輪（#209）：第二顆按鈕（cta2）與「尚未開始」標示（effectiveAt 在今天之後）
+  const cta2R = b.cta2 ? localText(ctx, b, 'cta2') : null;
+  const cta2 = cta2R ? (cta2R.text ?? b.cta2) : null;
+  const notYet = b.effectiveAt && b.effectiveAt > ctx.site.today;
   return html`<div class="c-carousel__slide${i ? '' : ' is-active'}" data-slide role="group" aria-roledescription="slide" aria-label="${i + 1} / ${n}">
       <div class="c-promo__art">${promoImg(ctx, b, { eager: eager && i === 0 })}</div>
       <div class="c-promo__txt">
       <p class="c-promo__kicker">${t('home.promo')}</p>
+      ${notYet ? html`<p class="c-promo__kicker"><span class="c-pill c-pill--info">${t('banner.notYet', { date: fmtDate(b.effectiveAt) })}</span></p>` : ''}
       <h2 class="c-promo__title">${langSpan(ctx, head)}</h2>
       ${sub?.text ? html`<p class="c-promo__sub">${langSpan(ctx, sub)}</p>` : ''}
-      <p class="c-promo__cta"><a class="c-btn" href="${href}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${langSpan(ctx, { text: cta.label, lang: ctaR.lang })}${isExternal(cta.url) ? ' ↗' : ' →'}</a></p>
+      <p class="c-promo__cta"><a class="c-btn" href="${href}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${langSpan(ctx, { text: cta.label, lang: ctaR.lang })}${isExternal(cta.url) ? ' ↗' : ' →'}</a>${cta2 ? html`<a class="c-btn c-btn--ghost" href="${isExternal(cta2.url) ? cta2.url : url(cta2.url)}"${isExternal(cta2.url) ? raw(' rel="noopener"') : ''}>${langSpan(ctx, { text: cta2.label, lang: cta2R.lang })}${isExternal(cta2.url) ? ' ↗' : ' →'}</a>` : ''}</p>
       <p class="c-promo__meta">${t('home.promo.meta', { owner: unitName(ctx, b.owner), from: fmtDate(b.startAt), to: fmtDate(b.endAt) })}</p>
       </div>
     </div>`;
@@ -118,12 +123,16 @@ function statusStrip(ctx, items) {
   return html`<ul class="c-statusstrip" aria-label="${ctx.t('home.situation')}">${items.map((it) => html`<li><a href="${ctx.url('/situation/')}">${diseaseName(ctx, site.diseaseMasterById.get(it.disease))}</a> ${statusTag(ctx, it)}</li>`)}</ul>`;
 }
 
-function heroA(ctx, banners, pinned, { eager = false } = {}) {
+// 第九十八輪（#210）：首頁兩版 hero（A／B）同時輸出、非預設版只是 hidden，所以 DOM 裡曾有兩個 h1（第二個是疫情建議長句）。
+// 規則：整頁只有一個 h1，放在預設可見的那一版（isMain）；另一版的同一行降為 h2（A）或 p（B），疫情建議句一律是 h2。
+// 樣式用 #hero-h／#hero-h-b 這兩個 id 掛，不綁 h1 標籤，降級後 ?hero= 預覽的外觀不變。
+function heroA(ctx, banners, pinned, { eager = false, isMain = true } = {}) {
   const { t } = ctx;
+  const tag = isMain ? 'h1' : 'h2';
   return html`<section class="c-hero c-hero--split" aria-labelledby="hero-h">
   <div class="wrap c-hero__grid">
     <div class="c-hero__ask">
-      <h1 id="hero-h">${t('home.h1')}</h1>
+      ${raw(`<${tag} id="hero-h">`)}${t('home.h1')}${raw(`</${tag}>`)}
       ${askBox(ctx, { id: 'q' })}
       ${chips(ctx)}
       ${statusStrip(ctx, pinned)}
@@ -133,7 +142,7 @@ function heroA(ctx, banners, pinned, { eager = false } = {}) {
 </section>`;
 }
 
-function heroB(ctx, peak, banners, { eager = false } = {}) {
+function heroB(ctx, peak, banners, { eager = false, isMain = true } = {}) {
   const { t, site, url } = ctx;
   const dm = site.diseaseMasterById.get(peak.disease);
   const name = diseaseName(ctx, dm);
@@ -145,8 +154,8 @@ function heroB(ctx, peak, banners, { eager = false } = {}) {
   <div class="wrap c-hero__bgwrap">
     <div class="c-hero__panel">
       <p class="c-hero__pillrow">${statusTag(ctx, peak)}<span class="c-hero__sentence">${sitField(ctx, peak, 'metricLabel')} <b>${sitField(ctx, peak, 'metricValue')}</b>${sitField(ctx, peak, 'deltaText') ? `，${sitField(ctx, peak, 'deltaText')}` : ''}</span></p>
-      <h1 id="hero-h-b">${t('home.peak.h1', { name, status: t(`status.${peak.status}`), advice: sitField(ctx, peak, 'advice') })}</h1>
-      <p class="c-hero__prompt">${t('home.h1')}</p>
+      <h2 id="hero-h-b">${t('home.peak.h1', { name, status: t(`status.${peak.status}`), advice: sitField(ctx, peak, 'advice') })}</h2>
+      ${isMain ? html`<h1 class="c-hero__prompt">${t('home.h1')}</h1>` : html`<p class="c-hero__prompt">${t('home.h1')}</p>`}
       ${askBox(ctx, { id: 'q-b', label: t('home.h1') })}
       ${chips(ctx)}
       <p class="c-hero__btns"><a class="c-btn" href="${url('/situation/')}">${t('home.peak.detail')}</a>${cta ? html`<a class="c-btn c-btn--ghost" href="${isExternal(cta.url) ? cta.url : url(cta.url)}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${cta.label}</a>` : html`<a class="c-btn c-btn--ghost" href="${url('/vaccines/')}">${t('nav.vaccines')}</a>`}</p>
@@ -252,7 +261,7 @@ export function render(ctx) {
   const tasksSec = (suffix, cls = '') => html`<section class="c-tasks${cls}" aria-labelledby="tasks-h${suffix}"><h2 id="tasks-h${suffix}">${t('home.tasks')}</h2><div class="c-tasks__grid">${tasks}</div></section>`;
   const ver = (v, inner) => html`<div data-hero-ver="${v}" ${auto === v ? '' : raw('hidden')}>${inner}</div>`;
   const sitSec = html`<section class="c-situation" aria-labelledby="sit-h">
-    <div class="c-sechead"><h2 id="sit-h">${t('home.situation')}</h2><span class="c-sechead__note">${t('home.situation.note', { date: fmtDate(sit.dataDate), source: sit.source })}</span><a class="c-sechead__more" href="${url('/situation/')}">${t('home.situation.more')} →</a></div>
+    <div class="c-sechead"><h2 id="sit-h">${t('home.situation')}</h2><span class="c-sechead__note">${t('home.situation.note', { date: fmtDate(sit.publishedAt), source: sit.source })}</span><a class="c-sechead__more" href="${url('/situation/')}">${t('home.situation.more')} →</a></div>
     <div class="c-sit-scroll"><div class="c-sit-grid">${pinned.map((it) => sitCard(ctx, it))}</div></div>
   </section>`;
   // 影音：最新 3 則（過時者排後）；專區：進行中最多 6 個；兩者都只取 published
@@ -279,8 +288,8 @@ export function render(ctx) {
     <ul class="c-playgrid">${play.map((i) => playCard(ctx, i))}</ul>
   </section>` : '';
   return html`${fromHint(ctx)}${previewBar(ctx, auto)}
-${ver('A', heroA(ctx, banners, pinned, { eager: auto === 'A' }))}
-${bSubject ? ver('B', heroB(ctx, bSubject, banners, { eager: auto === 'B' })) : ''}
+${ver('A', heroA(ctx, banners, pinned, { eager: auto === 'A', isMain: auto === 'A' }))}
+${bSubject ? ver('B', heroB(ctx, bSubject, banners, { eager: auto === 'B', isMain: auto === 'B' })) : ''}
 <div class="wrap c-home">
   ${ver('A', tasksSec('', ' c-tasks--six'))}
   ${sitSec}

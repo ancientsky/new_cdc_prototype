@@ -34,7 +34,7 @@ export function render(ctx, { task }) {
 
   let hero = '';
   if (k === 'situation') {
-    hero = html`<section aria-labelledby="ts-h">${sectionHead(ctx, { id: 'ts-h', title: t('home.situation'), more: `${t('home.situation.more')} →`, moreHref: url('/situation/'), note: t('home.situation.note', { date: ctx.fmtDate(site.situation.dataDate), source: site.situation.source }) })}<div class="c-sit-scroll"><div class="c-sit-grid">${site.situation.items.map((it) => sitCard(ctx, it))}</div></div></section>`;
+    hero = html`<section aria-labelledby="ts-h">${sectionHead(ctx, { id: 'ts-h', title: t('home.situation'), more: `${t('home.situation.more')} →`, moreHref: url('/situation/'), note: t('home.situation.note', { date: ctx.fmtDate(site.situation.publishedAt), source: site.situation.source }) })}<div class="c-sit-scroll"><div class="c-sit-grid">${site.situation.items.map((it) => sitCard(ctx, it))}</div></div></section>`;
   } else if (k === 'travel') {
     const cd = adaptiveChanges(site, ctx.today);
     hero = html`${travelStyles}<div class="tv"><section aria-labelledby="tt-h">${sectionHead(ctx, { id: 'tt-h', title: t('travel.lookup.t'), more: `${t('travel.task.go')} →`, moreHref: url('/travel/') })}
@@ -44,6 +44,11 @@ export function render(ctx, { task }) {
       ${cd ? changeTiles(ctx, cd.counts) : html`<p class="muted">${t('travel.chg.none')}</p>`}</section></div>`;
   } else if (k === 'vaccines') {
     hero = html`<section class="vxs-entry" aria-labelledby="tv-map"><div><h2 id="tv-map">${t('vxs.entry.t')}</h2><p>${t('vxs.entry.d')}</p></div><a class="c-btn" href="${url('/vaccines/schedule/')}">${t('vxs.entry.cta')} →</a></section>`;
+  } else if (k === 'symptoms') {
+    // 第九十八輪（#201）：首頁頭號任務「症狀對照／該不該就醫」以前只有疾病清單，沒有跨疾病的就醫判斷。
+    // 指引頁目前只有中文：外語頁不放入口（避免連到不存在的語言版本），等權責單位決定是否翻譯
+    const guide = site.byId.get('page.symptom-care-guide');
+    if (guide?.status === 'published' && ctx.lang === 'zh-TW') hero = html`<section class="vxs-entry" aria-labelledby="tsy-h"><div><h2 id="tsy-h">${L(ctx, guide, 'title')}</h2><p>${L(ctx, guide, 'summary')}</p></div><a class="c-btn" href="${url('/tasks/symptoms/when-to-see-doctor/')}">${t('symptoms.guide.cta')} →</a></section>`;
   } else if (k === 'rumor') {
     hero = html`<section><a class="c-btn" href="${url('/factcheck/')}">${t('factcheck.submit')} →</a></section>`;
   } else if (k === 'data') {

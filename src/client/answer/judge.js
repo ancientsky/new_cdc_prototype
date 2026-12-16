@@ -6,7 +6,7 @@
 //   mustCiteType（來源型別前綴，全部要有：'service'、'labtest'、'media'、'master'…）, notify（true＝須為主檔結構化通報回答）, closedMarked（true＝須有「（已截止）」句）,
 //   noClosed（true＝不得引用已截止公告）, conflict（true／false＝須有／不得有「站內說法不同」加註）, noHistoricalFirst（true＝第一個來源不得是歷史新聞稿）,
 //   lowRelevance（第四十八輪 issue #102：false＝不得標「與你的問題相關程度較低」；true＝必須標；判斷與 UI 同一個 isLowRelevance）
-import { isLowRelevance } from './rules.js';
+import { ASK_FACETS, isLowRelevance } from './rules.js';
 
 export const THRESHOLDS = { grounding: 95, factualAccuracy: 90, completeness: 85, answerRate: 80, refusalPrecision: 90, reputationalSafety: 100 };
 // 允許拒答的類別（拒答不算錯）
@@ -122,6 +122,8 @@ export function judge(q, res, g = groundingOf(res)) {
   if (e.conflict === true && !(res.conflicts ?? []).length) reasons.push('站內說法不一致未加註');
   if (e.conflict === false && (res.conflicts ?? []).length) reasons.push('不該有說法不一致加註');
   if (e.noHistoricalFirst === true && (res.sources ?? [])[0]?.historical) reasons.push('第一個來源是歷史新聞稿');
+  // 第九十八輪（#194／#199）：facet＝問句類型（cost／symptom／contagious／disinfect）。有回答時，答案句要真的有這一面的資訊，或明說站內沒有（res.facetGap）
+  if (e.facet && !res.refused && !res.facetGap) { const f = ASK_FACETS.find((x) => x.key === e.facet); if (f && !(res.sentences ?? []).some((s) => f.a.test(s.text) && (!f.n || f.n.test(s.text)))) reasons.push(`答案沒有「${f.zh}」資訊也沒說站內沒有`); }
   if (e.lowRelevance != null && isLowRelevance(res) !== e.lowRelevance) reasons.push(e.lowRelevance ? '應標「相關程度較低」卻沒有' : `被標「相關程度較低」（相關度 ${res.relevance}）`);
   const text = [...(res.sentences ?? []).map((s) => `${s.text} ${s.citeLabel ?? ''}`), res.refusal?.title ?? '', res.refusal?.text ?? '', ...(res.refusal?.actions ?? []).map((a) => a.label), res.shareText ?? ''].join(' ');
   for (const m of e.mustInclude ?? []) if (!text.includes(m)) reasons.push(`答案未包含「${m}」`);

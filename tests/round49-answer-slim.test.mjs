@@ -32,7 +32,14 @@ test('精簡副本 ＝ 完整 API 去掉 i18n／languages（其他欄位與順�
     const slim = read(`answer/${n}.json`);
     assert.equal(slim.length, full.length, n);
     const strip = ({ i18n: _i, languages: _l, ...rest }) => rest;
-    assert.deepEqual(slim, full.map(strip), n);
+    // 第九十八輪（#203／#205）：datasets 副本另外拿掉引擎用不到的 DCAT 欄位（accessURL／downloadURL／mediaType／isLandingPage）與 governance.dataFreshness／licenseStatus
+    const stripDs = (x) => {
+      const r = strip(x);
+      if (Array.isArray(r.resources)) r.resources = r.resources.map(({ accessURL: _a, downloadURL: _d, mediaType: _m, isLandingPage: _p, ...k }) => k);
+      if (r.governance) { const { dataFreshness: _f, licenseStatus: _s, ...g } = r.governance; r.governance = g; }
+      return r;
+    };
+    assert.deepEqual(slim, full.map(n === 'datasets' ? stripDs : strip), n);
     assert.ok(slim.every((x) => !('i18n' in x) && !('languages' in x)), `${n} 精簡副本不應含譯文`);
   }
   assert.ok(read('services.json').some((x) => x.i18n), '完整的 services.json 仍應含譯文（對外 API 不變）');

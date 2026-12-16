@@ -3,6 +3,7 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
 import { ldFor, pageHead, sectionHead, unitName, licenseLabel, publishedOf, pill, feedback, langSpan } from './_partials.mjs';
 import { pick, shownNote, zhOnlyBadge } from './_listing.mjs';
+import { catalogSyncStatus, isDownloadUrl } from '../../../scripts/lib/dataset-meta.mjs';
 
 const CATS = ['open-dataset', 'stats-system', 'structured-table', 'document-library', 'content-page', 'press', 'media'];
 const V1 = ['diseases', 'vaccines', 'faq', 'news', 'documents', 'clarifications', 'situation', 'travel-alerts', 'country-levels', 'datasets', 'catalog', 'glossary', 'search-index', 'redirects'];
@@ -16,6 +17,9 @@ export function render(ctx) {
   const ds = publishedOf(site, 'datasets');
   const cats = CATS.filter((c) => ds.some((d) => d.category === c));
   const origin = `${config.siteUrl}${config.basePath}`;
+  // 第九十八輪（#203）：目錄最後同步日與自動同步失敗提示（與 API meta.catalogSync、後台 catalog-sync-failed 待辦同一個函式）
+  const sync = catalogSyncStatus(site.snapshots?.ckan);
+  const failedAt = sync.failing ? (sync.lastAttempt?.date ?? '') : '';
   return html`${pageHead(ctx, { trail: [{ label: t('nav.data') }], h1: t('data.h1'), lead: t('data.lead') })}
 <section class="c-stats" aria-labelledby="st-h">
   <h2 id="st-h">${t('data.stats.t')}</h2>
@@ -32,6 +36,8 @@ export function render(ctx) {
 
 <section aria-labelledby="cat-h">
   ${sectionHead(ctx, { id: 'cat-h', title: t('data.catalog.t'), note: t('data.catalog.sub', { n: ds.length }) })}
+  ${sync.syncedAt ? html`<p class="muted" id="catalog-sync">${raw(t('data.sync.at', { date: `<time datetime="${sync.syncedAt}">${sync.syncedAt}</time>` }))}${sync.live ? '' : t('data.sync.demo')}</p>` : ''}
+  ${failedAt ? html`<p class="c-alert c-alert--overdue" role="note">${t('data.sync.failed', { date: failedAt })}</p>` : ''}
   <div class="c-filterbar" role="group" aria-label="${t('data.catalog.cats')}" data-filterbar="catalog-table" data-key="cat">
     <button type="button" data-v="" aria-pressed="true">${t('all')} (${ds.length})</button>
     ${cats.map((c) => html`<button type="button" data-v="${c}" aria-pressed="false">${t(`data.cat.${c}`)} (${ds.filter((d) => d.category === c).length})</button>`)}
@@ -47,16 +53,18 @@ export function render(ctx) {
       const sn = d.series?.note ? (ctx.lang === 'zh-TW' ? { text: d.series.note, lang: 'zh-TW' } : (pick(ctx, d, 'seriesNote').zhOnly ? { text: d.series.note, lang: 'zh-TW' } : pick(ctx, d, 'seriesNote'))) : null;
       // 站內路徑（/v1/…）要加 basePath，否則部署在子路徑（GitHub Pages /new_cdc_prototype/）時連到網域根目錄；外部網址原樣
       const resHref = (u) => (typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') ? url(u, { noLang: true }) : u);
+      // 第九十八輪（#205）：資源網址其實是介紹頁時明講，不讓人以為點下去會下載檔案
+      const landing = (r) => !isDownloadUrl(r.url) && (r.url === d.canonicalUrl || r.url === d.portalUrl);
       const resName = (r) => (ctx.lang === 'zh-TW' || !/[㐀-鿿]/.test(r.name ?? '') ? (r.name ?? r.url) : html`${langSpan(ctx, ti)}${r.format ? ` (${r.format})` : ''}`);
       return html`<tr id="${d.id}" data-cat="${d.category}">
       <th scope="row"><span class="c-catalog__name">${zhOnlyBadge(ctx, { r: ti })}${langSpan(ctx, ti)}</span><br><span class="muted">${t(`data.cat.${d.category}`)}${d.formats?.length ? ` · ${d.formats.join('/')}` : ''}</span>
-        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${resHref(r.url)}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}</li>`)}</ul></details>` : ''}
+        ${d.resources?.length ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.resources', { n: d.resources.length })}</summary><ul>${d.resources.map((r) => html`<li><a href="${resHref(r.url)}" rel="noopener">${resName(r)}</a> ${r.format ? html`<code>${r.format}</code>` : ''}${landing(r) ? html` <span class="muted">${t('data.res.landing')}</span>` : ''}</li>`)}</ul></details>` : ''}
         ${su.text ? html`<details class="c-catalog__res" data-group="catalog"><summary>${t('data.summary')}</summary>${shownNote(ctx, su)}<p${su.lang !== ctx.lang ? html` lang="${su.lang}"` : ''}>${su.text}</p>${d.series?.note ? html`<p class="muted">${langSpan(ctx, sn)}</p>` : ''}</details>` : ''}
       </th>
       <td>${unitName(ctx, d.owner)}</td>
       <td>${t(`freq.${d.updateFrequency}`)}${d.gov?.datasetOverdue ? html` ${pill(t('data.overdue'), 'warn')}` : ''}</td>
       <td>${d.lastUpdated ? fmtDate(d.lastUpdated) : '—'}</td>
-      <td><span title="${licenseLabel(ctx, d.license)}">${d.license}</span></td>
+      <td><span title="${licenseLabel(ctx, d.license)}">${d.license}</span>${d.gov?.licenseStatus === 'pending' ? html`<br>${pill(t('data.license.pending'), 'warn')}` : ''}</td>
       <td>${d.gov?.whitelist?.effective ? pill(t('data.wl.yes'), 'ok') : pill(t('data.wl.no'), 'neutral')}</td>
       <td><a href="${d.canonicalUrl}" rel="noopener">${t('data.open')} ↗</a>${d.provenance?.mode ? html`<br><span class="muted">${d.provenance.mode}${d.provenance.fetchedAt ? ` · ${String(d.provenance.fetchedAt).slice(0, 10)}` : ''}</span>` : ''}</td>
     </tr>`;

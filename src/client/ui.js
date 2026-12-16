@@ -1,6 +1,7 @@
 // 共用互動：身分切換、details 單開、回報表單（元件 6）、訂閱、語言切換保留路徑、Banner 輪播、
 // 態勢標籤浮層（元件 8）、tab、篩選、導覽收合、目錄捲動標示。全部用事件委派，動態插入的內容（答案頁）也適用。
 import './i18n.runtime.js';
+import { maskPII, hasMaskLabel, maskSearchQ } from './pii-mask.js';
 /** WCAG 2.3.3（第七十六輪）：使用者要求減少動態時不平滑捲動（CSS 的 scroll-behavior 管不到 JS 的 scrollIntoView） */
 const scrollBehavior = () => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
@@ -21,6 +22,26 @@ export const store = {
 CDC.store = store;
 const T = (k, v) => (CDC.t ? CDC.t(k, v) : k);
 const qsa = (sel, el = document) => [...el.querySelectorAll(sel)];
+
+/* ───────── 第九十八輪（#193）：問句裡的個資不留在網址（docs/ask-search-llm.md §22） ─────────
+ * 1. 頁面一載入：?q= 含身分證、手機等 ⇒ history.replaceState 改成遮蔽版（必須在下面讀 params、改語言切換連結之前，所以放在最前面）。
+ * 2. 任何帶 name="q" 的表單送出前（capture 階段，早於答案頁、頁內問題框自己的 submit 處理與瀏覽器原生 GET 送出）：先把欄位值遮蔽。
+ * 3. 頁面上有 [data-pii-notice]（答案頁）⇒ 問句有遮蔽標記時顯示「已遮蔽，請勿輸入個資」。
+ * 做不到的：使用者從外站點進一個「原文就含個資」的網址，第一個請求已經帶著原文到伺服器；這只能靠伺服器端的紀錄遮蔽（docs/ask-search-llm.md §22）。 */
+const piiNotice = (on) => qsa('[data-pii-notice]').forEach((el) => { el.hidden = !on; });
+{
+  const m = maskSearchQ(location.search);
+  if (m.changed) try { history.replaceState(history.state, '', `${location.pathname}${m.search ? `?${m.search}` : ''}${location.hash}`); } catch { /* 極舊瀏覽器 */ }
+  piiNotice(m.masked);
+}
+document.addEventListener('submit', (e) => {
+  const i = e.target.querySelector?.('input[name="q"]');
+  if (!i) return;
+  const v = maskPII(i.value);
+  if (v !== i.value) i.value = v;
+  piiNotice(hasMaskLabel(v));
+}, true);
+addEventListener('popstate', () => piiNotice(maskSearchQ(location.search).masked));
 
 /* ───────── 身分（民眾／專業）切換 ───────── */
 const params = new URLSearchParams(location.search);

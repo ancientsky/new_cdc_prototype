@@ -63,16 +63,17 @@ test('滿意度問卷不收個資：沒有姓名、電話、電子郵件欄位',
   assert.deepEqual(Object.keys(validateStep(SURVEY, 0, {})).sort(), ['attitude', 'clarity', 'solved', 'speed']);
 });
 
-test('救濟：縣市 → 收件衛生局；進度查詢檢查與示範案件（查不到與驗證碼不符回同一句）', () => {
+test('救濟：縣市 → 收件衛生局；進度查詢檢查與示範案件（查不到與密碼不符回同一句）', async () => {
   assert.equal(bureauOf('花蓮縣'), '花蓮縣政府衛生局');
   assert.equal(bureauOf('連江縣'), '連江縣衛生福利局');
-  assert.deepEqual(checkStatusQuery({ caseNo: 'vicp-115-00012', check: '1234' }), {});
-  assert.deepEqual(Object.keys(checkStatusQuery({ caseNo: '115-12', check: '12' })), ['caseNo', 'check']);
-  assert.deepEqual(demoLookup({ caseNo: 'VICP-115-00012', check: '0000' }), { ok: false });
-  assert.deepEqual(demoLookup({ caseNo: 'VICP-999-00000', check: '1234' }), { ok: false });
-  const r = demoLookup({ caseNo: 'vicp-115-00007', check: '5678' });
+  // 第九十八輪（#196）：案號改成亂數＋檢查碼、第二道驗證改成查詢密碼（細節：tests/round98-sec-apply.test.mjs）
+  assert.deepEqual(checkStatusQuery({ caseNo: 'vicp-115-7k3m-9qx2-0', secret: 'demo-taipei-1120' }), {});
+  assert.deepEqual(Object.keys(checkStatusQuery({ caseNo: '115-12', secret: '' })), ['caseNo', 'secret']);
+  assert.deepEqual(await demoLookup({ caseNo: 'VICP-115-H4TB-2WZE-M', secret: 'wrong-password' }), { ok: false });
+  assert.deepEqual(await demoLookup({ caseNo: 'VICP-115-0000-0000-0', secret: 'demo-taipei-1120' }), { ok: false });
+  const r = await demoLookup({ caseNo: 'vicp-115-h4tb-2wze-m', secret: 'demo-kaohsiung-0803' });
   assert.deepEqual(stageView(r).map((s) => s.state), ['done', 'done', 'done', 'current', 'todo']);
-  assert.deepEqual(stageView(demoLookup({ caseNo: 'VICP-114-00153', check: '2468' })).map((s) => s.state), ['done', 'done', 'done', 'done', 'done']);
+  assert.deepEqual(stageView(await demoLookup({ caseNo: 'VICP-114-R8NC-5JPA-C', secret: 'demo-taichung-1002' })).map((s) => s.state), ['done', 'done', 'done', 'done', 'done']);
 });
 
 test('頁面：四個路由只出中文版；服務頁的線上申請按鈕與表單連結指向這些路由', () => {

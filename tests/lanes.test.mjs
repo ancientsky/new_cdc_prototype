@@ -460,7 +460,8 @@ test('pages.yml：每 2 小時建置；fetch 只在手動或 02 UTC；previews �
   assert.deepEqual(problems, []);
   has(text, [
     "cron: '0 */2 * * *'", 'workflow_dispatch:', 'refresh:', 'date -u +%H', '"02"',
-    "steps.refresh.outputs.refresh == 'true'", 'npm run fetch', 'git push origin HEAD:main',
+    // 第九十八輪（#195）：回寫改在 snapshot-writeback job、只用部署金鑰推（tests/round98-sec-ci.test.mjs）
+    "steps.refresh.outputs.refresh == 'true'", 'npm run fetch', 'git push "$REMOTE" HEAD:main',
     'git fetch --depth 1 origin', 'origin/previews', 'PREVIEWS_DIR', 'previews 分支不存在', 'dist/preview',
     'path: dist', 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1', 'permissions:\n  contents: read', 'pages: write', 'id-token: write', 'npm test', 'npm run build',
   ], rel);

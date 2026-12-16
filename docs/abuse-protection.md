@@ -31,6 +31,7 @@ ARTEX 一類的 AI 自動化滲透工具是「多個 LLM 代理分工」：一�
 | 問答紀錄信標 `POST /api/ask-log` | 資訊室的收件端點 | 每 IP 30／分（模擬後端已實作） | 不需（匿名、只收白名單欄位、伺服器端再遮蔽） | 2 KB | `{error}` 代碼 |
 | 國際疫情推送 `POST /api/intl-epidemic` | 資訊室（只給疫情中心系統） | 每 IP 30／分，**在權杖檢查之前**（已實作） | Bearer 權杖；建議來源 IP 允許清單 | 2 MB | `{error, message}` |
 | 電子報 `/api/subscriptions*` | 公關室委外或資訊室的寄信服務 | 每 IP 5／分（模擬後端已實作；退訂不限）＋每信箱 10 分鐘 3 次 | 蜜罐＋確認信（double opt-in）；正式版建議加隱形挑戰 | 8 KB | `{error, retryAfter?}` |
+| 救濟進度查詢（`FORM_VICP_STATUS_ENDPOINT`，第九十八輪 #196） | 急性傳染病組委外或資訊室的收件系統 | 每來源（IPv4／IPv6 /64）10／分、60／天；**同一案號連續失敗 5 次鎖 15 分鐘、24 小時 10 次鎖滿 24 小時並通知申請人**（契約，參考實作 `scripts/lib/vicp-status.mjs`） | 不可推算的案號（亂數＋檢查碼）＋申請時自設的查詢密碼（只存雜湊）；失敗 3 次後無障礙的隱形挑戰（資訊室選型） | 1 KB | `{ok:false}`／`{ok:false, error:'locked', retryAfter}`／429（[online-apply.md](online-apply.md) §7） |
 
 **共同的錯誤契約：** 錯誤本體只有 `error`（機器看的代碼）與 `message`（人看的白話）、必要時 `fields`／`retryAfter`。**不帶**堆疊、伺服器或框架版本、檔案路徑、SQL 訊息、內部主機名稱；`Server`、`X-Powered-By` 標頭拿掉或不含版本。未預期的錯誤一律 500＋通用訊息，細節只進伺服器 log。429 的訊息也不說門檻（不給調速度的線索）。`tests/round63-rate-limit.test.mjs` 驗閘道的 500 不洩漏路徑。
 

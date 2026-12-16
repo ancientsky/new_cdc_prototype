@@ -1,0 +1,124 @@
+{
+  "id": "page.symptom-care-guide",
+  "type": "page",
+  "slug": "tasks/symptoms/when-to-see-doctor",
+  "title": "症狀就醫指引：發燒、咳嗽、腹瀉嘔吐、出疹什麼時候要就醫",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.influenza",
+    "disease.enterovirus",
+    "disease.dengue",
+    "disease.covid-19",
+    "disease.measles",
+    "disease.varicella",
+    "disease.norovirus",
+    "disease.mycoplasma-pneumoniae",
+    "disease.tuberculosis"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "跨疾病的就醫判斷：發燒、咳嗽、腹瀉嘔吐、出疹的危險徵兆，分「立即就醫／撥 119」「儘快看門診」「居家觀察」三層；119 是叫救護車，1922 是防疫專線、不是急救電話。",
+  "keywords": [
+    "就醫",
+    "急診",
+    "危險徵兆",
+    "發燒",
+    "咳嗽",
+    "腹瀉",
+    "嘔吐",
+    "出疹",
+    "119",
+    "1922",
+    "小孩發燒"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/Page/HMC9qDI4FA-gDrbcnFlXgg",
+    "https://www.cdc.gov.tw/Category/QAPage/uWGc1UXjKbX7uC1uTG5_2Q"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "危險徵兆取自疾管署流感、腸病毒、諾羅病毒、肺炎黴漿菌等現行頁面原文；跨疾病的整理方式與標「待權責單位確認」的通則由 AI 依一般衛教撰寫，尚待權責單位與醫療專業審閱",
+    "pendingItems": [
+      "未滿 3 個月嬰兒發燒一律就醫、體溫高低不是唯一判斷、出疹壓了不褪色（疑似紫斑）、血便等通則：現行官網疾病頁沒有逐字出處，依一般兒科衛教整理，須權責單位（建議急性傳染病組會同預防醫學辦公室）或兒科醫學會確認",
+      "三層建議（立即就醫／119、儘快看門診、居家觀察）的分界是否採用；正式上線前建議請醫療專業審閱",
+      "119（消防機關緊急救護）與 1922（疾管署防疫專線）的說明文字是否與消防署用語一致",
+      "是否翻譯：本頁目前只有中文，未提供機器翻譯"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「流感併發重症」疾病介紹（危險徵兆：呼吸困難、呼吸急促、發紺、血痰或痰液變濃、胸痛、意識改變、低血壓）",
+        "url": "https://www.cdc.gov.tw/Category/Page/HMC9qDI4FA-gDrbcnFlXgg",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「腸病毒Q&A」（重症前兆：嗜睡、意識不清、活力不佳、手腳無力、肌躍型抽搐、持續嘔吐、呼吸急促或心跳加快）",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/uWGc1UXjKbX7uC1uTG5_2Q",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "疾管署 2026-12-15 新聞稿（類流感症狀戴口罩在家休息；危險徵兆儘速就醫）",
+        "url": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「諾羅病毒Q&A」（嘔吐腹瀉補充水分電解質、脫水風險族群）",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「肺炎黴漿菌感染症」疾病介紹（久咳、5 歲以下喘鳴）",
+        "url": "https://www.cdc.gov.tw/Category/Page/IJdbbqfuYQG9IfiWaKk3yQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "bodyMarkdown": "> 本頁整理常見症狀**什麼時候要立刻就醫、什麼時候看門診、什麼時候可以在家觀察**。這是通則，不能取代醫師診斷；**不確定時就去看醫生**。\n\n## 一、先分清楚：119 和 1922\n\n- **119：緊急救護（叫救護車）。** 呼吸困難、嘴唇發紫、叫不醒或意識不清、抽搐不停、大量出血等**立即危及生命**的情況，請直接撥 119。\n- **1922：疾管署防疫專線（0800-001922）。** 查詢傳染病、疫苗、出國防疫與通報資訊；**不是急救電話，不能派救護車**，也無法替您判斷病情。\n- 有危險徵兆但還能自行前往，請直接到急診，不必先打 1922。\n\n## 二、三層判斷\n\n| 層級 | 什麼情況 | 怎麼做 |\n| --- | --- | --- |\n| **立即就醫／撥 119** | 出現下方任何一項**危險徵兆** | 直接到急診；呼吸困難、意識不清、抽搐時撥 119 |\n| **儘快看門診** | 沒有危險徵兆，但症狀持續或變嚴重（例如發燒超過 3 天、咳嗽超過 2 週、無法正常進食） | 當天或隔天到診所或門診 |\n| **居家觀察** | 精神與活動力正常、能喝水進食、尿量正常 | 休息、補充水分；每天量體溫、注意變化，出現危險徵兆就立刻就醫 |\n\n## 三、所有年齡共通的危險徵兆（立即就醫）\n\n依疾管署流感併發重症衛教：**呼吸困難、呼吸急促、發紺（嘴唇或臉色發紫）、血痰或痰液變濃、胸痛、意識改變、低血壓**。另外，**抽搐**、叫不醒、**無法喝水或尿量明顯減少**（脫水）也要立即就醫。\n\n## 四、依症狀\n\n### 發燒\n\n- **未滿 3 個月的嬰兒發燒**：請立即就醫（待權責單位確認）。\n- **5 歲以下幼兒**：發燒且有腸病毒重症前兆——**嗜睡、意識不清、活力不佳、手腳無力、肌躍型抽搐（無故驚嚇或突然全身肌肉收縮）、持續嘔吐、呼吸急促或心跳加快**——任何一項請**儘速到大醫院**。\n- **兒童**：持續高燒超過 3 天、抽搐、呼吸急促、活力明顯變差或不想喝水，請就醫。\n- **體溫高低不是唯一判斷**：39 度但精神好、能喝水，可以先看門診；體溫不高但出現危險徵兆，一樣要立即就醫（待權責單位確認）。\n- **65 歲以上與慢性病人**：流感、新冠較容易併發重症，發燒合併呼吸喘、胸痛或意識改變請立即就醫。\n- **有出國或登革熱流行地區旅遊史**：發燒請儘速就醫並告知旅遊史。\n\n### 咳嗽\n\n- **立即就醫**：呼吸困難或呼吸急促、嘴唇發紫、胸痛、血痰。5 歲以下幼兒呼吸時有咻咻的喘鳴聲也要就醫。\n- **看門診**：**咳嗽超過 2 週**（請到胸腔科，評估結核病等）；咳嗽合併發燒、有痰、持續數週不好（可能是黴漿菌等感染）。\n- **居家觀察**：輕微咳嗽、流鼻水、精神好。生病請戴口罩、在家休息，咳嗽遮口鼻。\n\n### 腹瀉、嘔吐\n\n- **立即就醫**：無法喝水或一喝就吐、**尿量明顯減少**、嘴唇口腔很乾、嗜睡或意識改變（脫水）；嬰幼兒**持續嘔吐**；血便（待權責單位確認）。\n- **看門診**：腹瀉嘔吐超過 2–3 天沒有改善，或嬰幼兒、長者、免疫功能不良者症狀明顯。\n- **居家觀察**：少量多次補充**水分與電解質**、清淡飲食；諾羅病毒症狀通常 1–3 天。清理嘔吐物用 **5,000 ppm 漂白水**（100 毫升漂白水加 1 公升清水），酒精效果不佳。\n\n### 出疹\n\n- **立即就醫**：出疹合併呼吸困難、意識改變、抽搐；或出疹壓了不會褪色（疑似紫斑）且發燒、精神變差（待權責單位確認）。\n- **看門診，但先打電話**：**發燒合併出疹**，或曾接觸麻疹病人——請**先打電話告知診所或衛生單位、戴口罩**，依指示就醫，不要直接坐在候診區。不明原因的皮疹、水泡也請就醫。\n- **居家觀察**：已確診水痘、精神好——在家休息到水泡全部結痂；水泡紅腫化膿、高燒不退或呼吸困難請回診。\n\n## 五、相關疾病頁\n\n[流感](/diseases/influenza/)、[腸病毒](/diseases/enterovirus/)、[登革熱](/diseases/dengue/)、[新冠](/diseases/covid-19/)、[麻疹](/diseases/measles/)、[水痘](/diseases/varicella/)、[諾羅病毒](/diseases/norovirus/)、[肺炎黴漿菌](/diseases/mycoplasma-pneumoniae/)、[結核病](/diseases/tuberculosis/)。\n"
+}

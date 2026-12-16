@@ -60,7 +60,7 @@
 
 ## 4. 為什麼遮蔽兩次
 
-- **第一次在前端**：答案引擎一收到問句就先過 `maskPIIDetailed`（`src/client/answer/text.js`：身分證、卡號、健保卡號、手機、市話、email、地址、「我叫…」姓名），結果的 `result.query` 就是遮蔽後的問句；`log.js` 送出前再用同一份規則遮一次（雙保險）。
+- **第一次在前端**：答案引擎一收到問句就先過 `maskPIIDetailed`（規則在 `src/client/pii-mask.js`，第九十八輪自 `answer/text.js` 搬出、由它轉匯出；公開頁的 `ui.js` 也用同一份在問句進網址前遮蔽，見 ask-search-llm.md §22）：身分證、卡號、健保卡號、手機、市話、email、地址、「我叫…」姓名），結果的 `result.query` 就是遮蔽後的問句；`log.js` 送出前再用同一份規則遮一次（雙保險）。
 - **第二次在收件端**：前端程式在民眾的瀏覽器裡，任何人都能繞過它直接 POST 任意內容。收件端必須**自己保證**「存下來的一定已遮蔽、一定只有白名單欄位、長度有上限」，不能信任前端。模擬後端（`scripts/lib/ask-log-mock.mjs`）重用同一份 `maskPII`，**正式收件端也必須套用同樣的遮蔽規則**（可直接移植 `PII_RULES` 的正規式）。
 
 ## 5. 報表與 k-匿名門檻
@@ -121,7 +121,7 @@ npm run ask-log:report -- --dir=/path/to/export --out=/secure/place/report.json
 - [ ] 收件端照第 7 節實作白名單、再遮蔽、節流、204，並關掉該路徑的存取紀錄（或去掉 IP 與 query string）。
 - [ ] 保存期限 90 天是否符合本署個資保護與檔案管理規定；到期刪除的機制。
 - [ ] 誰能讀原始紀錄、誰能拿到報表；匯出到報表的流程（排程或手動，建議每月一次）。
-- [ ] 隱私權政策頁（`/policy/privacy/`）加一段說明：智慧問答會記錄已去識別的問句，用於改善答題，尊重「不要追蹤」與 GPC。（待法務／秘書室確認文字，本輪未改頁面。）
+- [ ] 隱私權政策頁（`/policy/privacy/`）的問答紀錄說明：第九十八輪（#206）已改寫草稿——記錄已遮蔽的問句、不記 IP／Cookie、尊重「不要追蹤」與 GPC；**保存天數不寫死，由 `ASK_LOG_RETENTION_DAYS` 展開**（政策內文 `{{ask-log-retention-days}}`，online-apply.md §8），彙整報表長期保留。待資訊室與法制單位確認文字。
 - [ ] 建置時設 `ASK_LOG_MODE=post`、`ASK_LOG_ENDPOINT=https://…`，重新產生並套用 `dist/headers/`（CSP `connect-src`）。
 - [ ] 正式上線前用瀏覽器 DevTools 確認：請求沒有 Cookie、沒有 Referer；開「不要追蹤」後不送。
 

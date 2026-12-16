@@ -100,7 +100,7 @@ export function render(ctx) {
   <section aria-labelledby="six-h">
     <h2 id="six-h">六項評估指標</h2>
     <p>指標架構參考英國 GOV.UK Chat 的評估做法。每項都有門檻，未達門檻的指標不得擴大白名單範圍。</p>
-    <div class="pf-table-wrap"><table class="pf-table">
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="六項評估指標（表格，可左右捲動）"><table class="pf-table">
       <thead><tr><th scope="col">指標</th><th scope="col">本次</th><th scope="col">門檻</th><th scope="col">結果</th><th scope="col">定義</th></tr></thead>
       <tbody>${METRICS.map((m) => {
         const r = readMetric(report, m);
@@ -124,7 +124,7 @@ export function render(ctx) {
     <h2 id="ver-h">版本題：全對才上線</h2>
     <p>版本題檢查 AI 會不會引用已失效的舊版，例如 MMR 建議已從「1981 年後出生」改為「1966 年後出生」。<strong>只要有一題答錯，建置失敗，不能發布</strong>。</p>
     <p>${versionQs.length ? html`本次版本題 ${versionQs.length} 題：${versionAllPass ? html`<span class="pf-badge pf-badge--ok">全數通過</span>` : html`<span class="pf-badge pf-badge--bad">有題目未通過</span>`}` : '本次評估集沒有版本題。'}</p>
-    ${versionQs.length ? html`<div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">編號</th><th scope="col">題目</th><th scope="col">結果</th></tr></thead><tbody>
+    ${versionQs.length ? html`<div class="pf-table-wrap" role="region" tabindex="0" aria-label="版本題結果（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">編號</th><th scope="col">題目</th><th scope="col">結果</th></tr></thead><tbody>
       ${versionQs.slice(0, 12).map((q) => html`<tr><td>${q.id}</td><td>${q.q}</td><td>${failedIds.has(q.id) ? html`<span class="pf-badge pf-badge--bad">失敗</span>` : html`<span class="pf-badge pf-badge--ok">通過</span>`}</td></tr>`)}
     </tbody></table></div>` : ''}
   </section>
@@ -144,7 +144,7 @@ export function render(ctx) {
   <section aria-labelledby="pause-h">
     <h2 id="pause-h">暫停紀錄</h2>
     <p>發現錯誤擴散、資料來源異常或重大事件時，Steward 可在 15 分鐘內從後台暫停 AI 問答；暫停期間答案頁退回傳統搜尋結果，並顯示深色橫幅。每次暫停與恢復都留下紀錄並在本頁公開。</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">時間</th><th scope="col">狀態</th><th scope="col">原因</th><th scope="col">操作單位</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="暫停紀錄（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">時間</th><th scope="col">狀態</th><th scope="col">原因</th><th scope="col">操作單位</th></tr></thead><tbody>
       ${history.length ? history.map((h) => html`<tr><td>${h.at ?? h.updatedAt ?? ''}</td><td>${h.paused ? '暫停' : '運作'}</td><td>${h.reason ?? ''}</td><td>${site.unitById?.get(h.by ?? h.updatedBy)?.name ?? h.by ?? h.updatedBy ?? ''}</td></tr>`) : html`<tr><td>${ai.updatedAt ?? '—'}</td><td>${ai.paused ? '暫停' : '運作'}</td><td>${ai.reason || '（無）'}</td><td>${site.unitById?.get(ai.updatedBy)?.name ?? ai.updatedBy ?? ''}</td></tr>`}
     </tbody></table></div>
     <p class="pf-hint">原型：目前只保存最新一筆（<a href="${url('/v1/governance/ai-status.json', { noLang: true })}">ai-status.json</a>）；後台切換在瀏覽器內示範，不會改動此頁。本季暫停次數：${history.filter((h) => h.paused).length || (ai.paused ? 1 : 0)}。</p>

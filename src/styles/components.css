@@ -85,7 +85,7 @@
 .c-hero--split{padding:var(--sp-6) 0}
 .c-hero__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--sp-6);align-items:stretch}
 .c-hero__ask{display:flex;flex-direction:column;justify-content:center}
-.c-hero__ask h1{font-size:var(--fs-3xl);margin-bottom:var(--sp-4)}
+#hero-h{font-size:var(--fs-3xl);margin-bottom:var(--sp-4)}
 .c-hero__grid>*{min-width:0}
 .c-statusstrip{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);font-size:var(--fs-sm)}
 .c-statusstrip li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
@@ -97,10 +97,10 @@
 .c-hero__art img{width:100%;height:100%;object-fit:cover;display:block}
 .c-hero__bgwrap{position:relative;z-index:2}
 .c-hero__panel{background:#fff;border-radius:var(--radius-lg);padding:var(--sp-6);max-width:min(100%,580px);box-shadow:var(--shadow-lg)}
-.c-hero__panel h1{font-size:var(--fs-2xl);margin:var(--sp-3) 0}
+#hero-h-b{font-size:var(--fs-2xl);margin:var(--sp-3) 0}
 .c-hero__pillrow{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;margin:0}
 .c-hero__sentence{color:var(--ink-2);font-size:var(--fs-sm)}
-.c-hero__prompt{margin:0 0 var(--sp-2);color:var(--ink-2);font-weight:700}
+.c-hero__prompt{margin:0 0 var(--sp-2);color:var(--ink-2);font-weight:700;font-size:var(--fs-md)}
 .c-hero__btns{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-4) 0 0}
 .c-hero__promo{margin:var(--sp-4) 0 0;font-size:var(--fs-sm);color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:var(--sp-3)}
 .c-promo__kicker{display:inline-block;font-size:var(--fs-xs);font-weight:700;color:var(--green-700);background:var(--green-100);border-radius:var(--radius-pill);padding:1px 10px;margin-bottom:var(--sp-2)}
@@ -117,7 +117,7 @@
 .c-promo__txt{min-width:0;padding:var(--sp-4) var(--sp-5) 0;flex:1}
 .c-promo__title{font-size:var(--fs-xl);margin:0 0 var(--sp-2)}
 .c-promo__sub{color:var(--ink-2);margin:0 0 var(--sp-3)}
-.c-promo__cta{margin:0 0 var(--sp-3)}
+.c-promo__cta{margin:0 0 var(--sp-3);display:flex;flex-wrap:wrap;gap:8px}
 .c-promo__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-5) var(--sp-4)}
 .c-promo__all{font-size:var(--fs-sm);margin:0}
 .c-carousel__ctl{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin-left:auto}
@@ -485,7 +485,7 @@ html[data-q] .c-answer[aria-busy="true"],html[data-q] #search-results:empty{min-
 }
 @media (max-width:959px){
   .c-hero__grid{grid-template-columns:minmax(0,1fr)}
-  .c-hero__ask h1{font-size:var(--fs-2xl)}
+  #hero-h{font-size:var(--fs-2xl)}
   .c-home__cols,.c-disease__head,.c-askpage__grid,.c-cols,.c-cols--2,.c-sitbig__body{grid-template-columns:1fr}
   .c-toc{position:static;border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-3) var(--sp-4);background:#fff}
   .c-toc ol{display:flex;flex-wrap:wrap;gap:6px} .c-toc li a{border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px 12px}
@@ -499,9 +499,9 @@ html[data-q] .c-answer[aria-busy="true"],html[data-q] #search-results:empty{min-
 }
 @media (max-width:720px){
   .c-hero--split{padding:var(--sp-4) 0 var(--sp-5)}
-  .c-hero__ask h1{font-size:var(--fs-xl)}
+  #hero-h{font-size:var(--fs-xl)}
   .c-hero--situational{padding:var(--sp-3) 0}
-  .c-hero__panel{padding:var(--sp-4);border-radius:var(--radius)} .c-hero__panel h1{font-size:var(--fs-xl)}
+  .c-hero__panel{padding:var(--sp-4);border-radius:var(--radius)} #hero-h-b{font-size:var(--fs-xl)}
   .c-askbox__btn{padding:10px 18px}
   .c-askbox input[type=search]{font-size:var(--fs-md);padding:10px 8px}
   .c-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin} .c-chip{white-space:nowrap}
@@ -894,7 +894,7 @@ html:has(.c-hubnav){scroll-padding-top:calc(3.5rem + 16px)}
 
 /* 404：舊網址自動轉址 */
 .c-notfound__moved{border:1px solid var(--green-700);border-left-width:6px;background:var(--green-50);border-radius:var(--radius);padding:var(--sp-5);margin:var(--sp-4) 0}
-.c-notfound__moved h1{margin-bottom:var(--sp-2)}
+.c-notfound__moved h2{margin-bottom:var(--sp-2)}
 .c-notfound__movedgo{display:inline-block;margin-right:var(--sp-2)}
 .c-notfound__legacy{border:1px dashed var(--line);border-radius:var(--radius);padding:var(--sp-3) var(--sp-4);margin:var(--sp-4) 0}
 .c-notfound__legacy h2{font-size:var(--fs-md);margin:0 0 var(--sp-1)}

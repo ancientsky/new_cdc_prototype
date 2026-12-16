@@ -16,7 +16,8 @@ on:
         type: boolean
         default: true
 
-# 第二十三輪（26.5）：工作流程層級唯讀，寫入權限下放到 job：build 要 commit 快照回 main（contents: write）；deploy 只要 pages／id-token。
+# 第二十三輪（26.5）：工作流程層級唯讀，寫入權限下放到 job：deploy 只要 pages／id-token。
+# 第九十八輪（#195）：快照回寫改用部署金鑰、在獨立的 snapshot-writeback job；沒有任何 job 再拿 contents: write。
 permissions:
   contents: read
 
@@ -73,23 +74,32 @@ jobs:
     # 第七十三輪（docs/deploy.md §9.2）：只在 main 上建置部署。手動執行（workflow_dispatch）可以選任何分支，
     # 但那個分支的程式不該拿到下面的部署金鑰與資料權杖；部署本身（github-pages 環境）本來就只准 main。
     if: github.ref == 'refs/heads/main'
-    # 用到 SNAPSHOT_DEPLOY_KEY（可推 main 的部署金鑰）與 INTL_FEED_TOKEN：宣告環境 production，
-    # 讓這兩個秘密可以搬進「部署分支只准 main」的環境秘密；搬之前 repo 層級的秘密照樣讀得到（docs/deploy.md §9.2、§29.1）。
+    # 用到 INTL_FEED_TOKEN（國際疫情資料庫的讀取權杖）：宣告環境 production，秘密放在「部署分支只准 main」的環境（docs/deploy.md §9.2）。
+    # 第九十八輪（#195，docs/deploy.md §41）：這個 job 執行 npm 套件、lint／測試、外部資料抓取——任何一個相依套件被植入惡意碼都在這裡跑，
+    # 所以它**不持有任何寫入憑證**：contents 只讀、checkout 不把權杖留在 .git/config、拿不到 SNAPSHOT_DEPLOY_KEY。
+    # 快照回寫搬到下面的 snapshot-writeback job（只下載 artifact、驗證路徑與 JSON、不執行 repo 內任何程式）。
     environment: production
     runs-on: ubuntu-latest
     permissions:
-      contents: write # 排程／手動執行時把官方資料快照 commit 回 main
+      contents: read
       pull-requests: read # 取 previews 時查 PR 是否還開著（已合併／關閉的預覽不再放進 /preview/）
+    outputs:
+      refresh: ${{ steps.refresh.outputs.refresh }}
     env:
       CONTENT_ONLY: ${{ needs.scope.outputs.content_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Node 只寫大版號＋check-latest：每次拿當時最新的 26.x（安全修補不必等人開 PR；Dependabot 不會更新 node-version）。取捨見 docs/deploy.md §41.3
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           check-latest: true
           cache: npm
-      - run: npm ci
+      # --ignore-scripts：不執行任何套件的 install／postinstall（目前只有 esbuild 有，它的 postinstall 只是驗證平台二進位檔，
+      # 二進位檔本來就由 optionalDependencies 的 @esbuild/linux-x64 裝好；2026-12-16 以 --ignore-scripts 實測 esbuild transform 正常）。
+      - run: npm ci --ignore-scripts
       # 第五十六輪（docs/deploy.md 第 28 節）：替 content-pr.yml 的程式 PR 存 Chromium 快取。PR 那邊只還原（actions/cache/restore）、不寫入，
       # 所以別人會用到的快取只來自 main 上這一步（PR 讀得到 base 分支的快取；PR 存的快取 main 與其他 PR 讀不到）。
       # key 是 package-lock.json 的 playwright-core 版本：命中時這三步不到幾秒；只有升級 Playwright 後的第一次部署下載一次。
@@ -151,42 +161,6 @@ jobs:
         if: steps.refresh.outputs.refresh != 'true'
         run: node scripts/fetch-data.mjs --vaxmap
         continue-on-error: true
-      - name: Commit refreshed snapshots back to main (02 UTC schedule / manual runs only)
-        if: steps.refresh.outputs.refresh == 'true'
-        env:
-          # 第六十輪（Issue #124，docs/deploy.md §29.1）：main 的規則集禁止直接 push，而 GitHub Actions 不能列入繞過名單（介面沒有這個選項）；
-          # 「部署金鑰」可以。有設 SNAPSHOT_DEPLOY_KEY（有寫入權的部署金鑰私鑰）就用它經 SSH 推；沒設就用 GITHUB_TOKEN 試推。
-          SNAPSHOT_DEPLOY_KEY: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # npm run fetch 除了 data/snapshots/ 也會改 content/datasets/（登革熱地圖摘要與 CKAN 目錄的 lastUpdated／provenance，第五十七輪），
-          # 一起提交；其他未預期的變更列出來但不提交。rebase 前先把它們 stash（--autostash），否則 git 會以「You have unstaged changes」拒絕（2026-10-25 實測，run #328）。
-          git add -A data/snapshots content/datasets
-          if git diff --cached --quiet; then echo "快照無變更"; exit 0; fi
-          if [ -n "$(git status --porcelain)" ]; then echo "::notice::快照之外還有未提交的變更（不提交）："; git status --porcelain | grep -v '^[MADR] ' || true; fi
-          git commit -m "data: 官方資料快照更新（$(date -u +%F)）"
-          if ! git pull --rebase --autostash origin main; then
-            echo "::warning::快照 rebase 到最新 main 失敗，這次不回寫。建置照常進行"
-            git rebase --abort 2>/dev/null || true
-            exit 0
-          fi
-          if [ -n "$SNAPSHOT_DEPLOY_KEY" ]; then
-            umask 077
-            printf '%s\n' "$SNAPSHOT_DEPLOY_KEY" > "$RUNNER_TEMP/snapshot_key"
-            mkdir -p ~/.ssh && ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-            if GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/snapshot_key -o IdentitiesOnly=yes" git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main; then
-              echo "快照已以部署金鑰回寫 main"
-            else
-              echo "::warning::部署金鑰回寫 main 失敗：確認金鑰有寫入權、規則集的繞過名單含「Deploy keys」（docs/deploy.md §29.1）。建置照常進行"
-            fi
-            rm -f "$RUNNER_TEMP/snapshot_key"
-          elif git push origin HEAD:main; then
-            echo "快照已回寫 main"
-          else
-            # 只警告、不讓建置失敗：這次建置仍用重抓到的資料，快照留到下次（或設定部署金鑰）
-            echo "::warning::快照回寫 main 被規則集拒絕（GITHUB_TOKEN 不能繞過）。建置照常進行；請設定部署金鑰 SNAPSHOT_DEPLOY_KEY（docs/deploy.md §29.1）"
-          fi
       # 第三十八輪（deploy.md 2.1）：只放「還開著」的 PR 的預覽。previews 分支上已合併／關閉的 pr-N/ 在這裡就略過，
       # 不必等 preview-cleanup.yml 刪掉分支上的目錄再部署一次；人工合併時 push 觸發的這一次部署就是最終版，
       # 自動合併（GITHUB_TOKEN，不觸發 closed 事件）的預覽也會在合併後的第一次部署就消失，不用等每日排程。
@@ -194,6 +168,7 @@ jobs:
       - name: Fetch PR previews (previews branch → dist/preview/ after build; open PRs only; skipped if the branch does not exist)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # checkout 沒留權杖（persist-credentials: false）：公開 repo 匿名 fetch 即可。repo 若改為私有，這一步要改用唯讀權杖（docs/deploy.md §41）
         run: |
           if git fetch --depth 1 origin +refs/heads/previews:refs/remotes/origin/previews 2>/dev/null; then
             mkdir -p "$RUNNER_TEMP/previews"
@@ -226,6 +201,17 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           # 建置在站內連結檢查之後，把 PREVIEWS_DIR 的 pr-N/ 複製到 dist/preview/
         run: npm run build
+      # 第九十八輪（#195）：重抓後的快照交給 snapshot-writeback job 回寫 main。放在建置之後：建置（schema、治理、評估閘門）失敗就不回寫。
+      - name: Upload refreshed snapshots for the write-back job (02 UTC schedule / manual runs only)
+        if: steps.refresh.outputs.refresh == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshots
+          path: |
+            data/snapshots
+            content/datasets
+          if-no-files-found: error
+          retention-days: 1
       - name: Check PR previews are in the upload (dist/preview)
         run: |
           if [ -d dist/preview ]; then ls dist/preview; du -sh dist/preview; else echo "沒有 PR 預覽"; fi
@@ -236,6 +222,89 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist # 含 dist/preview/pr-N/
+  # 第九十八輪（#195，docs/deploy.md §29.1、§41）：官方資料快照回寫 main。部署金鑰 SNAPSHOT_DEPLOY_KEY 在規則集的繞過名單裡（可直接推 main），
+  # 所以持有它的 job 不能執行任何可能被供應鏈攻擊的程式碼：
+  #   不 setup-node、不 npm、不執行 repo 內任何腳本；只用 runner 內建的 bash／jq／git 和釘 SHA 的 checkout、download-artifact。
+  #   artifact 是 build job（跑過 npm 套件）產生的，一律當不可信資料：只接受 data/snapshots/*.json、content/datasets/*.json 兩個目錄下的一般檔案、
+  #   檔數與大小有上限、每個檔都要是合法 JSON；不符就整批不回寫。
+  #   GITHUB_TOKEN 只讀（checkout 用）；推送只靠部署金鑰（GITHUB_TOKEN 推 main 必定被規則集擋，第六十輪實測，所以不再試）。
+  # 失敗（驗證不過、rebase 衝突、金鑰沒設或被拒）只讓這個 job 紅或警告，網站照 build job 的結果部署（deploy 不依賴這個 job）。
+  snapshot-writeback:
+    needs: build
+    if: needs.build.outputs.refresh == 'true'
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download refreshed snapshots (untrusted data from the build job)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/snap
+      - name: Validate the artifact (path allowlist, regular files only, size, JSON parse)
+        run: |
+          D="$RUNNER_TEMP/snap"
+          fail() { echo "::error::$1（這次不回寫）"; exit 1; }
+          [ -d "$D/data/snapshots" ] && [ -d "$D/content/datasets" ] || fail "artifact 缺 data/snapshots 或 content/datasets"
+          # 只接受一般檔案與目錄（符號連結、裝置檔都不行）
+          if find "$D" ! -type f ! -type d -print | grep -q .; then fail "artifact 含一般檔案以外的項目"; fi
+          find "$D" -type f -printf '%P\n' | LC_ALL=C sort > "$RUNNER_TEMP/snap-files.txt"
+          # 路徑白名單：兩個目錄下一層的 .json，檔名以英數開頭、只含英數 . _ -（不可能出現 ..、/、空白或換行）
+          BAD="$(grep -Ev '^(data/snapshots|content/datasets)/[A-Za-z0-9][A-Za-z0-9._-]*\.json$' "$RUNNER_TEMP/snap-files.txt" | head -5 || true)"
+          [ -z "$BAD" ] || fail "artifact 含白名單以外的路徑：$(echo "$BAD" | tr '\n' ' ')"
+          N="$(wc -l < "$RUNNER_TEMP/snap-files.txt")"
+          [ "$N" -ge 1 ] && [ "$N" -le 300 ] || fail "檔數 $N 不在 1–300 之間"
+          while IFS= read -r f; do
+            [ "$(stat -c %s "$D/$f")" -le 20971520 ] || fail "$f 超過 20 MB"
+            jq -e . "$D/$f" > /dev/null 2>&1 || fail "$f 不是合法 JSON"
+          done < "$RUNNER_TEMP/snap-files.txt"
+          echo "artifact 驗證通過：$N 個 JSON"
+      # 檢出「build job 建置的那個 commit」：把兩個目錄換成 artifact 後，差異恰好就是 fetch 改的部分（含刪除）。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Commit refreshed snapshots back to main with the deploy key
+        env:
+          # 第六十輪（Issue #124，docs/deploy.md §29.1）：main 的規則集禁止直接 push，而 GitHub Actions 不能列入繞過名單（介面沒有這個選項）；「部署金鑰」可以。
+          SNAPSHOT_DEPLOY_KEY: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf data/snapshots content/datasets
+          mkdir -p data content
+          cp -R "$RUNNER_TEMP/snap/data/snapshots" data/snapshots
+          cp -R "$RUNNER_TEMP/snap/content/datasets" content/datasets
+          git add -A data/snapshots content/datasets
+          if git diff --cached --quiet; then echo "快照無變更"; exit 0; fi
+          git diff --cached --stat
+          if [ -n "$(git status --porcelain | grep -Ev '^[MADR]  (data/snapshots|content/datasets)/' || true)" ]; then echo "::error::兩個資料目錄以外出現變更，不回寫"; exit 1; fi
+          if [ -z "$SNAPSHOT_DEPLOY_KEY" ]; then
+            echo "::warning::沒有設定部署金鑰 SNAPSHOT_DEPLOY_KEY，快照不回寫（GITHUB_TOKEN 推 main 會被規則集擋）。建置照常部署；設定方式見 docs/deploy.md §29.1"
+            exit 0
+          fi
+          git diff --cached --binary > "$RUNNER_TEMP/snap.patch"
+          umask 077
+          printf '%s\n' "$SNAPSHOT_DEPLOY_KEY" > "$RUNNER_TEMP/snapshot_key"
+          trap 'rm -f "$RUNNER_TEMP/snapshot_key"' EXIT
+          mkdir -p ~/.ssh && ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/snapshot_key -o IdentitiesOnly=yes"
+          REMOTE="git@github.com:${GITHUB_REPOSITORY}.git"
+          # main 在建置期間可能又有人合併：每次都重新取最新 main，把快照差異以三方合併套上去再推；推送因競速被拒就重來，最多 3 次。
+          for i in 1 2 3; do
+            git fetch --depth 1 "$REMOTE" main || { echo "::warning::以部署金鑰取 main 失敗：確認金鑰存在且有權限（docs/deploy.md §29.1）。建置照常部署"; exit 0; }
+            git checkout --quiet --force -B writeback FETCH_HEAD
+            if ! git apply --3way --index "$RUNNER_TEMP/snap.patch"; then
+              echo "::warning::快照差異套不上最新 main（同一檔案在建置期間被改過），這次不回寫。建置照常部署"
+              exit 0
+            fi
+            if git diff --cached --quiet; then echo "最新 main 已含相同快照"; exit 0; fi
+            git commit --quiet -m "data: 官方資料快照更新（$(date -u +%F)）"
+            if git push "$REMOTE" HEAD:main; then echo "快照已以部署金鑰回寫 main"; exit 0; fi
+            echo "第 $i 次推送被拒（可能是 main 剛好又更新），重試"
+          done
+          echo "::warning::部署金鑰回寫 main 失敗：確認金鑰有寫入權、規則集的繞過名單含「Deploy keys」（docs/deploy.md §29.1）。建置照常部署"
   # 第六十輪（Issue #126）：純內容合併時，完整程式測試（lint／格式／型別／npm test）平行跑、不擋部署。
   # 內容不會改程式，這些測試在合併前的 PR 已跑過（程式 PR）或與內容無關；真正擋壞內容的是 build 內的 schema／治理／評估／連結閘門。
   # 失敗時這個 job 紅、工作流程紅（通知送給維護者），但網站已照 build job 的結果部署；處理方式見 docs/deploy.md 第 29 節。
@@ -254,7 +323,7 @@ jobs:
           node-version: 26
           check-latest: true
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Lint (eslint) + format check + type check
         run: |
           npm run lint

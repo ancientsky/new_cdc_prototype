@@ -22,9 +22,10 @@ export function render(ctx) {
       search: t('404.search', { q: '{q}' }),
     },
   };
+  // #210：每頁只能有一個 h1。「舊網址已搬家」提示框顯示時預設區塊（h1 找不到這一頁）仍在，所以提示框用 h2。
   return html`<section class="c-notfound">
   <section class="c-notfound__moved" data-nf-moved hidden role="status" aria-labelledby="nf-moved-h">
-    <h1 id="nf-moved-h">${t('404.moved.t')}</h1>
+    <h2 id="nf-moved-h">${t('404.moved.t')}</h2>
     <p><span data-nf-count>${t('404.moved.d', { n: 3 })}</span></p>
     <p><a class="c-btn c-notfound__movedgo" data-nf-go href="${url('/legacy/')}">${t('404.moved.go')}</a><button type="button" class="c-btn c-btn--ghost" data-nf-stop>${t('404.moved.stop')}</button></p>
     <p class="muted" data-nf-target></p>

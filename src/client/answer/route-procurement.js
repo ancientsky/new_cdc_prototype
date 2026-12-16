@@ -29,5 +29,14 @@ export default function createProcurementRoute(ctx) {
     result.procurement = { mode: focus.length ? 'focus' : wantAward ? 'award' : 'list', structured: true, items: list.map((c) => ({ id: c.contentId, title: c.title, tenderNo: c.tenderNo, requestingUnitName: c.requestingUnitName, budgetNtd: c.budgetNtd, deadlineAt: c.deadlineAt, openingAt: c.openingAt, url: c.url, pccUrl: c.pccUrl ?? null, stage: tenderStageNow(c) })) };
     return structuredFinish(result, picked, list, { required: ['deadline'], markClosed: !wantAward });
   }
-  return { noticeTopicMiss, procurementAnswer };
+  /** 第九十八輪自 core.js actionsBase 搬來（程式碼未改）：採購問題的「接下來可以」 */
+  function actions(result, a) {
+    const LL = result.lang;
+    const tSrc = (result.sources ?? []).find((s) => s.type === 'tender');
+    if (tSrc) a.push({ label: tr(LL, '看標案詳情', 'Tender details'), href: String(tSrc.url).replace(/#.*$/, ''), kind: 'link' });
+    if (tSrc?.pccUrl && tSrc.tenderStage === 'open') a.push({ label: tr(LL, '政府電子採購網', 'Government e-Procurement System'), href: tSrc.pccUrl, kind: 'external' });
+    a.push({ label: tr(LL, '看全部採購公告', 'All procurement notices'), href: '/procurement/', kind: 'link' });
+    return a.slice(0, 4);
+  }
+  return { noticeTopicMiss, procurementAnswer, actions };
 }

@@ -1208,7 +1208,7 @@ Result = {ok:true, …body} | {ok:false, error:'invalid'|'rate'|'expired'|'notfo
 
 - **`createBrowserBackend`（GitHub Pages 與沒有後端時）**：資料與「模擬收件匣」只存 `localStorage`（鍵 `cdc.subscribe.mock.v1`；讀寫失敗退回記憶體，私密視窗也能示範一整輪）。確認信不會寄出，而是出現在頁面上的「模擬收件匣」，點信裡的連結走完整流程。橫幅固定顯示「原型示範：資料只存在你的瀏覽器，不會寄出」（沿用 `/careers/{slug}/apply/` 的 `.c-demo-banner` 樣式與「資料只存本機」做法）。
 - **`createHttpBackend`（跑 `node scripts/serve.mjs` 時）**：呼叫下節的 `/api/subscriptions*`，信件寫成 `.local/outbox/*.eml`。正式寄信服務也走同一組端點，前端不用改。
-- **偵測 `detectBackend`**：先 `GET /api/health`（1.5 秒逾時，回應必須是 `{service:'cdc-prototype-subscriptions'}`），符合才用 HTTP；404（GitHub Pages）、格式不符、連線失敗、逾時、或網址帶 `?backend=browser` 一律退回瀏覽器模擬。為什麼要驗 `service` 名稱：避免某個主機剛好對所有 `/api/*` 回 200 HTML 就被誤判成有後端。已知的小代價：靜態主機上瀏覽器 Console 會多一行 `/api/health` 404。
+- **偵測 `detectBackend`**：先 `GET /api/health`（1.5 秒逾時，回應必須是 `{service:'cdc-prototype-subscriptions'}`），符合才用 HTTP；404（GitHub Pages）、格式不符、連線失敗、逾時、或網址帶 `?backend=browser` 一律退回瀏覽器模擬。為什麼要驗 `service` 名稱：避免某個主機剛好對所有 `/api/*` 回 200 HTML 就被誤判成有後端。~~已知的小代價：靜態主機上瀏覽器 Console 會多一行 `/api/health` 404。~~ 第九十八輪（#211）起只在 localhost／127.x／[::1] 才探測（99.1）。
 
 ### 30.3 HTTP 模擬後端的契約（正式版照這份實作，見 deploy.md §11）
 
@@ -3226,3 +3226,49 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
 
+## 99. 第九十八輪：Grokbot 第六批（#193–#212）
+
+### 99.1 資安（#193、#195、#196、#206、#211）
+
+- **#193 問句個資不留在網址**：遮蔽規則搬到 `src/client/pii-mask.js`（`answer/text.js` 轉匯出，規則仍只有一份）。每頁都載的 `ui.js` 在最前面以 `history.replaceState` 把 `?q=` 改成遮蔽版（之後才改語言切換連結、填問題框），並在 document 的 capture 階段把任何 `name="q"` 表單的值先遮蔽（首頁、疾病頁、專業首頁送出時網址就沒有原文）；答案頁顯示「已遮蔽」提醒（`ask.piiMasked`，伺服器端模板字串）；全文搜尋連結用 `r.query`；GA4 `page_location`／`page_referrer` 拿掉 `q`（`consent.js gaSafeUrl`）。引擎頁 JS 原本只剩 27 位元組：把只給同事的 BYOK 金鑰畫面搬到 `answer/llm-staff.js`、確認是同事工作階段才 `import()`，合計 240.0 → 238.9 KB，沒有放寬預算。做不到的：外站連結本身帶原文時，第一個請求已到伺服器，要靠正式站存取紀錄不記查詢字串。docs/ask-search-llm.md §22。
+- **#195 建置 job 不持有寫入憑證**：`pages.yml` 的 `build` 改 `contents: read`、checkout `persist-credentials: false`；重抓的快照以 artifact 交給新的 `snapshot-writeback` job（不 setup-node、不 npm、不執行 repo 程式；驗白名單路徑、一般檔案、大小、`jq` 解析；檢出同一 commit 換上兩個目錄後 `git apply --3way` 套到最新 `main`，用 `SNAPSHOT_DEPLOY_KEY` 推）。整個 `pages.yml` 已沒有 `contents: write`；不再用 `GITHUB_TOKEN` 試推。四個 workflow 一律 `npm ci --ignore-scripts`（只有 esbuild 有 postinstall，實測不需要）。Node 維持大版號＋`check-latest`（Dependabot 不更新 `node-version`，鎖小版號反而延遲安全修補）。沙盒無法跑 Actions，合併後要手動 Run workflow 一次並看隔天 02 UTC 排程。docs/deploy.md §29.1、§41。
+- **#196 救濟進度查詢契約**：案號改 `VICP-年度-亂數4碼-亂數4碼-檢查碼`（Crockford Base32、Luhn mod 32，`newVicpCaseNo`／`isValidCaseNo`）；第二道驗證改申請時自設的查詢密碼（不選 OTP：救濟申請電子郵件選填、不必新增寄送服務；收件系統只存 scrypt／Argon2id 雜湊）；同一案號連續 5 次失敗鎖 15 分鐘、24 小時 10 次鎖滿並通知，鎖定以送來的案號為鍵、不存在的案號同樣計數；來源每分鐘 10、每天 60 次（`rate-limit.mjs`）；稽核只記雜湊，鎖定／來源被擋／列舉標 `alert`；結果只回階段、前端不畫 `note`。核心 `createStatusLookup` 瀏覽器示範與伺服器參考實作 `scripts/lib/vicp-status.mjs` 共用。docs/online-apply.md §7。
+- **#206 隱私權政策跟上功能**：新增線上申請與查詢（救濟健康資料另段）、GA4 同意、WebMCP；本機儲存表格由登記簿 `src/data/storage-keys.json` 在頁面輸出時展開（`{{storage-keys}}`，`page.mjs`；content 檔與 v1 API 保留佔位符，後台原樣存回才會逐位元組相同），問答紀錄天數展開自 `ASK_LOG_RETENTION_DAYS`（`{{ask-log-retention-days}}`）；測試掃 `src/client` 擋未登記的儲存鍵，並要求每個 `forms.*` 都寫進政策（`FORM_POLICY_TERMS`）。更正兩處與實作不符（沒有語言鍵、原型不存問答紀錄）。標 `verification: pending`（特定目的代號、保存期限待各收件單位）。docs/online-apply.md §8。
+- **#211 電子報頁不在靜態主機探測**：`detectBackend` 只在 loopback 主機探測 `/api/health`；正式站由建置時 `forms.newsletter.endpoint` 決定。
+- 測試：`tests/round98-sec.test.mjs`（含 Playwright 端到端：深連結與首頁送出都不留原文）、`round98-sec-ci.test.mjs`（含以本機 git 實跑回寫腳本）、`round98-sec-apply.test.mjs`、`round98-sec-privacy.test.mjs`；更新 `lanes`、`round60-ruleset`、`round94-online-apply`。
+
+### 99.2 答案引擎（#194、#198、#199、#200、#202、#212）
+
+- 詞典外病原（`lexicon.js` `unknownSubject`＋`core.js` subject-focus）：中文問句沒點名已知疾病、但有「○○病毒／菌／蝨／蟎」時，只留寫到這個名稱的片段，一塊都沒有就查無。修掉「諾羅病毒會傳染多久」拼入麻疹傳染期（#194）、「頭蝨怎麼處理」答處理天數（#199）。收進疾病主檔後改由疾病實體處理，規則自動退場。
+- 問句類型（`rules.js` `ASK_FACETS`：費用、症狀、傳染期、消毒）：答案句要真的給出那一面的資訊；沒有先從同批片段補，補不到時症狀／傳染期／消毒查無並連到最相關頁面，費用在主題站得住時照答加註「站內沒有○○的費用資訊」（`result.notes`／`facetGap`）。評估集新增 `expect.facet`（`judge.js`）。
+- 低相關（`isLowRelevance`）改列「相關頁面」連結，不套「回答 · AI 整理」外框，`isNoAnswer` 視同未產生答案（#199）。
+- 英文 shot／jab＝vaccine、how much→費用；地點題不附態勢卡（#200，#75 只測了 vaccine 這個字）。
+- 出國：`route-travel.js`（新分支）——檢索句只留跟出國有關的、近 30 天提到該國的建議性新聞稿排第一、問疫苗時補「出國前多久接種」通則、旅遊建議資料日逾一年標年份（#198）。
+- `traditionalList`：新聞稿／通函依發布日衰減並帶 `publishedAt`／`old`，畫面顯示「發布」與「舊聞」（#202）。
+- 內容：詞彙主檔補 H5N6、疾病主檔補 Bird flu；新增待確認 FAQ `faq.novel-influenza-a-human-to-human`（新興傳染病整備組，依官網疾病介紹）（#212）。
+- JS 預算：修正後 246.1 KB → 搬出旅遊組句（`route-travel.js`）、三種意圖的行動按鈕（進各自分支）、BYOK 金鑰欄位（`llm-staff.js`，同事才載入）後 238.9／240 KB；代價是點名國家的問題多一個約 5 KB 請求。
+- 測試：`tests/round98-engine.test.mjs`；評估集 R98-01～12（版本 2026.10-r15）、挑戰集補新 FAQ 兩題。說明：docs/ask-search-llm.md §23、docs/ask-engine-explainer.md §10。
+- 待辦：舊新聞頁「已有較新的疫情資訊」橫幅（模板與內容連動）；`faq.influenza-vaccine-where` 英文譯文審閱；日本旅遊等級表快照過舊（2023-11-01）屬資料面；新 FAQ 待權責組室確認（是否另由急性傳染病組共同審閱、是否加註 WHO 最新評估）。
+
+### 99.3 內容（#197、#201、#208、#209、#210）
+
+| 項目 | 做法 |
+|---|---|
+| 態勢卡日期（#197） | `schemas/situation.json` 每卡加 `dataWeek`、`dataPeriodStart`、`dataPeriodEnd`；`sitWhen()`（`_partials.mjs`）顯示「資料期間 第 N 週（起訖） · 發布日」，四種卡片樣式共用；「資料日／生效日」字眼移除。`current.json` 更新到 12/15 新聞稿第 49 週（真實數字），12/14 版封存 |
+| 態勢連動（#197） | `governance.mjs` 算 `site.gov.situation.cards[疾病]`：`stale`（資料期間結束日距今 > `SITUATION_STALE_DAYS` 14 日）、`newerNews`（標了該疾病、晚於卡片 `sourceDate` 的已發布新聞稿）；後者開 `situation-newer-news`「態勢待更新」待辦（後台標籤、OpenAPI enum 同步）。模板只讀不算 |
+| Banner 日期（#209） | `validate.mjs` 的 `bannerDateFindings()`：沒寫年份的月日（中、英、斜線）擋建置；文字宣布未來「某日起」必須有相符的 `effectiveAt`。`schemas/banner.json` 加 `effectiveAt`、`cta2`；首頁與 /campaigns/ 生效前顯示「尚未開始」 |
+| 每頁一個 h1（#210） | 首頁 A／B 兩版只有主版用 h1（樣式改用 `#hero-h`、`#hero-h-b`）；404 的搬家提示改 h2。測試掃整個 dist |
+| 疾病頁（#208） | 諾羅病毒、黴漿菌肺炎（pending、未提供翻譯）；`legalCategory` 可為 `null`（非法定），通報時限表略過 `null`。`content/governance/disease-coverage.json` 覆蓋清單（99 主題），`diseaseCoverageOf()` 統計並擋清單與實際內容不一致，後台搬遷頁顯示 |
+| 症狀就醫指引（#201） | `/tasks/symptoms/when-to-see-doctor/` 三層分級與 119／1922 分工，FAQ「小孩發燒 39 度要去急診嗎」「什麼時候該叫 119」；pending，非官網原文的通則在頁面標待確認 |
+| 預算 | `DEFAULT_ASK_DATA_KB` 460 → 480（英文 471 KB）；下一輪必做 deploy.md §17 依主題分片。理由見 docs/deploy.md §15.3 調整紀錄 |
+| 文件與測試 | docs/content-governance-r98.md；`tests/round98-content.test.mjs` |
+
+### 99.4 資料目錄與寬表格（#203、#204、#205、#207）
+
+- **規則集中**：`scripts/lib/dataset-meta.mjs`——`datasetFreshness`（`expectedBy`＝`lastUpdated`＋更新頻率容許天數，超過即 `stale`；`DATASET_FREQ_DAYS` 搬來此處，`governance.mjs` 轉出）、`licenseStatus`（ok／nonstandard／pending）、`isDownloadUrl`／`distributionOf`（DCAT `accessURL`／`downloadURL`／`mediaType`／`isLandingPage`）、`datasetMetaFindings`（介紹頁當下載、`schemaUrl` 是介紹頁、授權待確認）、`catalogSyncStatus`（CKAN 快照 `syncedAt`、`live`、`lastAttempt`、`failing`）。網頁、API、待辦、建置警告都呼叫這一份。
+- **#203**：CKAN 目錄從沒成功同步過（`ckan-packages.json` 仍是 10/1 示意快照；Actions 記錄 11/05、11/06、11/25、12/16 都是 `fetch failed`，同次執行 www.cdc.gov.tw 與 github.io 成功 ⇒ runner 連不到 data.cdc.gov.tw）。`npm run fetch` 結束時寫 `GITHUB_STEP_SUMMARY` 表格並對每個失敗來源發 `::warning::`（`scripts/lib/fetch-report.mjs`，pages.yml 不必改）；`fetch failed` 補上 `e.cause` 錯誤碼；成功時 `lastLiveAttempt` 改 `{ ok: true }`（以前沿用舊失敗紀錄）；治理待辦 `catalog-sync-failed`（unit.it、high，進每日待辦彙整）；`/data/` 頁首「目錄最後同步：YYYY-MM-DD」＋示意／失敗提示；API `governance.dataFreshness`（資料集）與 `v1/datasets.json` 的 `meta.catalogSync`。`/data/` 的「逾期」、`dataFreshness.stale`、`dataset-overdue` 同一函式。`governance.overdue` 仍是審閱逾期，不改義。
+- **#204**：所有 v1 meta 加 `licenseScope: "response"`；`v1/datasets.json` 的 `meta.licenseNote` 說明資料集以 `data[].license` 為準；`governance.licenseStatus`；`/data/` 對 pending 顯示「授權待確認，暫不建議再利用」；建置警告（不擋）＋已發布資料集 `license` 空白為錯誤。三筆待確認授權的決定留給權責單位。
+- **#205**：API `resources[]` 加 DCAT 欄位（`url` 保留）；JSON-LD `DataDownload` 只放真的檔案；建置警告 `⚠ [資料目錄]`；`/data/` 標「（介紹頁，非檔案）」。實數：35 個資源是介紹頁（39 個等於 canonical 中 4 個本身是檔案）、`schemaUrl` 是介紹頁 19 筆。`v1/answer/datasets.json` 不帶新欄位（答案頁資料預算）。
+- **#207**：`.pf-table-wrap` 全加 `role="region" tabindex="0" aria-label`（用表格自己的名稱，避免與 `<section aria-labelledby>` 同名觸發 landmark-unique）；`.pf { overflow-wrap: break-word }`、`.pf-dl`／`.pf-bar-row` 窄螢幕版面；`scripts/a11y.mjs` 加掃 `/developers/`、`/transparency/`。
+- 待辦（資訊室／權責單位）：runner 連 data.cdc.gov.tw、pages.yml 重抓判斷改「當天未成功就重抓」（GitHub 排程延遲使 02 UTC 判斷 11/1–12/16 只命中 4 次）、核對 `ckanName`、三筆授權、26 筆資料集的真實檔案網址與資料字典（建議 Frictionless Table Schema）、答案引擎附「資料可能過時」。
+- 文件：docs/open-data-catalog.md、docs/a11y.md 第 14 節。測試：`tests/round98-data.test.mjs`。

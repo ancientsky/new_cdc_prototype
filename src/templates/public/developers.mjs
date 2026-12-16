@@ -139,7 +139,7 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
   <section id="meta" aria-labelledby="meta-h">
     <h2 id="meta-h">meta 外殼</h2>
     <p>每個 <code>v1/*.json</code> 都長一樣：<code>{ "meta": {…}, "data": … }</code>。</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">欄位</th><th scope="col">意思</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="meta 外殼欄位（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">欄位</th><th scope="col">意思</th></tr></thead><tbody>
       <tr><th scope="row"><code>meta.api</code></th><td>API 版本，目前 <code>v1</code>。破壞性變更會開 <code>v2</code>，v1 至少並行一年。</td></tr>
       <tr><th scope="row"><code>meta.generatedAt</code></th><td>這份檔案的產生時間（UTC）。每日排程重建，所以最久不超過一天。</td></tr>
       <tr><th scope="row"><code>meta.license</code></th><td>授權代碼，預設 <code>OGDL-1.0</code>；個別資料集例外時在 data 內另有 <code>license</code>。</td></tr>
@@ -204,7 +204,7 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
   <section id="vocab" aria-labelledby="vocab-h">
     <h2 id="vocab-h">cdc: 自訂詞彙表</h2>
     <p>命名空間 <code>cdc:</code> ＝ <code>${origin}/developers/#vocab</code>。這些欄位由治理引擎在建置時計算，頁面與 API 一致。</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">詞彙</th><th scope="col">型別</th><th scope="col">定義</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="cdc: 詞彙（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">詞彙</th><th scope="col">型別</th><th scope="col">定義</th></tr></thead><tbody>
       ${VOCAB.map(([term, type, def]) => html`<tr id="${term.replace(':', '-')}"><th scope="row"><code>${term}</code></th><td>${type}</td><td>${def}</td></tr>`)}
     </tbody></table></div>
   </section>
@@ -233,7 +233,7 @@ for (const it of data.items) console.log(it.diseaseName, it.status, it.metricVal
   <section id="vaxmap" aria-labelledby="vx-h">
     <h2 id="vx-h">相關服務：疫苗及流感藥劑地圖（vaxmap-next）</h2>
     <p>「哪裡可以打疫苗、哪裡有流感抗病毒藥劑」由獨立的改良版地圖網站提供：<a href="${vaxmapLink(ctx, { lang: null })}" target="_blank" rel="noopener">${vaxmapLink(ctx, { lang: null })}</a>（開新視窗）。本站不自行列出院所，因為庫存每天變動；請用深連結導向它。可分享網址的狀態全部放在 hash（<code>#</code> 後面），不需要金鑰：</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">參數</th><th scope="col">值</th><th scope="col">範例</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="接種點地圖網址參數（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">參數</th><th scope="col">值</th><th scope="col">範例</th></tr></thead><tbody>
       <tr><th scope="row"><code>g</code></th><td>群組，可多選（逗號）：<code>flu</code> 流感疫苗、<code>covid</code> COVID-19 疫苗、<code>pcv</code> 肺炎鏈球菌疫苗、<code>antiviral</code> 流感抗病毒藥劑</td><td><code>#g=flu,covid</code></td></tr>
       <tr><th scope="row"><code>p</code></th><td>產品：<code>flu</code>、<code>mod_adult</code>、<code>mod_child</code>、<code>novavax</code>、<code>pcv20</code>、<code>pcv21</code>、<code>antiviral</code></td><td><code>#g=pcv&amp;p=pcv20</code></td></tr>
       <tr><th scope="row"><code>today</code>、<code>stock</code></th><td><code>1</code>：只看今日有看診、只看有庫存</td><td><code>#g=flu&amp;today=1&amp;stock=1</code></td></tr>
@@ -251,7 +251,7 @@ ${vaxmapLink(ctx, { info: true, anchor: 'where', lang: 'vi' })}</code></pre>
   <section id="denguemap" aria-labelledby="dm-h">
     <h2 id="dm-h">相關服務：登革熱地圖（denguemap）</h2>
     <p>登革熱病例分布、聚集警示、村里病媒蚊風險與境外移入來源國由獨立的地圖網站提供（<strong>概念原型、非官方站</strong>）：<a href="${denguemapLink(ctx, { lang: null })}" target="_blank" rel="noopener">${ctx.site.config.denguemapUrl}</a>（開新視窗）。可分享網址的狀態放在 hash 路由（<code>#/視圖?參數</code>），不需要金鑰：</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">參數</th><th scope="col">值</th><th scope="col">範例</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="登革熱地圖網址參數（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">參數</th><th scope="col">值</th><th scope="col">範例</th></tr></thead><tbody>
       <tr><th scope="row">視圖</th><td><code>map</code> 病例地圖、<code>clusters</code> 聚集警示、<code>vector</code> 蚊媒地圖、<code>trends</code> 病例趨勢、<code>imported</code> 境外移入、<code>about</code> 資料說明</td><td><code>#/vector</code></td></tr>
       <tr><th scope="row"><code>county</code></th><td>內政部 5 碼縣市代碼（高雄市 <code>64000</code>、臺南市 <code>67000</code>、屏東縣 <code>10013</code>）；用於 map、vector、trends</td><td><code>#/map?county=64000</code></td></tr>
       <tr><th scope="row"><code>type</code></th><td><code>local</code> 本土（預設）、<code>imported</code> 境外移入、<code>all</code>；用於 map、trends</td><td><code>#/trends?type=imported</code></td></tr>
@@ -272,7 +272,7 @@ ${denguemapLink(ctx, { view: 'vector', embed: true, theme: 'light' })}</code></p
     ${redirects ? html`<pre tabindex="0"><code>${redirects}</code></pre>` : ''}
     <h3 id="legacy-map">舊官網網址對照（內容移轉）</h3>
     <p>舊官網（www.cdc.gov.tw）上架的內容會依<strong>移轉清單</strong>逐筆對應到新頁。對照結果有四種輸出，都在建置時由同一份清單產生，不需手動維護：</p>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">檔案</th><th scope="col">用途</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="舊網址對照檔（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">檔案</th><th scope="col">用途</th></tr></thead><tbody>
       <tr><th scope="row"><a href="${url('/v1/legacy-map.json', { noLang: true })}"><code>/v1/legacy-map.json</code></a></th><td>精簡對照，<code>data</code> 內為 <code>{ "/disease/subindex/…": "/diseases/dengue/" }</code>。key 已正規化（小寫、無網域、無尾斜線、無 hash、去掉 <code>page</code> 參數、百分比編碼統一）；另有 <code>patterns</code>（{id} 佔位的 URL 模式）與 <code>gone</code>（不移轉，建議回 410）。404 頁與 <a href="${url('/legacy/', { noLang: true })}">/legacy/ 查詢頁</a>即用它。</td></tr>
       <tr><th scope="row"><a href="${url('/redirects/nginx.map', { noLang: true })}"><code>/redirects/nginx.map</code></a></th><td>Nginx <code>map $request_uri</code> 用，一行一筆正規表示式對新網址，用法寫在檔頭註解。</td></tr>
       <tr><th scope="row"><a href="${url('/redirects/web.config.rewritemap.xml', { noLang: true })}"><code>/redirects/web.config.rewritemap.xml</code></a></th><td>IIS URL Rewrite 的 <code>rewriteMap</code>，貼進 <code>web.config</code>；署內現行官網若為 IIS 可直接用。</td></tr>

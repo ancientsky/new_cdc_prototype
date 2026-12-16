@@ -121,7 +121,7 @@ export function render(ctx) {
     <h3>影音與公告 SOP 入口</h3>
     <p>影片上架必填<strong>依據正本</strong>與<strong>逐字稿</strong>，YouTube 說明欄第一行固定為「製作日期 · 依據 · 正本網址」；正本修訂後，過時的影片會自動出現在待辦，承辦人三選一：更新說明欄、加資訊卡、下架。公告填好截止日即可，過了截止日系統自動標「已截止」並退出首頁，不需人工。入口：${A('/admin/media/', '影音管理')} · ${A('/admin/notices/', '公告管理')} · ${A('/admin/links/', '外部連結健康')} · ${A('/admin/publish/', '上架表單')}；完整 SOP 見 <code>docs/guide-staff.md</code> 第 8 至 13 節。</p>
     <h3>系統自動做的事</h3>
-    <div class="pf-table-wrap"><table class="pf-table"><thead><tr><th scope="col">自動項目</th><th scope="col">做什麼</th></tr></thead><tbody>
+    <div class="pf-table-wrap" role="region" tabindex="0" aria-label="系統自動做的事（表格，可左右捲動）"><table class="pf-table"><thead><tr><th scope="col">自動項目</th><th scope="col">做什麼</th></tr></thead><tbody>
       ${auto.map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}
     </tbody></table></div>
     <h3>誰負責什麼</h3>

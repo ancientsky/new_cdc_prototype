@@ -60,6 +60,7 @@
 | [denguemap-integration.md](denguemap-integration.md) | 與登革熱地圖整合：深連結、疫情小卡、專區嵌入、CSP 與排程 |
 | [vaxmap-integration.md](vaxmap-integration.md) | 與疫苗及流感藥劑地圖（vaxmap-next）整合的四層做法與時程 |
 | [data-refresh-2026-12.md](data-refresh-2026-12.md) | 示範資料更新到 2026-12-14：官方來源與端點（列表頁、ExportJSON、RSS 只有 10 則）、真實與示意對照、缺口、為什麼不用搜尋摘要 |
+| [open-data-catalog.md](open-data-catalog.md) | 資料目錄中繼資料（第九十八輪）：CKAN 同步為何停在 10/1、失敗如何看得見、dataFreshness 與「逾期」同一規則、授權狀態、DCAT accessURL／downloadURL、待權責單位補的檔案網址與授權 |
 | [demo-clock.md](demo-clock.md) | 示範時鐘（第八十一輪）：原型的「今天」只寫在一處、怎麼換日、為什麼用到期日重新審閱而不整批平移 |
 | [map-integration.md](map-integration.md) | 新官網 × 登革熱地圖 × 疫苗地圖（第八十至八十三輪）：我的縣市、附近接種點、地圖面板、嵌入與雙向同步、院所資訊回報 |
 | [admin-governance.md](admin-governance.md) | 後台治理（第九十二輪）：稽核查詢、首次登入同意、ODS 匯出、批次重新審閱與封存、裝置預覽、每日待辦彙整 |
@@ -107,7 +108,7 @@
 | 資安與個資 | security-audit.md、content-html-safety.md、attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、online-apply.md（§3）、deploy.md（§9、§10、§30–§32） |
 | 舊站移轉 | migration-playbook.md、migration-handover.md、legacy-import.md、topic-hubs.md、transition-faq.md、shortlinks.md、foreign-worker-health-check.md、reports.md（§5） |
 | 各專區與外部系統 | bulletin.md（疫情報導）、immunization-ia.md（預防接種）、intl-epidemic.md（國際疫情）、travel-levels-admin.md（旅遊等級）、map-integration.md、denguemap-integration.md、vaxmap-integration.md |
-| 示範資料與官方來源 | demo-clock.md、data-refresh-2026-12.md、intl-epidemic.md（§10 真實端點） |
+| 示範資料與官方來源 | demo-clock.md、data-refresh-2026-12.md、open-data-catalog.md（資料目錄中繼資料）、intl-epidemic.md（§10 真實端點） |
 | 規劃與路線 | roadmap-mapping.md、plan-supplement.md、transition-faq.md、architecture-ux-review.md |
 | 使用說明 | guide-public.md、guide-professional.md、guide-staff.md |
 

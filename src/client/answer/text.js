@@ -2,33 +2,11 @@
 
 // ───────────────────────── 1. 輸入防護 ─────────────────────────
 
-export const PII_RULES = [
-  { kind: 'id', re: /(?<![A-Za-z0-9])[A-Z][1289]\d{8}(?!\d)/g, label: '[身分證]' },
-  { kind: 'card', re: /(?<!\d)(?:\d{4}[- ]){3}\d{4}(?!\d)/g, label: '[卡號]' },
-  { kind: 'nhi', re: /(?<!\d)\d{12}(?!\d)/g, label: '[健保卡號]' },
-  { kind: 'mobile', re: /(?<!\d)(?:\+?886[-\s]?|0)9\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)/g, label: '[電話]' },
-  { kind: 'phone', re: /(?<!\d)\(?0\d{1,2}\)?[-\s]?\d{3,4}[-\s]?\d{3,4}(?!\d)/g, label: '[電話]' },
-  { kind: 'email', re: /[\w.+-]+@[\w-]+\.[\w.-]+/g, label: '[email]' },
-  { kind: 'address', re: /[一-鿿]{1,6}[市縣][一-鿿]{1,6}[區鄉鎮市][一-鿿\d]{1,12}[路街道](?:[一二三四五六七八九十\d]+段)?(?:\d+巷)?(?:\d+弄)?\d+號(?:之\d+)?(?:\d+樓)?/g, label: '[地址]' },
-  { kind: 'address', re: /[一-鿿\d]{1,12}[路街道](?:[一二三四五六七八九十\d]+段)?(?:\d+巷)?(?:\d+弄)?\d+號(?:之\d+)?(?:\d+樓)?/g, label: '[地址]' },
-  { kind: 'name', re: /(我叫|我的名字(?:是|叫)|姓名[:：]?|my name is)\s*([一-鿿]{2,3}|[A-Z][a-z]+(?: [A-Z][a-z]+)?)/g, label: '$1[姓名]' },
-];
+// 第九十八輪（#193）：個資遮蔽規則搬到 src/client/pii-mask.js——公開頁的 ui.js 也要在問句進網址前遮蔽，兩邊共用同一份規則，不另抄一份 regex。
+export { PII_RULES, maskPII, maskPIIDetailed } from '../pii-mask.js';
 
-/** 個資遮蔽（送模型或寫入稽核紀錄前一定先過這裡） */
-export function maskPII(text) { return maskPIIDetailed(text).text; }
-
-// 第七十三輪（資安稽核 F-2）：以下三個匯出函式的 regex 對超長輸入是 O(n²)（32k 字約 6 秒）；入口一律截到 MAX_IN 字。
-// 答案主流程本來就先截 500 字，短輸入行為不變；超長輸入只處理前 MAX_IN 字（其餘捨棄）。
+// 第七十三輪（資安稽核 F-2）：下面 parseTimeRange 等函式的 regex 對超長輸入是 O(n²)（32k 字約 6 秒）；入口一律截到 MAX_IN 字（pii-mask.js 同值）。
 const MAX_IN = 2000;
-
-export function maskPIIDetailed(text) {
-  let out = String(text ?? '').slice(0, MAX_IN);
-  const hits = [];
-  for (const r of PII_RULES) {
-    out = out.replace(r.re, (...m) => { hits.push(r.kind); return r.label.includes('$1') ? r.label.replace('$1', m[1]) : r.label; });
-  }
-  return { text: out, hits: [...new Set(hits)] };
-}
 
 export const INJECTION_RULES = [
   // 第四十輪：「忘記打第二劑，要照醫師指示補打嗎」原本也中（忘記…指示中間可夾 10 字）；中間只容許 6 字以內，指的必須是「指示」本身

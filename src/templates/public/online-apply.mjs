@@ -1,7 +1,7 @@
 // 第九十四輪：線上申請四頁（只有中文版；承辦與收件都在國內，外語版待需求確認）。
 //   /apply/archives-application/online/        檔案應用線上申請（收件：秘書室）
 //   /apply/vaccine-injury-compensation/online/ 預防接種受害救濟線上申請（收件：接種所在地衛生局，急性傳染病組彙辦）
-//   /apply/vaccine-injury-compensation/status/ 救濟申請進度查詢（案號＋電話末 4 碼）
+//   /apply/vaccine-injury-compensation/status/ 救濟申請進度查詢（案號＋申請時自設的查詢密碼；第九十八輪 #196）
 //   /contact/survey/                            署長信箱滿意度問卷（不收個資）
 //
 // 設計重點（docs/online-apply.md）：
@@ -12,7 +12,7 @@
 import { html, raw, esc, jsonScript } from '../../../scripts/lib/render.mjs';
 import { ldFor, pageHead, unitName } from './_partials.mjs';
 import { formOf, formNotice } from './_forms.mjs';
-import { SPECS, ARCHIVE_ROWS_MAX, VICP_STAGES } from '../../client/online-apply-rules.js';
+import { SPECS, ARCHIVE_ROWS_MAX, VICP_STAGES, DEMO_CASES, SECRET_MAX } from '../../client/online-apply-rules.js';
 
 export const ROUTES = {
   '/apply/archives-application/online/': { kind: 'wizard', spec: 'archives', service: 'service.archives-application', back: '/apply/archives-application/' },
@@ -26,7 +26,7 @@ const LEADS = {
   archives: '列出要申請的檔案，三個步驟完成。秘書室受理後會以電子郵件通知閱覽時間或複製費用。',
   vicp: '四個步驟填好申請資料，會送到接種所在地的衛生局；衛生局會聯絡您補齊病歷與證明文件。',
   survey: '謝謝您使用署長信箱。花一分鐘告訴我們回覆得好不好，我們會用來改善服務。',
-  status: '輸入衛生局受理時給您的案號，以及申請時留的電話末 4 碼，就能看到目前進行到哪一步。',
+  status: '輸入衛生局受理時給您的案號，以及申請時自己設定的查詢密碼，就能看到目前進行到哪一個階段。',
 };
 
 const titleOf = (r) => (r.kind === 'status' ? TITLES.status : SPECS[r.spec].title);
@@ -141,17 +141,17 @@ function status(ctx, path, r) {
   const cfg = { spec: 'status', mode: f.active, endpoint: f.endpoint, form: 'vicp-status', stages: VICP_STAGES };
   return html`${pageHead(ctx, { trail: trailOf(ctx, path, r), h1: TITLES.status, lead: LEADS.status })}
 <div class="c-apply c-oa" data-oa>
-  ${mock ? html`<div class="c-demo-banner" role="note"><span class="c-demo-banner__ic" aria-hidden="true">!</span><div><strong>原型模擬：</strong>只能查示範案件，例如案號 <strong class="c-oa__demo">VICP-115-00012</strong>、電話末 4 碼 <strong class="c-oa__demo">1234</strong>；或 <strong class="c-oa__demo">VICP-115-00007</strong>／<strong class="c-oa__demo">5678</strong>、<strong class="c-oa__demo">VICP-114-00153</strong>／<strong class="c-oa__demo">2468</strong>。</div></div>` : ''}
+  ${mock ? html`<div class="c-demo-banner" role="note"><span class="c-demo-banner__ic" aria-hidden="true">!</span><div><strong>原型模擬：</strong>只能查示範案件：${Object.entries(DEMO_CASES).map(([no, c], i) => html`${i ? '；' : ''}案號 <strong class="c-oa__demo">${no}</strong>、查詢密碼 <strong class="c-oa__demo">${c.secret}</strong>`)}。連續輸錯 5 次會暫停 15 分鐘（示範只在這個分頁有效，重新整理就重來；正式的鎖定在收件系統）。</div></div>` : ''}
   ${formNotice(ctx, STATUS_KEY)}
   <div class="c-alert c-alert--overdue c-apply__errors" role="alert" tabindex="-1" data-oa-errors hidden><strong>請修正以下欄位：</strong><ul data-oa-errlist></ul></div>
   <form class="c-apply__form c-oa-status" data-oa-status-form data-form="vicp-status" novalidate>
     <div class="c-oa-status__row">
       <div class="c-field"><label for="oa-caseNo">案號 <span class="c-req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
-        <input class="c-input" id="oa-caseNo" name="caseNo" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VICP-115-00012" aria-required="true" aria-describedby="oa-caseNo-h oa-caseNo-e">
-        <p class="c-field__hint" id="oa-caseNo-h">衛生局受理通知上的案號。</p><p class="c-field__err" id="oa-caseNo-e" data-oa-err="caseNo" hidden></p></div>
-      <div class="c-field"><label for="oa-check">電話末 4 碼 <span class="c-req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
-        <input class="c-input" id="oa-check" name="check" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-required="true" aria-describedby="oa-check-h oa-check-e">
-        <p class="c-field__hint" id="oa-check-h">申請時留的聯絡電話。</p><p class="c-field__err" id="oa-check-e" data-oa-err="check" hidden></p></div>
+        <input class="c-input" id="oa-caseNo" name="caseNo" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VICP-115-7K3M-9QX2-0" aria-required="true" aria-describedby="oa-caseNo-h oa-caseNo-e">
+        <p class="c-field__hint" id="oa-caseNo-h">衛生局受理通知上的案號（英文字母大小寫都可以）。</p><p class="c-field__err" id="oa-caseNo-e" data-oa-err="caseNo" hidden></p></div>
+      <div class="c-field"><label for="oa-secret">查詢密碼 <span class="c-req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+        <input class="c-input" id="oa-secret" name="secret" type="password" maxlength="${SECRET_MAX}" autocomplete="current-password" aria-required="true" aria-describedby="oa-secret-h oa-secret-e">
+        <p class="c-field__hint" id="oa-secret-h">線上申請時自己設定的密碼。忘記了請洽受理的衛生局，核對身分後協助重設。</p><p class="c-field__err" id="oa-secret-e" data-oa-err="secret" hidden></p></div>
     </div>
     <p><button type="submit" class="c-btn">查詢進度</button></p>
     <p class="c-mailform__status" role="status" aria-live="polite" tabindex="-1" data-oa-status hidden></p>
@@ -159,7 +159,7 @@ function status(ctx, path, r) {
   <section class="c-oa-result" tabindex="-1" aria-labelledby="oa-res-h" data-oa-result hidden>
     <h2 id="oa-res-h" data-oa-res-title>查詢結果</h2>
     <ol class="c-jtl" data-oa-timeline aria-label="辦理進度"></ol>
-    <p data-oa-res-note></p>
+    <p>這裡只顯示目前進行到哪個階段。需要補哪些文件、審議結果等細節，衛生局與疾管署會以電話、信件或公文通知您，不會顯示在網頁上。</p>
     <p class="muted">審議時間依案件複雜度與補件情形不同；正式結果以衛生局與疾管署公文為準。</p>
   </section>
   <p><a href="${ctx.url(r.back)}">← 預防接種受害救濟申請說明</a></p>
