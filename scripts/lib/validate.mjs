@@ -74,6 +74,78 @@ export function contentWarnings(site) {
   return out;
 }
 
+// ───────────────────────── 第九十八輪（#209）：首頁 Banner 的日期要寫年份，未來生效要填 effectiveAt ─────────────────────────
+// 新聞稿的相對日期規則（第二十五輪）只管 news／letter／clarification；Banner 是首頁最顯眼、又會掛好幾個月的文字，
+// 「1 月 5 日起」跨年就看不出是哪一年，長者還可能以為現在就能去打。所以 Banner 另訂一條、直接擋建置：
+//   1. 文字（headline、subline、按鈕文字，含 i18n 各語）裡的月日一定要有年份（「2027 年 1 月 5 日起」「5 January 2027」）。
+//   2. 文字宣布「某日起」而那天還沒到 ⇒ 要填 effectiveAt（＝那一天）；首頁與 /campaigns/ 據此標「尚未開始」。
+const EN_MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const EN_MONTH_NUM = Object.fromEntries(EN_MONTHS.split('|').map((m, i) => [m, i + 1]));
+const pad2 = (n) => String(n).padStart(2, '0');
+/** Banner 上會被讀者看到的文字欄位 → [[欄位名, 文字]] */
+function bannerTexts(item) {
+  const out = [];
+  const take = (prefix, o) => {
+    if (!o) return;
+    for (const f of ['headline', 'subline']) if (typeof o[f] === 'string') out.push([`${prefix}${f}`, o[f]]);
+    for (const f of ['cta', 'cta2']) if (typeof o[f]?.label === 'string') out.push([`${prefix}${f}.label`, o[f].label]);
+  };
+  take('', item);
+  for (const [lang, o] of Object.entries(item.i18n ?? {})) take(`i18n.${lang}.`, o);
+  return out;
+}
+/** → [{ field, text, problem }]：problem ＝ 'no-year'（月日沒寫年份）、'needs-effectiveAt'、'effectiveAt-mismatch' */
+export function bannerDateFindings(item, today) {
+  if (item?.type !== 'banner') return [];
+  const out = [];
+  const starts = new Set(); // 文字宣布的「某日起」（YYYY-MM-DD）
+  for (const [field, text] of bannerTexts(item)) {
+    const s = String(text);
+    for (const m of s.matchAll(/(\d{1,2})\s*月\s*(\d{1,2})\s*日(\s*起)?/g)) {
+      const before = s.slice(Math.max(0, m.index - 8), m.index);
+      const y = /(\d{4})\s*年\s*$/.exec(before);
+      if (!y) { out.push({ field, text: m[0], problem: 'no-year' }); continue; }
+      if (m[3]) starts.add(`${y[1]}-${pad2(m[1])}-${pad2(m[2])}`);
+    }
+    for (const m of s.matchAll(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?![\d/])/g)) out.push({ field, text: m[0], problem: 'no-year' });
+    for (const m of s.matchAll(new RegExp(`\\b(\\d{1,2})\\s+(${EN_MONTHS})\\b(,?\\s+(\\d{4}))?`, 'g'))) {
+      if (!m[4]) { out.push({ field, text: m[0], problem: 'no-year' }); continue; }
+      if (/\b(from|starting|effective)\s*$/i.test(s.slice(Math.max(0, m.index - 12), m.index))) starts.add(`${m[4]}-${pad2(EN_MONTH_NUM[m[2]])}-${pad2(m[1])}`);
+    }
+    for (const m of s.matchAll(new RegExp(`\\b(${EN_MONTHS})\\s+(\\d{1,2})\\b(,?\\s+(\\d{4}))?`, 'g'))) if (!m[4]) out.push({ field, text: m[0], problem: 'no-year' });
+  }
+  const future = [...starts].filter((d) => !today || d > today).sort();
+  if (future.length && !item.effectiveAt) out.push({ field: 'effectiveAt', text: future[0], problem: 'needs-effectiveAt' });
+  else if (future.length && item.effectiveAt && !future.includes(item.effectiveAt)) out.push({ field: 'effectiveAt', text: `${item.effectiveAt}（文字寫的是 ${future.join('、')}）`, problem: 'effectiveAt-mismatch' });
+  return out;
+}
+export const bannerDateMsg = (f) => (f.problem === 'no-year'
+  ? `${f.field}的日期「${f.text}」沒有寫年份：Banner 會掛好幾個月、可能跨年，請寫完整日期（「2027 年 1 月 5 日起」「5 January 2027」；見 docs/content-governance-r98.md）`
+  : f.problem === 'needs-effectiveAt'
+  ? `文字宣布 ${f.text} 起生效、那天還沒到，請加 effectiveAt: "${f.text}"（首頁與 /campaigns/ 會在生效前標「尚未開始」）`
+  : `effectiveAt ${f.text} 對不上，請改成文字裡的生效日`);
+
+/**
+ * 第九十八輪（#208）：傳染病主題覆蓋清單的統計（content/governance/disease-coverage.json）。
+ * 清單是「現行官網傳染病介紹有哪些頁」的盤點，狀態由人維護；這裡只算數字，並把「清單說已搬、但新站沒有已發布疾病頁」
+ * 與「新站有疾病頁、清單卻寫待搬」列成 mismatches（validate.mjs 會擋建置），避免清單和實際內容各說各話。
+ */
+export function diseaseCoverageOf(site) {
+  const cov = site.governance?.diseaseCoverage;
+  if (!cov?.items) return null;
+  const pagePublished = (id) => { const p = id ? site.byId?.get(id) : null; return p?.type === 'disease' && p.status === 'published'; };
+  const count = (st) => cov.items.filter((i) => i.status === st).length;
+  const mismatches = [];
+  for (const i of cov.items) {
+    if (i.status === 'migrated' && !pagePublished(i.diseaseId)) mismatches.push(`「${i.name}」標已搬（migrated），但 ${i.diseaseId ?? '（沒有 diseaseId）'} 沒有已發布的疾病頁`);
+    if (i.status !== 'migrated' && pagePublished(i.diseaseId)) mismatches.push(`「${i.name}」新站已有疾病頁 ${i.diseaseId}，清單卻寫 ${i.status}`);
+    if (i.status === 'not-migrating' && !i.note) mismatches.push(`「${i.name}」標刻意不搬，必須在 note 寫理由與去向`);
+  }
+  const byCategory = {};
+  for (const i of cov.items) { const k = i.legalCategory ?? 'other'; byCategory[k] ??= { total: 0, migrated: 0 }; byCategory[k].total++; if (i.status === 'migrated') byCategory[k].migrated++; }
+  return { source: cov.source, fetchedAt: cov.fetchedAt, total: cov.items.length, migrated: count('migrated'), pending: count('pending'), notMigrating: count('not-migrating'), byCategory, mismatches };
+}
+
 /**
  * 第四十八輪（issue #93）：待確認內容（verification.status: pending）卻在建立當天就「審閱」又「核准進 AI 白名單」
  *（aiWhitelist.approvedAt ＝ reviewedAt ＝ publishedAt）：多半是建檔時三個日期一起填，並沒有人真的審過。
@@ -122,6 +194,13 @@ export function validateSite(site) {
   const errors = [];
   const push = (file, msg) => errors.push(`${file}: ${msg}`);
   for (const item of site.all) if (item.type === 'clarification') for (const f of relativeDateFindings(item)) push(item.__file, relativeDateMsg(f));
+  for (const item of site.all) if (item.type === 'banner' && item.status === 'published') for (const f of bannerDateFindings(item, site.today)) push(item.__file, bannerDateMsg(f));
+  // 第九十八輪（#208）：主題覆蓋清單的狀態只能是三種之一；與實際疾病頁不一致時擋建置（規則見上方 diseaseCoverageOf）
+  const cov = site.governance?.diseaseCoverage;
+  if (cov?.items) {
+    for (const i of cov.items) if (!['migrated', 'pending', 'not-migrating'].includes(i.status)) push('content/governance/disease-coverage.json', `「${i.name}」status ${i.status} 不在 migrated／pending／not-migrating`);
+    for (const m of diseaseCoverageOf(site)?.mismatches ?? []) push('content/governance/disease-coverage.json', m);
+  }
   // 第九十輪（docs/media-ai-assist.md §4）：機器產生的逐字稿（影片自動聽寫、YouTube 自動字幕）未經人工校對不得發布
   for (const item of site.all) if (item.type === 'media' && item.status === 'published' && ['asr', 'youtube-asr'].includes(item.transcriptSource) && item.transcriptProofread !== true) push(item.__file, `逐字稿來源是 ${item.transcriptSource}（機器產生），發布前要有人對照影片逐句校對並設 transcriptProofread: true`);
 

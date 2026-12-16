@@ -322,7 +322,7 @@ export function statusTag(ctx, it, { label = null } = {}) {
   const pub = site.situation.publisher;
   return html`<span class="c-status"><span class="c-status-tag c-status-tag--${it.status}" tabindex="0" role="button" aria-describedby="${id}"${label ? raw(` aria-label="${esc(label)}"`) : ''}>${t(`status.${it.status}`)}</span><span class="c-status__pop" id="${id}" role="tooltip">
   <span><b>${t('status.pop.publisher')}</b> ${unitLink(ctx, pub)}</span>
-  <span><b>${t('status.pop.effective')}</b> ${fmtDate(site.situation.publishedAt)}</span>
+  <span><b>${t('sit.label.published')}</b> ${fmtDate(site.situation.publishedAt)}</span>
   <span><b>${t('status.pop.basis')}</b> ${sitField(ctx, it, 'basis')}</span>
   <span class="c-status__pop-note">${t('status.pop.note')}</span></span></span>`;
 }
@@ -345,6 +345,25 @@ export function splitMetricValue(v) {
   return m ? [m[1], m[2]] : [String(v ?? ''), ''];
 }
 
+/**
+ * 第九十八輪（#197）：卡片上的日期一行——「資料期間 第 49 週（12/6–12/12）· 發布日 2026-12-15」，取代意義不明的「資料日」「生效日」。
+ * 讀者要分得出「這是哪一段時間的數字」與「官方哪天公布」；兩者常差 3 天以上（週一至週日的資料、下週二新聞稿）。
+ * 另外兩個標示都由治理引擎算好（site.gov.situation.cards，見 governance.mjs SITUATION_STALE_DAYS），模板只讀：
+ *   資料較舊：資料期間結束超過 14 日；有較新的新聞稿 →：新聞稿標了這個疾病、發布日晚於卡片的 sourceDate。
+ */
+export function sitWhen(ctx, it) {
+  const { t, fmtDate, lang } = ctx;
+  const md = (d) => (lang === 'zh-TW' ? `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}` : fmtDate(d));
+  const range = it.dataPeriodStart && it.dataPeriodEnd ? `${md(it.dataPeriodStart)}–${md(it.dataPeriodEnd)}` : null;
+  const period = it.dataWeek
+    ? `${t('sit.period')} ${t('sit.week', { n: it.dataWeek })}${range ? (lang === 'zh-TW' ? `（${range}）` : ` (${range})`) : ''}`
+    : range ? `${t('sit.period')} ${range}` : it.dataPeriodEnd ? `${t('sit.until')} ${fmtDate(it.dataPeriodEnd)}` : '';
+  const released = it.sourceDate ? `${t('sit.released')} ${fmtDate(it.sourceDate)}` : '';
+  const card = ctx.site.gov?.situation?.cards?.[it.disease] ?? null;
+  if (!period && !released && !card?.stale && !card?.newerNews) return '';
+  return html`<p class="c-sit-card__desc c-sit-card__delta c-sit-card__when">${[period, released].filter(Boolean).join(' · ')}${card?.stale ? html` <span class="c-pill c-pill--warn">${t('sit.stale')}<span class="sr-only">${t('sit.staleSr', { n: card.staleAfterDays })}</span></span>` : ''}${card?.newerNews ? html` <a href="${ctx.url(card.newerNews.path)}">${t('sit.newer')} →</a>` : ''}</p>`;
+}
+
 export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   const { site, t } = ctx;
   const dm = site.diseaseMasterById.get(it.disease);
@@ -362,6 +381,7 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   const metric = html`<p class="c-sit-card__metric">${arrow}<span class="c-sit-card__num">${mainValue}</span>${trendSr}${demo}</p>`;
   const desc = html`<p class="c-sit-card__desc">${sitField(ctx, it, 'metricLabel')}${valueNote}${sitField(ctx, it, 'deltaText') ? html`<br><span class="c-sit-card__delta">${sitField(ctx, it, 'deltaText')}</span>` : ''}</p>`;
   const advice = html`<p class="c-sit-card__advice"><b>${t('sit.advice')}</b>${sitField(ctx, it, 'advice')}</p>`;
+  const when = sitWhen(ctx, it);
   // 第五十七輪：登革熱等有地圖的疾病加「登革熱地圖 ↗」（開新視窗；docs/denguemap-integration.md 1.2）。
   // 第八十四輪：標準／趨勢圖樣版改放在「建議」上方，讓「建議」和其他卡一樣貼齊卡片底部、四張卡橫向對齊
   const dmLink = DENGUEMAP_OF_DISEASE[it.disease]?.card && site.config?.denguemapUrl ? html`<p class="c-sit-card__dm">${denguemapButton(ctx, { view: 'map', type: 'local', label: t('denguemap.short'), cls: 'c-sit-card__dmlink' })}</p>` : '';
@@ -370,6 +390,7 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
     return html`${open()}
   ${head}
   <p class="c-sit-card__line">${arrow}<b class="c-sit-card__num">${sitField(ctx, it, 'metricValue')}</b>${trendSr} <span>${sitField(ctx, it, 'metricLabel')}</span>${demo}</p>
+  ${when}
   ${dmLink}
 </article>`;
   }
@@ -378,6 +399,7 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   ${head}
   <p class="c-sit-card__lead">${sitField(ctx, it, 'advice')}</p>
   <p class="c-sit-card__line">${arrow}<b class="c-sit-card__num">${sitField(ctx, it, 'metricValue')}</b>${trendSr} <span>${sitField(ctx, it, 'metricLabel')}${sitField(ctx, it, 'deltaText') ? `，${sitField(ctx, it, 'deltaText')}` : ''}</span>${demo}</p>
+  ${when}
   ${dmLink}
 </article>`;
   }
@@ -389,6 +411,7 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   ${metric}
   <figure class="c-sit-card__spark">${raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 220, height: 44, title }))}<figcaption>${labels.length ? html`<span>${labels[0]}</span><span>${t('situation.weekly', { n: it.weekly.length })}</span><span>${labels[labels.length - 1]}</span>` : t('situation.weekly', { n: it.weekly.length })}</figcaption></figure>
   ${desc}
+  ${when}
   ${dmLink}
   ${advice}
 </article>`;
@@ -397,6 +420,7 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   ${head}
   ${metric}
   ${desc}
+  ${when}
   ${dmLink}
   ${advice}
 </article>`;

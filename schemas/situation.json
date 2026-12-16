@@ -42,6 +42,9 @@
           "cardStyle": { "enum": ["standard", "chart", "advice", "minimal"], "description": "首頁卡樣版（疫情發布表單選擇）：standard 標準、chart 趨勢圖、advice 行動優先、minimal 精簡；沒填＝standard" },
           "sourceUrl": { "type": "string", "pattern": "^https?://", "description": "2026-12 資料更新（docs/data-refresh-2026-12.md）：本項數字與狀態依據的官方原文網址（疾管署新聞稿等）；illustrative 為 false 時應填" },
           "sourceDate": { "type": "string", "format": "date", "description": "本項數字的官方發布日（各疾病可能不同：流感、新冠、腸病毒依每週新聞稿，登革熱、麻疹依最新一則新聞稿）" },
+          "dataWeek": { "type": "integer", "minimum": 1, "maximum": 53, "description": "第九十八輪（#197）：週資料的週次（例：49）。卡片顯示「資料期間 第 49 週（12/6–12/12）」，不再用意義不明的「資料日」" },
+          "dataPeriodStart": { "type": "string", "format": "date", "description": "第九十八輪：資料期間起日（週資料為該週週日；近 7 日累計為第一天）" },
+          "dataPeriodEnd": { "type": "string", "format": "date", "description": "第九十八輪：資料期間迄日（累計數字為「截至」日）。距今超過 14 日，卡片標「資料較舊」；沒填就用 sourceDate 判斷" },
           "i18n": { "type": "object" }
         }
       }

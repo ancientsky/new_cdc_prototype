@@ -1,0 +1,76 @@
+{
+  "id": "news.2026-12-15-chikungunya-imported-philippines",
+  "type": "news",
+  "newsType": "press",
+  "title": "國內新增1例境外移入屈公病個案 籲請民眾自流行地區返國後 如出現疑似症狀請儘速就醫並告知旅遊史",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel",
+    "situation"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.chikungunya"
+  ],
+  "countries": [
+    "PH"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "pending"
+    },
+    "tl": {
+      "status": "pending"
+    },
+    "vi": {
+      "status": "pending"
+    },
+    "id": {
+      "status": "pending"
+    },
+    "th": {
+      "status": "pending"
+    }
+  },
+  "summary": "國內新增 1 例菲律賓境外移入屈公病（北部 30 多歲外國籍女性，2026 年 11 月下旬曾至菲律賓）。2026 年截至 12 月 14 日累計 15 例屈公病，均為境外移入（印尼、菲律賓各 7 例，馬來西亞 1 例）。返國後出現發燒、關節痛等症狀請儘速就醫並告知旅遊史。",
+  "keywords": [
+    "屈公病",
+    "境外移入",
+    "菲律賓",
+    "防蚊",
+    "TOCC",
+    "巡倒清刷"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/qrSSmuiqCb73d_qxysSfBw?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署 2026 年 12 月 15 日公布國內新增 1 例屈公病境外移入病例，為居住北部地區 30 多歲外國籍女性，2026 年 11 月下旬曾至菲律賓，11 月 30 日入境後出現發燒、頭痛、紅疹、肌肉痛等症狀，當日就醫並通報採檢後確診。衛生單位已完成個案居住地及活動地病媒蚊密度調查及化學防治，並加強社區健康監測。\n\n疾管署監測資料顯示，**2026 年截至 12 月 14 日累計 15 例屈公病確定病例，均為境外移入**，感染國家為印尼及菲律賓（各 7 例）及馬來西亞（1 例），低於 2024–2025 年同期。全球截至 2026 年 10 月底累計逾 28 萬例、116 例死亡，近期新增病例呈下降趨勢；鄰近的菲律賓 2026 年累計 1,533 例，較 2025 年同期增加近 9 成。\n\n屈公病由帶病毒的埃及斑蚊或白線斑蚊叮咬而感染，潛伏期 2 至 12 天，發病前 2 天至發病後 5 天為可傳染期。症狀包括突然發燒、關節痛或關節炎（特別是手腳小關節、手腕和腳踝）、頭痛、噁心、嘔吐、疲倦、肌肉疼痛，約半數患者會出現皮疹。新生兒、65 歲以上長者或有高血壓、糖尿病、心血管疾病史者是易併發重症的高風險族群。\n\n2026 年冬季受聖嬰現象影響氣溫偏暖，請民眾落實「巡、倒、清、刷」清除積水容器。前往流行地區請穿淺色長袖衣褲、使用含敵避（DEET）、派卡瑞丁（Picaridin）或伊默克（IR3535）的防蚊液；入境時如有發燒、頭痛、肌肉痛、骨骼關節痛等症狀請主動告知機場檢疫人員，返國後出現疑似症狀請儘速就醫並告知 TOCC（旅遊史、職業史、接觸史、群聚史）。防疫專線 1922（0800-001922）。\n\n（本文摘述自疾管署 2026 年 12 月 15 日發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "One new imported chikungunya case; travellers returning from affected areas should see a doctor promptly for symptoms and mention their travel history",
+      "summary": "Taiwan reported one new chikungunya case imported from the Philippines. As of 14 December 2026 there were 15 confirmed cases in 2026, all imported (Indonesia 7, Philippines 7, Malaysia 1). See a doctor promptly if you develop fever or joint pain after returning, and mention your travel.",
+      "bodyMarkdown": "On 15 December 2026 Taiwan CDC reported one new imported chikungunya case: a woman in her 30s living in northern Taiwan who had visited the Philippines in late November 2026 and developed fever, headache, rash and muscle pain after arriving on 30 November.\n\nAs of 14 December 2026 there were **15 confirmed cases in 2026, all imported** (Indonesia 7, Philippines 7, Malaysia 1). Chikungunya is spread by Aedes mosquitoes; the incubation period is 2–12 days. Use repellent containing DEET, picaridin or IR3535 abroad, remove standing water at home, and see a doctor promptly with your travel history if symptoms appear after returning. Hotline 1922.\n\n(Summary of the Taiwan CDC press release of 15 December 2026; the original Chinese text prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-15"
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { html, raw } from '../../../scripts/lib/render.mjs';
 import { config } from '../../../site.config.mjs';
 import * as JL from '../../../scripts/lib/jsonld.mjs';
 import { barChartSvg, sparklineSvg } from '../../client/charts.js';
-import { ldFor, pageHead, statusTag, diseaseHref, diseaseName, sitField, unitName, sourceCard, numberSource, trendArrow, sectionHead, feedback, datasetSourceCard, denguemapButton } from './_partials.mjs';
+import { ldFor, pageHead, statusTag, diseaseHref, diseaseName, sitField, unitName, sourceCard, numberSource, trendArrow, sectionHead, feedback, datasetSourceCard, denguemapButton, sitWhen } from './_partials.mjs';
 import { DENGUEMAP_OF_DISEASE } from './_denguemap.mjs';
 
 const STATUSES = ['stable', 'rising', 'peak', 'declining'];
@@ -28,9 +28,9 @@ export function render(ctx) {
     lead: t('situation.lead'),
   })}
 <div class="c-statusmeta">
-  <span><b>${t('dataDate')}</b> ${fmtDate(sit.dataDate)}</span>
+  <span><b>${t('sit.label.published')}</b> ${fmtDate(sit.publishedAt)}</span>
+  <span><b>${t('sit.until')}</b> ${fmtDate(sit.dataDate)}</span>
   <span><b>${t('status.pop.publisher')}</b> ${unitName(ctx, sit.publisher)}</span>
-  <span><b>${t('status.pop.effective')}</b> ${fmtDate(sit.publishedAt)}</span>
   <span><b>${t('prov.next')}</b> ${fmtDate(sit.nextReviewAt)}</span>
   <span>${numberSource(ctx, { source: sit.source })}</span>
 </div>
@@ -48,6 +48,7 @@ ${sit.note ? html`<p class="c-alert c-alert--overdue" role="note">${sit.note}</p
         <div class="c-sitbig__facts">
           <p class="c-sit-card__metric"><span class="c-sit-card__arrow c-sit-card__arrow--${it.trend}" aria-hidden="true">${trendArrow(it.trend)}</span><span class="c-sit-card__num">${sitField(ctx, it, 'metricValue')}</span>${it.illustrative ? html`<span class="c-sit-card__demo">${t('illustrative')}</span>` : ''}</p>
           <p class="c-sit-card__desc">${sitField(ctx, it, 'metricLabel')}${sitField(ctx, it, 'deltaText') ? html`<br><span class="c-sit-card__delta">${sitField(ctx, it, 'deltaText')}</span>` : ''}</p>
+          ${sitWhen(ctx, it)}
           <p class="c-sit-card__advice"><b>${t('sit.advice')}</b>${sitField(ctx, it, 'advice')}</p>
           <p class="muted"><b>${t('status.pop.basis')}</b> ${sitField(ctx, it, 'basis')}</p>
           <p class="c-linkrow">${href ? html`<a href="${href}">${t('situation.page')} →</a>` : ''}${ds ? html` ${href ? '· ' : ''}<a href="${url('/data/')}#${ds.id}">${t('disease.dataset')}</a>` : ''}${DENGUEMAP_OF_DISEASE[it.disease]?.card ? html` ${denguemapButton(ctx, { view: 'map', type: 'local', label: t('denguemap.open'), cls: 'c-btn c-btn--ghost c-btn--sm' })}` : ''}</p>

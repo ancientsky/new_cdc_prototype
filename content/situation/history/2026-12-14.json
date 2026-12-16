@@ -1,0 +1,362 @@
+{
+  "publishedAt": "2026-12-14",
+  "publisher": "unit.epidemic-intelligence",
+  "approvedBy": "疫情中心狀態發布負責人",
+  "dataDate": "2026-12-08",
+  "source": "疾管署新聞稿（https://www.cdc.gov.tw/Bulletin/List/MmgtpeidAR5Ooai4-fgHzQ）",
+  "nextReviewAt": "2026-12-21",
+  "note": "2026-12-14 資料更新：數字取自疾管署新聞稿原文（各項 sourceUrl／sourceDate），呼吸道為最新公布的第 47 週（11/22–11/28）；狀態依新聞稿用語整理，原型示意、非疫情中心正式發布。第 48、49 週全國數字尚未見於新聞稿（docs/data-refresh-2026-12.md）。",
+  "items": [
+    {
+      "disease": "disease.influenza",
+      "status": "declining",
+      "trend": "down",
+      "metricLabel": "類流感門急診就診人次（週）",
+      "metricValue": "88,986 人次",
+      "metricNumeric": 88986,
+      "metricUnit": "visits",
+      "deltaText": "第 47 週較前一週略降 2.0%，研判脫離流行期",
+      "weekly": [
+        139060,
+        128847,
+        123820,
+        101746,
+        95916,
+        91879,
+        89487,
+        89403,
+        88986
+      ],
+      "weeklyLabels": [
+        "W39",
+        "W40",
+        "W41",
+        "W42",
+        "W43",
+        "W44",
+        "W45",
+        "W46",
+        "W47"
+      ],
+      "advice": "尚未接種本季流感疫苗的公費對象請儘速接種；出現危險徵兆儘速就醫",
+      "basis": "疾管署 2026-12-01 新聞稿：國內流感疫情緩降，研判脫離流行期；第 47 週（11/22–11/28）類流感門急診 88,986 人次，較前一週略降 2.0%（照錄官方數字）",
+      "dataset": "dataset.ili-weekly",
+      "pinned": true,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/SBOKjAkpHH3YJrda12d7fw?typeid=9",
+      "sourceDate": "2026-12-01",
+      "i18n": {
+        "en": {
+          "metricLabel": "ILI outpatient/ER visits (weekly)",
+          "advice": "Eligible people not yet vaccinated this season should get the flu vaccine now; seek care promptly for danger signs",
+          "deltaText": "week 47 down 2.0% on the previous week; assessed to have left the epidemic period",
+          "basis": "Taiwan CDC press release of 1 December 2026: influenza is easing slowly and assessed to have left the epidemic period; 88,986 ILI outpatient/ER visits in week 47 (22–28 Nov), down 2.0% on the previous week (official figures)"
+        },
+        "vi": {
+          "metricLabel": "Số lượt khám hội chứng giống cúm (tuần)",
+          "advice": "Người đủ điều kiện chưa tiêm vắc-xin cúm mùa này hãy tiêm ngay; có dấu hiệu nguy hiểm hãy đi khám sớm",
+          "deltaText": "tuần 47 giảm 2,0% so với tuần trước; được đánh giá đã qua thời kỳ dịch",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 1/12/2026: dịch cúm giảm chậm, được đánh giá đã qua thời kỳ dịch; tuần 47 có 88.986 lượt khám hội chứng giống cúm, giảm 2,0%"
+        },
+        "id": {
+          "metricLabel": "Kunjungan penyakit mirip influenza (mingguan)",
+          "advice": "Yang memenuhi syarat dan belum vaksin flu musim ini segera vaksin; segera periksa bila ada tanda bahaya",
+          "deltaText": "minggu ke-47 turun 2,0% dari minggu sebelumnya; dinilai sudah keluar dari masa epidemi",
+          "basis": "Siaran pers CDC Taiwan 1 Desember 2026: flu menurun perlahan dan dinilai sudah keluar dari masa epidemi; 88.986 kunjungan pada minggu ke-47, turun 2,0%"
+        },
+        "th": {
+          "metricLabel": "จำนวนผู้ป่วยอาการคล้ายไข้หวัดใหญ่ที่มาพบแพทย์ (รายสัปดาห์)",
+          "advice": "ผู้มีสิทธิ์ที่ยังไม่ได้ฉีดวัคซีนไข้หวัดใหญ่ฤดูนี้ควรฉีดโดยเร็ว หากมีอาการอันตรายให้รีบพบแพทย์",
+          "deltaText": "สัปดาห์ที่ 47 ลดลง 2.0% จากสัปดาห์ก่อน ประเมินว่าพ้นช่วงระบาดแล้ว",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 1 ธันวาคม 2026: ไข้หวัดใหญ่ลดลงช้า ๆ ประเมินว่าพ้นช่วงระบาดแล้ว สัปดาห์ที่ 47 มีผู้มาพบแพทย์ 88,986 ครั้ง ลดลง 2.0%"
+        },
+        "ja": {
+          "metricLabel": "インフルエンザ様疾患の外来・救急受診数（週）",
+          "advice": "今季まだ接種していない公費対象者は早めにインフルエンザワクチンを"
+        },
+        "tl": {
+          "metricLabel": "Lingguhang pagpapatingin dahil sa sakit na tulad ng trangkaso",
+          "advice": "Magpabakuna na laban sa trangkaso kung kwalipikado at hindi pa nababakunahan ngayong season"
+        }
+      }
+    },
+    {
+      "disease": "disease.enterovirus",
+      "status": "declining",
+      "trend": "down",
+      "metricLabel": "腸病毒門急診就診人次（週）",
+      "metricValue": "5,768 人次",
+      "metricNumeric": 5768,
+      "metricUnit": "visits",
+      "deltaText": "第 47 週較前一週（6,418 人次）下降 10.1%",
+      "weekly": [
+        6418,
+        5768
+      ],
+      "weeklyLabels": [
+        "W46",
+        "W47"
+      ],
+      "advice": "肥皂勤洗手、返家先更衣；5 歲以下幼兒留意重症前兆",
+      "basis": "疾管署 2026-12-01 新聞稿：整體疫情呈下降趨勢，第 47 週（11/22–11/28）門急診 5,768 人次；2026 年累計 11 例併發重症（含 1 例死亡）",
+      "dataset": "dataset.ev-visits-weekly",
+      "pinned": true,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/kUMW9721akGwud1fgY1FtQ?typeid=9",
+      "sourceDate": "2026-12-01",
+      "i18n": {
+        "en": {
+          "metricLabel": "Enterovirus outpatient/ER visits (weekly)",
+          "advice": "Wash hands with soap and change clothes when you get home; watch children under 5 for warning signs",
+          "deltaText": "week 47 down 10.1% from 6,418 the week before",
+          "basis": "Taiwan CDC press release of 1 December 2026: activity is declining overall, with 5,768 outpatient/ER visits in week 47 (22–28 Nov); 11 severe cases in 2026 (1 death)"
+        },
+        "vi": {
+          "metricLabel": "Số lượt khám enterovirus (tuần)",
+          "advice": "Rửa tay bằng xà phòng, về nhà thay quần áo; theo dõi dấu hiệu nặng ở trẻ dưới 5 tuổi",
+          "deltaText": "tuần 47 giảm 10,1% so với tuần trước (6.418 lượt)",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 1/12/2026: dịch nhìn chung giảm; tuần 47 có 5.768 lượt khám"
+        },
+        "id": {
+          "metricLabel": "Kunjungan enterovirus per minggu",
+          "advice": "Cuci tangan dengan sabun dan ganti baju sepulang ke rumah; waspadai tanda bahaya pada anak di bawah 5 tahun",
+          "deltaText": "minggu ke-47 turun 10,1% dari 6.418 minggu sebelumnya",
+          "basis": "Siaran pers CDC Taiwan 1 Desember 2026: tren menurun; 5.768 kunjungan pada minggu ke-47"
+        },
+        "th": {
+          "metricLabel": "จำนวนผู้ป่วยเอนเทอโรไวรัสที่มาพบแพทย์ (รายสัปดาห์)",
+          "advice": "ล้างมือด้วยสบู่ กลับถึงบ้านให้เปลี่ยนเสื้อผ้า สังเกตอาการรุนแรงในเด็กอายุต่ำกว่า 5 ปี",
+          "deltaText": "สัปดาห์ที่ 47 ลดลง 10.1% จาก 6,418 ครั้งในสัปดาห์ก่อน",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 1 ธันวาคม 2026: แนวโน้มลดลง สัปดาห์ที่ 47 มีผู้มาพบแพทย์ 5,768 ครั้ง"
+        },
+        "ja": {
+          "metricLabel": "エンテロウイルス外来・救急受診数（週）",
+          "advice": "石けんで手洗い、帰宅後は着替えを。5歳未満は重症化の兆候に注意"
+        },
+        "tl": {
+          "metricLabel": "Lingguhang pagpapatingin dahil sa enterovirus",
+          "advice": "Maghugas ng kamay gamit ang sabon; bantayan ang mga batang wala pang 5 taon"
+        }
+      }
+    },
+    {
+      "disease": "disease.dengue",
+      "status": "stable",
+      "trend": "flat",
+      "metricLabel": "2026 年累計登革熱確定病例",
+      "metricValue": "282 例（境外移入 250 例）",
+      "metricNumeric": 282,
+      "metricUnit": "cases",
+      "metricImported": 250,
+      "deltaText": "本土 32 例；高雄鼓山、小港 2 起群聚仍在監測期",
+      "advice": "落實「巡、倒、清、刷」；發燒等疑似症狀儘速就醫並告知旅遊史",
+      "basis": "疾管署 2026-12-08 新聞稿：2 起本土群聚於監測期，小港區近 2 週無新增；2026 年累計本土 32 例（高雄市 27 例）、境外移入 250 例",
+      "dataset": "dataset.dengue-daily",
+      "pinned": true,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/pxN5x4kvgcW4z6_zuYQA3g?typeid=9",
+      "sourceDate": "2026-12-08",
+      "i18n": {
+        "en": {
+          "metricLabel": "Confirmed dengue cases in 2026",
+          "advice": "Inspect, empty, clean and scrub water containers; see a doctor for fever and mention travel",
+          "deltaText": "32 local cases; two Kaohsiung clusters (Gushan, Xiaogang) still under monitoring",
+          "basis": "Taiwan CDC press release of 8 December 2026: two local clusters under monitoring, no new Xiaogang cases for nearly two weeks; 32 local cases in 2026 (27 in Kaohsiung) and 250 imported"
+        },
+        "vi": {
+          "metricLabel": "Ca sốt xuất huyết xác nhận trong năm",
+          "advice": "Kiểm tra, đổ bỏ, làm sạch, cọ rửa vật chứa nước; sốt hãy đi khám và khai báo đi lại",
+          "deltaText": "32 ca nội địa; 2 cụm ca ở Cao Hùng vẫn đang theo dõi",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 8/12/2026: 2 cụm ca nội địa đang theo dõi; 32 ca nội địa, 250 ca nhập cảnh"
+        },
+        "id": {
+          "metricLabel": "Kasus dengue terkonfirmasi tahun 2026",
+          "advice": "Periksa, buang, bersihkan, sikat wadah air; periksa ke dokter bila demam dan sebutkan riwayat perjalanan",
+          "deltaText": "32 kasus lokal; 2 klaster di Kaohsiung masih dipantau",
+          "basis": "Siaran pers CDC Taiwan 8 Desember 2026: 2 klaster lokal dipantau; 32 kasus lokal dan 250 kasus impor"
+        },
+        "th": {
+          "metricLabel": "ผู้ป่วยไข้เลือดออกยืนยันปี 2026",
+          "advice": "สำรวจ เท ล้าง ขัด ภาชนะขังน้ำ หากมีไข้ให้พบแพทย์และแจ้งประวัติการเดินทาง",
+          "deltaText": "ผู้ป่วยในประเทศ 32 ราย กลุ่มผู้ป่วย 2 กลุ่มในเกาสงยังอยู่ระหว่างเฝ้าระวัง",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 8 ธันวาคม 2026: กลุ่มผู้ป่วยในประเทศ 2 กลุ่มอยู่ระหว่างเฝ้าระวัง ผู้ป่วยในประเทศ 32 ราย นำเข้า 250 ราย"
+        },
+        "ja": {
+          "metricLabel": "2026年のデング熱確定例",
+          "advice": "たまり水をなくし、発熱時は渡航歴を伝えて受診"
+        },
+        "tl": {
+          "metricLabel": "Kumpirmadong kaso ng dengue noong 2026",
+          "advice": "Itapon ang naipong tubig; magpatingin kapag nilagnat"
+        }
+      }
+    },
+    {
+      "disease": "disease.covid-19",
+      "status": "declining",
+      "trend": "down",
+      "metricLabel": "新冠本土併發重症新增病例（近 7 日）",
+      "metricValue": "5 例",
+      "metricNumeric": 5,
+      "metricUnit": "cases",
+      "deltaText": "第 47 週新冠門急診 1,244 人次，較前一週下降 11.8%",
+      "weekly": [
+        37,
+        21,
+        25,
+        8,
+        11,
+        2,
+        3,
+        6,
+        5
+      ],
+      "weeklyLabels": [
+        "10/5",
+        "10/12",
+        "10/19",
+        "10/26",
+        "11/2",
+        "11/9",
+        "11/16",
+        "11/23",
+        "11/30"
+      ],
+      "advice": "符合資格者，尤其重症高風險族群，儘早接種新冠疫苗",
+      "basis": "疾管署 2026-12-01 新聞稿：國內新冠疫情持續下降，11/24–11/30 新增 5 例本土重症、2 例死亡；每點為各週新聞稿「上週」（週一至週日）新增本土重症，標籤為該 7 日最後一天",
+      "dataset": "dataset.covid-severe-weekly",
+      "pinned": true,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/SBOKjAkpHH3YJrda12d7fw?typeid=9",
+      "sourceDate": "2026-12-01",
+      "i18n": {
+        "en": {
+          "metricLabel": "New local severe COVID-19 cases (past 7 days)",
+          "advice": "Eligible people, especially those at high risk, should get the COVID-19 vaccine early",
+          "deltaText": "week 47 COVID-19 outpatient/ER visits 1,244, down 11.8%",
+          "basis": "Taiwan CDC press release of 1 December 2026: COVID-19 continues to decline; 5 new local severe cases and 2 deaths in 24–30 Nov. Each point is the 7-day (Mon–Sun) count from that week's press release, labelled with the last day"
+        },
+        "vi": {
+          "metricLabel": "Ca COVID-19 nặng nội địa mới (7 ngày)",
+          "advice": "Người đủ điều kiện, nhất là nhóm nguy cơ cao, hãy tiêm vắc-xin COVID-19 sớm",
+          "deltaText": "tuần 47 có 1.244 lượt khám COVID-19, giảm 11,8%",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 1/12/2026: COVID-19 tiếp tục giảm; 24–30/11 có 5 ca nặng nội địa mới"
+        },
+        "id": {
+          "metricLabel": "Kasus COVID-19 berat lokal baru (7 hari)",
+          "advice": "Yang memenuhi syarat, terutama kelompok risiko tinggi, segera vaksin COVID-19",
+          "deltaText": "minggu ke-47 ada 1.244 kunjungan COVID-19, turun 11,8%",
+          "basis": "Siaran pers CDC Taiwan 1 Desember 2026: COVID-19 terus menurun; 5 kasus berat lokal baru pada 24–30 November"
+        },
+        "th": {
+          "metricLabel": "ผู้ป่วยโควิด-19 อาการรุนแรงรายใหม่ในประเทศ (7 วัน)",
+          "advice": "ผู้มีสิทธิ์ โดยเฉพาะกลุ่มเสี่ยงสูง ควรฉีดวัคซีนโควิด-19 โดยเร็ว",
+          "deltaText": "สัปดาห์ที่ 47 มีผู้มาพบแพทย์ด้วยโควิด-19 1,244 ครั้ง ลดลง 11.8%",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 1 ธันวาคม 2026: โควิด-19 ลดลงต่อเนื่อง ผู้ป่วยอาการรุนแรงรายใหม่ 5 ราย ช่วง 24–30 พฤศจิกายน"
+        },
+        "ja": {
+          "metricLabel": "COVID-19国内重症新規例（直近7日）",
+          "advice": "対象者、特に重症化リスクの高い人は早めにワクチン接種を"
+        },
+        "tl": {
+          "metricLabel": "Bagong lokal na malubhang kaso ng COVID-19 (7 araw)",
+          "advice": "Magpabakuna agad laban sa COVID-19 kung kwalipikado, lalo na ang may mataas na panganib"
+        }
+      }
+    },
+    {
+      "disease": "disease.mpox",
+      "status": "rising",
+      "trend": "up",
+      "metricLabel": "2026 年累計 M痘確定病例（截至 12/1）",
+      "metricValue": "77 例（境外移入 14 例）",
+      "metricNumeric": 77,
+      "metricUnit": "cases",
+      "metricImported": 14,
+      "deltaText": "11 月新增 19 例；Ib 型已成國內主要流行株",
+      "advice": "有感染風險者儘速完成 2 劑 M痘疫苗；不明皮疹請就醫",
+      "basis": "疾管署 2026-12-02 新聞稿：較去年同期（54 例）增加約 43%；5 月起確診病例 89% 為 Ib 型",
+      "pinned": false,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/dmFV0XO6hWSZITOoWb_6uQ?typeid=9",
+      "sourceDate": "2026-12-02",
+      "i18n": {
+        "en": {
+          "metricLabel": "Confirmed mpox cases in 2026 (to 1 Dec)",
+          "advice": "People at risk should complete two mpox vaccine doses; see a doctor for unexplained rash",
+          "deltaText": "19 new cases in November; clade Ib now the main strain",
+          "basis": "Taiwan CDC press release of 2 December 2026: about 43% more than the same period last year (54 cases); 89% of cases since May are clade Ib"
+        },
+        "vi": {
+          "metricLabel": "Ca Mpox xác nhận trong năm (đến 1/12)",
+          "advice": "Người có nguy cơ hãy tiêm đủ 2 liều vắc-xin Mpox; phát ban bất thường hãy đi khám",
+          "deltaText": "tháng 11 thêm 19 ca; chủng Ib là chủng lưu hành chính",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 2/12/2026: tăng khoảng 43% so với cùng kỳ; 89% ca từ tháng 5 là chủng Ib"
+        },
+        "id": {
+          "metricLabel": "Kasus Mpox terkonfirmasi tahun 2026 (s.d. 1 Des)",
+          "advice": "Yang berisiko segera lengkapi 2 dosis vaksin Mpox; periksa bila ada ruam tak jelas",
+          "deltaText": "19 kasus baru di bulan November; klade Ib kini dominan",
+          "basis": "Siaran pers CDC Taiwan 2 Desember 2026: naik sekitar 43% dibanding periode yang sama; 89% kasus sejak Mei adalah klade Ib"
+        },
+        "th": {
+          "metricLabel": "ผู้ป่วยฝีดาษวานร (Mpox) ยืนยันปี 2026 (ถึง 1 ธ.ค.)",
+          "advice": "ผู้มีความเสี่ยงควรฉีดวัคซีน Mpox ให้ครบ 2 เข็ม มีผื่นผิดปกติให้พบแพทย์",
+          "deltaText": "พฤศจิกายนเพิ่ม 19 ราย สายพันธุ์ Ib เป็นสายพันธุ์หลัก",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 2 ธันวาคม 2026: เพิ่มขึ้นราว 43% จากช่วงเดียวกันปีก่อน ผู้ป่วย 89% ตั้งแต่พฤษภาคมเป็นสายพันธุ์ Ib"
+        }
+      }
+    },
+    {
+      "disease": "disease.measles",
+      "status": "stable",
+      "trend": "flat",
+      "metricLabel": "2026 年累計麻疹病例",
+      "metricValue": "12 例（境外移入 9 例）",
+      "metricNumeric": 12,
+      "metricUnit": "cases",
+      "metricImported": 9,
+      "deltaText": "12/8 新增 1 例越南移入；國內感染 3 例",
+      "advice": "1966 年（含）以後出生成人前往流行地區，出國前 2–4 週評估接種 MMR",
+      "basis": "疾管署 2026-12-08 新聞稿：2026 年累計 12 例（3 例國內感染、9 例境外移入）；新增個案接觸者 120 名監測至 12/19",
+      "dataset": "dataset.measles-yearly",
+      "pinned": false,
+      "cardStyle": "standard",
+      "illustrative": false,
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/H1wzmulr3Pfo7h1sg3i4bg?typeid=9",
+      "sourceDate": "2026-12-08",
+      "i18n": {
+        "en": {
+          "metricLabel": "Measles cases in 2026",
+          "advice": "Adults born in 1966 or later: get assessed for MMR 2–4 weeks before travelling to affected areas",
+          "deltaText": "1 new imported case from Vietnam on 8 Dec; 3 locally acquired",
+          "basis": "Taiwan CDC press release of 8 December 2026: 12 cases in 2026 (3 locally acquired, 9 imported); 120 contacts of the new case monitored until 19 December"
+        },
+        "vi": {
+          "metricLabel": "Ca sởi trong năm",
+          "advice": "Người sinh từ 1966 trở về sau: đánh giá tiêm MMR 2–4 tuần trước khi đến vùng có dịch",
+          "deltaText": "8/12 thêm 1 ca nhập cảnh từ Việt Nam; 3 ca lây trong nước",
+          "basis": "Thông cáo báo chí CDC Đài Loan ngày 8/12/2026: 12 ca trong năm (3 ca trong nước, 9 ca nhập cảnh)"
+        },
+        "id": {
+          "metricLabel": "Kasus campak tahun 2026",
+          "advice": "Lahir tahun 1966 atau setelahnya: periksa kebutuhan MMR 2–4 minggu sebelum ke daerah wabah",
+          "deltaText": "1 kasus impor baru dari Vietnam pada 8 Des; 3 tertular di dalam negeri",
+          "basis": "Siaran pers CDC Taiwan 8 Desember 2026: 12 kasus tahun 2026 (3 lokal, 9 impor)"
+        },
+        "th": {
+          "metricLabel": "ผู้ป่วยโรคหัดปี 2026",
+          "advice": "ผู้ที่เกิดปี 1966 เป็นต้นไป ควรประเมินการฉีด MMR 2–4 สัปดาห์ก่อนเดินทางไปพื้นที่ระบาด",
+          "deltaText": "8 ธ.ค. เพิ่มผู้ป่วยนำเข้าจากเวียดนาม 1 ราย ติดเชื้อในประเทศ 3 ราย",
+          "basis": "ข่าวประชาสัมพันธ์ CDC ไต้หวัน 8 ธันวาคม 2026: ปี 2026 มี 12 ราย (ในประเทศ 3 นำเข้า 9)"
+        }
+      }
+    }
+  ],
+  "i18nNote": "2026-12-14：i18n.* 為機器翻譯初稿（未經多語審核），外語頁以 metricNumeric＋metricUnit 組數字"
+}
