@@ -26,7 +26,7 @@
 import { CLUSTER_DESC_RE, CROSS_LANG, PARAPHRASE, topicAnchorsOf, buildLexicon, withFolk, latinStems, lc, matcherFor, ownerNameOf, tr, unwrap } from './lexicon.js';
 import { ANTIVIRAL_RE, CLOSED_MARK, NOTICE_TYPES, SCHEDULE_VACCINE_RE, VAXMAP_GROUP_OF, VAXMAP_GROUP_OF_DISEASE, WHICH_VACCINE_RE, ageHashOf, ageProfileOf, mmssOf, normTravel, normalizeNotifyTable, vaxmapHref, denguemapHref } from './structured.js';
 import { EN_STOP, VI_STOP, bigrams, detectInjection, maskPII, maskPIIDetailed, parseTimeRange, rocDate, tokenize } from './text.js';
-import { ANIMAL_RE, BITE_RE, CAREERS_DETAIL_RE, DRUGS, EXPLAIN_RE, HISTORICAL_WEIGHT, LAB_DETAIL_RE, LAB_PROCESS_RE, LAB_PUBLIC_RE, MEDIA_CUE, NEWS_CUE, OPEN_CUE, PROCUREMENT_CUE, PROCUREMENT_DETAIL_RE, PUB_CUE, QUERY_FACETS, QUERY_FUNC_RE, ASK_FACETS, NO_FACET_INTENTS, DISEASE_FACETS, facetsOf, RECORD_RE, RECRUIT_CUE, REFUSAL_RULES, RELEVANCE, VAX_WHERE_RE, RESEARCH_CUE, TRAVEL_CHANGE_RE, classifyIntent, focusOf, isLowRelevance, refusalCopy, titleHits } from './rules.js';
+import { ANIMAL_RE, BITE_RE, CAREERS_DETAIL_RE, EXPLAIN_RE, HISTORICAL_WEIGHT, LAB_DETAIL_RE, LAB_PROCESS_RE, LAB_PUBLIC_RE, MEDIA_CUE, NEWS_CUE, OPEN_CUE, PROCUREMENT_CUE, PROCUREMENT_DETAIL_RE, PUB_CUE, QUERY_FACETS, QUERY_FUNC_RE, ASK_FACETS, NO_FACET_INTENTS, DISEASE_FACETS, facetsOf, RECORD_RE, RECRUIT_CUE, REFUSAL_RULES, RELEVANCE, VAX_WHERE_RE, RESEARCH_CUE, TRAVEL_CHANGE_RE, classifyIntent, focusOf, isLowRelevance, refusalCopy, titleHits } from './rules.js';
 
 // 第四十輪（issue #77）：補接種問句（漏打、錯過、延遲、忘了打、補打）。命中就不給年齡時程表，改由檢索找補接種 FAQ
 // 第四十八輪（issue #94）：加「晚了兩個月才打」「延後接種」這類口語
@@ -56,6 +56,8 @@ const ROUTES = {
   procurement: () => import('./route-procurement.js'),
   notice: () => import('./route-notice.js'),
   'travel-changes': () => import('./route-travel-changes.js'),
+  // 第九十九輪：用藥／法律／媒體拒答前，看有沒有官方 FAQ 正面回答（第四十九輪 officialOver；Grokbot 驗收補修讓引擎頁超出 240 KB，搬出這段）
+  official: () => import('./route-official.js'),
   // 第九十八輪：出國問句（travel 意圖且點名國家）的組句——旅遊建議句、近 30 天提到該國的新聞稿、行前接種通則、過舊建議的年份提醒（#198）
   travel: () => import('./route-travel.js'),
   // 第六十五輪：同音字／注音文／鍵盤亂碼（docs/ask-search-llm.md §19）。不是意圖分支，是「照原字查不到」或問句帶注音時才載入的容錯層
@@ -179,38 +181,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     return [v.id, { strict: norm(full), loose: norm([...full, namesDisease(short) ? null : short]) }];
   }));
   const vaccinesNamedIn = (t, strict = false) => { const h = lc(t).replace(/\s+/g, ''); return new Set([...vaccineStems].filter(([, s]) => s[strict ? 'strict' : 'loose'].some((n) => h.includes(n))).map(([id]) => id)); };
-  /**
-   * 第四十九輪（2026-10-14 Yulun 決定）：用藥／法律／媒體拒答的「官方答案優先」。回傳 { unit（contentId）, ids（可用的片段 id）, block? }，沒有就回 null（照舊拒答）。
-   * 強相符三個條件都要：（1）同一個疾病錨點：問句點名疾病 ⇒ 單元要綁同一疾病；沒點名 ⇒ 單元也不能綁疾病；
-   * （2）單元涵蓋問句點名的東西：藥名（布洛芬）、劑量詞（幾顆）、法律或媒體用語（賠償）都要出現在單元的題目、標題、關鍵詞或內文——
-   *      沒點名任何東西（「該吃什麼藥」）不改答；
-   * （3）同一面向：單元的題目／標題／關鍵詞本身就是同一類問句（會觸發同一條規則），或與問句題目相符（formMatch）。
-   */
-  const DRUGS_G = new RegExp(DRUGS, 'gi');
-  function officialOver(q, hits, entities, view) {
-    if (!hits.every((r) => OFFICIAL_KINDS.has(r.kind))) return null;
-    const terms = [...new Set(hits.flatMap((r) => { const m = r.re?.exec(q)?.[0] ?? ''; return r.kind === 'medication' && r.id !== 'ref.med.dose' ? m.match(DRUGS_G) ?? [] : [m.replace(/嗎$/, '')]; }))].filter(Boolean);
-    if (!terms.length) return null;
-    const qd = new Set(entities.diseases.map((d) => d.id));
-    const units = new Map();
-    for (const c of poolFor(view, 'zh-TW').chunks) if (c.type === 'faq' || c.type === 'service') (units.get(c.contentId) ?? units.set(c.contentId, []).get(c.contentId)).push(c);
-    for (const [id, cs] of units) {
-      const ds = cs[0].diseases ?? [];
-      if (qd.size ? !ds.some((d) => qd.has(d)) : ds.length) continue;
-      const hay = lc(cs.map((c) => `${c.title} ${c.question ?? ''} ${c.text} ${(c.terms ?? []).join(' ')}`).join(' '));
-      if (!terms.every((t) => hay.includes(lc(t)))) continue;
-      const head = `${cs[0].question ?? cs[0].title} ${(cs[0].terms ?? []).join(' ')}`;
-      if (hits.some((r) => r.re?.test(head)) || formMatch(q, head, [...ds, ...qd])) return { unit: id, ids: new Set(cs.map((c) => c.id)) };
-    }
-    // 第五十輪（2026-10-14 Yulun 決定）：疾病頁的「診斷與治療」段落（block＝treatment）也算，但只認那一段：問句字面點名該疾病（不含出國推得、
-    // 不點名疫苗——那段講的是生病時的用藥，不是接種後），且段落內文寫到問句點名的每一個藥名／劑量詞。面向由段落結構保證，不另做題目相符
-    if (entities.vaccines.length) return null;
-    for (const d of entities.diseases) {
-      const c = !d.derived && poolFor(view, 'zh-TW').chunks.find((x) => x.contentId === d.id && x.block === 'treatment');
-      if (c && terms.every((t) => lc(c.text).includes(lc(t)))) return { unit: d.id, ids: new Set([c.id]), block: c.block };
-    }
-    return null;
-  }
+  // 第四十九輪的「官方答案優先」officialOver 於第九十九輪搬到 route-official.js（只在用藥／法律／媒體拒答時才載入）
   const QUESTION_CUES = [
     // 咬傷：問句要點名動物（狗、鼬獾…）或說「動物」才算（被蚊子咬不是這類問題），單元也要講得到這種動物
     { re: BITE_RE, fits: (c, x) => (x.animals.size > 0 || x.text.includes('動物')) && animalFits(c, x.animals) },
@@ -731,7 +702,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
   function sourceOf(c) {
     return {
       id: c.id, contentId: c.contentId, type: c.type, lang: c.lang ?? 'zh-TW', title: c.title, url: c.url, owner: c.owner, ownerName: c.ownerName,
-      reviewedAt: c.reviewedAt, nextReviewAt: c.nextReviewAt ?? null, publishedAt: c.publishedAt ?? null, version: c.version ?? null, effectiveAt: c.effectiveAt ?? null,
+      reviewedAt: c.reviewedAt, nextReviewAt: c.nextReviewAt ?? null, publishedAt: c.publishedAt ?? null, old: /^(news|letter)$/.test(c.type) && !!c.publishedAt && ageDays(c.publishedAt) > 30, version: c.version ?? null, effectiveAt: c.effectiveAt ?? null,
       isCurrent: c.isCurrent !== false, section: c.section ?? null, family: c.family ?? null, supersedes: c.supersedes ?? null, supersedesVersion: c.supersedesVersion ?? null,
       change: c.change ?? null, license: c.license ?? 'OGDL-1.0', docTitle: c.docTitle ?? null, mdUrl: c.mdUrl ?? null, legacyUrl: c.legacyUrl ?? null,
       pdfPage: c.pdfPage ?? null, extraction: c.extraction ?? null, verification: c.verification ?? null,
@@ -920,7 +891,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     const vacc = entities.vaccines[0] ? vaccines.find((v) => v.id === entities.vaccines[0].id) : null;
     switch (result.intent) {
       case 'symptoms':
-        if (d) a.push({ label: tr(LL, `看${d.name}警示徵象`, `Warning signs of ${d.nameEn ?? d.name}`), href: `/diseases/${d.slug}/#symptoms`, kind: 'link' });
+        if (d && (d.hasPage || d.page)) a.push({ label: tr(LL, `看${d.name}警示徵象`, `Warning signs of ${d.nameEn ?? d.name}`), href: `/diseases/${d.slug}/#symptoms`, kind: 'link' });
         a.push({ label: tr(LL, '撥打 1922', 'Call 1922'), href: 'tel:1922', kind: 'hotline' });
         break;
       case 'vaccine':
@@ -986,7 +957,8 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
         a.push({ label: tr(LL, '開放資料與統計', 'Open data & statistics'), href: '/data/', kind: 'link' });
         break;
       default:
-        if (d) a.push({ label: tr(LL, `看${d.name}完整頁面`, `${d.nameEn ?? d.name}: full page`), href: `/diseases/${d.slug}/`, kind: 'link' });
+        // 第九十九輪（#208 驗收）：主檔有、新站還沒有疾病頁（漢他病毒、萊姆病…）⇒ 不連 /diseases/{slug}/（404），改連現行官網傳染病介紹
+        if (d) a.push(d.hasPage || d.page ? { label: tr(LL, `看${d.name}完整頁面`, `${d.nameEn ?? d.name}: full page`), href: `/diseases/${d.slug}/`, kind: 'link' } : { label: tr(LL, `新站尚無${d.name}專頁：看現行官網傳染病介紹`, `No page yet for ${d.nameEn ?? d.name}: current CDC site`), href: 'https://www.cdc.gov.tw/Disease/Index', kind: 'external' });
     }
     if ((peak || result.intent === 'symptoms') && !a[0]?.where) { if (!a.some((x) => x.href === 'tel:1922')) a.unshift({ label: tr(LL, '撥打 1922', 'Call 1922'), href: 'tel:1922', kind: 'hotline' }); }
     else if (!a.some((x) => x.href === 'tel:1922')) a.push({ label: tr(LL, '撥打 1922', 'Call 1922'), href: 'tel:1922', kind: 'hotline' });
@@ -1126,7 +1098,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     if (!routeReady(name)) throw new RouteNotLoaded(name);
     api = ROUTE_MODS[name].default({
       clarifications, datasets, diseases, diseaseById, notifyRows, scheduleItems, travelItems, today, now, units, vaccines,
-      actionsFor, ageDays, closedNow, finalizeSentences, jobStageNow, overviewChunks, poolFor, relatedQuestions, setRefusal, sourceOf, tenderStageNow, todayRt,
+      actionsFor, ageDays, closedNow, finalizeSentences, formMatch, jobStageNow, overviewChunks, poolFor, relatedQuestions, setRefusal, sourceOf, tenderStageNow, todayRt,
       lex, seen: seenZh,
     });
     routeApis.set(name, api);
@@ -1255,7 +1227,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
       // 第四十九輪（2026-10-14 Yulun 決定）：用藥、法律、媒體這三種拒答，若有官方 FAQ／服務頁正面回答了這一題（officialOver），改用它回答；
       // 其他拒答（急症、個人診斷、注入…）一律照舊。改答時第二次呼叫 answer() 只放行這三種規則、只用那一則單元的片段，
       // 回答不完整（被別的關卡拒答、沒有句子、出現別的來源）就退回原本的拒答
-      const off = !opts._official && !forceIntent && lang === 'zh-TW' && officialOver(q, hits, entities, view);
+      const off = !opts._official && !forceIntent && lang === 'zh-TW' && hits.every((r) => OFFICIAL_KINDS.has(r.kind)) && route('official').officialOver(q, hits, entities, view);
       if (off) {
         const { unit, block } = off;
         const r2 = answer(rawQuery, { ...opts, _official: off.ids });
@@ -1629,6 +1601,9 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     let gap = !NO_FACET_INTENTS.test(result.intent) && ASK_FACETS.find((f) => f.q.test(q) && !picked.some((p) => hasFacet(f, p.text)));
     const fill = gap && chunks.find((c) => (c.sentences ?? []).some((t) => hasFacet(gap, t)));
     if (fill) { sourceMap.set(fill.id, sourceOf(fill)); picked = [{ text: fill.sentences.find((t) => hasFacet(gap, t)), cite: [fill.id], chunk: fill }, ...picked].slice(0, view === 'pro' ? 5 : 4); gap = null; }
+    // 第九十九輪（#199 驗收）：「狂犬病疫苗多少錢」答到「公費」但沒有價格 ⇒ 照答，加註站內沒有價格（soft：不查無）
+    const CF = ASK_FACETS[0];
+    if (!gap && !NO_FACET_INTENTS.test(result.intent) && CF.q.test(q) && !picked.some((p) => CF.p.test(p.text))) gap = { ...CF, zh: '價格', en: 'prices', soft: 1 };
     picked = noteConflicts(picked, result);
     picked = markNotices(picked, result);
     finalizeSentences(result, picked, sourceMap);
@@ -1656,7 +1631,7 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
       result.guards.push({ kind: 'facet-gap', facet: gap.key });
       const about = !(D || V) || picked.some((p) => (p.chunk?.diseases ?? []).includes(D?.id) || (p.chunk?.vaccines ?? []).includes(V?.id));
       // 只有「費用」缺口在主題對時照答加註（狂犬病疫苗的劑數、對象仍有用）；症狀、傳染期、消毒是問題本身，缺了就查無
-      if (gap.key !== 'cost' || subj || isLowRelevance(result) || !about) {
+      if (!gap.soft && (gap.key !== 'cost' || subj) || isLowRelevance(result) || !about) {
         const top = chunks[0];
         setRefusal(result, 'no-match', 'ref.no-match.facet', [...(top ? [{ label: tr(LL, `看最相關的頁面：${top.docTitle ?? top.title.split(' · ')[0]}`, `Closest page: ${top.docTitle ?? top.title}`), href: top.url.replace(/#.*$/, ''), kind: 'link' }] : []), ...noMatchActions(LL)]);
         result.refusal.text = text; result.facetGap = gap.key;

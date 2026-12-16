@@ -100,7 +100,7 @@ export function enhanceImages(htmlStr, opts = {}) {
 export function md(markdown, opts = {}) {
   if (!markdown) return '';
   // 無障礙：程式碼區塊可能橫向溢出，鍵盤使用者要能 Tab 進去捲動（WCAG 2.1.1；axe scrollable-region-focusable）
-  let html = tableScope(enhanceImages(sanitize(marked.parse(cjkStrong(markdown))), opts).replace(/<pre>/g, '<pre tabindex="0">'));
+  let html = tableWrap(tableScope(enhanceImages(sanitize(marked.parse(cjkStrong(markdown))), opts).replace(/<pre>/g, '<pre tabindex="0">')));
   html = config.basePath ? html.replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${config.basePath}/`) : html;
   // 第七十五輪（檢測碼 HM1110103C、HM1240401C）：表情符號包 title；段落、清單、表格裡的行內連結補描述性 title（上下文＝本文件裡連結之前最近的標題）。
   // 本文件裡沒有標題可用的連結先不補，由 pages.mjs 對整頁再套一次（那時才知道頁面標題）。basePath 先補好，外站判斷才準。
@@ -124,6 +124,21 @@ export function tableScope(htmlStr) {
   return htmlStr
     .replace(/<thead>[\s\S]*?<\/thead>/g, (seg) => seg.replace(/<th(?![^>]*\bscope=)(?=[\s>])/g, '<th scope="col"'))
     .replace(/<tbody>[\s\S]*?<\/tbody>/g, (seg) => seg.replace(/<th(?![^>]*\bscope=)(?=[\s>])/g, '<th scope="row"'));
+}
+
+/**
+ * 第九十九輪（Grokbot 驗收：隱私權頁「本機儲存一覽」5 欄表格在 320 px 撐破版面）：Markdown 表格一律包在可左右捲動的容器裡。
+ * 容器要能用鍵盤聚焦才捲得動（WCAG 2.1.1；axe scrollable-region-focusable），所以給 tabindex="0" 與 role="region"；
+ * 名稱用表頭欄名組成——用同一個固定字樣，一頁有兩張表時會撞名（axe landmark-unique，第九十八輪 /developers/ 踩過）。
+ */
+export function tableWrap(htmlStr) {
+  if (!htmlStr.includes('<table')) return htmlStr;
+  return htmlStr.replace(/<table[\s\S]*?<\/table>/g, (t) => {
+    const cap = t.match(/<caption[^>]*>([\s\S]*?)<\/caption>/)?.[1];
+    const heads = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].slice(0, 4).map((m) => m[1]);
+    const label = String(cap ?? `表格：${heads.join('、')}`).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim().slice(0, 80);
+    return `<div class="c-tablewrap" role="region" tabindex="0" aria-label="${label}">${t}</div>`;
+  });
 }
 
 /** Markdown → 純文字（索引、摘要用） */

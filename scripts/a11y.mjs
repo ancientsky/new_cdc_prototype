@@ -48,6 +48,7 @@ export const PAGES = [
   '/admin/travel-levels/', // 第九十一輪：旅遊等級矩陣批次編輯（國家格子、等級 radio 群組、預覽）
   '/admin/audit/', '/admin/due/', '/admin/login/', // 第九十二輪：稽核查詢、審閱到期批次列、登入（同意規範對話框平常關著）
   '/developers/', '/transparency/', // 第九十八輪（#207）：寬表格的捲動容器要能用鍵盤聚焦（scrollable-region-focusable）；/developers/ 320 px 曾橫向溢出 5 px
+  '/policy/privacy/', // 第九十九輪（#206 驗收回歸）：「本機儲存一覽」5 欄表格在 320 px 溢出 47 px；Markdown 表格一律包可捲動容器（markdown.mjs tableWrap）
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 // 第四十八輪（#98）：新增「文字 200%／390」——390 px 寬、根字級放大到 200%（WCAG 1.4.4 放大文字＋1.4.10 Reflow 的實際合併情境）；

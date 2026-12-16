@@ -3272,3 +3272,17 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - **#207**：`.pf-table-wrap` 全加 `role="region" tabindex="0" aria-label`（用表格自己的名稱，避免與 `<section aria-labelledby>` 同名觸發 landmark-unique）；`.pf { overflow-wrap: break-word }`、`.pf-dl`／`.pf-bar-row` 窄螢幕版面；`scripts/a11y.mjs` 加掃 `/developers/`、`/transparency/`。
 - 待辦（資訊室／權責單位）：runner 連 data.cdc.gov.tw、pages.yml 重抓判斷改「當天未成功就重抓」（GitHub 排程延遲使 02 UTC 判斷 11/1–12/16 只命中 4 次）、核對 `ckanName`、三筆授權、26 筆資料集的真實檔案網址與資料字典（建議 Frictionless Table Schema）、答案引擎附「資料可能過時」。
 - 文件：docs/open-data-catalog.md、docs/a11y.md 第 14 節。測試：`tests/round98-data.test.mjs`。
+
+## 100. 第九十九輪：Grokbot 第六批驗收後的補修（2026-12-17）
+
+Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、#205、#208）、1 個新回歸（#206 的隱私權頁表格）。本輪補修：
+
+- **#206 回歸**：「本機儲存一覽」5 欄表格在 320 px 撐破版面 47 px。上一輪的全站 axe 掃描清單沒有這頁，所以沒擋下。修法不只修這頁：`scripts/lib/markdown.mjs` 的 `tableWrap` 把**所有** Markdown 表格包在 `.c-tablewrap`（`role="region" tabindex="0"`，名稱用表頭欄名組成，避免一頁兩張表撞名觸發 landmark-unique）；`scripts/a11y.mjs` 加掃 `/policy/privacy/`。
+- **#193**：比對個資前先把全形英數與 ＋－＠．（） 轉半形（中文標點不轉），身分證字號允許小寫開頭（`src/client/pii-mask.js`）。
+- **#199**：費用題的「價格」另判（`ASK_FACETS` cost 的 `p`）：答案只寫到公費、補助、沒有金額或「免費」⇒ 照答，加註「站內沒有○○的價格資訊」（soft 缺口，不查無）。
+- **#202**：`sourceOf` 為新聞稿／通函帶 `old`（發布逾 30 天），「相關程度較低」改列的連結清單也標「舊聞」。
+- **#208**：疾病主檔有、新站沒有疾病頁的疾病（漢他病毒、萊姆病…），答案動作不再連 `/diseases/{slug}/`（404），改連現行官網傳染病介紹；症狀意圖的「警示徵象」連結同樣要求有頁。
+- **#201**：清單項目抽出來單獨看要自足——`faq.child-fever-er` 每個危險徵兆項目寫明「立即就醫」或「撥 119」。教訓寫在 docs/content-governance-r98.md。
+- **#205**：程式能做的已做完；35 個資源的實際下載網址與資料字典要權責單位提供（docs/open-data-catalog.md §6.3），不由原型捏造。
+- **JS 預算**：補修讓引擎頁提問後合計 240.7 KB，超過 240 KB。沒有放寬，把第四十九輪的 `officialOver`（用藥／法律／媒體拒答前找官方 FAQ）搬成 `route-official.js`，core.js 先判斷命中的拒答規則全是這三種才載入，合計回到 239.6 KB。
+- 測試：`tests/round99-verify.test.mjs`。
