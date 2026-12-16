@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createNotifier, parseChatWebhook, buildChatMessage } from '../scripts/lib/gateway/notify.mjs';
+import { createNotifier, parseChatWebhook, buildChatMessage, chatRequest } from '../scripts/lib/gateway/notify.mjs';
 import { letterPush, clip, stripLetterPrefix, PUSH_TITLE_MAX, PUSH_BODY_MAX } from '../scripts/lib/letter-push.mjs';
 import { emitApi } from '../scripts/lib/emit-api.mjs';
 import { ENDPOINTS } from '../scripts/lib/openapi.mjs';
@@ -51,7 +51,7 @@ test('沒設 webhook：只寫 .local/outbox/gchat/，不連網；不再產生 Te
   assert.ok(saved.message.cardsV2);
 });
 
-test('有設 webhook：POST 到同一網址加 threadKey 與 messageReplyOption；失敗交給 onError（記稽核），不丟例外', async () => {
+test('有設 webhook：POST 到同一網址加 messageReplyOption，threadKey 放訊息本體 thread.threadKey（Google Chat 文件作法，不放網址）；失敗交給 onError（記稽核），不丟例外', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r86-'));
   const calls = [];
   const errors = [];
@@ -60,7 +60,8 @@ test('有設 webhook：POST 到同一網址加 threadKey 與 messageReplyOption�
   await new Promise((r) => setTimeout(r, 20));
   assert.equal(calls.length, 1);
   const u = new URL(calls[0].url);
-  assert.equal(u.searchParams.get('threadKey'), 'gw-9');
+  assert.equal(u.searchParams.get('threadKey'), null, 'threadKey 不放網址');
+  assert.deepEqual(JSON.parse(calls[0].init.body).thread, { threadKey: 'gw-9' });
   assert.equal(u.searchParams.get('messageReplyOption'), 'REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD');
   assert.equal(u.searchParams.get('token'), 't-456');
   assert.equal(calls[0].init.method, 'POST');
@@ -95,4 +96,16 @@ test('/v1/letters-push.json：只有通函、新到舊、每則都有 push；621
   const l622 = out.find((x) => x.letterNo === 622);
   assert.equal(l622.push.pushSource, 'editor');
   assert.ok(ENDPOINTS.some((e) => e[0] === '/v1/letters-push.json'));
+});
+
+test('chatRequest：同一案件同一個 thread.threadKey、不同案件不同；webhook 網址原本帶的 threadKey 會被拿掉，key、token 保留', () => {
+  const a1 = chatRequest(WEBHOOK, { threadKey: 'gw-1', body: { text: '送審' } });
+  const a2 = chatRequest(WEBHOOK, { threadKey: 'gw-1', body: { text: '核准' } });
+  const b = chatRequest(`${WEBHOOK}&threadKey=old`, { threadKey: 'gw-2', body: { text: '送審' } });
+  assert.equal(JSON.parse(a1.body).thread.threadKey, JSON.parse(a2.body).thread.threadKey);
+  assert.notEqual(JSON.parse(b.body).thread.threadKey, JSON.parse(a1.body).thread.threadKey);
+  const u = new URL(b.url);
+  assert.equal(u.searchParams.get('threadKey'), null);
+  assert.equal(u.searchParams.get('token'), 't-456');
+  assert.equal(JSON.parse(a1.body).text, '送審');
 });

@@ -22,6 +22,7 @@ import { buildSiteOutputs } from './vaxmap.mjs';
 import { taipeiMinute } from '../../src/client/vaxsites-rules.js';
 import { letterPush } from './letter-push.mjs';
 import { facilityCsv, FACILITY_KINDS } from '../../src/client/facility-rules.js';
+import { levelRows, levelsCsv, eventsCsv } from '../../src/client/travel-matrix-rules.js';
 import { REPORT_KINDS, FREQUENCIES, latestIssue, sortIssues } from '../../src/client/report-rules.js';
 const taipeiDate = (iso) => taipeiMinute(iso).slice(0, 10);
 
@@ -475,6 +476,9 @@ export function emitApi(fullSite, write) {
   put('v1/country-levels.json', cl.data ?? [], { provenance: cl.meta, lastModified: cl.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '各國疫情等級');
   // ARCHITECTURE 12.1：事件流（近 400 天，kind＝new／raised／lowered／lifted／renewed）與全球背景提醒
   const ce = snap(site.snapshots?.countryEvents);
+  // 第九十一輪（INT-08）：等級表的開放資料 CSV（現行建議一列一項＋近 400 天變化事件）。放在 /travel/ 底下而不是 v1/：理由同 vaccines/schedule.csv
+  write('travel/levels.csv', levelsCsv(levelRows(cl, site.master.countries)));
+  write('travel/level-changes.csv', eventsCsv(ce));
   put('v1/country-changes.json', ce.data ?? [], { provenance: ce.meta, changeSummary30: cl.meta?.changeSummary30 ?? null, lastModified: ce.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '旅遊疫情建議變化事件（新增、調升、調降、解除、重發；依日期降冪）');
   put('v1/country-background.json', cl.meta?.background ?? [], { backgroundRule: cl.meta?.backgroundRule ?? null, provenance: { mode: cl.meta?.mode ?? 'missing', fetchedAt: cl.meta?.fetchedAt ?? null, dataDate: cl.meta?.dataDate ?? null, sourceUrl: cl.meta?.sourceUrl ?? null }, lastModified: cl.meta?.fetchedAt?.slice?.(0, 10) ?? site.today }, {}, '全球背景提醒（同一疾病同一等級涵蓋 ≥ 50% 國家者，不逐國列出）');
   put('v1/datasets.json', published(c.datasets).map(strip), {}, {}, '資料目錄（CKAN 快照＋治理欄位）');

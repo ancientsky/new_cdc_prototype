@@ -22,6 +22,7 @@ import { interactiveProblems } from './interactives.mjs';
 import { facilityListProblems } from '../../src/client/facility-rules.js';
 import { reportSeriesProblems } from '../../src/client/report-rules.js';
 import { shortlinkProblems, tokenConflicts } from '../../src/client/shortlink-rules.js';
+import { travelRegionProblems } from '../../src/client/travel-matrix-rules.js';
 
 const SCHEMAS = path.join(ROOT, 'schemas');
 
@@ -142,6 +143,14 @@ export function validateSite(site) {
   vMaster('diseaseMaster', site.master.diseases, 'content/master/diseases.json');
   vMaster('glossaryTerm', site.master.glossary, 'content/master/glossary.json');
   vMaster('country', site.master.countries, 'content/master/countries.json');
+  // 第九十一輪：區域群組與行政區（形狀＋參照：成員要在國家主檔、行政區代碼要以國碼開頭且不重複）
+  {
+    const f = 'content/master/travel-regions.json';
+    const tr = site.master.travelRegions ?? { version: 1, groups: [], subdivisions: {} };
+    const v = ajv.compile({ $ref: 'https://cdc-prototype/schemas/master.json#/$defs/travelRegions' });
+    if (!v(tr)) for (const e of v.errors) push(f, `${e.instancePath} ${e.message}`);
+    for (const m of travelRegionProblems(tr, site.master.countries)) push(f, m);
+  }
   vMaster('bulletinCategory', site.master.bulletinCategories ?? [], 'content/master/bulletin-categories.json');
   for (const m of categoryProblems(site.master.bulletinCategories ?? [])) push('content/master/bulletin-categories.json', `[疫情報導分類] ${m}`);
   vMaster('scheduleItem', site.master.immunizationSchedule ?? [], 'content/master/immunization-schedule.json');

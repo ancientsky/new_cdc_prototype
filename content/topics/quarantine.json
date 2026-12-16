@@ -1,0 +1,153 @@
+{
+  "id": "topic.quarantine",
+  "type": "topic",
+  "title": "檢疫業務",
+  "owner": "unit.quarantine",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "國際港埠、海港、空港與國內港埠檢疫，港區衛生、屍體檢疫、檢疫法規與執行成果。",
+  "keywords": [
+    "檢疫",
+    "港埠檢疫",
+    "海港檢疫",
+    "空港檢疫",
+    "港區衛生",
+    "屍體檢疫"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「檢疫業務」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/KD2YdU8aMn2oY0DD38sfPg",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/KD2YdU8aMn2oY0DD38sfPg"
+  ],
+  "slug": "quarantine",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "檢疫組在機場與港口執行邊境檢疫，防止傳染病移入。本專區給航商、船務代理、港區業者與第一線執勤人員：**港埠檢疫**說明各類交通工具的檢疫程序，**港區衛生**提供病媒與環境管理建議。\n\n一般旅客入境須知請看[出國與入境](/travel/)。",
+  "links": [
+    {
+      "label": "國際港埠檢疫",
+      "href": "https://www.cdc.gov.tw/Category/List/MJh4SNDFF9IRVTVRuHqynA",
+      "status": "unchecked",
+      "group": "港埠檢疫"
+    },
+    {
+      "label": "海港檢疫",
+      "href": "https://www.cdc.gov.tw/Category/List/-XqBVxpoRGxKBslAohP9bg",
+      "status": "unchecked",
+      "group": "港埠檢疫"
+    },
+    {
+      "label": "空港檢疫",
+      "href": "https://www.cdc.gov.tw/Category/Page/JfdsveyhQBKGmBa98wISyw",
+      "status": "unchecked",
+      "group": "港埠檢疫"
+    },
+    {
+      "label": "國內港埠檢疫",
+      "href": "https://www.cdc.gov.tw/Category/Page/K1mG-IZu0p68oZOTIbw-wA",
+      "status": "unchecked",
+      "group": "港埠檢疫"
+    },
+    {
+      "label": "屍體檢疫",
+      "href": "https://www.cdc.gov.tw/Category/Page/Bf1tQ5WmVa46G6H79ln5DA",
+      "status": "unchecked",
+      "group": "港埠檢疫"
+    },
+    {
+      "label": "港區衛生",
+      "href": "https://www.cdc.gov.tw/Category/Page/KlgehfR1K6xGnTuRZNtp5g",
+      "status": "unchecked",
+      "group": "港區衛生與第一線"
+    },
+    {
+      "label": "港埠第一線執勤人員防疫相關建議",
+      "href": "https://www.cdc.gov.tw/Category/Page/9gK91kTYK-REdsh4Am-1ag",
+      "status": "unchecked",
+      "group": "港區衛生與第一線"
+    },
+    {
+      "label": "港埠衛生管理相關建議",
+      "href": "https://www.cdc.gov.tw/Category/Page/5ynmzH7XIhwi-e7aajGYiA",
+      "status": "unchecked",
+      "group": "港區衛生與第一線"
+    },
+    {
+      "label": "檢疫法規",
+      "href": "https://www.cdc.gov.tw/Category/MPage/DjqkYoYQQCO2xFcYvvBP1A",
+      "status": "unchecked",
+      "group": "法規與成果"
+    },
+    {
+      "label": "檢疫業務執行成果報表",
+      "href": "https://www.cdc.gov.tw/Category/MPage/xl_b0qsUVu1l3vw2eVex-w",
+      "status": "unchecked",
+      "group": "法規與成果"
+    },
+    {
+      "label": "出國與入境（旅客須知）",
+      "href": "/travel/",
+      "group": "旅客資訊"
+    }
+  ],
+  "contentIds": [],
+  "i18n": {
+    "en": {
+      "title": "Quarantine services",
+      "summary": "Port, seaport, airport and domestic port quarantine, port sanitation, remains quarantine, regulations and results."
+    }
+  }
+}

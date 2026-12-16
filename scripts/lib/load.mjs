@@ -47,6 +47,8 @@ export function loadSite(config) {
     // 疫苗接種時程表（時程地圖與答案引擎的年齡查詢用；ARCHITECTURE 18.1）
     immunizationSchedule: readJSON(path.join(CONTENT, 'master/immunization-schedule.json'), []),
     countries: readJSON(path.join(CONTENT, 'master/countries.json'), []),
+    // 第九十一輪：旅遊等級後台的區域群組（新南向、申根…）與分區建議用的一級行政區（中國省份、美國州）
+    travelRegions: readJSON(path.join(CONTENT, 'master/travel-regions.json'), { version: 1, groups: [], subdivisions: {} }),
     glossary: readJSON(path.join(CONTENT, 'master/glossary.json'), []),
     reviewPeriods: readJSON(path.join(CONTENT, 'master/review-periods.json')),
     // 第三十五輪：疫情報導分類主檔（官網左側分類；後台「分類管理」可加）；沒有檔時用 bulletin-rules 的預設
@@ -102,6 +104,9 @@ export function loadSite(config) {
     ckan: readJSON(path.join(SNAPSHOTS, 'ckan-packages.json'), { meta: { mode: 'missing' }, data: [] }),
     // 第四十三輪：國際重要疫情資訊匯入紀錄（scripts/lib/intl-epidemic.mjs；治理引擎據此產生 intl-feed-held／intl-feed-unmapped 待辦）
     intlImport: readJSON(path.join(SNAPSHOTS, 'intl-epidemic-import.json'), { version: 1, lastRun: null, history: [] }),
+    // 第九十一輪：旅遊等級調整紀錄與預約中的批次（scripts/lib/travel-level-publish.mjs、travel-level-schedule.mjs）；/admin/travel-levels/ 讀它
+    travelLevelRecord: readJSON(path.join(SNAPSHOTS, 'travel-level-changes.json'), { lastRun: null, history: [] }),
+    travelLevelScheduled: readJSON(path.join(SNAPSHOTS, 'travel-level-scheduled.json'), { version: 1, pending: [], done: [] }),
     // 第五十七輪：登革熱地圖 summary＋manifest 子集（scripts/fetch-data.mjs 的 importDenguemap；疾病頁疫情小卡讀它，過期規則在 _denguemap.mjs）
     denguemap: readJSON(path.join(SNAPSHOTS, 'denguemap-summary.json'), { mode: 'missing', fetchedAt: null, sourceUrl: null, manifest: null, summary: null }),
     // 第八十輪：疫苗地圖院所＋庫存快照（scripts/lib/vaxmap.mjs 的 importVaxmap）；emitApi 切成 v1/vaccine-sites/，疫苗頁「附近接種點」讀它

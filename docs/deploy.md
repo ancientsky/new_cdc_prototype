@@ -43,6 +43,8 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 | `PAGEFIND_RECALL_MIN` | `0.98` | 自我檢查的召回下限；低於它時 `--check`／CI 建置失敗（§12.5） |
 | `ASK_DATA_BUDGET_KB` | `460`（2026-12-15 由 445 調高，見 §15.3 調整紀錄） | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
 | `INTL_FEED_URL` | 空 | **只給 `npm run fetch`（CI 從 secrets 帶入）**：疫情中心國際疫情資料庫的匯出網址（交換格式 v1 或 CSV）；空＝維持現行官網 `TravelEpidemic/ExportJSON`。可能是內網位址：不寫進快照、不印進 log（第四十三輪，docs/intl-epidemic.md） |
+| `GOOGLE_CHAT_DIGEST_WEBHOOKS` | 空 | 每日待辦彙整（`npm run digest:daily -- --send`）的各單位聊天室：JSON `{"unit.xxx": "https://chat.googleapis.com/…"}`；沒設的單位改送 `GOOGLE_CHAT_WEBHOOK`。等同密碼，放祕密管理（第九十二輪，docs/admin-governance.md §5） |
+| `TRAVEL_LEVEL_SCHEDULER` | （開） | `off` 關閉 `scripts/serve.mjs` 內建的旅遊等級預約檢查（每小時一次）；正式環境改由排程器跑 `npm run travel-levels:due`（第九十一輪，docs/travel-levels-admin.md §3） |
 | `INTL_FEED_TOKEN` | 空 | 兩個用途：(1) `npm run fetch`／`npm run intl:import <URL>` 拉取時當 `Authorization: Bearer`；(2) 閘道的推送端點 `POST /api/intl-epidemic` 驗證中心送來的 Bearer，沒設時端點回 503。CI 放 GitHub secrets（或 GitLab CI 的 masked variable），閘道放主機的祕密管理；拉與推建議用不同的值（正式上線時可拆成兩個變數） |
 
 `--today=YYYY-MM-DD` 參數效果同 `BUILD_TODAY`。**所有連結都必須經 `ctx.url()`（伺服器端）或 `window.CDC.url()`（瀏覽器端）產生**，直接寫死 `/xxx` 會在子路徑部署時壞掉。
@@ -517,6 +519,10 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 署長信箱 | `forms.directorMailbox` | `FORM_DIRECTOR_MAILBOX_ENDPOINT`、`_MODE`、`FORM_DIRECTOR_MAILBOX_PETITION_URL` | `mock`｜`post`｜`link`（建議） |
 | 電子報 | `forms.newsletter` | `FORM_NEWSLETTER_ENDPOINT`、`FORM_NEWSLETTER_MODE` | `mock`｜`post` |
 | 疫苗地圖院所資訊有誤回報（第八十三輪） | `forms.siteReport`（收件 `unit.it` 資訊室，Yulun 2026-12-15 決定；改收件單位只改 `receiver`） | `FORM_SITE_REPORT_ENDPOINT`、`FORM_SITE_REPORT_MODE` | `mock`｜`post`。**不收個資**（只有院所代碼、錯誤類型、說明），告知區塊不列個資法權利；見 [map-integration.md](map-integration.md) §2.3 |
+| 檔案應用線上申請（第九十四輪） | `forms.archivesApply`（收件 `unit.secretariat` 秘書室，推定待確認） | `FORM_ARCHIVES_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 預防接種受害救濟線上申請（第九十四輪） | `forms.vicpApply`（實際由接種所在地衛生局受理；`receiver` 寫彙辦的急性傳染病組） | `FORM_VICP_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 救濟申請進度查詢（第九十四輪） | `forms.vicpStatus`；端點收 `{ form, caseNo, check }`，回 `{ ok, caseNo, stage, dates[], bureau, note }`，查不到或不符一律 `{ ok:false }` | `FORM_VICP_STATUS_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 署長信箱滿意度問卷（第九十四輪） | `forms.mailboxSurvey`（不收個資） | `FORM_MAILBOX_SURVEY_ENDPOINT`、`_MODE` | `mock`｜`post` |
 
 - 只給 `ENDPOINT`、不給 `MODE` ⇒ 自動為 `post`。端點必須是 `https://`（本機測試可用 `http://localhost`）。設定矛盾（`post` 沒端點、`link` 沒陳情系統網址、有端點卻設 `mock`）會讓建置失敗，不會默默退回模擬。
 - 例：`FORM_DIRECTOR_MAILBOX_MODE=link FORM_DIRECTOR_MAILBOX_PETITION_URL=https://（陳情系統） npm run build`。
@@ -531,7 +537,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 方法 | `POST {endpoint}`，`Accept: application/json` |
 | 本文（沒有附件） | `Content-Type: application/json`：`{ form, submissionId, submittedAt, lang, page, fields: { 欄位名: 值 } }`，報名另有 `jobId`、`jobTitle`。`form` 為 `careers-apply`、`director-mailbox` 或 `site-report`（院所資訊有誤回報，`fields` 只有 `code`、`type`、`note`） |
 | 本文（有附件） | `multipart/form-data`：表單原欄位與檔案，另有 `_meta` 欄位放上面的 JSON |
-| 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者 |
+| 成功 | `2xx` ＋ `{ ok: true, receiptNo?: string, message?: string }`；`receiptNo` 會顯示給使用者。**一定要有 `ok: true`**：2xx 但本文空白、是 HTML、或沒有 `ok: true`，頁面一律當作沒送成（線上申請頁顯示「收件系統沒有確認收到」，多語表單沿用 `form.err`），保留填寫內容、不顯示「已收到」、不自動重送 |
 | 驗證失敗 | `4xx` ＋ `{ ok: false, message }`；頁面顯示訊息、保留填寫內容，**不會自動重送** |
 | 去重 | `submissionId`（UUID）是冪等鍵，同一 id 只能收一次——瀏覽器送不出 fetch（網路錯誤、CORS 尚未設定）時會改用一般表單 POST 帶同一個 id 再送 |
 | 一般表單 POST | 欄位同上加 `submissionId`；端點回自己的 HTML 收件頁（沒有 JS 的瀏覽器也走這條） |
@@ -2407,7 +2413,8 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 署內不用 Teams（Yulun 2026-12-14），身分與協作是 Google Workspace，所以原型第三十輪寫的 Teams Adaptive Card 正式環境用不到。改成 Google Chat 的 Incoming Webhook：
 
 - **不需要 OAuth、不需要服務帳號。** 聊天室管理員在「應用程式與整合 → Webhook」產生一個網址，閘道 POST JSON 過去即可。祕密就是那個網址（含 `key` 與 `token`），所以只放環境變數 `GOOGLE_CHAT_WEBHOOK`，不寫進設定檔、不印到 log。
-- **同一件送審串成一個討論串。** 閘道用送審編號當 `threadKey`，並帶 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`：送審、部分核准、退回、核准上線都回在同一串，審核人點開就看到來龍去脈，而不是聊天室裡一則一則散落。
+- **同一件送審串成一個討論串。** 閘道用送審編號當討論串鍵，放在訊息本體 `thread.threadKey`（Google Chat Webhook 文件的作法；網址上的 `threadKey` 參數是舊式，2026-12-16 依回饋改掉），網址只加 `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD`：送審、部分核准、退回、核准上線都回在同一串，審核人點開就看到來龍去脈，而不是聊天室裡一則一則散落。每日待辦（`npm run digest:daily`）用同一個 `chatRequest()`。
+- **交接前要用真的 Webhook 驗一次。** 原型沒有真的聊天室可測：請在測試聊天室設 `GOOGLE_CHAT_WEBHOOK`，送審→核准同一件，確認兩則在同一串；再送另一件，確認另開一串。
 - **網址打錯會拒絕啟動。** 閘道只接受 `https://chat.googleapis.com/v1/spaces/…/messages?key=…&token=…`；主機不對、少了 token 都直接丟錯（`parseChatWebhook`）。這是為了避免設定錯誤時把內容標題與後台連結送到別的主機。
 - **送不出去不擋送審。** 通知是「提醒」，不是流程的一部分：審核人在後台「待我審核」一樣看得到。送失敗只記一筆稽核 `notify-failed`（只記 HTTP 狀態碼，不記網址）。
 
@@ -2477,6 +2484,15 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 
 > 教訓：RSS 閱讀器與轉載網站不會跟著改網址，舊網址一旦 404，訂閱者只會看到「這個頻道不再更新」，不會知道新站有新頻道。RSS 網址要和網頁網址一樣列進移轉清單、一樣 301。
 
+## 38. 第九十四輪：GA4 與同意模式
+
+| 環境變數 | 值 | 說明 |
+| --- | --- | --- |
+| `GA4_MEASUREMENT_ID` | 空（預設）或 `G-XXXXXXX` | 空 ⇒ 不輸出任何統計程式、CSP 不加來源。有值 ⇒ 每頁上方出現同意橫幅，按「同意統計」後才載入 gtag.js；CSP 自動加 `www.googletagmanager.com`（script、connect、img）與 `*.google-analytics.com`、`*.analytics.google.com`（connect、img）。格式錯誤建置失敗。 |
+| `ANALYTICS_CONSENT_DEMO` | `on` | 沒有 GA4 編號也顯示橫幅（給同事看樣子），不載入任何東西。 |
+
+上線前要做：隱私權政策補上「統計用 Cookie」段落（公關室、資訊室），GA4 資源設定關閉 Google 信號與廣告個人化。完整說明見 [online-apply.md](online-apply.md) §5。
+
 ## 40. AI 輔助端點：影音逐字稿、摘要、圖片替代文字（第九十輪）
 
 寫入閘道新增 `/api/gateway/ai/*`。沒設任何服務時全部為 `off`（後台按鈕會引導改用字幕檔或手動填寫），所以**不設也能上線**；要啟用時設下列環境變數（祕密放金鑰保管服務，不進 Git）：
@@ -2492,3 +2508,4 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 - 閘道主機要能連出：`oauth2.googleapis.com`、`www.googleapis.com`（YouTube）、`ASR_URL` 與 `AI_LLM_URL` 的主機。
 - 稽核事件 `ai-assist`：op、provider、bytes、ms，不記內容。
 - 為什麼這樣設計、建議自架語音辨識的理由、上線前實測清單：見 [media-ai-assist.md](media-ai-assist.md) §6、§7。
+

@@ -28,6 +28,8 @@ export const PAGE_RULES = {
   'ai-status': ['platform', 'governance'],
   eval: ['governance', 'platform', 'chief-editor'],
   glossary: ['governance', 'editor', 'reviewer', 'chief-editor', 'platform', 'situation-publisher'],
+  // 第九十二輪（SEC-20）：稽核紀錄查詢只給平台管理與治理幕僚（閘道 GET /audit 同一規則：audit-rules.js canQueryAudit）
+  audit: ['platform', 'governance'],
 };
 /** 不需登入的後台頁 */
 export const PUBLIC_ADMIN_PAGES = ['login'];
@@ -89,7 +91,20 @@ export function canActAsUnit(s, unitId) {
 export const roleLabels = (s) => (s?.roles ?? []).map((r) => ROLES[r]?.label ?? r);
 
 /** 稽核事件（append-only；正式環境寫到集中式日誌，不可被使用者自己刪） */
-export const AUDIT_EVENTS = ['login', 'logout', 'denied', 'unit-switch', 'expired'];
+export const AUDIT_EVENTS = ['login', 'logout', 'denied', 'unit-switch', 'expired', 'consent'];
+
+/* ───────── 第九十二輪（BE-05）：首次登入同意使用規範 ─────────
+ * 規範改版就把 CONSENT_VERSION 往前推，所有人下次登入都要重新同意。同意紀錄寫稽核（閘道 POST /consent；示範站寫本機稽核）。 */
+export const CONSENT_VERSION = '2026-12';
+export const CONSENT_TERMS = [
+  { h: '帳號只限本人使用', p: '不得借給他人或共用；離職、調職時由人事與資訊室停用。' },
+  { h: '所有操作都會留下稽核紀錄', p: '登入、儲存、送審、核准、上線與查詢都會記錄帳號、時間與動作，至少保存一年，供資安稽核查閱。' },
+  { h: '保護個人資料', p: '不在內容、說明、附件或調整原因中放入民眾或同仁的個人資料；名單類資料依個資規範處理。' },
+  { h: '對外發布須經權責單位', p: '只發布自己單位權責範圍內的內容，依審核流程上線；發現錯誤立即通報並修正。' },
+  { h: 'AI 產生的內容要人工確認', p: 'AI 初稿、摘要與翻譯都要人工核對後才能送審，不可直接上線。' },
+];
+/** 這個帳號是否已同意目前版本。consents：{ [sub]: { version, at } } */
+export const hasConsent = (consents, sub, version = CONSENT_VERSION) => !!sub && consents?.[sub]?.version === version;
 export function auditEntry(kind, s, detail = '', now = Date.now()) {
   if (!AUDIT_EVENTS.includes(kind)) throw new Error(`unknown audit event ${kind}`);
   return { at: new Date(now).toISOString(), kind, sub: s?.sub ?? null, name: s?.name ?? null, unit: s?.unit ?? null, roles: s?.roles ?? [], detail: String(detail ?? '') };

@@ -1,0 +1,111 @@
+{
+  "id": "topic.nhcc",
+  "type": "topic",
+  "title": "國家衛生指揮中心（NHCC）",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "國家衛生指揮中心的設立緣起、中央／區域／地方三層運作架構與空間設備介紹。",
+  "keywords": [
+    "國家衛生指揮中心",
+    "NHCC",
+    "流行疫情指揮中心",
+    "指揮官",
+    "事故指揮系統"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「國家衛生指揮中心（NHCC）」欄目",
+        "url": "https://www.cdc.gov.tw/Category/MPage/6CJ7RCriP1wF4BmtgAhKuA",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/MPage/6CJ7RCriP1wF4BmtgAhKuA"
+  ],
+  "slug": "nhcc",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "國家衛生指揮中心（National Health Command Center, NHCC）在 2003 年 SARS 之後設立，作為中央與區域、地方直接聯繫的防疫指揮據點。它整合**中央流行疫情指揮中心**、**生物病原災害中央災害應變中心**與**反生物恐怖攻擊指揮中心**的功能。",
+  "blocks": [
+    {
+      "key": "origin",
+      "heading": "為什麼要有指揮中心",
+      "markdown": "SARS 疫情考驗了政府在防疫動員時的危機處理能力。NHCC 希望在統一的指揮系統下，有效應變流行疫病、生物病原災害、生物恐怖攻擊與緊急醫療等災難，並提供決策者完整的疫情與資源資訊。"
+    },
+    {
+      "key": "structure",
+      "heading": "運作架構：地方、區域、中央三層",
+      "markdown": "中心以國際通用的事故指揮系統（Incident Command System）為基礎，並參考 SARS 應變經驗訂出標準作業程序。\n\n1. 發生疫情時，由各級衛生單位研判。\n2. 由縣市首長（地方）或行政院（區域、中央）決定是否啟動指揮中心，並指派指揮官。\n3. 指揮官決定啟動層級與整體運作；疫情趨緩後，由指揮官建議、再由縣市首長或行政院決定解除。"
+    },
+    {
+      "key": "space",
+      "heading": "空間與設備",
+      "markdown": "中心設在疾病管制署七樓，有協調指揮中心、疫情中心、指揮官室、幕僚討論室、媒體訊息室與機房等空間，並以視訊會議、衛星訊號接收、熱線電話與資訊展示平台串連各區域指揮中心、衛生局與各部會。"
+    }
+  ],
+  "links": [
+    {
+      "label": "現行官網 NHCC 介紹（含架構圖與空間照片）",
+      "href": "https://www.cdc.gov.tw/Category/MPage/6CJ7RCriP1wF4BmtgAhKuA",
+      "status": "unchecked"
+    },
+    {
+      "label": "疾管署沿革",
+      "href": "/about/history/"
+    }
+  ],
+  "contentIds": [
+    "page.history"
+  ],
+  "i18n": {
+    "en": {
+      "title": "National Health Command Center (NHCC)",
+      "summary": "Origin, three-tier structure and facilities of the National Health Command Center."
+    }
+  }
+}

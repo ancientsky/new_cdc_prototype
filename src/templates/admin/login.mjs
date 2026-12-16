@@ -2,7 +2,7 @@
 // 存進瀏覽器 localStorage（cdc.admin.session），其他後台頁由 common.js 檢查。正式環境的設計見 docs/admin-auth.md。
 import { html } from '../../../scripts/lib/render.mjs';
 import { adminMeta, dataScript } from './_partials.mjs';
-import { DEMO_ACCOUNTS, ROLES, ROLE_ORDER, SESSION_HOURS, IDLE_MINUTES, PAGE_RULES, CROSS_UNIT_ROLES } from '../../client/admin/auth-rules.js';
+import { DEMO_ACCOUNTS, ROLES, ROLE_ORDER, SESSION_HOURS, IDLE_MINUTES, PAGE_RULES, CROSS_UNIT_ROLES, CONSENT_TERMS, CONSENT_VERSION } from '../../client/admin/auth-rules.js';
 export { layout } from './_layout.mjs';
 
 export function pages() { return [{ path: '/admin/login/', props: {}, noindex: true }]; }
@@ -51,8 +51,18 @@ export function render(ctx) {
   <p><button type="button" class="adm-btn adm-btn--ghost" id="lg-audit-clear">清除本機稽核（示範）</button></p>
 </section>
 </div>
+<dialog id="lg-consent" class="adm-consent" aria-labelledby="lg-consent-h" aria-describedby="lg-consent-d">
+  <form method="dialog" id="lg-consent-form">
+    <h2 id="lg-consent-h">第一次登入：請閱讀後台使用規範</h2>
+    <p id="lg-consent-d">歡迎使用疾管署網站內容管理後台。開始工作前，請確認以下五點（規範版本 ${CONSENT_VERSION}；改版時會再請你確認一次）。</p>
+    <ol class="adm-consent__list">${CONSENT_TERMS.map((t) => html`<li><strong>${t.h}</strong><span>${t.p}</span></li>`)}</ol>
+    <label class="adm-check adm-consent__agree"><input type="checkbox" id="lg-consent-ok" aria-describedby="lg-consent-err"> 我已閱讀並同意遵守以上規範</label>
+    <p class="adm-hint" id="lg-consent-err" role="alert" hidden>請先勾選「我已閱讀並同意」。</p>
+    <div class="adm-actions"><button type="submit" class="adm-btn" value="agree" id="lg-consent-yes">同意並開始使用</button><button type="submit" class="adm-btn adm-btn--ghost" value="decline" formnovalidate>不同意，登出</button></div>
+  </form>
+</dialog>
 ${dataScript('lg-accounts', DEMO_ACCOUNTS)}
 ${dataScript('lg-units', Object.fromEntries(site.master.units.map((u) => [u.id, u.name])))}`;
 }
 
-const PAGE_NAMES = { review: '複核區', situation: '疫情發布', 'intl-epidemic': '國際疫情匯入', 'ai-status': 'AI 開關', eval: '評估', glossary: '詞彙主檔' };
+const PAGE_NAMES = { review: '複核區', situation: '疫情發布', 'intl-epidemic': '國際疫情匯入', 'ai-status': 'AI 開關', eval: '評估', glossary: '詞彙主檔', audit: '稽核紀錄' };

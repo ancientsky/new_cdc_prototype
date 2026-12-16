@@ -16,7 +16,7 @@
     "links": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "object", "required": ["label", "href"], "properties": { "label": { "type": "string" }, "href": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" }, "external": { "type": "boolean" }, "note": { "type": "string" }, "lastCheckedAt": { "type": "string", "format": "date" }, "status": { "enum": ["ok", "broken", "unchecked"] } } }
+      "items": { "type": "object", "required": ["label", "href"], "properties": { "label": { "type": "string" }, "href": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/)" }, "external": { "type": "boolean" }, "note": { "type": "string" }, "lastCheckedAt": { "type": "string", "format": "date" }, "status": { "enum": ["ok", "broken", "unchecked"] }, "group": { "type": "string", "minLength": 1, "maxLength": 20, "description": "第九十三輪：連結分組名稱（例：法規、教育訓練）。有分組的專區頁會出現「快速跳到」分組膠囊，同組連結請放在一起" } } }
     },
     "blocks": {
       "type": "array",

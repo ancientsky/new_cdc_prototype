@@ -292,3 +292,20 @@ test('送出契約（form-post.js）：JSON 本文含 form／submissionId／fiel
   const net = await sendToEndpoint('https://x.gov.tw/', {}, { form: 'f' }, { fetchFn: async () => { throw new TypeError('Failed to fetch'); } });
   assert.deepEqual([net.ok, net.error], [false, 'network']); assert.ok(net.submissionId, '備援送出沿用同一個 submissionId（端點據以去重）');
 });
+
+test('送出契約：2xx 但沒有明確 ok: true（空白、HTML 維護頁、{}、ok 非 true）一律 unconfirmed，頁面不可顯示「已收到」', async () => {
+  const resp = (json) => async () => ({ ok: true, status: 200, json });
+  const cases = [
+    ['空白', async () => { throw new SyntaxError('Unexpected end of JSON input'); }],
+    ['HTML', async () => { throw new SyntaxError('Unexpected token <'); }],
+    ['空物件', async () => ({})],
+    ['ok 是字串', async () => ({ ok: 'true' })],
+    ['只有 receiptNo', async () => ({ receiptNo: 'X-1' })],
+  ];
+  for (const [name, json] of cases) {
+    const r = await sendToEndpoint('https://x.gov.tw/', { a: '1' }, { form: 'f' }, { fetchFn: resp(json) });
+    assert.deepEqual([r.ok, r.error, r.status], [false, 'unconfirmed', 200], name);
+  }
+  // 線上申請（中文頁）顯示專用的「沒有確認收到」；多語表單沿用 form.err（引擎頁 JS 預算已滿，不加新的多語字串）
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/client/online-apply.js'), 'utf8'), /r\.error === 'unconfirmed'/);
+});

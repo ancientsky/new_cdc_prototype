@@ -1,0 +1,42 @@
+{
+  "id": "service.archives-application",
+  "type": "service",
+  "title": "檔案應用申請",
+  "owner": "unit.secretariat",
+  "steward": "秘書室檔案管理承辦人",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 12,
+  "status": "published",
+  "audience": ["public", "professional"],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": { "requested": true, "approvedBy": "unit.oasis", "approvedAt": "2026-12-15" },
+  "languages": { "zh-TW": { "status": "source" }, "en": { "status": "none" }, "ja": { "status": "none" }, "tl": { "status": "none" }, "vi": { "status": "none" }, "id": { "status": "none" }, "th": { "status": "none" } },
+  "summary": "依檔案法申請閱覽、抄錄或複製疾管署保存的機關檔案。可線上填寫申請，秘書室受理後通知您閱覽時間或複製費用。",
+  "keywords": ["檔案應用", "檔案法", "機關檔案", "閱覽", "抄錄", "複製", "檔號"],
+  "verification": {
+    "status": "pending",
+    "note": "本頁流程與處理天數依檔案法一般規定整理，尚待秘書室確認；複製費用依機關收費標準。",
+    "pendingItems": ["處理天數與通知方式", "收費標準連結", "線上申請收件系統（目前為原型模擬）"]
+  },
+  "slug": "archives-application",
+  "serviceType": "data-request",
+  "whoCanApply": ["一般民眾（本人）", "代理人", "學術研究人員", "法人、團體"],
+  "introMarkdown": "疾管署保存的**機關檔案**（公文、會議紀錄、計畫文件等），民眾可依《檔案法》申請**閱覽、抄錄或複製**。\n\n- 先到機關檔案目錄查詢網找檔號；找不到也可以寫檔案名稱或主題。\n- 涉及個人隱私、營業秘密或依法應保密的內容，可能部分遮蔽或不提供，秘書室會說明理由。\n- 身分證明文件在閱覽或取件時核對，線上申請不用填身分證號。",
+  "requiredDocuments": ["申請人身分證明文件（閱覽或取件時出示）", "代理人另附委託書", "法人、團體另附登記證明與代表人證明"],
+  "steps": [
+    { "title": "線上填寫申請", "text": "列出要申請的檔案、應用方式與目的，留下聯絡方式。", "who": "申請人", "days": 0 },
+    { "title": "秘書室受理與審核", "text": "確認檔案是否可提供、是否需遮蔽，並通知閱覽時間或複製費用。", "who": "秘書室", "days": 15 },
+    { "title": "閱覽或取件", "text": "依通知時間到署閱覽，或繳費後取得複製品；當場核對身分。", "who": "申請人、秘書室", "days": 7 }
+  ],
+  "applyUrl": "/apply/archives-application/online/",
+  "slaDays": 30,
+  "fee": "閱覽免費；複製依機關收費標準",
+  "legalBasis": ["檔案法第 17 條至第 19 條", "檔案法施行細則"],
+  "forms": [
+    { "label": "線上申請", "href": "/apply/archives-application/online/", "format": "網頁", "machineReadable": false },
+    { "label": "機關檔案目錄查詢網", "href": "https://near.archives.gov.tw/", "format": "網頁", "machineReadable": false, "status": "unchecked" }
+  ],
+  "contact": "疾病管制署秘書室（總機 02-2395-9825）"
+}
