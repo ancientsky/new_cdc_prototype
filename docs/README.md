@@ -1,6 +1,6 @@
 # docs/ 文件索引
 
-> 第七十一輪（2026-11-12）新增。`docs/` 有 47 份文件，這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
+> 第七十一輪（2026-11-12）新增。`docs/` 有 58 份文件（2026-12-16 盤點時補上漏列的 10 份），這裡用兩種方式找：**給誰看**（第 1 節，每份只列一次，放在最主要的讀者底下）與**主題**（第 2 節，同一份可出現在多個主題）。
 > 系統現在長什麼樣、哪個子系統的規則在哪一節，先看 [ARCHITECTURE.md](../ARCHITECTURE.md) §0.5「現況地圖」；測試檔在哪，看 [tests/README.md](../tests/README.md)。
 > 新增一份文件時，請在第 1 節與第 2 節各加一行。
 
@@ -35,6 +35,10 @@
 | [topic-hubs.md](topic-hubs.md) | 舊站欄目搬成十個專區、連結分組與「現行官網」標示（第九十三輪） |
 | [online-apply.md](online-apply.md) | 線上申請四頁（檔案應用、救濟申請與進度、滿意度問卷）與 GA4 同意模式（第九十四輪） |
 | [shortlinks.md](shortlinks.md) | 短網址 at.cdc.gov.tw（第七十八輪）：為什麼保留 at 網域、302、存內容 id、不用第三方；舊碼匯入、後台產生、QR code、部署與上線前資訊室工作 |
+| [facilities.md](facilities.md) | 院所名單型別（第八十八輪）：承辦人上傳 CSV 就有可篩選、可下載的名單頁與 JSON，為什麼整份替換 |
+| [reports.md](reports.md) | 定期報告與公開揭露（第八十九輪）：一個系列一筆內容、後台加一期、疫情週規則、逾期提醒 |
+| [travel-levels-admin.md](travel-levels-admin.md) | 旅遊疫情建議等級後台（第九十一輪）：矩陣批次編輯、預約上架、中英同編、區域群組、開放資料 CSV |
+| [foreign-worker-health-check.md](foreign-worker-health-check.md) | 受聘僱外國人定期健檢日期查詢（第九十輪，舊站缺口）：計算規則、月底差異待檢疫組確認、七語與行事曆 |
 
 ### 1.4 資訊室（部署、維運與資安）
 
@@ -56,6 +60,12 @@
 | [denguemap-integration.md](denguemap-integration.md) | 與登革熱地圖整合：深連結、疫情小卡、專區嵌入、CSP 與排程 |
 | [vaxmap-integration.md](vaxmap-integration.md) | 與疫苗及流感藥劑地圖（vaxmap-next）整合的四層做法與時程 |
 | [data-refresh-2026-12.md](data-refresh-2026-12.md) | 示範資料更新到 2026-12-14：官方來源與端點（列表頁、ExportJSON、RSS 只有 10 則）、真實與示意對照、缺口、為什麼不用搜尋摘要 |
+| [demo-clock.md](demo-clock.md) | 示範時鐘（第八十一輪）：原型的「今天」只寫在一處、怎麼換日、為什麼用到期日重新審閱而不整批平移 |
+| [map-integration.md](map-integration.md) | 新官網 × 登革熱地圖 × 疫苗地圖（第八十至八十三輪）：我的縣市、附近接種點、地圖面板、嵌入與雙向同步、院所資訊回報 |
+| [admin-governance.md](admin-governance.md) | 後台治理（第九十二輪）：稽核查詢、首次登入同意、ODS 匯出、批次重新審閱與封存、裝置預覽、每日待辦彙整 |
+| [security-audit.md](security-audit.md) | 全站白箱安全稽核（第七十三輪）：發現、修正與資訊室要完成的 GitHub／主機設定 |
+| [content-html-safety.md](content-html-safety.md) | 內容 HTML 與連結安全：白名單淨化與連結協定兩道防線 |
+| [node-upgrade.md](node-upgrade.md) | Node.js 版本（第七十四輪）：怎麼決定升、怎麼驗、怎麼跟 |
 
 ### 1.5 OASIS（AI推動辦公室）：治理與評估
 
@@ -89,15 +99,15 @@
 | 主題 | 文件 |
 | --- | --- |
 | 治理與內容模型 | governance-model.md、assets-policy.md、architecture-decisions.md、plan-supplement.md |
-| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、bulletin.md、pdf-ingest.md、media-ai-assist.md、shortlinks.md |
+| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、admin-governance.md、bulletin.md、pdf-ingest.md、media-ai-assist.md、shortlinks.md、facilities.md、reports.md、travel-levels-admin.md |
 | 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md、webmcp.md |
 | 多語 | i18n.md、guide-public.md |
 | 介面、導覽與無障礙 | architecture-ux-review.md、navigation.md、a11y.md、interactives.md |
-| 部署與 CI | deploy.md、ci-cd-overview.md、ci-scaling.md、performance-lighthouse.md、git-platform-choice.md |
-| 資安與個資 | attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、deploy.md（§9、§10、§30–§32） |
-| 舊站移轉 | migration-playbook.md、migration-handover.md、legacy-import.md、topic-hubs.md、transition-faq.md、shortlinks.md |
-| 各專區與外部系統 | bulletin.md（疫情報導）、immunization-ia.md（預防接種）、intl-epidemic.md（國際疫情）、denguemap-integration.md、vaxmap-integration.md |
-| 示範資料與官方來源 | data-refresh-2026-12.md、intl-epidemic.md（§10 真實端點） |
+| 部署與 CI | deploy.md、ci-cd-overview.md、ci-scaling.md、performance-lighthouse.md、git-platform-choice.md、node-upgrade.md |
+| 資安與個資 | security-audit.md、content-html-safety.md、attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、online-apply.md（§3）、deploy.md（§9、§10、§30–§32） |
+| 舊站移轉 | migration-playbook.md、migration-handover.md、legacy-import.md、topic-hubs.md、transition-faq.md、shortlinks.md、foreign-worker-health-check.md、reports.md（§5） |
+| 各專區與外部系統 | bulletin.md（疫情報導）、immunization-ia.md（預防接種）、intl-epidemic.md（國際疫情）、travel-levels-admin.md（旅遊等級）、map-integration.md、denguemap-integration.md、vaxmap-integration.md |
+| 示範資料與官方來源 | demo-clock.md、data-refresh-2026-12.md、intl-epidemic.md（§10 真實端點） |
 | 規劃與路線 | roadmap-mapping.md、plan-supplement.md、transition-faq.md、architecture-ux-review.md |
 | 使用說明 | guide-public.md、guide-professional.md、guide-staff.md |
 
