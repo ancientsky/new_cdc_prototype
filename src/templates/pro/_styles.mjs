@@ -11,6 +11,10 @@ export const proStyles = raw(`<style>
 .pf .muted, .pf small { color: var(--ink-3); }
 /* 第七十一輪（4.6、U6）：<small> 預設 font-size:smaller，放在 --fs-sm 的表格裡只剩 11.7 px（/pro/ 疫情表 6 處）；一律落在字級下限 token */
 .pf small { font-size: var(--fs-xs); }
+/* 第九十八輪（#207）：長網址（/developers/ 的 denguemap 連結）在 320 px 撐出 3 px 橫向捲動；文字放大 200%＋390 px 時，
+   GovernmentOrganization、localStorage 這類長英文字也撐破欄寬。break-word 只在一個字放不下時才斷，而且不改變 min-content，
+   所以 .pf-table 照樣維持欄寬、交給可聚焦的 .pf-table-wrap 左右捲動，不會被擠成一字一行。 */
+.pf { overflow-wrap: break-word; }
 .pf a { color: var(--green-700); }
 .pf code { overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--green-50); padding: 1px 5px; border-radius: 4px; }
 .pf pre { background: var(--ink); color: #f1f3f5; padding: var(--sp-4); border-radius: var(--radius-sm); overflow-x: auto; font-size: var(--fs-sm); line-height: 1.55; }
@@ -83,7 +87,9 @@ export const proStyles = raw(`<style>
 .pf dl.pf-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); }
 .pf dl.pf-dl dt { font-weight: 600; }
 .pf dl.pf-dl dd { margin: 0; }
-@media (max-width: 560px) { .pf dl.pf-dl { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pf dl.pf-dl { grid-template-columns: minmax(0, 1fr); } }
+/* 第九十八輪（#207）：文字放大 200%＋390 px 時，8em＋9.5em 兩欄固定寬就超過視窗（/transparency/ 撐到 530 px）；窄螢幕改成「標籤｜數值」一列、長條另起一列 */
+@media (max-width: 560px) { .pf-bar-row { grid-template-columns: minmax(0, 1fr) auto; } .pf-bar-row > i { grid-column: 1 / -1; order: 1; } }
 .pf details.pf-ep { border: 1px solid var(--line); border-radius: var(--radius-sm); margin: var(--sp-2) 0; background: var(--white); }
 .pf details.pf-ep > summary { cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: baseline; }
 .pf details.pf-ep > div { padding: 0 14px 14px; }
