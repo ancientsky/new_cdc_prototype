@@ -176,3 +176,10 @@ eval/**/*.mjs
 !src/client/answer/llm-staff.js
 !src/client/answer/route-official.js
 !tests/round98-engine.test.mjs
+# 第一百輪 101.2（表單送出安全、網址最小化、核准後狀態）
+!src/client/url-query.js
+!tests/round100-fhc-stale.test.mjs
+!tests/round100-apply-safety.test.mjs
+!tests/round100-consent-sync.test.mjs
+!tests/round100-search-url.test.mjs
+!tests/round100-review-delivery.test.mjs

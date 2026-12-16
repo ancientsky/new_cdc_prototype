@@ -3286,3 +3286,17 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **#205**：程式能做的已做完；35 個資源的實際下載網址與資料字典要權責單位提供（docs/open-data-catalog.md §6.3），不由原型捏造。
 - **JS 預算**：補修讓引擎頁提問後合計 240.7 KB，超過 240 KB。沒有放寬，把第四十九輪的 `officialOver`（用藥／法律／媒體拒答前找官方 FAQ）搬成 `route-official.js`，core.js 先判斷命中的拒答規則全是這三種才載入，合計回到 239.6 KB。
 - 測試：`tests/round99-verify.test.mjs`。
+
+## 101. 第一百輪：ChatGPT Dot 複審（#215–#244）
+
+### 101.2 表單送出安全、同意狀態、網址最小化、核准後狀態（#215 #216 #217 #226 #233 #234）
+
+共同的教訓：**畫面說的話要等於可證明的狀態**——結果、識別碼、同意、上線、通知，都不能沿用「上一個狀態」或「預期會發生的事」。
+
+- **#233 個資表單沒有 JS 時安全停用**：線上申請三張表單與進度查詢沒有 `action`，JS 沒載入時瀏覽器以 GET 送回本頁，個資進網址與歷史。改為欄位、按鈕預設 `disabled data-oa-lock`，`online-apply.js` 掛好送出處理後才 `unlock()`；替代路徑（書面申請、衛生局、1922）預設顯示、解鎖時收起。用「預設停用」不用 `<noscript>`：JS 開著但檔案沒載到時 noscript 不出現。同類表單（署長信箱模擬、報名、院所回報、訂閱）列待辦（docs/online-apply.md §9）。
+- **#216 結果不明時重送沿用 submissionId**：`form-post.js` 的 `fingerprintOf`／`submissionFor`／`keepForRetry`——內容沒變就沿用（unconfirmed、網路錯誤、5xx、429），成功或明確拒絕才換新。收件端契約補「同一 id 回第一次的收件編號」（docs/online-apply.md §10、deploy.md §13）。
+- **#217 GA4 同意每次都更新**：`consent.js` 的 `applyConsent` 把「載入標籤（一次）」與「consent update（每次）」分開；第一次拒絕不載入（docs/online-apply.md §11）。
+- **#226 全文搜尋網址最小化**：新檔 `src/client/url-query.js` 的 `urlSafeQuery`（沿用 `pii-mask.js` 遮蔽，再判斷描述句／第一人稱／長串數字）；不適合的查詢只留頁內記憶體，歷史只放代號，分享改為明確的「複製連結」。另開檔是因為 `pii-mask.js` 在引擎閉包裡（引擎頁 239.6／240 KB）；`/ask/` 尚未套用，列待辦（docs/ask-search-llm.md §25）。
+- **#234 核准後分清合併／部署／通知**：送審件記 `delivery.merged`、`delivery.deploy`（pending／success／failure／scheduled）與 `notice`（none／outbox／queued／failed）；狀態欄只有部署回報成功才說「已上線」。通知包在 `notify()`，丟例外或非同步失敗都不撤銷核准。新增 `POST /api/gateway/deploy-status`（`GATEWAY_DEPLOY_TOKEN`，沒設就不開）與本機版本庫的 `isAncestor`（docs/admin-governance.md §8）。
+- **#215 健檢試算舊結果作廢**：`fhc-rules.js` 的 `fhcKeepDate`／`fhcFresh`／`fhcShareUrl`；換身分別（起計日定義不同就清日期）或改日期即收起結果、拿掉網址參數，列印與行事曆按鈕再檢查一次；ICS 連結用這次結果自己組（docs/foreign-worker-health-check.md §4）。
+- 測試：`tests/round100-fhc-stale.test.mjs`、`round100-apply-safety.test.mjs`、`round100-consent-sync.test.mjs`、`round100-search-url.test.mjs`、`round100-review-delivery.test.mjs`；既有 Playwright 測試的「已上線」字樣改為「併入網站版本」／「已核准，待部署」。
