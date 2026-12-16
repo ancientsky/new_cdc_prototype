@@ -59,6 +59,8 @@
 
 複審建議引用過時資料集時附「資料可能過時」。答案引擎目前不讀資料集的任何新鮮度欄位（統計答案只讀 `lastUpdated`、`license`、`formats`），要顯示就得改引擎程式，而引擎頁 JS 預算已滿（240.0/240 KB），本輪另有人在改引擎。為了不擠預算，`v1/answer/datasets.json` 這一份**刻意不帶** `dataFreshness`（答案頁資料預算 en 454/460 KB）。之後要做時：在 `forAnswerDataset` 只放回 `dataFreshness.stale` 一個布林，引擎在統計答案的來源列加一行即可。
 
+> 第一百輪（#241）已做：`v1/answer/datasets.json` 帶 `expectedBy`（不是 `stale` 布林——引擎以當天日期判斷，建置後隔幾週才看也正確）與只含驗證過檔案的 `downloads[]`，`resources` 拿掉；統計答案在數字旁標「示意／逾期／日期不明」，正本連結標「資料集介紹頁（非下載檔）」。見 docs/ask-search-llm.md §25.5。
+
 ## 3. 授權（#204）
 
 ### 3.1 現況

@@ -3286,3 +3286,19 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **#205**：程式能做的已做完；35 個資源的實際下載網址與資料字典要權責單位提供（docs/open-data-catalog.md §6.3），不由原型捏造。
 - **JS 預算**：補修讓引擎頁提問後合計 240.7 KB，超過 240 KB。沒有放寬，把第四十九輪的 `officialOver`（用藥／法律／媒體拒答前找官方 FAQ）搬成 `route-official.js`，core.js 先判斷命中的拒答規則全是這三種才載入，合計回到 239.6 KB。
 - 測試：`tests/round99-verify.test.mjs`。
+
+## 101. 第一百輪：ChatGPT Dot 複審（#215–#244）
+
+### 101.1 答案引擎：急症多語、統計期間與比率、選用模型的語意後檢（#227、#236、#237、#238、#240、#241）
+
+| 項目 | 做法 |
+| --- | --- |
+| 急症（#227） | `rules.js`：`EMG_ZH` 擴充中文改寫（人稱＋症狀，或「突然／現在／一直」＋症狀，或單獨「沒呼吸／叫不醒」）；`EMG_INTL`＋`emergencyIntl()` 英日越印他泰六語（現況說法單獨即中，症狀名詞須有人稱），與當頁語言無關。仍在拒答第 3 步，早於檢索與生成。按鈕「119（急救）」「1922 防疫專線（非急救）」；日、越文補急症文案（machine-draft）。衛教問句為負例 |
+| 預算 | 中文、英文拒答文案也移入 `refusal-i18n.js`，建置拆成 `refusal-i18n.zh-TW.js`／`.en.js`，外語檔併入英文退回文案（`i18n-split.mjs`）；`data.js` 每頁只載自己語言一份。`refusalCopy` 最後退回只給號碼。引擎頁合計 239.6 → 238.6 KB；答案資料 en 473 KB（未變） |
+| 統計期間（#237） | `route-stats.js`：明確年份／區間對任何粒度都過濾；問的單位比粒度細 ⇒ `stats.gap.kind='granularity'`、比粒度粗 ⇒ 換算並記入 `notes`；篩完無資料 ⇒ `gap.kind='empty'`。都回答「該期間無資料」＋資料涵蓋範圍＋來源，不以其他期間替代。相對期間以資料最新一期為錨（待決定，docs §25.3） |
+| 比率（#240） | `series.measure`（schema 新增 `count`／`rate`；類流感就診率標 `rate`；未填時依單位判斷）。比率的合計／平均只在每期有 `num`／`den` 時算合併率（`aggregate.kind='pooled'`），否則不算並說明 |
+| 新鮮度與下載（#241） | `emit-api` 的 `v1/answer/datasets.json`：去掉 `resources`，加 `expectedBy` 與（只有驗證過檔案才有的）`downloads[]`；`eval/run-eval.mjs` 同形。`qualityOf()` 以引擎 today 判斷逾期，示意看 `series.illustrative`（schema 新增）或 note。標示寫進答案第一句、數字磚與圖表旁；來源卡正本標「資料集介紹頁（非下載檔）」。統計畫面（`statsView`／`numberSourceView`）自 `render.js` 搬進 `route-stats.js` |
+| AI 回答後檢（#238） | `llm.js` `groundingGuard`：與最相近來源句比否定詞個數（`NEG_RE`／`negCount`）、數字與範圍詞／單位的歸屬（`scopedNumbers`／`bindingProblem`）。不通過的高風險句換回官方原句（`verbatim`），其餘刪除 |
+| 機翻後檢（#236） | `translationProblem()`：鎖定佔位符逐個保留且無殘留、數字多重集合、數字與鎖定詞的子句歸屬（交集；同子句擠兩個有歸屬數字視為驗不出）、否定有無、無鎖定詞的多範圍多數字句。不通過顯示「待查證」＋中文原文 |
+| 文件與測試 | docs/ask-search-llm.md §25；`tests/round100-qa-engine.test.mjs`；評估集 `R100-EM*`／`R100-EN*`／`R100-ST*` |
+| 待決定 | 外語急症句型與日越文文案待多語審核；相對期間錨點；比率資料的分子分母需資料提供者；否定比對以個數為準的限制 |
