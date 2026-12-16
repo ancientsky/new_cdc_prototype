@@ -27,6 +27,7 @@ export function render(ctx) {
       <input type="hidden" name="disease" value="" data-fill-param="disease">
       <button type="submit" class="c-askbox__btn">${t('home.ask')}</button>
     </form>
+    <p class="c-alert" data-pii-notice role="status" hidden>${t('ask.piiMasked')}</p>
     <details id="ask-advanced" class="c-advanced" data-group="ondemand" data-llm-model="${ai.llmModel}" data-llm-models="${(ai.llmModels ?? [ai.llmModel]).join(',')}">
       <summary>${t('ask.advanced')}</summary>
       <div class="c-advanced__body">

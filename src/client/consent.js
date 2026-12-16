@@ -10,6 +10,19 @@ export function storedChoice(storage, version) {
 /** gtag 要送的 consent 參數（廣告永遠 denied） */
 export const consentParams = (choice) => ({ analytics_storage: choice === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 
+/**
+ * 第九十八輪（#193）：送給 GA4 的網址拿掉 q（問句）參數。ui.js 已把網址裡的個資遮蔽，但問句本身仍可能透露健康狀況，
+ * 而 Google Analytics 條款禁止送出可識別個人的資料；統計只需要「哪一頁」，不需要「問了什麼」（問了什麼由 docs/ask-log.md 的查詢紀錄處理）。
+ * 無法解析的值（例如空的 document.referrer）原樣回傳空字串。
+ */
+export function gaSafeUrl(href) {
+  try {
+    const u = new URL(href);
+    u.searchParams.delete('q');
+    return u.href;
+  } catch { return ''; }
+}
+
 function loadGa4(id) {
   if (!id || window.__cdcGa4) return;
   window.__cdcGa4 = true;
@@ -19,7 +32,9 @@ function loadGa4(id) {
   w.gtag('consent', 'default', consentParams('denied'));
   w.gtag('consent', 'update', consentParams('granted'));
   w.gtag('js', new Date());
-  w.gtag('config', id);
+  // page_location／page_referrer 一律用拿掉 ?q= 的版本（#193）；答案頁之後以 pushState 換題時 GA4「瀏覽記錄事件」會自己讀網址，
+  // 那時網址裡已是遮蔽版；正式啟用前請在 GA4 管理介面關閉「根據瀏覽記錄事件變更網頁」（docs/ask-search-llm.md §22）。
+  w.gtag('config', id, { page_location: gaSafeUrl(location.href), page_referrer: gaSafeUrl(document.referrer) });
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;

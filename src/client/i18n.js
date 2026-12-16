@@ -289,6 +289,8 @@ const ROWS = {
   'ask.disclosure': ['揭露', 'Disclosure'],
   'ask.loading': ['答案載入中…', 'Loading the answer…'],
   'ask.noscript': ['答案頁需要 JavaScript。你也可以直接瀏覽：', 'The answer page needs JavaScript. You can also browse directly:'],
+  // 第九十八輪（#193）：問句含身分證、電話等，已在瀏覽器遮蔽（網址、語言切換與全文搜尋連結都只帶遮蔽版）。只在伺服器端模板用，不進前端語言檔
+  'ask.piiMasked': ['你的問題含有個人資料（例如身分證字號、電話），已自動遮蔽，網址與連結只保留遮蔽後的文字。查詢問題不需要個人資料，請勿在此輸入身分證字號、電話、地址。', 'Your question contained personal data (such as an ID number or phone number). It has been masked automatically; the address bar and links keep only the masked text. Questions do not need personal data, so please do not enter ID numbers, phone numbers or addresses here.'],
   'ask.side': ['相關資訊', 'Related information'],
   'ask.channels.t': ['同一答案，三個管道', 'One answer, three channels'],
   'ask.channels.sub': ['網頁、API、AI 系統讀到的是同一份經審閱的內容。', 'The web, the API and AI systems all read the same reviewed content.'],
@@ -601,6 +603,7 @@ const EXTRA = {
   'ask.disclosure': ['開示', 'Pagsisiwalat', 'Công khai', 'Pengungkapan', 'การเปิดเผย'],
   'ask.loading': ['回答を読み込み中…', 'Nilo-load ang sagot…', 'Đang tải câu trả lời…', 'Memuat jawaban…', 'กำลังโหลดคำตอบ…'],
   'ask.noscript': ['回答ページにはJavaScriptが必要です。直接閲覧もできます：', 'Kailangan ng JavaScript ang pahina ng sagot. Maaari ka ring mag-browse nang direkta:', 'Trang trả lời cần JavaScript. Bạn cũng có thể duyệt trực tiếp:', 'Halaman jawaban memerlukan JavaScript. Anda juga dapat menelusuri langsung:', 'หน้าคำตอบต้องใช้ JavaScript คุณสามารถเรียกดูโดยตรงได้:'],
+  'ask.piiMasked': ['質問に個人情報（身分証番号や電話番号など）が含まれていたため自動的に伏せ字にしました。アドレスバーとリンクには伏せ字後の文字だけが残ります。質問に個人情報は不要です。身分証番号・電話番号・住所は入力しないでください。', 'May personal na datos (hal. ID number o numero ng telepono) ang tanong mo kaya awtomatiko itong tinakpan; ang natakpang teksto lang ang nasa address bar at mga link. Hindi kailangan ng personal na datos sa pagtatanong; huwag ilagay dito ang ID number, telepono o address.', 'Câu hỏi của bạn có dữ liệu cá nhân (như số căn cước, số điện thoại) nên đã được tự động che; thanh địa chỉ và các liên kết chỉ giữ phần đã che. Đặt câu hỏi không cần dữ liệu cá nhân, vui lòng không nhập số căn cước, điện thoại, địa chỉ tại đây.', 'Pertanyaan Anda berisi data pribadi (misalnya nomor identitas atau nomor telepon) sehingga otomatis disamarkan; bilah alamat dan tautan hanya memuat teks yang sudah disamarkan. Bertanya tidak memerlukan data pribadi; jangan masukkan nomor identitas, telepon, atau alamat di sini.', 'คำถามของคุณมีข้อมูลส่วนบุคคล (เช่น เลขบัตรประชาชน เบอร์โทรศัพท์) จึงถูกปิดบังโดยอัตโนมัติ แถบที่อยู่และลิงก์จะเก็บเฉพาะข้อความที่ปิดบังแล้ว การถามคำถามไม่จำเป็นต้องใช้ข้อมูลส่วนบุคคล โปรดอย่ากรอกเลขบัตรประชาชน เบอร์โทรศัพท์ หรือที่อยู่ที่นี่'],
   'ask.side': ['関連情報', 'Kaugnay na impormasyon', 'Thông tin liên quan', 'Informasi terkait', 'ข้อมูลที่เกี่ยวข้อง'],
   'ask.channels.t': ['同じ答えを、3つの経路で', 'Iisang sagot, tatlong channel', 'Một câu trả lời, ba kênh', 'Satu jawaban, tiga saluran', 'คำตอบเดียว สามช่องทาง'],
   'ask.channels.web': ['ウェブ', 'Web', 'Web', 'Web', 'เว็บ'],

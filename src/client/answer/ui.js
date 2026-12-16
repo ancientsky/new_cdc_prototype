@@ -3,7 +3,7 @@
 import { loadEngine, prefetchEngine, currentView, url, esc, v1, LANG } from './data.js';
 import { L, link, setUnits, ownerLabel, isLowRelevance, sentenceList, sourceList, disclosureRow, refusalCard, situationCards, verdictBlock, statsBlock, traditionalList, fullTextLink, wireInteractions, ensureStyles, notifyBlock, conflictNotes } from './render.js';
 import './inline.js'; // 頁內問題框（#ask-inline／[data-ask-inline]）→ /ask/
-import { getKey, setKey, getModel, setModel, llmModels, purgeLegacyKey, staffSessionActive } from './llm-key.js';
+import { getKey, setKey, purgeLegacyKey, staffSessionActive } from './llm-key.js';
 // 第三十四輪：提示詞、後檢、呼叫 API 的 llm.js 只在 LLM 模式真的要用時才以 import() 載入（民眾端不下載）。
 
 ensureStyles();
@@ -16,7 +16,7 @@ const view = currentView();
 const pro = view === 'pro';
 let current = null;
 let runId = 0;
-let lastQ = ''; // 目前這題的問句（全文搜尋連結用）
+let lastQ = ''; // 目前這題的問句（引擎載入失敗時的全文搜尋連結用；答案畫出來後改用引擎已遮蔽個資的 r.query）
 
 const LLM_ON_KEY = 'cdc.llmEnabled';
 // 第四十一輪：查詢紀錄（docs/ask-log.md）。設定由 ask.mjs 的 data-ask-log* 帶入；log.js 用到才 import()（不算進引擎 JS 預算），失敗一律靜默
@@ -182,7 +182,7 @@ async function render(r, deps) {
 }
 
 function paint(parts, r) {
-  parts.push(fullTextLink(lastQ)); // 第二十八輪：每個答案最後都附「用全文搜尋找『…』」（相關頁面清單之後；查無時尤其重要）
+  parts.push(fullTextLink(r.query ?? lastQ)); // 第二十八輪：每個答案最後都附「用全文搜尋找『…』」（相關頁面清單之後；查無時尤其重要）
   answerEl.innerHTML = `<div class="c-answer__inner" data-intent="${esc(r.intent)}" data-mode="${esc(r.disclosure?.mode ?? 'extractive')}">${parts.join('\n')}</div>`;
   busy(false);
   window.CDC?.subscriptions?.refresh?.();
@@ -231,43 +231,13 @@ async function renderSide(r, deps) {
 }
 
 // ───────── 進階：BYOK ─────────
+// 第九十八輪：金鑰輸入、模型選單只給已登入後台的同事，畫面與字串搬到 llm-staff.js、用到才 import()——一般民眾不下載，
+// 省下的位元組讓出給 ui.js 的網址個資遮蔽（#193；引擎頁 JS 預算已滿，見 docs/ask-search-llm.md §22）。
 function setupAdvanced() {
   const adv = document.getElementById('ask-advanced');
-  let keyInput = document.getElementById('llm-key');
   if (!adv) return;
   purgeLegacyKey();
-  // 第二十三輪（26.4）：金鑰欄位只給已登入後台的同事；一般讀者看不到「進階」裡的金鑰區（揭露表仍顯示）
   const keyBlock = adv.querySelector('[data-llm-staff]');
   if (!staffSessionActive()) { if (keyBlock) keyBlock.remove(); setKey(''); return; }
-  if (keyBlock) keyBlock.hidden = false;
-  const body = adv.querySelector('.c-advanced__body') ?? adv;
-  if (!keyInput) {
-    body.insertAdjacentHTML('afterbegin', '<p><label for="llm-key"><b>Anthropic API key</b></label><br><input id="llm-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" class="c-input"></p>');
-    keyInput = document.getElementById('llm-key');
-  }
-  const has = !!getKey();
-  if (has) keyInput.value = '••••••••••••';
-  keyInput.insertAdjacentHTML('afterend', `
-    <span class="c-llm-ctl">
-      <button type="button" class="c-btn c-btn--sm" data-llm="save">儲存</button>
-      <button type="button" class="c-btn c-btn--sm c-btn--ghost" data-llm="clear">清除</button>
-      <label>模型 <select data-llm="model">${llmModels().map((m) => `<option value="${m}"${m === getModel() ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
-      <label><input type="checkbox" data-llm="enabled"${llmEnabled() ? ' checked' : ''}> 使用 LLM 模式</label>
-    </span>
-    <span class="c-llm-note muted" role="status">${has ? '已設定 key（只存在這個分頁，關閉即清除）' : '未設定：使用抽取式整理（不呼叫任何模型）'}</span>
-    <small class="c-llm-privacy">同事示範用。key 只存在這個分頁的工作階段（sessionStorage <code>cdc.llmKey</code>），關閉分頁即清除；由瀏覽器直接呼叫 api.anthropic.com，不經過本站伺服器；送出前問題已遮蔽個資，只送出官方片段。用完請按「清除」。</small>`);
-  const note = adv.querySelector('.c-llm-note');
-  adv.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-llm]'); if (!b) return;
-    if (b.dataset.llm === 'save') {
-      const v = keyInput.value.trim();
-      if (v && !v.startsWith('••')) { setKey(v); try { sessionStorage.setItem(LLM_ON_KEY, '1'); } catch { /* ignore */ } keyInput.value = '••••••••••••'; note.textContent = '已儲存。重新提問即使用 LLM 模式。'; adv.querySelector('[data-llm="enabled"]').checked = true; }
-    }
-    if (b.dataset.llm === 'clear') { setKey(''); keyInput.value = ''; note.textContent = '已清除 key，回到抽取式整理。'; adv.querySelector('[data-llm="enabled"]').checked = false; }
-  });
-  adv.addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.dataset?.llm === 'model') setModel(t.value);
-    if (t.dataset?.llm === 'enabled') { try { sessionStorage.setItem(LLM_ON_KEY, t.checked ? '1' : '0'); } catch { /* ignore */ } }
-  });
+  import('./llm-staff.js').then((m) => m.setupStaffKey(adv, keyBlock, llmEnabled, LLM_ON_KEY)).catch(() => {});
 }
