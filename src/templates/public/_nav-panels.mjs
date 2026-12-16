@@ -47,6 +47,8 @@ function build(ctx) {
   // 出國與入境：錨點 id 與 travel.mjs 實際輸出一致（tv-lookup 是 section id，其餘是 h2 id）；世界地圖區塊沒有地圖模組時不輸出
   const tv = (id, label) => ({ href: `${url('/travel/')}#${id}`, label });
   const quarantineDoc = col(site, 'documents').some((d) => d.isCurrent && d.status === 'published' && /檢疫/.test(d.title ?? ''));
+  // 第九十五輪：檢疫業務專區（topic.quarantine，第九十三輪）有本語言版本就優先連專區；沒有才退回「檢疫文件」
+  const quarantineTopic = col(site, 'topics').find((x) => x.slug === 'quarantine' && x.status === 'published' && langAvailable(site, x, ctx.lang));
   const hasMap = typeof TravelMap.worldMap === 'function';
 
   return {
@@ -90,7 +92,8 @@ function build(ctx) {
           links: [
             tv('tv-ch-h', t('nav.panel.changes')),
             tv('tv-nw-h', t('nav.panel.news')),
-            quarantineDoc ? { href: url('/documents/'), label: t('nav.panel.quarantine.pro'), pro: true } : null,
+            quarantineTopic ? { href: hrefFor(ctx, quarantineTopic), label: t('nav.panel.quarantine.topic'), pro: true }
+              : quarantineDoc ? { href: url('/documents/'), label: t('nav.panel.quarantine.pro'), pro: true } : null,
           ].filter(Boolean),
         },
       ],

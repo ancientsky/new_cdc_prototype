@@ -2108,6 +2108,7 @@ const ROWS_R47 = {
   'nav.panel.news': ['國際疫情新聞', 'International outbreak news', '海外の感染症情報', 'Balita sa pandaigdigang outbreak', 'Tin dịch bệnh quốc tế', 'Berita wabah internasional', 'ข่าวโรคระบาดต่างประเทศ'],
   'nav.panel.docs.pro': ['指引與手冊', 'Guidelines and manuals', 'ガイドライン・マニュアル', 'Mga gabay at manwal', 'Hướng dẫn và cẩm nang', 'Pedoman dan manual', 'แนวทางและคู่มือ'],
   'nav.panel.report.pro': ['通報', 'Disease reporting', '届出', 'Pag-uulat ng sakit', 'Báo cáo bệnh', 'Pelaporan penyakit', 'การรายงานโรค'],
+  'nav.panel.quarantine.topic': ['檢疫業務（港埠、航商）', 'Port quarantine (for carriers)'],
   'nav.panel.quarantine.pro': ['檢疫文件', 'Quarantine documents', '検疫関連文書', 'Mga dokumento sa quarantine', 'Tài liệu kiểm dịch', 'Dokumen karantina', 'เอกสารการกักกันโรค'],
 };
 for (const [key, vals] of Object.entries(ROWS_R47)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
