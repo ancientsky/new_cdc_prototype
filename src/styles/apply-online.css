@@ -30,4 +30,4 @@
   .c-jtl .c-jtl__item::before{display:none}
   .c-jtl .c-jtl__body{align-items:flex-start}
 }
-.c-oa__demo{font-family:var(--font-mono);white-space:nowrap}
+.c-oa__demo{font-family:var(--font-mono);overflow-wrap:anywhere}
