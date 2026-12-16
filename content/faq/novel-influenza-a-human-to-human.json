@@ -1,0 +1,79 @@
+{
+  "id": "faq.novel-influenza-a-human-to-human",
+  "type": "faq",
+  "title": "禽流感（H5N1、H7N9 等新型A型流感）會人傳人嗎？",
+  "question": "禽流感（H5N1、H7N9 等新型A型流感）會人傳人嗎？",
+  "owner": "unit.preparedness",
+  "steward": "新興傳染病整備組承辦人（待指派）",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.novel-influenza-a"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "目前沒有證據顯示新型A型流感（禽流感）會持續性人傳人；多數病例有禽鳥等動物接觸史。H5N1、H7N9 曾有極少數家庭或醫院內群聚，不排除侷限性人傳人。",
+  "keywords": [
+    "禽流感",
+    "H5N1",
+    "H7N9",
+    "H5N6",
+    "人傳人",
+    "新型A型流感",
+    "活禽市場"
+  ],
+  "answerMarkdown": "目前**沒有證據顯示新型A型流感會持續性人傳人**。新型A型流感俗稱禽流感，是人類感染 H5N1、H5N6、H7N9 等動物流感病毒；這些病毒大多尚未完全適應人體，感染能力多僅限於動物傳人。H5N1 及 H7N9 曾出現極少數家庭或醫院內群聚案例，因此不排除有侷限性人傳人的可能。\n\n多數確定病例都有禽鳥等動物接觸史，或曾到農場、活禽市場。一般推測人類是吸入或接觸受感染動物的飛沫、排泄物，或受污染的物品與環境而感染。潛伏期大多在 1 至 10 天之間。\n\n預防方法：避免接觸禽鳥及其分泌物，不慎接觸時馬上用肥皂洗手；不購買來源不明的禽鳥及蛋品；禽肉及蛋類要澈底煮熟；非必要避免前往生禽宰殺處所、養禽場及活禽市場。有禽鳥接觸史或流行地區旅遊史的民眾，如出現發燒、喉嚨痛、咳嗽、結膜炎等症狀，請戴口罩儘速就醫，並主動告知接觸史、工作內容及旅遊史。新型A型流感為第五類法定傳染病。",
+  "verification": {
+    "status": "pending",
+    "note": "依疾管署官網「新型A型流感」疾病介紹（官網標示最後更新 2021/8/26）摘寫；由 Claude 草擬，待新興傳染病整備組確認用語與是否需引用 WHO 最新風險評估",
+    "pendingItems": [
+      "權責組室確認：本站疾病主檔將新型A型流感列為新興傳染病整備組，請確認是否另由急性傳染病組共同審閱",
+      "是否加註 WHO 對 H5N1 的最新風險評估（官網疾病介紹為 2021 年版本）"
+    ],
+    "sources": [
+      {
+        "label": "疾管署官網「新型A型流感」疾病介紹（流行病學、傳染途徑、潛伏期、預防方法）",
+        "url": "https://www.cdc.gov.tw/Category/Page/x5SmlX6xXFAZ_GaK5Xdxdg",
+        "official": true,
+        "verified": true,
+        "note": "2026-12-16 自沙箱開啟原文核對：「大多數造成新型A型流感個案的動物流感病毒因尚未完全適應人體，故感染能力僅限於動物傳人。其中，H5N1及H7N9曾出現極少數家庭或醫院內群聚案例，故不排除有侷限性人傳人的可能性，惟目前仍無證據顯示有持續性人傳人的現象。」"
+      }
+    ]
+  }
+}
