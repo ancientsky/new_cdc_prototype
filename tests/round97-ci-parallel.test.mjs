@@ -67,6 +67,7 @@ test('#97 a11y.mjs：平行工作者數可由 A11Y_CONCURRENCY 調整；結果�
   const src = fs.readFileSync(path.join(ROOT, 'scripts/a11y.mjs'), 'utf8');
   assert.match(src, /process\.env\.A11Y_CONCURRENCY/);
   assert.match(src, /Math\.min\(4, os\.availableParallelism\(\)\)/, '預設不超過 4（GitHub 標準 runner 是 4 vCPU）');
+  assert.match(src, /Execution context was destroyed\|navigat/, '轉址打斷 axe 時重掃（後台頁未登入會轉到登入頁）');
   assert.match(src, /results\[i\] = await scanCell\(cells\[i\]\)/, '結果放回各格原本的位置，報告順序與逐一掃描相同');
   assert.match(src, /if \(failed\) throw failed;/);
   assert.match(src, /for \(const vp of VIEWPORTS\) \{[\s\S]*?for \(const p of PAGES_RUN\) cells\.push/, '格子順序：視窗 → 頁面');

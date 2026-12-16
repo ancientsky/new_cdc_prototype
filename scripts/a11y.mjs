@@ -190,8 +190,19 @@ async function main() {
         if (vp.fontScale) await page.evaluate((pct) => { document.documentElement.style.fontSize = `${pct}%`; }, vp.fontScale);
         if (p.includes('/ask/?q=')) await page.waitForSelector('#answer[aria-busy="false"]', { timeout: 15000 }); // 答案由前端引擎渲染，等到有內容才掃（逾時 ⇒ 失敗，比掃到空畫面誠實）
         if (p.includes('/search/?q=')) await page.waitForSelector('#search-results li', { timeout: 15000 }); // 全文搜尋：等 Pagefind 載入並畫出結果才掃（逾時 ⇒ 例外 ⇒ 整個檢測失敗，比掃到空畫面誠實）
-        await page.waitForTimeout(300);
-        const res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+        // 第九十七輪：後台頁沒登入時，前端會 location.replace 到登入頁。逐一掃描時這個轉址幾乎都在 networkidle 前做完；
+        // 平行掃描讓 CPU 變忙，轉址可能晚到 axe 執行中（「Execution context was destroyed」）。遇到時等新頁面安定後重掃，最多 3 次。
+        let res;
+        for (let attempt = 1; ; attempt++) {
+          await page.waitForTimeout(300);
+          try {
+            await page.waitForLoadState('networkidle');
+            res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+            break;
+          } catch (e) {
+            if (attempt >= 3 || !/Execution context was destroyed|navigat/i.test(String(e?.message))) throw e;
+          }
+        }
         out.ran = 1;
         for (const v of res.violations) {
           out.findings.push({ page: p, vp: vp.name, rule: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, nodes: v.nodes.map((n) => ({ target: n.target.join(' '), html: short(n.html) })) });
@@ -212,7 +223,7 @@ async function main() {
     const worker = async () => {
       while (!failed && next < cells.length) {
         const i = next++;
-        try { results[i] = await scanCell(cells[i]); } catch (e) { failed ??= e; }
+        try { results[i] = await scanCell(cells[i]); } catch (e) { failed ??= new Error(`${cells[i].p}（${cells[i].vp.name}）：${e?.message ?? e}`, { cause: e }); }
       }
     };
     await Promise.all(Array.from({ length: Math.min(CONC, cells.length) }, worker));

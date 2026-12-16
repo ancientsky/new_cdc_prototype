@@ -3221,7 +3221,7 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 
 ## 98. 第九十七輪：CI 平行化——axe 工作者佇列、npm test 背景執行（2026-12-16）
 
-- `scripts/a11y.mjs`：格子＝視窗 × 頁面（順序：視窗 → 頁面），`A11Y_CONCURRENCY` 個工作者（預設 `min(4, os.availableParallelism())`）共用一個佇列；每格各開分頁，結果寫回 `results[i]` 後依原順序攤平，所以報告與 `A11Y_JSON` 和逐一掃描一致。任一格丟例外 ⇒ 停止取新格、整體 exit 2（與逐一掃描相同）。`A11Y_CONCURRENCY=1` 等同舊行為。
+- `scripts/a11y.mjs`：格子＝視窗 × 頁面（順序：視窗 → 頁面），`A11Y_CONCURRENCY` 個工作者（預設 `min(4, os.availableParallelism())`）共用一個佇列；每格各開分頁，結果寫回 `results[i]` 後依原順序攤平，所以報告與 `A11Y_JSON` 和逐一掃描一致。任一格丟例外 ⇒ 停止取新格、整體 exit 2（與逐一掃描相同）。`A11Y_CONCURRENCY=1` 等同舊行為。axe 執行中遇到轉址（後台頁未登入 → 登入頁）會等 networkidle 後重掃，最多 3 次；格子例外訊息帶頁面與視窗。
 - `content-pr.yml` test job：`Tests (start in background)`（id `test_start`，程式 PR 才跑，無 continue-on-error）以 `nohup bash -c 'npm test > $RUNNER_TEMP/npm-test.log 2>&1; echo $? > $RUNNER_TEMP/npm-test.exit' &` 啟動；`Tests (governance rules)`（id `test`，continue-on-error）放在 a11y 之後、Collect results 之前，最多等 1,800 秒，印 log、以結束碼結束；沒有結束碼 ⇒ 失敗。其餘步驟、`steps.test.outcome` 的所有讀者不變。
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
