@@ -192,15 +192,18 @@ async function main() {
         if (p.includes('/search/?q=')) await page.waitForSelector('#search-results li', { timeout: 15000 }); // 全文搜尋：等 Pagefind 載入並畫出結果才掃（逾時 ⇒ 例外 ⇒ 整個檢測失敗，比掃到空畫面誠實）
         // 第九十七輪：後台頁沒登入時，前端會 location.replace 到登入頁。逐一掃描時這個轉址幾乎都在 networkidle 前做完；
         // 平行掃描讓 CPU 變忙，轉址可能晚到 axe 執行中（「Execution context was destroyed」）。遇到時等新頁面安定後重掃，最多 3 次。
+        // 只在真的遇到轉址時才多等（等新頁面 load 再停 500 ms）；平常路徑與逐一掃描完全相同，不另加 networkidle 等待
+        // （第一版每次都再等一次 networkidle，在 /diseases/ 逾時——有些頁面載入後還會陸續抓資料）。
         let res;
+        await page.waitForTimeout(300);
         for (let attempt = 1; ; attempt++) {
-          await page.waitForTimeout(300);
           try {
-            await page.waitForLoadState('networkidle');
             res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
             break;
           } catch (e) {
             if (attempt >= 3 || !/Execution context was destroyed|navigat/i.test(String(e?.message))) throw e;
+            await page.waitForLoadState('load').catch(() => {});
+            await page.waitForTimeout(500);
           }
         }
         out.ran = 1;
