@@ -3226,3 +3226,18 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
 
+
+## 99. 第九十八輪：Grokbot 第六批（#193–#212）
+
+### 99.3 content（#197、#201、#208、#209、#210）
+
+| 項目 | 做法 |
+|---|---|
+| 態勢卡日期（#197） | `schemas/situation.json` 每卡加 `dataWeek`、`dataPeriodStart`、`dataPeriodEnd`；`sitWhen()`（`_partials.mjs`）顯示「資料期間 第 N 週（起訖） · 發布日」，四種卡片樣式共用；「資料日／生效日」字眼移除。`current.json` 更新到 12/15 新聞稿第 49 週（真實數字），12/14 版封存 |
+| 態勢連動（#197） | `governance.mjs` 算 `site.gov.situation.cards[疾病]`：`stale`（資料期間結束日距今 > `SITUATION_STALE_DAYS` 14 日）、`newerNews`（標了該疾病、晚於卡片 `sourceDate` 的已發布新聞稿）；後者開 `situation-newer-news`「態勢待更新」待辦（後台標籤、OpenAPI enum 同步）。模板只讀不算 |
+| Banner 日期（#209） | `validate.mjs` 的 `bannerDateFindings()`：沒寫年份的月日（中、英、斜線）擋建置；文字宣布未來「某日起」必須有相符的 `effectiveAt`。`schemas/banner.json` 加 `effectiveAt`、`cta2`；首頁與 /campaigns/ 生效前顯示「尚未開始」 |
+| 每頁一個 h1（#210） | 首頁 A／B 兩版只有主版用 h1（樣式改用 `#hero-h`、`#hero-h-b`）；404 的搬家提示改 h2。測試掃整個 dist |
+| 疾病頁（#208） | 諾羅病毒、黴漿菌肺炎（pending、未提供翻譯）；`legalCategory` 可為 `null`（非法定），通報時限表略過 `null`。`content/governance/disease-coverage.json` 覆蓋清單（99 主題），`diseaseCoverageOf()` 統計並擋清單與實際內容不一致，後台搬遷頁顯示 |
+| 症狀就醫指引（#201） | `/tasks/symptoms/when-to-see-doctor/` 三層分級與 119／1922 分工，FAQ「小孩發燒 39 度要去急診嗎」「什麼時候該叫 119」；pending，非官網原文的通則在頁面標待確認 |
+| 預算 | `DEFAULT_ASK_DATA_KB` 460 → 480（英文 471 KB）；下一輪必做 deploy.md §17 依主題分片。理由見 docs/deploy.md §15.3 調整紀錄 |
+| 文件與測試 | docs/content-governance-r98.md；`tests/round98-content.test.mjs` |

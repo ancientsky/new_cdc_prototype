@@ -41,7 +41,7 @@ BASE_PATH='' npm run build && node scripts/serve.mjs
 | `BUILD_TODAY` | 今天 | 以指定日期當「今天」重算逾期與白名單，用來模擬時間前進，例：`BUILD_TODAY=2027-08-01 npm run build`。`demo`＝示範時鐘 `DEMO_TODAY`（`scripts/lib/demo-clock.mjs`，CI 與 Pages 都用它；第八十一輪起換日見 [demo-clock.md](demo-clock.md)）；其他寫法（例 `2026/12/14`）建置直接報錯 |
 | `PAGEFIND_VERIFY` | （開） | `off` 略過建置後的全文索引召回自我檢查（第四十輪，§12.5） |
 | `PAGEFIND_RECALL_MIN` | `0.98` | 自我檢查的召回下限；低於它時 `--check`／CI 建置失敗（§12.5） |
-| `ASK_DATA_BUDGET_KB` | `460`（2026-12-15 由 445 調高，見 §15.3 調整紀錄） | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
+| `ASK_DATA_BUDGET_KB` | `480`（2026-12-15 由 445 調到 460、2026-12-16 再調到 480，見 §15.3 調整紀錄） | 答案頁提問時下載的 JSON（gzip 估算）上限，超過建置失敗（第四十輪，§15） |
 | `INTL_FEED_URL` | 空 | **只給 `npm run fetch`（CI 從 secrets 帶入）**：疫情中心國際疫情資料庫的匯出網址（交換格式 v1 或 CSV）；空＝維持現行官網 `TravelEpidemic/ExportJSON`。可能是內網位址：不寫進快照、不印進 log（第四十三輪，docs/intl-epidemic.md） |
 | `GOOGLE_CHAT_DIGEST_WEBHOOKS` | 空 | 每日待辦彙整（`npm run digest:daily -- --send`）的各單位聊天室：JSON `{"unit.xxx": "https://chat.googleapis.com/…"}`；沒設的單位改送 `GOOGLE_CHAT_WEBHOOK`。等同密碼，放祕密管理（第九十二輪，docs/admin-governance.md §5） |
 | `TRAVEL_LEVEL_SCHEDULER` | （開） | `off` 關閉 `scripts/serve.mjs` 內建的旅遊等級預約檢查（每小時一次）；正式環境改由排程器跑 `npm run travel-levels:due`（第九十一輪，docs/travel-levels-admin.md §3） |
@@ -898,6 +898,8 @@ ASK_PERF=1 node --test tests/round40-ask-perf.test.mjs      # 當成測試：TBT
 設了 ×1.15 的餘裕之後，往後每增加約 15% 才會失敗；真的撞到時，先看錯誤訊息列出的最大三個檔，通常是索引分片，處理方式見 17 節。**不要**為了讓建置過關就直接調高數字而不寫原因；調高時在這裡補一行「日期、舊值、新值、為什麼」。
 
 > **調整紀錄：** 2026-12-15（第八十五輪）445 → 460 KB。主線英文答案頁已到 442 KB（99%），加入加強型流感疫苗的 3 則 Q&A、1 則新聞稿與疫苗頁一段後到 450 KB；增加的是正常內容（中文索引分片 +3.7 KB、`answer/faq` +2.5 KB）。只放寬約 3%，大約夠再收兩輪同量內容；**下一次撞到就該做 17 節的依主題分片**，不再放寬。
+
+> **調整紀錄：** 2026-12-16（第九十八輪 content）460 → 480 KB。英文答案頁 471 KB（中文 432 KB）：加入 12/15 疫情態勢、症狀就醫指引頁、諾羅病毒與黴漿菌肺炎疾病頁及 7 則 FAQ，都是正常內容。照上一筆紀錄本該做 17 節分片，但分片要改前端引擎的資料載入，這一輪引擎由另一個工作批次同時修改，內容批次不能動引擎檔案，所以只放寬約 4%。**這是最後一次放寬：下一輪必做 17 節依主題分片**，完成後把預算降回實測 ×1.15（理由與數字見 docs/content-governance-r98.md 第 6 節）。
 
 **`npm run perf:ask`：** 等於 `node scripts/perf-ask.mjs`（原本只能直接呼叫腳本）。可選門檻 `PERF_MAX_TBT_MS=…`：`/ask/?q=登革熱` 的 TBT 中位數超過就 exit 1，不設只回報。**刻意不放進 CI 必要檢查**，也不進 `content-pr.yml` 的 lane：這個量測要真的開 Chromium 並把 CPU 降速 4 倍，GitHub 代管 runner 的 CPU 忙閒差很多（同一份程式 TBT 可跳 ±30%），放進必要檢查會讓無關的 PR 隨機紅燈，大家學到的是「紅燈重跑就好」，真的退步時反而被忽略。建議的用法是：改答案頁或引擎的 PR 在本機跑一次，把數字貼在 PR 說明；要做成 CI，請另開手動觸發（`workflow_dispatch`）或夜間排程的獨立 workflow，並把 `PERF_MAX_TBT_MS` 設成實測中位數的 2 倍左右（見下表，約 1100 ms）。
 
