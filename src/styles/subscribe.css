@@ -113,3 +113,43 @@ details.c-rep-year > summary:hover .c-rep-year__h2 { text-decoration: underline;
 .c-rep-list { padding-left: 1.2rem; }
 .c-rep-list li { margin: .35rem 0; }
 @media print { .c-rep-find, .c-rep-years { display: none !important; } details.c-rep-year > :not(summary) { display: block; } }
+
+/* 第九十輪：受聘僱外國人定期健檢日期查詢（/foreign-workers/health-check/） */
+.c-fhc { margin: var(--sp-4) 0; display: grid; gap: var(--sp-4); }
+.c-fhc__step { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--sp-4); margin: 0; background: var(--white, #fff); }
+.c-fhc__step:focus { outline: none; }
+.c-fhc__step:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.c-fhc__legend { font-size: var(--fs-md); font-weight: 700; margin: 0 0 var(--sp-3); padding: 0; }
+.c-fhc__cats { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.c-fhc__cat { position: relative; display: grid; gap: .25rem; padding: var(--sp-3) var(--sp-4) var(--sp-3) 3rem; border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; min-height: 44px; background: var(--paper); }
+.c-fhc__cat:hover { border-color: var(--info); }
+.c-fhc__cat input { position: absolute; left: var(--sp-4); top: calc(var(--sp-3) + .2rem); width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--info); }
+.c-fhc__cat:has(input:checked) { border-color: var(--info); background: var(--info-bg); box-shadow: 0 0 0 1px var(--info) inset; }
+.c-fhc__cat:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+.c-fhc__cattitle { font-weight: 700; line-height: 1.4; }
+.c-fhc__cathint { font-size: var(--fs-sm); color: var(--ink-2); }
+.c-fhc__row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-start; }
+.c-fhc__row .c-btn { margin-top: 1.6rem; min-height: 44px; }
+.c-fhc__err { color: var(--alert-superseded); font-weight: 600; }
+.c-fhc__err:empty { display: none; }
+.c-fhc__warn { padding: var(--sp-2) var(--sp-3); border-radius: var(--radius); background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+/* 時間軸：三張卡片，左側一條線串起來；狀態用文字膠囊＋框線樣式（不只靠顏色） */
+.c-fhc__timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 3px solid var(--line); display: grid; gap: var(--sp-3); }
+.c-fhc__card { position: relative; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white, #fff); }
+.c-fhc__card::before { content: ""; position: absolute; left: calc(-1.5rem - 9px); top: 1.1rem; width: 15px; height: 15px; border-radius: 50%; background: var(--white, #fff); border: 3px solid var(--line); }
+.c-fhc__card > p { margin: 0 0 .25rem; }
+.c-fhc__cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--fs-md); }
+.c-fhc__pill { display: inline-block; padding: 0 .6em; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 600; background: var(--neutral-bg); color: var(--neutral); }
+.c-fhc__win { font-size: var(--fs-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
+.c-fhc__count { color: var(--ink-2); }
+.c-fhc__card--done { background: var(--paper); color: var(--ink-2); }
+.c-fhc__card--done .c-fhc__win { text-decoration: line-through; text-decoration-thickness: 1px; font-weight: 400; }
+.c-fhc__card--now { border: 2px solid var(--warn); background: var(--warn-bg); }
+.c-fhc__card--now::before { border-color: var(--warn); background: var(--warn); }
+.c-fhc__card--now .c-fhc__pill { background: var(--warn); color: #fff; }
+.c-fhc__card--next { border: 2px solid var(--info); }
+.c-fhc__card--next::before { border-color: var(--info); background: var(--info); }
+.c-fhc__card--next .c-fhc__pill { background: var(--info); color: #fff; }
+.c-fhc__acts { margin-top: var(--sp-3); }
+.c-fhc__help { margin-top: var(--sp-3); }
+@media print { .c-fhc__cats, [data-fhc-date], .c-fhc__acts, .c-feedback { display: none !important; } }

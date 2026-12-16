@@ -1292,7 +1292,7 @@ test('已提交的第九批輸出（data/legacy-import/travel）：20 頁 13 份
   assert.equal(manifest.items.length, 19); assert.equal(manifest.scope.kind, 'category'); assert.ok(manifest.items.every((i) => i.verified === false));
   assert.ok(manifest.items.every((i) => /【匯入 /.test(i.note ?? '')));
   assert.equal(manifest.items.filter((i) => i.newPath).length, 11); assert.ok(manifest.items.every((i) => !(i.newPath && i.target)), 'newPath 與 target 二擇一');
-  assert.equal(manifest.items.filter((i) => i.status === 'pending').length, 3);
+  assert.equal(manifest.items.filter((i) => i.status === 'pending').length, 2); // 第九十三輪：國際預防接種及藥物搬成專區，3 → 2
   const tmpDir = tmp('exp9');
   generateTravel(tmpDir);
   const exp = path.join(ROOT, 'data/legacy-export/travel');

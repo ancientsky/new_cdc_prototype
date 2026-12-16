@@ -71,13 +71,23 @@ export function buildChatMessage({ kind, subject, lead, ctx, action }) {
   };
 }
 
+/**
+ * Webhook 請求：threadKey 放在訊息本體的 thread.threadKey（Google Chat 文件的作法；網址上的 threadKey 參數已被標為舊式），
+ * 網址只加 messageReplyOption，讓同一個 threadKey 回到同一串、第一次則開新串。
+ * @returns {{ url: string, body: string }}
+ */
+export function chatRequest(webhookHref, msg) {
+  const u = new URL(webhookHref);
+  u.searchParams.delete('threadKey');
+  u.searchParams.set('messageReplyOption', 'REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD');
+  return { url: u.href, body: JSON.stringify({ ...msg.body, thread: { threadKey: msg.threadKey } }) };
+}
+
 /** 真的送出（有設定 webhook 才會走到）。不等回應、不讓通知失敗擋住送審；失敗交給 onError（閘道記稽核）。 */
 function postChat(webhook, msg, fetchImpl, onError) {
-  const u = new URL(webhook.href);
-  u.searchParams.set('threadKey', msg.threadKey);
-  u.searchParams.set('messageReplyOption', 'REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD');
+  const req = chatRequest(webhook.href, msg);
   Promise.resolve()
-    .then(() => fetchImpl(u.href, { method: 'POST', headers: { 'content-type': 'application/json; charset=UTF-8' }, body: JSON.stringify(msg.body), signal: AbortSignal.timeout(10_000) }))
+    .then(() => fetchImpl(req.url, { method: 'POST', headers: { 'content-type': 'application/json; charset=UTF-8' }, body: req.body, signal: AbortSignal.timeout(10_000) }))
     .then((r) => { if (!r.ok) onError?.({ channel: 'google-chat', status: r.status }); })
     .catch((e) => onError?.({ channel: 'google-chat', error: String(e?.name ?? 'error') }));
 }

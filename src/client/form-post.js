@@ -5,7 +5,8 @@
 //   - 請求：POST endpoint，Accept: application/json。沒有附件 ⇒ Content-Type: application/json，本文
 //     { form, submissionId, submittedAt, lang, page, ...extra, fields: { 欄位名: 值 } }；有附件 ⇒ multipart/form-data（同名欄位＋檔案，_meta 欄放上述 JSON）。
 //   - submissionId（UUID）是冪等鍵：同一個 id 重送只能收一次（下面的「一般表單 POST 備援」可能讓同一筆送兩次）。
-//   - 回應：2xx＋JSON { ok: true, receiptNo?: string, message?: string }；驗證失敗回 4xx＋{ ok:false, message }；
+//   - 回應：2xx＋JSON { ok: true, receiptNo?: string, message?: string }（一定要有 ok: true；2xx 但空白、HTML、或沒有 ok: true ⇒ 視為「無法確認收件」，
+//     頁面保留填寫內容、不顯示「已收到」，因為代理伺服器錯誤頁、維護頁也常回 200）；驗證失敗回 4xx＋{ ok:false, message }；
 //     送太頻繁回 429＋Retry-After（第六十三輪；頁面顯示 form.err.rate）。
 //   - CORS：允許本站來源、POST、Content-Type 標頭；不需要 cookie（credentials: 'omit'）。
 // 備援：fetch 根本送不出去（網路錯誤、CORS 尚未設定、舊瀏覽器）⇒ 改用一般表單 POST（瀏覽器整頁送到端點，由端點回它自己的收件頁）。
@@ -27,7 +28,7 @@ export function fieldsOf(form) {
 }
 
 /**
- * 送出。回傳 { ok:true, receiptNo, message } ｜ { ok:false, error:'http', status, message } ｜ { ok:false, error:'network' }。
+ * 送出。回傳 { ok:true, receiptNo, message } ｜ { ok:false, error:'http', status, message } ｜ { ok:false, error:'unconfirmed', status }（2xx 但沒有 ok: true）｜ { ok:false, error:'network' }。
  * @param {string} endpoint
  * @param {HTMLFormElement | Record<string, unknown>} form 表單元素；或直接給欄位物件（測試、非表單來源）
  * @param {{ form: string, submissionId?: string, [k: string]: unknown }} meta
@@ -43,7 +44,9 @@ export async function sendToEndpoint(endpoint, form, meta, { fetchFn = (...a) =>
   try { r = await fetchFn(endpoint, { method: 'POST', headers, body, credentials: 'omit', mode: 'cors' }); } catch { return { ok: false, error: 'network', submissionId: head.submissionId }; }
   let j = {};
   try { j = await r.json(); } catch { /* 非 JSON */ }
-  if (r.ok && j?.ok !== false) return { ok: true, receiptNo: String(j?.receiptNo ?? ''), message: String(j?.message ?? ''), submissionId: head.submissionId };
+  if (r.ok && j?.ok === true) return { ok: true, receiptNo: String(j?.receiptNo ?? ''), message: String(j?.message ?? ''), submissionId: head.submissionId };
+  // 2xx 卻沒有明確的 ok: true（空白、HTML 維護頁、格式不符）：不能說「已收到」，也不備援重送（端點可能其實收到了，submissionId 讓重按時可去重）
+  if (r.ok) return { ok: false, error: 'unconfirmed', status: r.status, message: '', submissionId: head.submissionId };
   return { ok: false, error: 'http', status: r.status, message: String(j?.message ?? ''), submissionId: head.submissionId };
 }
 

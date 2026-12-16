@@ -10,8 +10,9 @@
 //   - 實際生效：post 要有 endpoint；link 要有 petitionUrl；否則一律 mock。設定矛盾（post 沒 endpoint 等）在建置時報錯，不默默退回。
 //   - CSP：只有「生效中的 post 端點」的來源會加進 connect-src 與 form-action（formOrigins）；不會多開任何來源。
 // siteReport（第八十三輪）：疫苗地圖院所資訊有誤回報。不收個資，但仍走同一套端點設定——收件系統由資訊室決定、CSP 一樣只開生效中的來源。
-export const FORM_KEYS = ['careersApply', 'directorMailbox', 'newsletter', 'siteReport'];
-const MODES = { careersApply: ['mock', 'post'], directorMailbox: ['mock', 'post', 'link'], newsletter: ['mock', 'post'], siteReport: ['mock', 'post'] };
+// 第九十四輪：線上申請（archivesApply 檔案應用、vicpApply 救濟申請、vicpStatus 救濟進度查詢、mailboxSurvey 署長信箱滿意度問卷），同一套端點規則。
+export const FORM_KEYS = ['careersApply', 'directorMailbox', 'newsletter', 'siteReport', 'archivesApply', 'vicpApply', 'vicpStatus', 'mailboxSurvey'];
+const MODES = { careersApply: ['mock', 'post'], directorMailbox: ['mock', 'post', 'link'], newsletter: ['mock', 'post'], siteReport: ['mock', 'post'], archivesApply: ['mock', 'post'], vicpApply: ['mock', 'post'], vicpStatus: ['mock', 'post'], mailboxSurvey: ['mock', 'post'] };
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/;
 
 function urlOk(u) {

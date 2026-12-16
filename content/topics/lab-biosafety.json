@@ -1,0 +1,143 @@
+{
+  "id": "topic.lab-biosafety",
+  "type": "topic",
+  "title": "實驗室生物安全",
+  "owner": "unit.infection-control",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "感染性生物材料管理法規、實驗室生物風險管理與查核、管制性病原及毒素、教育訓練、技術規範、意見信箱與問答。",
+  "keywords": [
+    "實驗室生物安全",
+    "感染性生物材料",
+    "生物風險管理",
+    "管制性病原",
+    "生物安全查核"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「實驗室生物安全」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/BwUMudpBBYa4cwkWYmeaJw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/BwUMudpBBYa4cwkWYmeaJw"
+  ],
+  "slug": "lab-biosafety",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "持有、使用或輸出入感染性生物材料的實驗室，請依法規做好生物風險管理。本專區依用途分組：先看**法規與規範**，再看**查核與系統**；有問題可先查**問答**或寫信到意見信箱。",
+  "links": [
+    {
+      "label": "感染性生物材料管理法規",
+      "href": "https://www.cdc.gov.tw/Category/MPage/uT3-SMR_otix09ZJLzGBog",
+      "status": "unchecked",
+      "group": "法規與規範"
+    },
+    {
+      "label": "實驗室生物安全技術規範及指引",
+      "href": "https://www.cdc.gov.tw/Category/MPage/9jeKCZsGmDJ-rH80PGa40Q",
+      "status": "unchecked",
+      "group": "法規與規範"
+    },
+    {
+      "label": "管制性病原及毒素管理",
+      "href": "https://www.cdc.gov.tw/Category/MPage/uVrCDl3y9Yu8A4e_O2tK-A",
+      "status": "unchecked",
+      "group": "法規與規範"
+    },
+    {
+      "label": "實驗室生物風險管理",
+      "href": "https://www.cdc.gov.tw/Category/Page/K2bESYdqwb3y0a0YTkIVSg",
+      "status": "unchecked",
+      "group": "管理與查核"
+    },
+    {
+      "label": "實驗室生物安全查核作業",
+      "href": "https://www.cdc.gov.tw/Category/MPage/VLFWe-X-0-wys5lCAtBf2A",
+      "status": "unchecked",
+      "group": "管理與查核"
+    },
+    {
+      "label": "實驗室生物安全管理資訊系統",
+      "href": "https://www.cdc.gov.tw/Category/MPage/j6lXd3RdTRAena-WMHoqsA",
+      "status": "unchecked",
+      "group": "管理與查核"
+    },
+    {
+      "label": "實驗室生物安全教育訓練資訊",
+      "href": "https://www.cdc.gov.tw/Category/MPage/5PdnFt4hFcFaw2eaJus9BQ",
+      "status": "unchecked",
+      "group": "訓練與資料"
+    },
+    {
+      "label": "實驗室生物安全相關公布及統計資料",
+      "href": "https://www.cdc.gov.tw/Category/MPage/69LVnbzVzxrMsdUjd4a8WQ",
+      "status": "unchecked",
+      "group": "訓練與資料"
+    },
+    {
+      "label": "實驗室生物安全常見問題及答案",
+      "href": "https://www.cdc.gov.tw/Category/MPage/I3a9-VrMpD8O8z9ktVW72g",
+      "status": "unchecked",
+      "group": "問答與意見"
+    },
+    {
+      "label": "實驗室生物安全意見信箱",
+      "href": "https://www.cdc.gov.tw/Category/Page/AUgBah24taGp9H2yboUO0Q",
+      "status": "unchecked",
+      "group": "問答與意見"
+    }
+  ],
+  "contentIds": [],
+  "i18n": {
+    "en": {
+      "title": "Laboratory biosafety",
+      "summary": "Regulations on infectious biological materials, biorisk management, audits, select agents and toxins, training and Q&A."
+    }
+  }
+}

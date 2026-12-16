@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "verified": false,
+  "note": "第九十一輪：旅遊等級後台批次選國家用的區域群組，與等級表裡分區建議（Area）用的一級行政區。群組名單與行政區譯名為示範整理，請疫情中心確認後把 verified 改成 true。",
+  "groups": [
+    {
+      "id": "new-southbound",
+      "name": "新南向 18 國",
+      "nameEn": "New Southbound Policy countries",
+      "members": [
+        "BN",
+        "KH",
+        "ID",
+        "LA",
+        "MY",
+        "MM",
+        "PH",
+        "SG",
+        "TH",
+        "VN",
+        "IN",
+        "PK",
+        "BD",
+        "LK",
+        "NP",
+        "BT",
+        "AU",
+        "NZ"
+      ],
+      "note": "依新南向政策 18 國；名單以國發會公告為準"
+    },
+    {
+      "id": "schengen",
+      "name": "申根區",
+      "nameEn": "Schengen Area",
+      "members": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IS",
+        "IT",
+        "LV",
+        "LI",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "CH"
+      ],
+      "note": "29 國（2025 年起含保加利亞、羅馬尼亞）"
+    },
+    {
+      "id": "migrant-worker-origin",
+      "name": "移工主要來源國",
+      "nameEn": "Main migrant-worker origin countries",
+      "members": [
+        "VN",
+        "ID",
+        "PH",
+        "TH"
+      ],
+      "note": "外國人健康檢查最常見的四個來源國"
+    },
+    {
+      "id": "asean",
+      "name": "東協 10 國",
+      "nameEn": "ASEAN",
+      "members": [
+        "BN",
+        "KH",
+        "ID",
+        "LA",
+        "MY",
+        "MM",
+        "PH",
+        "SG",
+        "TH",
+        "VN"
+      ]
+    }
+  ],
+  "subdivisions": {
+    "CN": [
+      {
+        "code": "CN-BJ",
+        "name": "北京市",
+        "nameEn": "Beijing"
+      },
+      {
+        "code": "CN-TJ",
+        "name": "天津市",
+        "nameEn": "Tianjin"
+      },
+      {
+        "code": "CN-HE",
+        "name": "河北省",
+        "nameEn": "Hebei"
+      },
+      {
+        "code": "CN-SX",
+        "name": "山西省",
+        "nameEn": "Shanxi"
+      },
+      {
+        "code": "CN-NM",
+        "name": "內蒙古自治區",
+        "nameEn": "Inner Mongolia"
+      },
+      {
+        "code": "CN-LN",
+        "name": "遼寧省",
+        "nameEn": "Liaoning"
+      },
+      {
+        "code": "CN-JL",
+        "name": "吉林省",
+        "nameEn": "Jilin"
+      },
+      {
+        "code": "CN-HL",
+        "name": "黑龍江省",
+        "nameEn": "Heilongjiang"
+      },
+      {
+        "code": "CN-SH",
+        "name": "上海市",
+        "nameEn": "Shanghai"
+      },
+      {
+        "code": "CN-JS",
+        "name": "江蘇省",
+        "nameEn": "Jiangsu"
+      },
+      {
+        "code": "CN-ZJ",
+        "name": "浙江省",
+        "nameEn": "Zhejiang"
+      },
+      {
+        "code": "CN-AH",
+        "name": "安徽省",
+        "nameEn": "Anhui"
+      },
+      {
+        "code": "CN-FJ",
+        "name": "福建省",
+        "nameEn": "Fujian"
+      },
+      {
+        "code": "CN-JX",
+        "name": "江西省",
+        "nameEn": "Jiangxi"
+      },
+      {
+        "code": "CN-SD",
+        "name": "山東省",
+        "nameEn": "Shandong"
+      },
+      {
+        "code": "CN-HA",
+        "name": "河南省",
+        "nameEn": "Henan"
+      },
+      {
+        "code": "CN-HB",
+        "name": "湖北省",
+        "nameEn": "Hubei"
+      },
+      {
+        "code": "CN-HN",
+        "name": "湖南省",
+        "nameEn": "Hunan"
+      },
+      {
+        "code": "CN-GD",
+        "name": "廣東省",
+        "nameEn": "Guangdong"
+      },
+      {
+        "code": "CN-GX",
+        "name": "廣西壯族自治區",
+        "nameEn": "Guangxi"
+      },
+      {
+        "code": "CN-HI",
+        "name": "海南省",
+        "nameEn": "Hainan"
+      },
+      {
+        "code": "CN-CQ",
+        "name": "重慶市",
+        "nameEn": "Chongqing"
+      },
+      {
+        "code": "CN-SC",
+        "name": "四川省",
+        "nameEn": "Sichuan"
+      },
+      {
+        "code": "CN-GZ",
+        "name": "貴州省",
+        "nameEn": "Guizhou"
+      },
+      {
+        "code": "CN-YN",
+        "name": "雲南省",
+        "nameEn": "Yunnan"
+      },
+      {
+        "code": "CN-XZ",
+        "name": "西藏自治區",
+        "nameEn": "Xizang (Tibet)"
+      },
+      {
+        "code": "CN-SN",
+        "name": "陝西省",
+        "nameEn": "Shaanxi"
+      },
+      {
+        "code": "CN-GS",
+        "name": "甘肅省",
+        "nameEn": "Gansu"
+      },
+      {
+        "code": "CN-QH",
+        "name": "青海省",
+        "nameEn": "Qinghai"
+      },
+      {
+        "code": "CN-NX",
+        "name": "寧夏回族自治區",
+        "nameEn": "Ningxia"
+      },
+      {
+        "code": "CN-XJ",
+        "name": "新疆維吾爾自治區",
+        "nameEn": "Xinjiang"
+      }
+    ],
+    "US": [
+      {
+        "code": "US-AL",
+        "name": "阿拉巴馬州",
+        "nameEn": "Alabama"
+      },
+      {
+        "code": "US-AK",
+        "name": "阿拉斯加州",
+        "nameEn": "Alaska"
+      },
+      {
+        "code": "US-AZ",
+        "name": "亞利桑那州",
+        "nameEn": "Arizona"
+      },
+      {
+        "code": "US-AR",
+        "name": "阿肯色州",
+        "nameEn": "Arkansas"
+      },
+      {
+        "code": "US-CA",
+        "name": "加利福尼亞州",
+        "nameEn": "California"
+      },
+      {
+        "code": "US-CO",
+        "name": "科羅拉多州",
+        "nameEn": "Colorado"
+      },
+      {
+        "code": "US-CT",
+        "name": "康乃狄克州",
+        "nameEn": "Connecticut"
+      },
+      {
+        "code": "US-DE",
+        "name": "德拉瓦州",
+        "nameEn": "Delaware"
+      },
+      {
+        "code": "US-DC",
+        "name": "華盛頓特區",
+        "nameEn": "District of Columbia"
+      },
+      {
+        "code": "US-FL",
+        "name": "佛羅里達州",
+        "nameEn": "Florida"
+      },
+      {
+        "code": "US-GA",
+        "name": "喬治亞州",
+        "nameEn": "Georgia"
+      },
+      {
+        "code": "US-HI",
+        "name": "夏威夷州",
+        "nameEn": "Hawaii"
+      },
+      {
+        "code": "US-ID",
+        "name": "愛達荷州",
+        "nameEn": "Idaho"
+      },
+      {
+        "code": "US-IL",
+        "name": "伊利諾州",
+        "nameEn": "Illinois"
+      },
+      {
+        "code": "US-IN",
+        "name": "印第安納州",
+        "nameEn": "Indiana"
+      },
+      {
+        "code": "US-IA",
+        "name": "愛荷華州",
+        "nameEn": "Iowa"
+      },
+      {
+        "code": "US-KS",
+        "name": "堪薩斯州",
+        "nameEn": "Kansas"
+      },
+      {
+        "code": "US-KY",
+        "name": "肯塔基州",
+        "nameEn": "Kentucky"
+      },
+      {
+        "code": "US-LA",
+        "name": "路易斯安那州",
+        "nameEn": "Louisiana"
+      },
+      {
+        "code": "US-ME",
+        "name": "緬因州",
+        "nameEn": "Maine"
+      },
+      {
+        "code": "US-MD",
+        "name": "馬里蘭州",
+        "nameEn": "Maryland"
+      },
+      {
+        "code": "US-MA",
+        "name": "麻薩諸塞州",
+        "nameEn": "Massachusetts"
+      },
+      {
+        "code": "US-MI",
+        "name": "密西根州",
+        "nameEn": "Michigan"
+      },
+      {
+        "code": "US-MN",
+        "name": "明尼蘇達州",
+        "nameEn": "Minnesota"
+      },
+      {
+        "code": "US-MS",
+        "name": "密西西比州",
+        "nameEn": "Mississippi"
+      },
+      {
+        "code": "US-MO",
+        "name": "密蘇里州",
+        "nameEn": "Missouri"
+      },
+      {
+        "code": "US-MT",
+        "name": "蒙大拿州",
+        "nameEn": "Montana"
+      },
+      {
+        "code": "US-NE",
+        "name": "內布拉斯加州",
+        "nameEn": "Nebraska"
+      },
+      {
+        "code": "US-NV",
+        "name": "內華達州",
+        "nameEn": "Nevada"
+      },
+      {
+        "code": "US-NH",
+        "name": "新罕布夏州",
+        "nameEn": "New Hampshire"
+      },
+      {
+        "code": "US-NJ",
+        "name": "紐澤西州",
+        "nameEn": "New Jersey"
+      },
+      {
+        "code": "US-NM",
+        "name": "新墨西哥州",
+        "nameEn": "New Mexico"
+      },
+      {
+        "code": "US-NY",
+        "name": "紐約州",
+        "nameEn": "New York"
+      },
+      {
+        "code": "US-NC",
+        "name": "北卡羅來納州",
+        "nameEn": "North Carolina"
+      },
+      {
+        "code": "US-ND",
+        "name": "北達科他州",
+        "nameEn": "North Dakota"
+      },
+      {
+        "code": "US-OH",
+        "name": "俄亥俄州",
+        "nameEn": "Ohio"
+      },
+      {
+        "code": "US-OK",
+        "name": "奧克拉荷馬州",
+        "nameEn": "Oklahoma"
+      },
+      {
+        "code": "US-OR",
+        "name": "奧勒岡州",
+        "nameEn": "Oregon"
+      },
+      {
+        "code": "US-PA",
+        "name": "賓夕法尼亞州",
+        "nameEn": "Pennsylvania"
+      },
+      {
+        "code": "US-RI",
+        "name": "羅德島州",
+        "nameEn": "Rhode Island"
+      },
+      {
+        "code": "US-SC",
+        "name": "南卡羅來納州",
+        "nameEn": "South Carolina"
+      },
+      {
+        "code": "US-SD",
+        "name": "南達科他州",
+        "nameEn": "South Dakota"
+      },
+      {
+        "code": "US-TN",
+        "name": "田納西州",
+        "nameEn": "Tennessee"
+      },
+      {
+        "code": "US-TX",
+        "name": "德克薩斯州",
+        "nameEn": "Texas"
+      },
+      {
+        "code": "US-UT",
+        "name": "猶他州",
+        "nameEn": "Utah"
+      },
+      {
+        "code": "US-VT",
+        "name": "佛蒙特州",
+        "nameEn": "Vermont"
+      },
+      {
+        "code": "US-VA",
+        "name": "維吉尼亞州",
+        "nameEn": "Virginia"
+      },
+      {
+        "code": "US-WA",
+        "name": "華盛頓州",
+        "nameEn": "Washington"
+      },
+      {
+        "code": "US-WV",
+        "name": "西維吉尼亞州",
+        "nameEn": "West Virginia"
+      },
+      {
+        "code": "US-WI",
+        "name": "威斯康辛州",
+        "nameEn": "Wisconsin"
+      },
+      {
+        "code": "US-WY",
+        "name": "懷俄明州",
+        "nameEn": "Wyoming"
+      }
+    ]
+  }
+}

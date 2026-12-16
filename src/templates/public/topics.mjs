@@ -12,19 +12,40 @@ import { leadOf } from './_partials.mjs';
 const trailOf = (ctx, tp) => [{ label: ctx.t('topic.title'), href: '/services/' }, { label: L(ctx, tp, 'title') }];
 
 export function meta(ctx, { item }) {
-  return { title: L(ctx, item, 'title'), description: L(ctx, item, 'summary'), item, jsonLd: ldFor(ctx, item, trailOf(ctx, item)) };
+  // 第九十三輪：連結有分組（links[].group）的專區另載 topics.css（components.css 已貼近預算，見 docs/topic-hubs.md）
+  const grouped = (item.links ?? []).some((l) => l.group);
+  return { title: L(ctx, item, 'title'), description: L(ctx, item, 'summary'), item, jsonLd: ldFor(ctx, item, trailOf(ctx, item)), ...(grouped ? { styles: ['/assets/styles/topics.css'] } : {}) };
 }
 
 const isExt = (l) => (typeof l.external === 'boolean' ? l.external : isExternal(l.href));
+/** 第九十三輪：連到現行官網（搬遷過渡期）的連結另標「現行官網」，讀者知道會離開新站、之後會改連新頁 */
+export const isLegacyHref = (href) => /^https?:\/\/www\.cdc\.gov\.tw\//i.test(href ?? '');
+/** 第九十三輪：PDF／檔案下載標示格式（WCAG 2.4.4：連結目的含檔案型態；臺灣規範要求標示檔案格式） */
+export const fileKindOf = (l) => (/\.pdf(\?|#|$)/i.test(l.href ?? '') || /\.pdf$/i.test(l.label ?? '') ? 'PDF' : /\.(odt|ods|docx?|xlsx?|csv)$/i.exec(l.label ?? '')?.[1]?.toUpperCase() ?? null);
+/** 第九十三輪：連結分組（保留第一次出現的順序）。沒有任何 group ⇒ 回傳 null（沿用單一清單） */
+export function linkGroups(links) {
+  if (!(links ?? []).some((l) => l.group)) return null;
+  const order = [];
+  const by = new Map();
+  for (const l of links) {
+    const g = l.group ?? '其他';
+    if (!by.has(g)) { by.set(g, []); order.push(g); }
+    by.get(g).push(l);
+  }
+  return order.map((name, i) => ({ name, key: `g${i + 1}`, links: by.get(name) }));
+}
 
 function linkRow(ctx, l) {
   const { t, fmtDate, url } = ctx;
   const ext = isExt(l);
   const broken = l.status === 'broken';
   const href = l.href.startsWith('/') ? url(l.href) : l.href;
+  const legacy = isLegacyHref(l.href);
+  const kind = fileKindOf(l);
+  const label = L(ctx, l, 'label').replace(/\.pdf$/i, '');
   return html`<li class="c-toplink${broken ? ' c-toplink--broken' : ''}">
-  <p class="c-toplink__t">${broken ? html`<span class="c-toplink__dead">${L(ctx, l, 'label')}</span>` : html`<a href="${href}"${ext ? raw(' rel="noopener"') : ''}>${L(ctx, l, 'label')}${ext ? html`<span aria-hidden="true"> ↗</span><span class="sr-only"> (${t('external')})</span>` : ''}</a>`}
-    <span class="c-pill c-pill--${ext ? 'neutral' : 'ok'}">${ext ? t('topic.link.ext') : t('topic.link.int')}</span></p>
+  <p class="c-toplink__t">${broken ? html`<span class="c-toplink__dead">${label}</span>` : html`<a href="${href}"${ext ? raw(' rel="noopener"') : ''}>${label}${kind ? html`<span class="sr-only">（${kind}）</span>` : ''}${ext ? html`<span aria-hidden="true"> ↗</span><span class="sr-only"> (${legacy ? t('topic.link.legacy') : t('external')})</span>` : ''}</a>`}
+    ${kind ? html`<span class="c-pill c-pill--neutral" aria-hidden="true">${kind}</span> ` : ''}<span class="c-pill c-pill--${legacy ? 'warn' : ext ? 'neutral' : 'ok'}">${legacy ? t('topic.link.legacy') : ext ? t('topic.link.ext') : t('topic.link.int')}</span></p>
   ${l.note ? html`<p class="c-toplink__n">${L(ctx, l, 'note') ?? l.note}</p>` : ''}
   ${broken ? html`<p class="c-toplink__err" role="note"><strong>${t('topic.link.broken')}</strong></p>` : ''}
   ${l.lastCheckedAt ? html`<p class="c-toplink__chk muted">${t('topic.link.checked', { date: fmtDate(l.lastCheckedAt) })}${l.status === 'ok' ? ` · ${t('topic.link.ok')}` : ''}</p>` : ''}
@@ -43,6 +64,28 @@ function sectionBlock(ctx, tp, sec0) {
   <h2 id="s-${sec.key}-h">${sec.heading}${pro ? html` <span class="c-pill c-pill--info">${ctx.t('topic.section.pro')}</span>` : ''}</h2>
   <div class="c-prose">${raw(md(sec.markdown))}</div>
 </section>`;
+}
+
+/** 第九十三輪：連結區。有分組 ⇒ 頂端「快速跳到」分組膠囊（各附筆數）＋每組一個 h3 與清單；
+ *  分組超過 4 組時其餘預設收合（details/summary，鍵盤與螢幕報讀器原生支援）。 */
+function linksBlock(ctx, tp) {
+  const { t } = ctx;
+  const groups = linkGroups(tp.links);
+  const legacyN = tp.links.filter((l) => isLegacyHref(l.href)).length;
+  const legacyNote = legacyN ? html`<p class="c-topic__legacy" role="note"><strong>${t('topic.link.legacy.t')}</strong> ${t('topic.link.legacy.note', { n: legacyN })}</p>` : '';
+  if (!groups) return html`<section class="c-block" aria-labelledby="tl-h"><h2 id="tl-h">${t('topic.links')}</h2>
+        ${legacyNote}<ul class="c-toplinks">${tp.links.map((l) => linkRow(ctx, l))}</ul>
+        <p class="muted">${t('topic.links.note')}</p>
+      </section>`;
+  const OPEN = 4;
+  return html`<section class="c-block c-topic__links" aria-labelledby="tl-h"><h2 id="tl-h">${t('topic.links')} <span class="c-topic__n">${t('topic.links.count', { n: tp.links.length })}</span></h2>
+    <nav class="c-topic__jump" aria-label="${t('topic.links.jump')}"><ul>${groups.map((g) => html`<li><a href="#tl-${g.key}">${g.name}<span class="c-topic__chipn" aria-hidden="true">${g.links.length}</span><span class="sr-only">（${t('topic.links.count', { n: g.links.length })}）</span></a></li>`)}</ul></nav>
+    ${legacyNote}
+    ${groups.map((g, i) => (i < OPEN
+      ? html`<section class="c-topic__grp" id="tl-${g.key}" aria-labelledby="tl-${g.key}-h"><h3 id="tl-${g.key}-h">${g.name}</h3><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l))}</ul></section>`
+      : html`<details class="c-topic__grp c-topic__grp--more" id="tl-${g.key}"><summary><span class="c-topic__grph">${g.name}</span> <span class="muted">${t('topic.links.count', { n: g.links.length })}</span></summary><ul class="c-toplinks">${g.links.map((l) => linkRow(ctx, l))}</ul></details>`))}
+    <p class="muted">${t('topic.links.note')}</p>
+  </section>`;
 }
 
 export function render(ctx, { item: tp }) {
@@ -71,10 +114,7 @@ export function render(ctx, { item: tp }) {
       ${body ? html`<div class="c-prose">${raw(md(body))}</div>` : ''}
       ${tp.embed?.kind === 'denguemap' ? html`${denguemapEmbed(ctx, { views: tp.embed.views })}${tp.embed.card ? denguemapCard(ctx, { heading: 'h2', topicLink: false }) : ''}` : ''}
       ${(tp.blocks ?? []).map((sec) => sectionBlock(ctx, tp, sec))}
-      <section class="c-block" aria-labelledby="tl-h"><h2 id="tl-h">${t('topic.links')}</h2>
-        <ul class="c-toplinks">${tp.links.map((l) => linkRow(ctx, l))}</ul>
-        <p class="muted">${t('topic.links.note')}</p>
-      </section>
+      ${linksBlock(ctx, tp)}
       ${relMedia.length ? html`<section class="c-block" aria-labelledby="tm-h"><h2 id="tm-h">${t('home.media')}</h2><ul class="c-media-grid">${relMedia.map((m) => mediaCard(ctx, m))}</ul></section>` : ''}
       ${feedback(ctx, { page: ctx.path })}
     </div>
@@ -97,7 +137,11 @@ export function markdown(ctx, { item: tp }) {
   if (tp.embed?.kind === 'denguemap') lines.push('', '## 互動地圖（登革熱地圖，概念原型、非官方站）', '', ...(tp.embed.views ?? ['map']).map((v) => `- ${ctx.t(`denguemap.view.${v}`)}：${denguemapLink(ctx, { view: v })}`));
   for (const sec0 of tp.blocks ?? []) { const sec = sectionOf(ctx, tp, sec0); lines.push('', `## ${sec.heading}${sec.audience === 'professional' ? `（${ctx.t('topic.section.pro')}）` : ''}`, '', sec.markdown); }
   lines.push('', '## 連結', '');
-  for (const l of tp.links) lines.push(`- [${L(ctx, l, 'label')}](${l.href.startsWith('/') ? ctx.url(l.href, { absolute: true, noLang: true }) : l.href})${l.note ? `：${l.note}` : ''}${l.status === 'broken' ? '（連結失效，已通知權責單位）' : ''}${l.lastCheckedAt ? `（最後檢查 ${l.lastCheckedAt}）` : ''}`);
+  let lastGroup = null;
+  for (const l of tp.links) {
+    if (l.group && l.group !== lastGroup) { lines.push('', `### ${l.group}`, ''); lastGroup = l.group; }
+    lines.push(`- [${L(ctx, l, 'label')}](${l.href.startsWith('/') ? ctx.url(l.href, { absolute: true, noLang: true }) : l.href})${l.note ? `：${l.note}` : ''}${l.status === 'broken' ? '（連結失效，已通知權責單位）' : ''}${l.lastCheckedAt ? `（最後檢查 ${l.lastCheckedAt}）` : ''}${isLegacyHref(l.href) ? '（現行官網）' : ''}`);
+  }
   const rel = (tp.contentIds ?? []).map((id) => site.byId.get(id)).filter(Boolean);
   if (rel.length) lines.push('', '## 相關內容', '', ...rel.map((r) => `- ${r.title ?? r.question}：${ctx.url(itemPath(r), { absolute: true, noLang: true })}`));
   return lines.join('\n') + '\n';

@@ -110,11 +110,19 @@ export const config = {
     // 收件單位：Yulun 2026-12-15 決定「先由資訊室收」。日後改由轄區衛生局或業務組室收，只要改 receiver（頁面告知跟著變）
     // 與 FORM_SITE_REPORT_ENDPOINT（送到哪個系統），不必改程式。理由與流程：docs/map-integration.md §2.3。
     siteReport: { ...formEnv('SITE_REPORT'), receiver: 'unit.it' },
+    // 第九十四輪：線上申請（docs/online-apply.md）。收件單位依業務推定，待各單位確認；救濟申請實際由接種所在地衛生局受理，receiver 寫彙辦的急性傳染病組。
+    archivesApply: { ...formEnv('ARCHIVES_APPLY'), receiver: 'unit.secretariat' },
+    vicpApply: { ...formEnv('VICP_APPLY'), receiver: 'unit.acute-infectious' },
+    vicpStatus: { ...formEnv('VICP_STATUS'), receiver: 'unit.acute-infectious' },
+    mailboxSurvey: { ...formEnv('MAILBOX_SURVEY'), receiver: 'unit.secretariat' },
   },
   // 第四十一輪：智慧問答（/ask/）查詢紀錄——找出「常被問、卻答不出來」的問題，好補詞彙與內容。完整說明：docs/ask-log.md。
   // mode：mock（預設；只在本機開發伺服器 http://localhost 上送到同源 /api/ask-log 模擬後端，寫進 .local/ask-log/，GitHub Pages 原型站不送）
   //       post（正式：送到 endpoint，必須是 https；來源自動加進 CSP connect-src）｜off（完全不記錄）。
   // 環境變數：ASK_LOG_MODE、ASK_LOG_ENDPOINT、ASK_LOG_RETENTION_DAYS（原始紀錄保存天數，預設 90）。設定矛盾（post 沒 endpoint 等）建置時報錯。
+  // 第九十四輪（INT-17）：GA4 與同意模式。GA4_MEASUREMENT_ID 沒設 ⇒ 不輸出任何統計程式；設了 ⇒ 先顯示同意橫幅，同意後才載入 gtag.js。
+  // ANALYTICS_CONSENT_DEMO=on ⇒ 只顯示橫幅給同事看（不載入任何東西）。scripts/lib/analytics.mjs、docs/online-apply.md §5。
+  analytics: { ga4Id: (process.env.GA4_MEASUREMENT_ID ?? '').trim(), consentDemo: (process.env.ANALYTICS_CONSENT_DEMO ?? '').trim() },
   askLog: {
     mode: (process.env.ASK_LOG_MODE ?? '').trim() || ((process.env.ASK_LOG_ENDPOINT ?? '').trim() ? 'post' : 'mock'),
     endpoint: (process.env.ASK_LOG_ENDPOINT ?? '').trim(),

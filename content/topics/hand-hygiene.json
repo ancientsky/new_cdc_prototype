@@ -1,0 +1,120 @@
+{
+  "id": "topic.hand-hygiene",
+  "type": "topic",
+  "title": "手部衛生專區",
+  "owner": "unit.infection-control",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional",
+    "public"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "醫療機構手部衛生推廣計畫、手部衛生最前線、宣導素材與問答。",
+  "keywords": [
+    "手部衛生",
+    "洗手",
+    "乾洗手",
+    "醫療照護相關感染",
+    "感染管制"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「手部衛生專區」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/cdY5T1LSwpw6wKrEAt7yCw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/cdY5T1LSwpw6wKrEAt7yCw"
+  ],
+  "slug": "hand-hygiene",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "手部衛生是預防醫療照護相關感染最簡單也最有效的方法。本專區提供醫療機構推廣計畫、第一線經驗分享、海報與影片等宣導素材，以及常見問答。\n\n長照機構請同時參考[長照機構感染管制專區](/topics/ltc-infection-control/)。",
+  "links": [
+    {
+      "label": "手部衛生最新消息",
+      "href": "https://www.cdc.gov.tw/Category/List/RxZh8l3qrX0v5ug0FFIAuA",
+      "status": "unchecked"
+    },
+    {
+      "label": "手部衛生最前線",
+      "href": "https://www.cdc.gov.tw/Category/List/taqihU3E7SGJrYOMVPIy3w",
+      "status": "unchecked"
+    },
+    {
+      "label": "手部衛生推廣計畫",
+      "href": "https://www.cdc.gov.tw/Category/List/7QFhANiYIfm6U929XLxg8g",
+      "status": "unchecked"
+    },
+    {
+      "label": "手部衛生宣導素材",
+      "href": "https://www.cdc.gov.tw/Category/List/b8S4j1sHT0J2PZxdaR58gg",
+      "status": "unchecked"
+    },
+    {
+      "label": "手部衛生問答",
+      "href": "https://www.cdc.gov.tw/Category/QAPage/O6SHVZhlbrfnkdWAEVecoA",
+      "status": "unchecked"
+    },
+    {
+      "label": "手部衛生相關連結",
+      "href": "https://www.cdc.gov.tw/Category/List/xPeetdnoJIGtEbzPTktzyg",
+      "status": "unchecked"
+    },
+    {
+      "label": "長照機構感染管制專區",
+      "href": "/topics/ltc-infection-control/"
+    }
+  ],
+  "contentIds": [
+    "topic.ltc-infection-control"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Hand hygiene",
+      "summary": "Hand hygiene programmes, frontline stories, campaign materials and Q&A for healthcare facilities."
+    }
+  }
+}

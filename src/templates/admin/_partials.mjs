@@ -56,6 +56,7 @@ export const NAV = [
   { key: 'glossary', href: '/admin/glossary/', label: '詞彙主檔' },
   { key: 'situation', href: '/admin/situation/', label: '疫情發布' },
   { key: 'intl-epidemic', href: '/admin/intl-epidemic/', label: '國際疫情匯入' }, // 第四十三輪（docs/intl-epidemic.md）
+  { key: 'travel-levels', href: '/admin/travel-levels/', label: '旅遊疫情等級' }, // 第九十一輪（docs/travel-levels-admin.md）
   { key: 'vaxschedule', href: '/admin/vaccines/schedule/', label: '疫苗時程' },
   { key: 'bulletin', href: '/admin/bulletin/edit/', label: '疫情報導' },
   { key: 'interactives', href: '/admin/interactives/', label: '互動與彩蛋' }, // 第六十二輪（docs/interactives.md）
@@ -65,6 +66,7 @@ export const NAV = [
   { key: 'todos', href: '/admin/todos/', label: '連動待辦', count: 'todos' },
   { key: 'ai-status', href: '/admin/ai-status/', label: 'AI 開關' },
   { key: 'reports', href: '/admin/reports/', label: '回報' },
+  { key: 'audit', href: '/admin/audit/', label: '稽核紀錄' }, // 第九十二輪（SEC-20，docs/admin-governance.md）
   { key: 'ask-log', href: '/admin/ask-log/', label: '查詢紀錄' }, // 第四十一輪：智慧問答哪些問題答不出來（docs/ask-log.md）
   { key: 'eval', href: '/admin/eval/', label: '評估' },
   { key: 'dashboard', href: '/admin/', label: '儀表板' },

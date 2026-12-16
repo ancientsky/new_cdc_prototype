@@ -1,0 +1,105 @@
+{
+  "id": "topic.fetp",
+  "type": "topic",
+  "title": "衛生調查訓練班（FETP）",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "疾管署衛生調查訓練班（Field Epidemiology Training Program）的成立沿革、訓練概況與國際研討會。",
+  "keywords": [
+    "衛生調查訓練班",
+    "FETP",
+    "流行病學",
+    "訓練",
+    "疫情調查"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「衛生調查訓練班（FETP）」欄目",
+        "url": "https://www.cdc.gov.tw/Category/List/8Dk7lnIZOe_9IiuFFIqmCA",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/List/8Dk7lnIZOe_9IiuFFIqmCA"
+  ],
+  "slug": "fetp",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "衛生調查訓練班（FETP）培養能到現場調查疫情的流行病學人才。這裡先放現行官網的三個子頁；國際學員請看[國際訓練](/international/training/)。\n\n> 國內招生與訓練內容待權責單位確認後搬成新站頁面。",
+  "links": [
+    {
+      "label": "成立沿革",
+      "href": "https://www.cdc.gov.tw/Category/MPage/5t3bsWTUJWzOLc-d9_qhNA",
+      "status": "unchecked"
+    },
+    {
+      "label": "訓練概況",
+      "href": "https://www.cdc.gov.tw/Category/MPage/Lu0Twixm_EqKi05gDGCcRA",
+      "status": "unchecked"
+    },
+    {
+      "label": "國際研討會",
+      "href": "https://www.cdc.gov.tw/Category/MPage/Aj0AmzIC3gViq6VLD06FWQ",
+      "status": "unchecked"
+    },
+    {
+      "label": "國際訓練（英文）",
+      "href": "/international/training/"
+    }
+  ],
+  "contentIds": [
+    "page.international-training",
+    "service.international-training-application"
+  ],
+  "i18n": {
+    "en": {
+      "title": "Field Epidemiology Training Program (FETP)",
+      "summary": "History, training overview and international conferences of the Taiwan FETP."
+    }
+  }
+}

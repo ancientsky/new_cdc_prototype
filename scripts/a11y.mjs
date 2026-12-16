@@ -28,7 +28,9 @@ const BASE = (process.env.BASE_PATH ?? process.env.A11Y_BASE_PATH ?? '').replace
 export const PAGES = [
   '/', '/diseases/dengue/', '/diseases/', '/vaccines/', '/travel/', '/news/', '/faq/', '/ask/', '/procurement/', '/careers/', '/situation/', '/data/', '/pro/',
   '/ask/?q=%E7%99%BB%E9%9D%A9%E7%86%B1', // 第四十輪（#83）：答案卡渲染後的畫面（標題層級只有載入答案後才看得到，空的 /ask/ 掃不到）
-  '/subscribe/', '/en/subscribe/', '/topics/antivenom/', '/admin/', '/admin/publish/', '/admin/review/', '/en/', '/vi/', // 第三十輪：複核區（線上審核區塊要有閘道才顯示，另在 tests/round30-gateway.test.mjs 的端到端跑 axe）
+  '/subscribe/', '/en/subscribe/', '/topics/antivenom/', '/topics/major-policies/', '/topics/foreign-health-management/', '/topics/nhcc/', '/apply/archives-application/online/', '/apply/vaccine-injury-compensation/online/', '/apply/vaccine-injury-compensation/status/', '/contact/survey/', // 第九十四輪：線上申請四頁
+  // 第九十三輪：連結分組、快速跳到膠囊、收合分組
+  '/admin/', '/admin/publish/', '/admin/review/', '/en/', '/vi/', // 第三十輪：複核區（線上審核區塊要有閘道才顯示，另在 tests/round30-gateway.test.mjs 的端到端跑 axe）
   '/documents/curriculum-dengue.2026-10-10/', // 第二十八輪：核心教材（長文件版面＋學習目標＋示範匯入警示）
   // 第二十八輪：全文搜尋——空狀態與「已有查詢結果」兩種畫面都要掃（結果清單是動態產生的）
   '/search/', '/search/?q=%E7%99%BB%E9%9D%A9%E7%86%B1&type=faq,news',
@@ -41,6 +43,9 @@ export const PAGES = [
   '/vaccines/sites/report/?code=0102020011', '/en/vaccines/sites/report/',
   '/facilities/', '/facilities/travel-medicine/', '/facilities/travel-medicine/?county=%E8%87%BA%E5%8C%97%E5%B8%82&q=%E9%86%AB%E9%99%A2', '/admin/facilities/', // 第八十八輪：院所名單（篩選後的狀態另掃一次）、後台上傳頁
   '/reports/', '/reports/surveillance-express/', '/reports/ev-weekly/?d=2025-03-12', '/reports/vaccine-fund-travel/', '/admin/periodic-reports/', // 第八十九輪：定期報告（週格子、日期查詢結果）、公開揭露清單、後台加期
+  '/foreign-workers/health-check/', '/foreign-workers/health-check/?cat=second-class&d=2025-11-20', '/vi/foreign-workers/health-check/?cat=skilled-abroad&d=2024-01-31', '/foreign-workers/health-check/?cat=skilled-domestic', // 第九十輪：外國人健檢日期查詢（空白、有結果、越南文、境內聘僱）
+  '/admin/travel-levels/', // 第九十一輪：旅遊等級矩陣批次編輯（國家格子、等級 radio 群組、預覽）
+  '/admin/audit/', '/admin/due/', '/admin/login/', // 第九十二輪：稽核查詢、審閱到期批次列、登入（同意規範對話框平常關著）
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 // 第四十八輪（#98）：新增「文字 200%／390」——390 px 寬、根字級放大到 200%（WCAG 1.4.4 放大文字＋1.4.10 Reflow 的實際合併情境）；

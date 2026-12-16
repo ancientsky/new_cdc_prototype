@@ -75,7 +75,7 @@ export function readLevelRecord(snapshotsDir = DEFAULT_SNAPSHOTS_DIR) {
 /**
  * 規劃一批等級調整（純計算，不寫檔）。
  * @param {{ level: {meta:object,data:object[]}, events?: {meta:object,data:object[]}|null, changes: any[],
- *           countries?: object[], diseases?: object[], today?: string, now?: string, by?: string|null, allowlist?: object }} opt
+ *           countries?: object[], diseases?: object[], today?: string, now?: string, by?: string|null, allowlist?: object, regions?: any }} opt
  */
 export function planLevelChanges(opt) {
   if (!opt.level || !Array.isArray(opt.level.data)) throw new LevelPublishError(500, 'no_snapshot', `找不到旅遊疫情建議等級表（${LEVEL_FILE}）`);
@@ -89,8 +89,10 @@ export function planLevelChanges(opt) {
       ? { countries: opt.countries, diseases: opt.diseases }
       : { ...loadMasters(), ...(opt.countries ? { countries: opt.countries } : {}), ...(opt.diseases ? { diseases: opt.diseases } : {}) };
   const allow = opt.allowlist ?? loadAllowlist(ROOT);
+  const regions = opt.regions ?? readJSON(path.join(ROOT, 'content', 'master', 'travel-regions.json'), { subdivisions: {} });
   const defs = Array.isArray(opt.level.meta?.levelDefinitions) && opt.level.meta.levelDefinitions.length ? opt.level.meta.levelDefinitions : LEVEL_DEFINITIONS;
   const defSummary = (n) => defs.find((d) => Number(d.code) === n)?.description ?? null;
+  const defSummaryEn = (n) => defs.find((d) => Number(d.code) === n)?.descriptionEn ?? null;
 
   // 快照裡同一疾病可能用與主檔不同的寫法（例：「小兒麻痺症/急性無力肢體麻痺」vs 主檔的全形斜線）；新項目沿用快照慣用寫法，
   // 為什麼：背景提醒（Background）以疾病名稱分組，名稱寫法不同會被當成兩種病
@@ -138,20 +140,47 @@ export function planLevelChanges(opt) {
         if (hits.length) errors.push(`說明疑似含個資（${hits.map((h) => `${h.label} ${h.masked}`).join('、')}）：等級表不應出現個人資料，請刪除後再送`);
       }
     }
+    // 第九十一輪（規格 BE-01「中英同編」）：英文說明與中文說明同一筆送，英文頁優先顯示；同樣公開、同樣掃個資
+    let summaryEn = null;
+    if (o.summaryEn != null && o.summaryEn !== '') {
+      if (typeof o.summaryEn !== 'string') errors.push('英文說明（summaryEn）要是文字');
+      else {
+        summaryEn = o.summaryEn.trim().slice(0, SUMMARY_MAX + 1);
+        if (summaryEn.length > SUMMARY_MAX) errors.push(`英文說明（summaryEn）超過 ${SUMMARY_MAX} 字`);
+        else if (/[\u3400-\u9fff]/.test(summaryEn)) errors.push('英文說明（summaryEn）裡有中文字；請只放英文');
+        const hits = scanText(summaryEn, allow, `data/snapshots/${LEVEL_FILE}`);
+        if (hits.length) errors.push(`英文說明疑似含個資（${hits.map((h) => `${h.label} ${h.masked}`).join('、')}）`);
+      }
+    }
+    // 第九十一輪（MIG-11）：分區建議（例：美國內布拉斯加州）。分區要在行政區主檔（content/master/travel-regions.json）裡，
+    // 用名稱或代碼都可以；寫進等級表一律用主檔的中文名稱，與現行等級表的 Area 寫法一致
+    let areaName = null;
+    if (o.area != null && o.area !== '') {
+      const subs = country ? (regions.subdivisions?.[country.iso2] ?? []) : [];
+      const a = typeof o.area === 'string' ? o.area.trim() : '';
+      const hit = subs.find((x) => x.name === a || x.code === a.toUpperCase() || (x.nameEn && x.nameEn.toLowerCase() === a.toLowerCase()));
+      if (!a) errors.push('分區（area）要是文字');
+      else if (!subs.length) errors.push(`${country?.name ?? isoRaw} 在行政區主檔裡沒有分區；請不要帶 area，或先請資訊室補主檔`);
+      else if (!hit) errors.push(`分區「${oneLine(a, 30)}」不在 ${country?.name ?? isoRaw} 的行政區主檔裡`);
+      else areaName = hit.name;
+    }
     const reason = typeof o.reason === 'string' && o.reason.trim() ? oneLine(o.reason, REASON_MAX) : null;
     if (o.reason != null && typeof o.reason !== 'string') errors.push('調整理由（reason）要是文字');
 
-    const key = country && dm ? `${country.iso2}\u0000${dm.id}` : null;
+    const key = country && dm ? `${country.iso2}\u0000${dm.id}\u0000${areaName ?? ''}` : null;
     if (key && seen.has(key)) errors.push('同一國同一疾病在這一批出現不只一次；請合併成一筆');
     if (key) seen.add(key);
 
     const row = country ? rowsBefore.find((r) => r.ISO2 === country.iso2) : null;
+    const sameDisease = (d) => d.Disease === diseaseRaw || mapDisease(d.Disease, masters.diseases)?.id === dm?.id;
     const entry =
-      row && dm
-        ? ((row.Diseases ?? []).find((d) => d.Disease === diseaseRaw) ??
-          (row.Diseases ?? []).find((d) => mapDisease(d.Disease, masters.diseases)?.id === dm.id) ??
-          null)
-        : null;
+      row && dm && areaName
+        ? ((row.Diseases ?? []).find((d) => sameDisease(d) && d.Area === areaName) ?? null)
+        : row && dm
+          ? ((row.Diseases ?? []).find((d) => d.Disease === diseaseRaw) ??
+            (row.Diseases ?? []).find((d) => mapDisease(d.Disease, masters.diseases)?.id === dm.id) ??
+            null)
+          : null;
     const from = entry ? Number(entry.LevelCode) || 0 : 0;
     const base = {
       index,
@@ -159,13 +188,19 @@ export function planLevelChanges(opt) {
       country: country?.name ?? null,
       disease: entry?.Disease ?? (dm ? (nameInSnapshot.get(dm.id) ?? dm.name) : diseaseRaw || null),
       diseaseId: dm?.id ?? null,
-      ...(entry?.Area ? { area: entry.Area } : {}),
+      ...(areaName ? { area: areaName } : entry?.Area ? { area: entry.Area } : {}),
       from,
       to,
       reason,
     };
     // 從第三級調降或解除同樣是正式決策（第七十七輪審查補上）：只擋「調到第三級」會讓 AI 或單人可以把警告悄悄拿掉
     if (!errors.length && from === 3 && to !== 3) errors.push('現行是第三級（警告）：調降或解除也要依疫情中心的正式程序辦理，不能從這裡調整');
+    // 等級表的模型是「同國同病一筆」（重算時同病多區取最高，scripts/fetch-data.mjs aggregateCountryLevels）；
+    // 另一區的同病建議若直接加進去，重算時會把原本那筆蓋掉，所以退回、請先調整原本那筆
+    if (!errors.length && areaName && !entry && row && dm) {
+      const other = (row.Diseases ?? []).find((d) => sameDisease(d));
+      if (other) errors.push(`${country.name}的${other.Disease}已經有一筆建議（${other.Area ?? '全國'}）；同一國同一疾病只能有一筆，請直接調整那一筆或先解除`);
+    }
     if (!errors.length && country && !row) errors.push(`等級表裡沒有 ${country.name}（${country.iso2}）這一列；請先確認等級表是最新的`);
     if (!errors.length && entry?.StartDate && startDate && startDate < entry.StartDate)
       errors.push(`生效日 ${startDate} 早於現行建議的發布日 ${entry.StartDate}；看起來是舊資料`);
@@ -175,7 +210,7 @@ export function planLevelChanges(opt) {
     }
     // 沒有變化 ⇒ unchanged（不產生事件、不寫檔）。為什麼「同等級、沒帶生效日」算不變而不是重發：
     // 代理人或同仁把同一批再送一次時，不應該每送一次就多一則「重發」事件；真要重發請帶新的生效日
-    const sameSummary = summary == null || summary === (entry?.Summary ?? null);
+    const sameSummary = (summary == null || summary === (entry?.Summary ?? null)) && (summaryEn == null || summaryEn === (entry?.SummaryEn ?? null));
     if (to === 0 && !entry) {
       items.push({ ...base, status: 'unchanged', note: '本來就沒有這項建議' });
       return;
@@ -192,6 +227,8 @@ export function planLevelChanges(opt) {
       kind: eventKind(entry ? from : null, to),
       date,
       summary: to > 0 ? (summary ?? (entry && to === from ? entry.Summary : null) ?? defSummary(to) ?? null) : null,
+      // 英文說明：有送用送的；同等級沿用原英文；換等級沒送英文就用等級定義的英文（不讓英文頁停在舊等級的說明）
+      summaryEn: to > 0 ? (summaryEn ?? (entry && to === from ? (entry.SummaryEn ?? null) : null) ?? defSummaryEn(to) ?? null) : null,
       _entry: entry,
     });
   });
@@ -218,7 +255,7 @@ export function planLevelChanges(opt) {
     for (const ch of changes) {
       const row = rows.find((r) => r.ISO2 === ch.iso2);
       const list = Array.isArray(row.Diseases) ? row.Diseases : (row.Diseases = []);
-      const at = list.findIndex((d) => d.Disease === ch._entry?.Disease);
+      const at = ch._entry ? list.indexOf(list.find((d) => d.Disease === ch._entry.Disease && (d.Area ?? null) === (ch._entry.Area ?? null)) ?? null) : -1;
       const url = ch._entry?.Url ?? TRAVEL_LEVEL_PAGE;
       if (ch.to === 0) {
         if (at >= 0) list.splice(at, 1);
@@ -230,6 +267,7 @@ export function planLevelChanges(opt) {
           StartDate: ch.date,
           ...(ch.area ? { Area: ch.area } : {}),
           Summary: ch.summary,
+          ...(ch.summaryEn ? { SummaryEn: ch.summaryEn } : {}),
           Url: url,
         };
         if (at >= 0) list[at] = d;
@@ -332,6 +370,7 @@ export function summarizeLevels(plan) {
       countryLevelFrom: ch.countryLevelFrom,
       countryLevelTo: ch.countryLevelTo,
       ...(ch.summary ? { summary: ch.summary } : {}),
+      ...(ch.summaryEn ? { summaryEn: ch.summaryEn } : {}),
       ...(ch.reason ? { reason: ch.reason } : {}),
     })),
     rejected: plan.rejected.map((r) => ({ index: r.index, iso2: r.iso2, country: r.country, disease: r.disease, reasons: r.errors })),

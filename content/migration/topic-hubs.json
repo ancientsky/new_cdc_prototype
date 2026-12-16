@@ -1,0 +1,150 @@
+{
+  "id": "migration.topic-hubs",
+  "type": "migration",
+  "title": "舊站專區欄目（重大政策、NHCC、FETP、感管、生物安全、檢疫、外國人健康管理）→ 新站專區",
+  "owner": "unit.it",
+  "steward": "資訊室承辦人",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 3,
+  "status": "published",
+  "audience": [
+    "professional"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    }
+  },
+  "summary": "舊官網有、新原型原本沒有對應頁的九個欄目，先建成新站專區入口；子頁逐一搬遷前暫連現行官網。",
+  "keywords": [
+    "移轉清單",
+    "專區",
+    "重大政策",
+    "檢疫",
+    "外國人健康管理",
+    "生物安全"
+  ],
+  "scope": {
+    "kind": "category",
+    "name": "舊站專區欄目"
+  },
+  "legacyRoot": "https://www.cdc.gov.tw/Category/List/{id}",
+  "showLegacyUntil": "2027-12-31",
+  "sourceNote": "第九十三輪：九個舊網址於 2026-12-15 從現行官網網站導覽與各欄目頁直接讀到（非推測），子選單標題與連結也取自同一次讀取。國際預防接種及藥物併入 travel.json 既有一筆。全部 verified:false，待各權責單位確認子頁要搬遷或下架後改 true。",
+  "items": [
+    {
+      "key": "major-policies",
+      "oldTitle": "重大政策",
+      "oldPath": "關於CDC／重大政策",
+      "oldUrl": "https://www.cdc.gov.tw/Category/MPage/kVzFWokFW3l9_YeB8idzuw",
+      "oldType": "page",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.major-policies",
+      "owner": "unit.planning",
+      "note": "第九十三輪：專區入口已建（41 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "nhcc",
+      "oldTitle": "國家衛生指揮中心（NHCC）",
+      "oldPath": "關於CDC／國家衛生指揮中心",
+      "oldUrl": "https://www.cdc.gov.tw/Category/MPage/6CJ7RCriP1wF4BmtgAhKuA",
+      "oldType": "page",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.nhcc",
+      "owner": "unit.preparedness",
+      "note": "第九十三輪：專區入口已建（2 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "fetp",
+      "oldTitle": "衛生調查訓練班（FETP）",
+      "oldPath": "關於CDC／衛生調查訓練班",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/8Dk7lnIZOe_9IiuFFIqmCA",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.fetp",
+      "owner": "unit.preparedness",
+      "note": "第九十三輪：專區入口已建（4 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "hand-hygiene",
+      "oldTitle": "手部衛生專區",
+      "oldPath": "傳染病與防疫專題／手部衛生專區",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/cdY5T1LSwpw6wKrEAt7yCw",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.hand-hygiene",
+      "owner": "unit.infection-control",
+      "note": "第九十三輪：專區入口已建（7 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "preparedness",
+      "oldTitle": "應變整備專區",
+      "oldPath": "傳染病與防疫專題／應變整備專區",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/CKUj1F_woc-K_eZZ51jcQQ",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.preparedness",
+      "owner": "unit.preparedness",
+      "note": "第九十三輪：專區入口已建（6 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "healthcare-infection-control",
+      "oldTitle": "醫療機構感染管制",
+      "oldPath": "傳染病與防疫專題／醫療機構感染管制",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/Wie5hDvyNkeG_ZypRcxssw",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.healthcare-infection-control",
+      "owner": "unit.infection-control",
+      "note": "第九十三輪：專區入口已建（10 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "lab-biosafety",
+      "oldTitle": "實驗室生物安全",
+      "oldPath": "傳染病與防疫專題／實驗室生物安全",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/BwUMudpBBYa4cwkWYmeaJw",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.lab-biosafety",
+      "owner": "unit.infection-control",
+      "note": "第九十三輪：專區入口已建（10 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "quarantine",
+      "oldTitle": "檢疫業務",
+      "oldPath": "國際旅遊與健康／檢疫業務",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/KD2YdU8aMn2oY0DD38sfPg",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.quarantine",
+      "owner": "unit.quarantine",
+      "note": "第九十三輪：專區入口已建（11 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    },
+    {
+      "key": "foreign-health-management",
+      "oldTitle": "外國人健康管理",
+      "oldPath": "國際旅遊與健康／外國人健康管理",
+      "oldUrl": "https://www.cdc.gov.tw/Category/List/-AWq9qHaYEuu9DvgrF4ebw",
+      "oldType": "list",
+      "verified": false,
+      "status": "migrated",
+      "target": "topic.foreign-health-management",
+      "owner": "unit.quarantine",
+      "note": "第九十三輪：專區入口已建（10 個連結，子頁多數暫連現行官網）；子頁逐一搬成新站內容或下架，待權責單位決定。"
+    }
+  ]
+}

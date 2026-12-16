@@ -1,0 +1,336 @@
+{
+  "id": "topic.major-policies",
+  "type": "topic",
+  "title": "重大政策",
+  "owner": "unit.planning",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "aiWhitelist": {
+    "requested": false
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "國家防疫一體政策會報、衛生福利部施政計畫、疾管署中長程個案計畫與行政院核定函、歷年自行管制計畫評核結果。",
+  "keywords": [
+    "重大政策",
+    "施政計畫",
+    "中長程計畫",
+    "防疫一體",
+    "政策會報",
+    "自行管制"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "本專區由現行官網欄目搬來，連結與說明尚待權責單位確認。",
+    "pendingItems": [
+      "確認各連結仍有效、哪些要搬成新站頁面、哪些可下架",
+      "確認簡介文字"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「重大政策」欄目",
+        "url": "https://www.cdc.gov.tw/Category/MPage/kVzFWokFW3l9_YeB8idzuw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true,
+        "note": "第九十三輪自現行官網直接讀取子選單"
+      }
+    ]
+  },
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/MPage/kVzFWokFW3l9_YeB8idzuw"
+  ],
+  "slug": "major-policies",
+  "kind": "resource-hub",
+  "priority": 20,
+  "introMarkdown": "這裡集中放疾管署的**重大政策文件**，方便研究人員、媒體與民眾查閱：\n\n- **國家防疫一體**：行政院政策會報設置要點、委員名冊、會議紀錄與聯合行動方案。\n- **施政計畫**：衛生福利部年度施政計畫（連到國家發展委員會與衛福部網站）。\n- **中長程個案計畫**：計畫書與行政院核定函成對列出。\n- **自行管制計畫評核**：歷年評核結果。\n\n想看定期報告與主動公開資訊，請到[定期報告](/reports/)。",
+  "links": [
+    {
+      "label": "國家防疫一體聯合行動方案核定函及核定本",
+      "href": "https://www.cdc.gov.tw/File/Get/7IIJEgB8pIorNPSH5sASdQ",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "114年4月30日核定行政院國家防疫一體政策會報設置要點",
+      "href": "https://www.cdc.gov.tw/File/Get/rhw24u3UyP_AkfPDa5V4Aw",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "行政院國家防疫一體政策會報第 1 屆委員名冊.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/CpnF1XsD_VFjegJuTf8KqA",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "行政院國家防疫一體政策會報 114年第1次會議紀錄",
+      "href": "https://www.cdc.gov.tw/File/Get/9lCT7hlLPySpeeyZ4coo0Q",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "行政院國家防疫一體政策會報 114年第2次會議紀錄",
+      "href": "https://www.cdc.gov.tw/File/Get/cRub-hZgNIBslroB7Lr8Fg",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "行政院國家防疫一體政策會報 115年第1次會議紀錄",
+      "href": "https://www.cdc.gov.tw/File/Get/cLMRU_sgZdevbqhtL7ZoFg",
+      "status": "unchecked",
+      "group": "國家防疫一體"
+    },
+    {
+      "label": "116年度衛生福利部施政計畫(草案版)",
+      "href": "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8xNjUyNC8xM2U0NWQ5Yi0zN2YwLTQ1OWYtYmZlYi1iNmM5ODdmYzExODEucGRm&n=MTItMTE25bm05bqm6KGb55Sf56aP5Yip6YOo5pa95pS%2f6KiI55WrLnBkZg%3d%3d&icon=.pdf",
+      "status": "unchecked",
+      "external": true,
+      "group": "施政計畫"
+    },
+    {
+      "label": "115年度衛生福利部施政計畫",
+      "href": "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8xNjY3MS85MDA3Nzk3NC00MmExLTQ1ZjEtYTg1ZS03ZDQ4N2NkYmI1YmMucGRm&n=MTItMTE15bm05bqm6KGb55Sf56aP5Yip6YOoKOS%2frikucGRm&icon=.pdf",
+      "status": "unchecked",
+      "external": true,
+      "group": "施政計畫"
+    },
+    {
+      "label": "114年度衛生福利部施政計畫",
+      "href": "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8xNjA1NS84YTY0ZWRhNy1mNmE5LTQxYjEtOGEwNy1lNWI2NTRiZWJmMjAucGRm&n=MTItMTE05bm06KGb55Sf56aP5Yip6YOoLnBkZg%3d%3d&icon=.pdf",
+      "status": "unchecked",
+      "external": true,
+      "group": "施政計畫"
+    },
+    {
+      "label": "113年度衛生福利部施政計畫",
+      "href": "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8xNTU4MS9mN2FhZGNmNy0xZGIyLTRhY2QtYmY4ZS03NjE0YTY0N2IxODMucGRm&n=MTIt6KGb55Sf56aP5Yip6YOo5qC45a6a54mILnBkZg%3d%3d&icon=.pdf",
+      "status": "unchecked",
+      "external": true,
+      "group": "施政計畫"
+    },
+    {
+      "label": "歷年施政計畫查詢",
+      "href": "https://www.mohw.gov.tw/lp-11-1.html",
+      "status": "unchecked",
+      "external": true,
+      "group": "施政計畫"
+    },
+    {
+      "label": "衛生福利部防疫中心興建工程修正計畫書.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/bO-JtNx81G1HcoTHNJXxYQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "衛生福利部防疫中心興建工程計畫_第2次修正_行政院核定函1150316",
+      "href": "https://www.cdc.gov.tw/File/Get/smgvXWMZ18Mpr_-5pqV2PA",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "衛生福利部防疫中心興建工程計畫_第1次修正_行政院核定函1110808",
+      "href": "https://www.cdc.gov.tw/File/Get/DlpHh89o536vSLEPu0bcYQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "衛生福利部防疫中心興建工程計畫_行政院核定函1090410",
+      "href": "https://www.cdc.gov.tw/File/Get/SdrSzXkEQmfkFIhZtjzVUg",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "後新冠疫情時代傳染病檢驗網絡計畫",
+      "href": "https://www.cdc.gov.tw/File/Get/faNV4Aa56B0tGo3JWQjGGA",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "後新冠疫情時代傳染病檢驗網絡計畫_行政院核定函",
+      "href": "https://www.cdc.gov.tw/File/Get/cgF6quZPz0AjmkbCouFcIQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "國家級防疫一體抗生素抗藥性管理行動計畫修訂版計畫書",
+      "href": "https://www.cdc.gov.tw/File/Get/P6VxP0kMw1P5cXsoOAuRiA",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "國家級防疫一體抗生素抗藥性管理行動計畫修訂版計畫書_行政院核定函1150319",
+      "href": "https://www.cdc.gov.tw/File/Get/lZb9yv0N6MbjJ2lltcyq2A",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "國家級防疫一體抗生素抗藥性管理行動計畫_行政院核定函1130712",
+      "href": "https://www.cdc.gov.tw/File/Get/rngWpf0-mF_8koQ6WtxtiQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "急性傳染病流行風險監控與管理第四期計畫",
+      "href": "https://www.cdc.gov.tw/File/Get/SaNOgR-Gf63j60e_KBlVlQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "急性傳染病流行風險監控與管理第四期計畫_行政院核定函",
+      "href": "https://www.cdc.gov.tw/File/Get/Z0hOquO7NyEFg-VE643Ddw",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "充實國家疫苗基金及促進國民免疫力第四期計畫 部核定",
+      "href": "https://www.cdc.gov.tw/File/Get/49hL5LtBFgHHJgYn6gEmhg",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "新興傳染病暨流感大流行應變整備及邊境檢疫計畫核定修正版",
+      "href": "https://www.cdc.gov.tw/File/Get/yDD8uIpaYg_SA6Ny-ui4Iw",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "新興傳染病暨流感大流行應變整備及邊境檢疫計畫核定修正版-行政院核定函",
+      "href": "https://www.cdc.gov.tw/File/Get/HKGcHc3gb0LPlxqXyDyZcQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "行政院核定函_2030年消除愛滋第一期計畫_1100514.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/d4YNnb0x9i0hDaLOnwR46g",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "2030年消除愛滋第一期計畫.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/vIH3uczKNbeUW34GsAc_sg",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "2035消除結核第三期計畫_行政院核定函_1140514.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/TJNp-G5Y-y_RtcEk5t7s5w",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "2035消除結核第三期計畫_核定版_全.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/XyCQw9EJVs826DYC1UQ0oQ",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "韌性防疫安全網資訊基盤計畫.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/ksJ3IexC05fIaM2JfVDB9w",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "韌性防疫安全網資訊基盤計畫_行政院核定函_.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/yjTlYj-d52eYMbn-ydm6HA",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "國家疫苗產業韌性深耕計畫_行政院核定函_1150525.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/F3GNm6aa0k9VT23d8drL7Q",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "國家疫苗產業韌性深耕計畫.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/B2gFapBOitsbiAW3TynGOw",
+      "status": "unchecked",
+      "group": "中長程個案計畫"
+    },
+    {
+      "label": "疾病管制署114年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/zucaViWSP2czFFrYr1Cfeg",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署113年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/JnGUp_mRrCEwmVgE3eedSw",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署112年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/cHO3fdYcYEeTDUyLoGvQjw",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署111年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/OSDwyFITg3-_XA-oD2RgHA",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署110年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/eY7p8Ix-u8GbAV4d9BLamg",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署109年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/wqU8Ir2sy864nlAwE2sp2w",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署108年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/v5g3u-ZnMUHyghPdf7_kSA",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    },
+    {
+      "label": "疾病管制署107年度自行管制計畫評核結果.pdf",
+      "href": "https://www.cdc.gov.tw/File/Get/nKM098qDd2z6FR9AAbQF4g",
+      "status": "unchecked",
+      "group": "自行管制計畫評核"
+    }
+  ],
+  "contentIds": [],
+  "i18n": {
+    "en": {
+      "title": "Major policies",
+      "summary": "One Health policy council, MOHW annual plans, CDC medium-term programmes with Executive Yuan approval letters, and self-assessment results."
+    }
+  }
+}

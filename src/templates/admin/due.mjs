@@ -32,14 +32,27 @@ ${pageHead({ title: '審閱到期', what: '依「最後審閱日 + 審閱週期�
   ${GROUPS.map((g) => {
     const list = rows.filter((r) => g.test(r.daysToReview));
     return html`<div data-group="${g.key}"><h3 class="adm-group-title"><span class="adm-badge adm-badge--${g.tone}">${g.title}</span><span class="adm-count" data-gcount>${list.length}</span><span class="adm-muted">${g.hint}</span></h3>
-    <div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table"><thead><tr><th scope="col">內容</th><th scope="col">權責單位</th><th scope="col">最後審閱</th><th scope="col">到期日</th><th scope="col">週期</th><th scope="col">動作</th></tr></thead><tbody>
+    <div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table"><thead><tr><th scope="col" class="adm-selcol"><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-selgroup="${g.key}" aria-label="全選「${g.title}」這一組">全選</button></th><th scope="col">內容</th><th scope="col">權責單位</th><th scope="col">最後審閱</th><th scope="col">到期日</th><th scope="col">週期</th><th scope="col">動作</th></tr></thead><tbody>
     ${list.length ? list.map((r) => html`<tr data-id="${r.id}" data-type="${r.type}" data-owner="${r.owner}" data-reviewed="${r.reviewedAt}" data-q="${`${r.id} ${r.title}`.toLowerCase()}">
+      <td class="adm-selcol"><input type="checkbox" class="adm-sel" id="sel-${r.id}" value="${r.id}"><label class="sr-only" for="sel-${r.id}">選取「${r.title}」</label></td>
       <td><span class="adm-title">${r.front ? html`<a href="${url(r.front)}">${r.title}</a>` : r.title}</span><div class="adm-muted"><code>${r.id}</code> · ${TYPE_LABEL[r.type] ?? r.type}</div></td>
       <td>${r.ownerName}</td><td>${r.reviewedAt}</td>
       <td><span class="${g.key === 'overdue' ? 'adm-red' : g.key === 'd30' ? 'adm-yellow' : ''}">${r.nextReviewAt}</span><div class="adm-muted">${daysText(r.daysToReview)}</div></td>
       <td>${r.reviewPeriodMonths} 個月</td>
-      <td data-act><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-mark="${r.id}">標記已審閱（示範）</button></td></tr>`) : html`<tr><td colspan="6" class="adm-empty">沒有項目</td></tr>`}
+      <td data-act><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-mark="${r.id}">標記已審閱（示範）</button></td></tr>`) : html`<tr><td colspan="7" class="adm-empty">沒有項目</td></tr>`}
     </tbody></table></div></div>`;
   })}
-</section>`;
+  <div class="adm-batchbar" id="d-batch" role="region" aria-label="批次操作" hidden>
+    <strong id="d-batch-n" aria-live="polite">已選 0 筆</strong>
+    <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="d-batch-rr">送出重新審閱（延長審閱期限）</button>
+    <label for="d-batch-why" class="sr-only">封存原因</label><input type="text" id="d-batch-why" maxlength="100" placeholder="封存原因（必填，例：活動已結束）">
+    <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="d-batch-arc">封存（下架）</button>
+    <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="d-batch-clear">取消選取</button>
+  </div>
+  <div id="d-batch-res" role="status" aria-live="polite"></div>
+</section>
+<details class="adm-card"><summary><strong>批次操作說明</strong></summary>
+  <ul><li><strong>送出重新審閱</strong>：內容不改、逐筆送給審核人；核准後最後審閱日更新為核准當天，等於把審閱期限往後延一個週期。</li>
+  <li><strong>封存（下架）</strong>：逐筆送審「改為封存」，核准後頁面保留網址但標示「已封存，僅供查閱」，不再被搜尋引擎收錄、退出 AI 引用範圍。要讓網址完全消失（回 410）請洽資訊室。</li>
+  <li>示範站沒有後台服務：重新審閱只記在這台電腦，封存會下載一份清單（JSON）。</li></ul></details>`;
 }

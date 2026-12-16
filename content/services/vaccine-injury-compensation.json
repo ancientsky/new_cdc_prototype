@@ -35,12 +35,15 @@
     { "title": "審議小組審議", "text": "預防接種受害救濟審議小組（醫學、法律、社會公正人士組成）依病歷與醫學證據審議損害與接種的關聯性，並決定救濟項目與金額；必要時得請專家鑑定或補件。", "who": "疾管署、審議小組", "days": 120 },
     { "title": "通知結果與給付", "text": "審議結果由疾管署函復申請人；核定給付者由預防接種受害救濟基金撥付。對結果不服可依法提起訴願或行政訴訟。", "who": "疾管署", "days": 14 }
   ],
+  "applyUrl": "/apply/vaccine-injury-compensation/online/",
   "slaDays": 180,
   "fee": "免費（審議所需鑑定費用由基金負擔）",
   "legalBasis": ["傳染病防治法第 30 條", "預防接種受害救濟基金徵收及審議辦法"],
   "forms": [
     { "label": "預防接種受害救濟申請書", "href": "/pending/?ref=service.vaccine-injury-compensation&doc=預防接種受害救濟申請書", "format": "PDF", "machineReadable": false },
-    { "label": "歷次審議結果（公開摘要）", "href": "/pending/?ref=service.vaccine-injury-compensation&doc=審議結果", "format": "網頁", "machineReadable": true }
+    { "label": "歷次審議結果（公開摘要）", "href": "/pending/?ref=service.vaccine-injury-compensation&doc=審議結果", "format": "網頁", "machineReadable": true },
+    { "label": "線上申請（填好後送接種所在地衛生局）", "href": "/apply/vaccine-injury-compensation/online/", "format": "網頁", "machineReadable": false },
+    { "label": "申請進度查詢", "href": "/apply/vaccine-injury-compensation/status/", "format": "網頁", "machineReadable": false }
   ],
   "contact": "疾病管制署急性傳染病組（總機 02-2395-9825）；申請請洽接種所在地的縣市衛生局；一般諮詢請撥防疫專線 1922",
   "faq": [
