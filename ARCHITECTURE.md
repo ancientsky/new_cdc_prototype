@@ -3226,3 +3226,18 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
 
+
+## 99. 第九十八輪：Grokbot 第六批（#193–#212）
+
+### 99.2 答案引擎（#194、#198、#199、#200、#202、#212）
+
+- 詞典外病原（`lexicon.js` `unknownSubject`＋`core.js` subject-focus）：中文問句沒點名已知疾病、但有「○○病毒／菌／蝨／蟎」時，只留寫到這個名稱的片段，一塊都沒有就查無。修掉「諾羅病毒會傳染多久」拼入麻疹傳染期（#194）、「頭蝨怎麼處理」答處理天數（#199）。收進疾病主檔後改由疾病實體處理，規則自動退場。
+- 問句類型（`rules.js` `ASK_FACETS`：費用、症狀、傳染期、消毒）：答案句要真的給出那一面的資訊；沒有先從同批片段補，補不到時症狀／傳染期／消毒查無並連到最相關頁面，費用在主題站得住時照答加註「站內沒有○○的費用資訊」（`result.notes`／`facetGap`）。評估集新增 `expect.facet`（`judge.js`）。
+- 低相關（`isLowRelevance`）改列「相關頁面」連結，不套「回答 · AI 整理」外框，`isNoAnswer` 視同未產生答案（#199）。
+- 英文 shot／jab＝vaccine、how much→費用；地點題不附態勢卡（#200，#75 只測了 vaccine 這個字）。
+- 出國：`route-travel.js`（新分支）——檢索句只留跟出國有關的、近 30 天提到該國的建議性新聞稿排第一、問疫苗時補「出國前多久接種」通則、旅遊建議資料日逾一年標年份（#198）。
+- `traditionalList`：新聞稿／通函依發布日衰減並帶 `publishedAt`／`old`，畫面顯示「發布」與「舊聞」（#202）。
+- 內容：詞彙主檔補 H5N6、疾病主檔補 Bird flu；新增待確認 FAQ `faq.novel-influenza-a-human-to-human`（新興傳染病整備組，依官網疾病介紹）（#212）。
+- JS 預算：修正後 246.1 KB → 搬出旅遊組句（`route-travel.js`）、三種意圖的行動按鈕（進各自分支）、BYOK 金鑰欄位（`llm-staff.js`，同事才載入）後 238.9／240 KB；代價是點名國家的問題多一個約 5 KB 請求。
+- 測試：`tests/round98-engine.test.mjs`；評估集 R98-01～12（版本 2026.10-r15）、挑戰集補新 FAQ 兩題。說明：docs/ask-search-llm.md §22、docs/ask-engine-explainer.md §10。
+- 待辦：舊新聞頁「已有較新的疫情資訊」橫幅（模板與內容連動）；`faq.influenza-vaccine-where` 英文譯文審閱；日本旅遊等級表快照過舊（2023-11-01）屬資料面；新 FAQ 待權責組室確認（是否另由急性傳染病組共同審閱、是否加註 WHO 最新評估）。
