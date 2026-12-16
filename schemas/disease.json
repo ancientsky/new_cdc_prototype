@@ -10,7 +10,7 @@
     "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "nameEn": { "type": "string" },
     "aliases": { "type": "array", "items": { "type": "string" } },
-    "legalCategory": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "legalCategory": { "type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "法定傳染病類別 1–5；null＝非法定傳染病（現行官網「其他傳染病」，如諾羅病毒、肺炎黴漿菌，第九十八輪）" },
     "icd10": { "type": "array", "items": { "type": "string" } },
     "notifyWithinHours": { "type": "integer" },
     "incubation": {

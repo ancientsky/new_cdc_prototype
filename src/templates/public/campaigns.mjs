@@ -19,6 +19,7 @@ function card(ctx, b, state) {
   const { t, url, fmtDate, site } = ctx;
   const cta = L(ctx, b, 'cta') ?? b.cta;
   const href = isExternal(cta.url) ? cta.url : url(cta.url);
+  const cta2 = b.cta2 ? (L(ctx, b, 'cta2') ?? b.cta2) : null; // 第九十八輪（#209）
   const head = L(ctx, b, 'headline') ?? b.title;
   const src = imgSrc(ctx, b.image);
   const rel = relatedOf(site, b);
@@ -36,7 +37,7 @@ function card(ctx, b, state) {
     </dl>
     <p class="c-campaign__cta">${state === 'ended' ? html`<span class="c-pill c-pill--neutral">${t('campaigns.ended.tag')}</span> <span class="muted">${cta.label}</span>` : state === 'upcoming'
     ? html`<span class="c-pill c-pill--info">${t('campaigns.upcoming.tag', { date: fmtDate(b.startAt) })}</span> <span class="muted">${cta.label}</span>`
-    : html`<a class="c-btn c-btn--sm" href="${href}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${cta.label}${isExternal(cta.url) ? ' ↗' : ' →'}</a>`}</p>
+    : html`<a class="c-btn c-btn--sm" href="${href}"${isExternal(cta.url) ? raw(' rel="noopener"') : ''}>${cta.label}${isExternal(cta.url) ? ' ↗' : ' →'}</a>${cta2 ? html` <a class="c-btn c-btn--sm c-btn--ghost" href="${isExternal(cta2.url) ? cta2.url : url(cta2.url)}"${isExternal(cta2.url) ? raw(' rel="noopener"') : ''}>${cta2.label}${isExternal(cta2.url) ? ' ↗' : ' →'}</a>` : ''}${b.effectiveAt && b.effectiveAt > site.today ? html` <span class="c-pill c-pill--info">${t('banner.notYet', { date: fmtDate(b.effectiveAt) })}</span>` : ''}`}</p>
   </div>
 </li>`;
 }

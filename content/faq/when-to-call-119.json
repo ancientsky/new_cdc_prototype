@@ -1,0 +1,100 @@
+{
+  "id": "faq.when-to-call-119",
+  "type": "faq",
+  "title": "什麼情況要叫 119？和 1922 有什麼不同？",
+  "question": "什麼情況要叫 119？和 1922 有什麼不同？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "page.symptom-care-guide"
+  ],
+  "diseases": [
+    "disease.influenza",
+    "disease.enterovirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "119 是叫救護車的緊急救護電話（呼吸困難、意識不清、抽搐等）；1922 是疾管署防疫專線，查詢傳染病與疫苗資訊，不是急救電話。",
+  "keywords": [
+    "119",
+    "1922",
+    "救護車",
+    "急救",
+    "防疫專線",
+    "急診"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/Page/HMC9qDI4FA-gDrbcnFlXgg",
+    "https://www.cdc.gov.tw/Category/QAPage/uWGc1UXjKbX7uC1uTG5_2Q"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "危險徵兆取自疾管署流感、腸病毒現行頁面；體溫與年齡的通則依一般衛教整理，待權責單位確認",
+    "pendingItems": [
+      "未滿 3 個月嬰兒發燒一律就醫、體溫高低不是唯一判斷、出疹壓了不褪色（疑似紫斑）、血便等通則：現行官網疾病頁沒有逐字出處，依一般兒科衛教整理，須權責單位（建議急性傳染病組會同預防醫學辦公室）或兒科醫學會確認",
+      "三層建議（立即就醫／119、儘快看門診、居家觀察）的分界是否採用；正式上線前建議請醫療專業審閱",
+      "119（消防機關緊急救護）與 1922（疾管署防疫專線）的說明文字是否與消防署用語一致"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「流感併發重症」疾病介紹（危險徵兆：呼吸困難、呼吸急促、發紺、血痰或痰液變濃、胸痛、意識改變、低血壓）",
+        "url": "https://www.cdc.gov.tw/Category/Page/HMC9qDI4FA-gDrbcnFlXgg",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「腸病毒Q&A」（重症前兆：嗜睡、意識不清、活力不佳、手腳無力、肌躍型抽搐、持續嘔吐、呼吸急促或心跳加快）",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/uWGc1UXjKbX7uC1uTG5_2Q",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "疾管署 2026-12-15 新聞稿（類流感症狀戴口罩在家休息；危險徵兆儘速就醫）",
+        "url": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "**119 是緊急救護電話**：呼吸困難、嘴唇發紫、叫不醒或意識不清、抽搐不停、胸痛、大量出血等**立即危及生命**的情況，請直接撥 119 叫救護車。\n\n**1922（0800-001922）是疾管署防疫專線**：查詢傳染病、疫苗、出國防疫與通報資訊；**不是急救電話，不能派救護車**，也無法替您判斷病情。\n\n有危險徵兆但還能自行前往時，請直接到急診，不必先打 1922。哪些症狀算危險徵兆，見[症狀就醫指引](/tasks/symptoms/when-to-see-doctor/)。"
+}

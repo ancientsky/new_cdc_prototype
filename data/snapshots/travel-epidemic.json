@@ -727,7 +727,7 @@
         "KR"
       ],
       "body": "韓國於12/4發布，今年第48週(11/22‒28)累計報告176例確定病例，較第47週(128例)增加37.5%，亦⾼於去年同期(127例)38.6%。近幾週之嬰幼兒佔⽐(40.9%)較⾼，並於過去5週內持續增加。當局呼籲托嬰中和幼兒園等須注意群聚感染，並加強洗⼿、⾷物充分煮熟及環境消毒等防治措施。",
-      "diseaseId": null,
+      "diseaseId": "disease.norovirus",
       "provenance": {
         "source": "official-export",
         "producer": "現行官網 TravelEpidemic/ExportJSON",
@@ -1961,7 +1961,7 @@
         "US"
       ],
       "body": "某郵輪於11/15通報今年11/11-23航程期間發⽣疫情，累計134 例乘客及14例船員出現嘔吐和腹瀉症狀，因應疫情，該郵輪加強清潔及消毒作業，並針對出現症狀之乘客及船員進⾏相關防治措施。此案件為美國CDC於今年調查之第10起郵輪腸胃道群聚疫情，其中有6起由諾羅病毒引起、2起為⼤腸桿菌所致。\n韓國今年第47週(11/15‒21)累計報告125例確定病例，較第44週(82例)增加52.4%，亦⾼於去年同期(101例)，當局呼籲需持續監測，以因應冬季疫情。",
-      "diseaseId": null,
+      "diseaseId": "disease.norovirus",
       "provenance": {
         "source": "official-export",
         "producer": "現行官網 TravelEpidemic/ExportJSON",

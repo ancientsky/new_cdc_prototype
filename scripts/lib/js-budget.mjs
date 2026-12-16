@@ -38,7 +38,11 @@ export const DEFAULT_ENGINE_KB = 240;
 /** 答案頁提問時下載的 JSON（gzip 後）：第四十輪實測最大是英文頁 387 KB（英文分片＋中文分片；zh-TW 350 KB），×1.15 ≈ 445 KB（見 docs/deploy.md §15） */
 // 2026-12-15（第八十五輪，加強型流感疫苗）：445 → 460。主線已到 en 442 KB（99%），加 3 則 Q&A、1 則新聞稿、疫苗頁一段就到 450 KB；
 //   增加的是正常內容（中文索引分片 +3.7 KB、answer/faq +2.5 KB），不是異常檔案。只放寬到能再收約 2 輪同量內容，依主題分片（docs/deploy.md §17）是下一步，不是再放寬。
-export const DEFAULT_ASK_DATA_KB = 460;
+// 2026-12-15（第九十八輪，#197／#201／#208）：460 → 480。主線 en 約 456 KB；這一輪依 issue 加入兩個疾病頁（諾羅病毒、肺炎黴漿菌）、
+//   7 則 Q&A（傳染多久、症狀、消毒、小孩發燒、119 與 1922）與 12/15 屈公病新聞稿後到 471 KB（中文索引分片 +10 KB、answer/faq +3 KB）。
+//   第八十五輪已說「下一次撞到就做分片」——這次仍放寬是因為分片要改答案引擎的資料載入（src/client/answer），同一輪另一路正在改引擎，
+//   不能兩邊同時動；分片已列為下一輪必做的待辦（docs/content-governance-r98.md §6），在那之前不要再加這個數字。
+export const DEFAULT_ASK_DATA_KB = 480;
 /** 專業版（search-index-pro＋同一組引擎資料）：第四十八輪實測 489 KB，×1.15 ≈ 563 KB，取 565（Issue #103；見 docs/deploy.md §15.3）。ASK_DATA_PRO_BUDGET_KB 可覆寫，0 ＝ 只回報 */
 export const DEFAULT_ASK_DATA_PRO_KB = 565;
 const SRC_RE = /<script\b[^>]*\bsrc="([^"]+\.js)"/g;

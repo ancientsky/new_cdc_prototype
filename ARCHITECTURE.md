@@ -3250,6 +3250,19 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 測試：`tests/round98-engine.test.mjs`；評估集 R98-01～12（版本 2026.10-r15）、挑戰集補新 FAQ 兩題。說明：docs/ask-search-llm.md §23、docs/ask-engine-explainer.md §10。
 - 待辦：舊新聞頁「已有較新的疫情資訊」橫幅（模板與內容連動）；`faq.influenza-vaccine-where` 英文譯文審閱；日本旅遊等級表快照過舊（2023-11-01）屬資料面；新 FAQ 待權責組室確認（是否另由急性傳染病組共同審閱、是否加註 WHO 最新評估）。
 
+### 99.3 內容（#197、#201、#208、#209、#210）
+
+| 項目 | 做法 |
+|---|---|
+| 態勢卡日期（#197） | `schemas/situation.json` 每卡加 `dataWeek`、`dataPeriodStart`、`dataPeriodEnd`；`sitWhen()`（`_partials.mjs`）顯示「資料期間 第 N 週（起訖） · 發布日」，四種卡片樣式共用；「資料日／生效日」字眼移除。`current.json` 更新到 12/15 新聞稿第 49 週（真實數字），12/14 版封存 |
+| 態勢連動（#197） | `governance.mjs` 算 `site.gov.situation.cards[疾病]`：`stale`（資料期間結束日距今 > `SITUATION_STALE_DAYS` 14 日）、`newerNews`（標了該疾病、晚於卡片 `sourceDate` 的已發布新聞稿）；後者開 `situation-newer-news`「態勢待更新」待辦（後台標籤、OpenAPI enum 同步）。模板只讀不算 |
+| Banner 日期（#209） | `validate.mjs` 的 `bannerDateFindings()`：沒寫年份的月日（中、英、斜線）擋建置；文字宣布未來「某日起」必須有相符的 `effectiveAt`。`schemas/banner.json` 加 `effectiveAt`、`cta2`；首頁與 /campaigns/ 生效前顯示「尚未開始」 |
+| 每頁一個 h1（#210） | 首頁 A／B 兩版只有主版用 h1（樣式改用 `#hero-h`、`#hero-h-b`）；404 的搬家提示改 h2。測試掃整個 dist |
+| 疾病頁（#208） | 諾羅病毒、黴漿菌肺炎（pending、未提供翻譯）；`legalCategory` 可為 `null`（非法定），通報時限表略過 `null`。`content/governance/disease-coverage.json` 覆蓋清單（99 主題），`diseaseCoverageOf()` 統計並擋清單與實際內容不一致，後台搬遷頁顯示 |
+| 症狀就醫指引（#201） | `/tasks/symptoms/when-to-see-doctor/` 三層分級與 119／1922 分工，FAQ「小孩發燒 39 度要去急診嗎」「什麼時候該叫 119」；pending，非官網原文的通則在頁面標待確認 |
+| 預算 | `DEFAULT_ASK_DATA_KB` 460 → 480（英文 471 KB）；下一輪必做 deploy.md §17 依主題分片。理由見 docs/deploy.md §15.3 調整紀錄 |
+| 文件與測試 | docs/content-governance-r98.md；`tests/round98-content.test.mjs` |
+
 ### 99.4 資料目錄與寬表格（#203、#204、#205、#207）
 
 - **規則集中**：`scripts/lib/dataset-meta.mjs`——`datasetFreshness`（`expectedBy`＝`lastUpdated`＋更新頻率容許天數，超過即 `stale`；`DATASET_FREQ_DAYS` 搬來此處，`governance.mjs` 轉出）、`licenseStatus`（ok／nonstandard／pending）、`isDownloadUrl`／`distributionOf`（DCAT `accessURL`／`downloadURL`／`mediaType`／`isLandingPage`）、`datasetMetaFindings`（介紹頁當下載、`schemaUrl` 是介紹頁、授權待確認）、`catalogSyncStatus`（CKAN 快照 `syncedAt`、`live`、`lastAttempt`、`failing`）。網頁、API、待辦、建置警告都呼叫這一份。

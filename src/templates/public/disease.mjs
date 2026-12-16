@@ -179,7 +179,8 @@ export function render(ctx, { item }) {
   const docs = docsFor(site, item);
   const pro = item.professional ?? {};
   const title = L(ctx, item, 'title');
-  const catLabel = t('disease.cat', { n: item.legalCategory });
+  // 第九十八輪（#208）：非法定傳染病（legalCategory: null，如諾羅病毒、肺炎黴漿菌）標「非法定傳染病」，不要印出「第null類」
+  const catLabel = item.legalCategory != null ? t('disease.cat', { n: item.legalCategory }) : t('disease.cat.other');
   const langStatus = item.languages?.[lang]?.status;
   const labtests = publishedOf(site, 'labtests').filter((l) => l.disease === item.id);
   const media = publishedOf(site, 'media').filter((m) => m.diseases?.includes(item.id))

@@ -54,7 +54,7 @@ export function render(ctx) {
       ${press.length ? html`<ul class="c-linklist">${press.map((n) => row(ctx, n, L(ctx, n, 'title'), { date: n.publishedAt }))}</ul>` : html`<p class="muted">${t('none')}</p>`}
       <p><a href="${url('/news/')}">${t('home.news.all')} →</a> · <a href="${url('/factcheck/')}">${t('nav.factcheck')}</a></p></article>
     <article class="c-card vx-hub__card"><h3>${t('rm.situation')}</h3>
-      <p class="muted">${sit?.dataDate ? t('rm.situation.d', { date: fmtDate(sit.dataDate) }) : t('rm.situation.d0')}</p>
+      <p class="muted">${sit?.publishedAt ? t('rm.situation.d', { date: fmtDate(sit.publishedAt) }) : t('rm.situation.d0')}</p>
       <ul class="c-linklist"><li><a href="${url('/situation/')}">${t('nav.situation')}</a></li><li><a href="${url('/travel/')}">${t('nav.travel')}</a></li><li><a href="${url('/subscribe/')}">${t('footer.subscribe')}</a> <span class="muted">${t('rm.subscribe.d')}</span></li></ul></article>
     <article class="c-card vx-hub__card"><h3>${t('rm.contact')}</h3>
       <p>${t('rm.contact.d')}</p>

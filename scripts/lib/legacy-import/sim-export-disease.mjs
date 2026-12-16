@@ -23,7 +23,9 @@ const RECENT_YEARS = 3;
 // 快照之後由 PDF 轉入的文件（有 derivedFrom）不屬於舊站，排除
 // 資料更新輪（2026-12-14）：快照日之後才發布的內容（新聞稿、通函、文件新版次）當時不在舊站上，也排除；否則每加一則新內容，已提交的模擬匯出就不能重現
 //   只看新聞稿／通函／澄清與文件版次（其他型別沿用既有行為，已提交的匯出才不會變）
-const afterSnapshot = (j) => ['news', 'letter', 'clarification', 'document'].includes(j.type) && String(j.publishedAt ?? '').slice(0, 10) > EXPORTED_AT;
+// 第九十八輪：Q&A 也一樣。新增的「小孩發燒 39 度要去急診嗎」標了腸病毒，檔名排序排在最前面，腸病毒的模擬舊站 Q&A 頁就變成用它的發布日；
+//   快照日之後才寫的 Q&A 當時不在舊站上，排除才對（已提交的匯出不變：快照日前的 Q&A 照舊）
+const afterSnapshot = (j) => ['news', 'letter', 'clarification', 'document', 'faq'].includes(j.type) && String(j.publishedAt ?? '').slice(0, 10) > EXPORTED_AT;
 const RETIRED = path.join(ROOT, 'data/legacy-export/_retired');
 const filesOf = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => [f, path.join(d, f)]) : []);
 const readDir = (d) => [...filesOf(d), ...(d.startsWith(CONTENT) ? filesOf(path.join(RETIRED, path.relative(CONTENT, d))) : [])]

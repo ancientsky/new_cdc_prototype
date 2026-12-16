@@ -243,11 +243,5 @@ function setupAdvanced() {
   purgeLegacyKey();
   const keyBlock = adv.querySelector('[data-llm-staff]');
   if (!staffSessionActive()) { if (keyBlock) keyBlock.remove(); setKey(''); return; }
-<<<<<<< ours
   import('./llm-staff.js').then((m) => m.setupStaffKey(adv, keyBlock, llmEnabled, LLM_ON_KEY)).catch(() => {});
-=======
-  if (keyBlock) keyBlock.hidden = false;
-  // 第九十八輪：金鑰欄位的畫面與事件（只有已登入後台的同事用得到）搬到 llm-staff.js，用到才 import()；一般讀者不下載這段（與 llm.js 同做法）
-  import('./llm-staff.js').then((m) => m.setupStaffKey(adv, llmEnabled, LLM_ON_KEY)).catch(() => {});
->>>>>>> theirs
 }

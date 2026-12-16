@@ -1,0 +1,81 @@
+{
+  "id": "faq.norovirus-contagious-period",
+  "type": "faq",
+  "title": "諾羅病毒會傳染多久？",
+  "question": "諾羅病毒會傳染多久？",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.norovirus"
+  ],
+  "diseases": [
+    "disease.norovirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "諾羅病毒傳染力非常強；症狀通常 1–3 天，但有些人恢復後兩星期內糞便仍有病毒、仍具感染力，要持續洗手並用漂白水清理。",
+  "keywords": [
+    "諾羅病毒",
+    "傳染期",
+    "傳染多久",
+    "恢復後",
+    "糞便"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「諾羅病毒Q&A」整理",
+    "pendingItems": [
+      "確認是否要加學校、餐飲從業人員症狀緩解後的返校／返工建議（原文未寫天數）"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「諾羅病毒Q&A」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "諾羅病毒**傳染力非常強**，可經由病人的**排泄物或嘔吐物**人傳人。症狀通常持續 1 至 3 天，但**有些人恢復後兩星期內，糞便裡仍有病毒、仍具感染力**。\n\n所以症狀好了以後，仍要持續用肥皂洗手（尤其如廁後、備餐前），清理嘔吐物或排泄物要用 5,000 ppm 漂白水（100 毫升漂白水加 1 公升清水），酒精效果不佳。諾羅病毒是經**糞口途徑**傳染（吃到受汙染的食物或水、接觸病人或其嘔吐物、吸入嘔吐物產生的飛沫），不是像麻疹那樣經空氣長距離傳播。"
+}

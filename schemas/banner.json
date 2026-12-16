@@ -44,6 +44,28 @@
         }
       }
     },
+    "cta2": {
+      "type": "object",
+      "description": "第九十八輪（#209）：第二顆按鈕（選填）。一則 Banner 同時有「現在能做的事」與「之後才開始的事」時拆成兩顆，避免一顆按鈕把讀者帶去還不能做的事",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^(https?://|mailto:|tel:|/)"
+        }
+      }
+    },
+    "effectiveAt": {
+      "type": "string",
+      "format": "date",
+      "description": "第九十八輪（#209）：文字宣布的措施從哪一天起實施（例：加強型疫苗擴大對象 2027-01-05）。這天之前首頁輪播與 /campaigns/ 標「尚未開始」；文字含未來的「某年某月某日起」卻沒填這欄，建置失敗（validate.mjs bannerDateFindings）"
+    },
     "startAt": {
       "type": "string",
       "format": "date"

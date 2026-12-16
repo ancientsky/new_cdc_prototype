@@ -46,7 +46,7 @@ export function render(ctx) {
   const all = site.master.diseases;
   const tabs = [
     { id: 'page', label: t('diseases.by.page') },
-    { id: 'law', label: t('diseases.by.law'), groups: [...group(all, (d) => d.legalCategory).entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([k, v]) => [t('disease.cat', { n: k }), v]) },
+    { id: 'law', label: t('diseases.by.law'), groups: [...group(all, (d) => d.legalCategory).entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([k, v]) => [k === '—' ? t('disease.cat.other') : t('disease.cat', { n: k }), v]) },
     { id: 'route', label: t('diseases.by.route'), groups: [...group(all, (d) => (d.transmission?.length ? d.transmission : ['—'])).entries()].map(([k, v]) => [t(`transmission.${k}`) === `transmission.${k}` ? k : t(`transmission.${k}`), v]) },
     { id: 'stroke', label: t('diseases.by.stroke'), groups: [...group(all, (d) => d.strokes ?? '—').entries()].sort((a, b) => (Number(a[0]) || 99) - (Number(b[0]) || 99)).map(([k, v]) => [k === '—' ? '—' : t('diseases.strokes', { n: k }), v]) },
     { id: 'zhuyin', label: t('diseases.by.zhuyin'), groups: [...group(all, (d) => d.zhuyin ?? '—').entries()].sort((a, b) => (ZHUYIN.indexOf(a[0]) + 1 || 99) - (ZHUYIN.indexOf(b[0]) + 1 || 99)).map(([k, v]) => [k, v]) },

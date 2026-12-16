@@ -1,0 +1,83 @@
+{
+  "id": "faq.norovirus-disinfect",
+  "type": "faq",
+  "title": "諾羅病毒怎麼消毒？漂白水要怎麼泡？",
+  "question": "諾羅病毒怎麼消毒？漂白水要怎麼泡？",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.norovirus"
+  ],
+  "diseases": [
+    "disease.norovirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "酒精效果不佳；環境表面用 1,000 ppm（20 毫升漂白水＋1 公升水），嘔吐物排泄物用 5,000 ppm（100 毫升＋1 公升水），當天配製、24 小時後丟棄。",
+  "keywords": [
+    "諾羅病毒",
+    "消毒",
+    "漂白水",
+    "1000ppm",
+    "5000ppm",
+    "嘔吐物",
+    "酒精"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「諾羅病毒Q&A」漂白水配製方法整理（數字照錄原文）",
+    "pendingItems": [
+      "確認是否加注漂白水不可與其他清潔劑混用等安全提醒（原文未寫）"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「諾羅病毒Q&A」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "**酒精對諾羅病毒等腸胃炎病毒效果不佳**，要用稀釋漂白水（市售漂白水約含 5–6% 次氯酸鈉；1 湯匙約 20 毫升）：\n\n- **環境、器物表面：1,000 ppm**——20 毫升漂白水加 1 公升清水（大量：200 毫升加 10 公升）。\n- **嘔吐物、排泄物：5,000 ppm**——100 毫升漂白水加 1 公升清水（大量：1,000 毫升加 10 公升）。\n\n稀釋前先戴手套、口罩及防水圍裙；稀釋液**當天配製、標示日期，24 小時後丟棄**。病人汙染的衣物、床單立即更換，視汙染情況用 1,000–5,000 ppm 漂白水消毒。"
+}

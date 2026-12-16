@@ -95,6 +95,8 @@ export function loadSite(config) {
     // 第三十三輪：跨內容說法不一致的判定（scripts/lib/consistency.mjs、guide-staff §37）
     consistency: readJSON(path.join(CONTENT, 'governance/consistency.json'), { version: 1, decisions: [] }),
     evalSet: readJSON(path.join(CONTENT, 'governance/eval-set.json'), { version: '0', questions: [] }),
+    // 第九十八輪（#208）：傳染病主題覆蓋清單（現行官網「傳染病介紹」每一頁 → 新站已搬／待搬／刻意不搬；docs/content-governance-r98.md §4）
+    diseaseCoverage: readJSON(path.join(CONTENT, 'governance/disease-coverage.json'), null),
   };
   const snapshots = {
     travelAlerts: readJSON(path.join(SNAPSHOTS, 'travel-epidemic.json'), { meta: { mode: 'missing' }, data: [] }),

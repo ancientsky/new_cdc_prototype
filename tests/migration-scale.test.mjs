@@ -56,12 +56,13 @@ test('模板驗證：缺 {id}、mapTo 未知 kind、重複 key 都擋下；同�
   assert.ok(dupErrs.some((e) => e.includes('omit no-such-key 不在模板')), dupErrs.join('\n'));
 });
 
-test('72 種疾病都有清單：主檔每一種一份（byDisease），另有欄目清單；stats.lists／derived／curated／noPage／hasPage 一致', () => {
+test('74 種疾病（72 種法定＋第九十八輪 2 種其他傳染病）都有清單：主檔每一種一份（byDisease），另有欄目清單；stats.lists／derived／curated／noPage／hasPage 一致', () => {
   const m = site0.migration;
   const diseases = site0.master.diseases;
-  assert.equal(diseases.length, 72);
+  assert.equal(diseases.length, 74);
+  assert.equal(diseases.filter((d) => d.legalCategory != null).length, 72, '法定傳染病 72 種');
   assert.ok(m.byDisease instanceof Map);
-  assert.equal(m.byDisease.size, 72, '每種疾病一份');
+  assert.equal(m.byDisease.size, 74, '每種疾病一份');
   for (const d of diseases) {
     const l = m.byDisease.get(d.id);
     assert.ok(l, d.id);
@@ -71,14 +72,14 @@ test('72 種疾病都有清單：主檔每一種一份（byDisease），另有�
     assert.equal(l.slug, l.curated ? l.id.replace(/^migration\./, '') : d.slug);
     for (const k of tplKeys) assert.ok(l.items.some((i) => i.key === k) || (l.curated && site0.migrationLists.find((x) => x.id === l.id)?.omit?.includes(k)), `${d.slug} 有模板項 ${k}`);
   }
-  assert.ok(m.lists.length >= 73, '72 份疾病清單＋欄目清單');
+  assert.ok(m.lists.length >= 75, '74 份疾病清單＋欄目清單');
   assert.equal(m.stats.lists, m.lists.length);
   assert.equal(m.stats.derived + m.stats.curated, m.stats.lists);
   assert.equal(m.stats.derived, m.lists.filter((l) => l.derived).length);
   assert.equal(m.stats.curated, site0.migrationLists.length, '每份人工清單一份');
   assert.equal(m.stats.hasPage, pagesPublished.length);
-  assert.equal(m.stats.hasPage, 16);
-  assert.equal(m.stats.noPage, 72 - 16);
+  assert.equal(m.stats.hasPage, 18);
+  assert.equal(m.stats.noPage, 74 - 18);
   assert.equal(m.stats.noPage, m.lists.filter((l) => l.status === 'no-page').length);
   assert.equal(m.stats.derivedItems + m.stats.curatedItems, m.stats.total);
   // 既有欄位相容（只加不減）
@@ -89,10 +90,10 @@ test('72 種疾病都有清單：主檔每一種一份（byDisease），另有�
   assert.ok(intl.items.length >= 10 && intl.items.length <= 12); assert.ok(intl.items.every((i) => i.verified === false));
 });
 
-test('有疾病頁的 16 份清單：推導項依 mapTo 判定 merged／migrated／pending，數字合理', () => {
+test('有疾病頁的 18 份清單：推導項依 mapTo 判定 merged／migrated／pending，數字合理', () => {
   const m = site0.migration;
   const withPage = m.lists.filter((l) => l.hasPage);
-  assert.equal(withPage.length, 16);
+  assert.equal(withPage.length, 18);
   for (const l of withPage) {
     const st = l.stats;
     assert.equal(st.migrated + st.merged + st.archived + st.pending + st.dropped, st.total, l.slug);
