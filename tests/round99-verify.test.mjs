@@ -36,6 +36,8 @@ test('#206 驗收回歸：Markdown 表格包在可聚焦、各自具名的捲動
   const h = tableWrap('<table><thead><tr><th scope="col">鍵</th><th scope="col">用途</th></tr></thead><tbody></tbody></table>');
   assert.match(h, /^<div class="c-tablewrap" role="region" tabindex="0" aria-label="表格：鍵、用途"><table>/);
   // 建置後的隱私權頁：每張表格前面緊接著捲動容器
+  // CI 的 test job 不建置 dist（其他讀 dist 的測試同樣在沒有 dist 時略過這一段）；本機與預覽建置後照樣驗
+  if (!fs.existsSync('dist/policy/privacy/index.html')) return;
   const page = fs.readFileSync('dist/policy/privacy/index.html', 'utf8');
   const tables = page.split('<table').length - 1;
   assert.ok(tables >= 1, '隱私權頁應有表格（本機儲存一覽）');
