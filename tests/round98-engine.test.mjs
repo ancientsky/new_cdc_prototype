@@ -41,7 +41,8 @@ const MEASLES = /出疹|空氣傳播/;
 
 // ───────── #194 跨疾病拼接 ─────────
 
-test('#194 詞典外病原：抓得到「諾羅病毒／黴漿菌／頭蝨」，已知病名、病名的病原、泛稱都不算', () => {
+test('#194 詞典外病原：抓得到「沙門氏菌／腺病毒／頭蝨」，已知病名、病名的病原、泛稱都不算', () => {
+  // 合併後內容組已把諾羅病毒、黴漿菌肺炎收進疾病主檔（有疾病頁），它們改由疾病實體處理，所以這裡改用站上仍沒有的病原驗規則
   const m = (p) => JSON.parse(fs.readFileSync(`content/master/${p}`, 'utf8'));
   const un = (v) => v.data ?? v;
   const lex = buildLexicon({
@@ -50,43 +51,46 @@ test('#194 詞典外病原：抓得到「諾羅病毒／黴漿菌／頭蝨」，
     vaccines: un(m('vaccines.json')),
     units: un(m('units.json')),
   });
-  assert.deepEqual(lex.unknownSubject('諾羅病毒會傳染多久'), { name: '諾羅病毒', forms: ['諾羅病毒', '諾羅'] });
-  assert.equal(lex.unknownSubject('我家小孩得了諾羅病毒')?.name, '諾羅病毒');
-  assert.equal(lex.unknownSubject('黴漿菌肺炎症狀')?.name, '黴漿菌');
+  assert.equal(lex.unknownSubject('沙門氏菌會傳染多久')?.name, '沙門氏菌');
+  assert.equal(lex.unknownSubject('我家小孩得了腺病毒')?.name, '腺病毒');
   assert.equal(lex.unknownSubject('頭蝨怎麼處理')?.name, '頭蝨');
-  for (const q of ['流感病毒會怎樣', '腸病毒症狀', '結核菌會傳染嗎', '細菌感染', '肺炎鏈球菌疫苗', '輪狀病毒疫苗'])
+  for (const q of ['諾羅病毒會傳染多久', '黴漿菌肺炎症狀', '流感病毒會怎樣', '腸病毒症狀', '結核菌會傳染嗎', '細菌感染', '肺炎鏈球菌疫苗', '輪狀病毒疫苗'])
     assert.equal(lex.unknownSubject(q), null, q);
 });
 
-test('#194 諾羅病毒（詞典外、沒有疾病頁）：三種問法都不拼入麻疹的句子或來源', () => {
+test('#194 諾羅病毒（合併後有疾病頁與 FAQ）：三種問法都不拼入麻疹，「傳染多久」引用諾羅病毒自己的內容並講到期間', () => {
   for (const q of ['諾羅病毒會傳染多久', '諾羅病毒症狀', '諾羅病毒怎麼消毒']) {
     const r = ask(q);
     assert.doesNotMatch(text(r), MEASLES, q);
     assert.ok(!cites(r).some((c) => c.includes('measles')), `${q}：${cites(r)}`);
   }
-  // 站上沒有諾羅病毒的傳染期 ⇒ 查無，明說缺哪一面，並連到最相關的頁面（不是 1922 與索引而已）
   const r = ask('諾羅病毒會傳染多久');
-  assert.equal(r.refusal?.kind, 'no-match');
-  assert.match(r.refusal.text, /諾羅病毒的傳染期/);
+  assert.ok(!r.refused, JSON.stringify(r.refusal));
   assert.ok(
-    r.refusal.actions.some((a) => /^\/(publications|articles|bulletin)/.test(a.href)),
-    JSON.stringify(r.refusal.actions),
+    cites(r).some((c) => c.includes('norovirus')),
+    String(cites(r)),
+  );
+  assert.ok(
+    r.sentences.some((s) => ASK_FACETS.find((f) => f.key === 'contagious').a.test(s.text)),
+    text(r),
   );
 });
 
 test('#194 同一條規則對「收進詞彙主檔、但沒有疾病頁」的諾羅病毒與別的詞典外病原一樣成立', () => {
   // 內容組可能把諾羅病毒收進疾病主檔：這時改由疾病實體篩片段（retrieve 排除別的疾病），仍不得出現麻疹
   const withNoro = engineFromSite(
-    build((s) =>
-      s.master.diseases.push({
-        id: 'disease.norovirus',
-        slug: 'norovirus',
-        name: '諾羅病毒',
-        nameEn: 'Norovirus',
-        aliases: [],
-        hasPage: false,
-        owner: 'unit.acute-infectious',
-      }),
+    build(
+      (s) =>
+        s.master.diseases.some((d) => d.id === 'disease.norovirus') ||
+        s.master.diseases.push({
+          id: 'disease.norovirus',
+          slug: 'norovirus',
+          name: '諾羅病毒',
+          nameEn: 'Norovirus',
+          aliases: [],
+          hasPage: false,
+          owner: 'unit.acute-infectious',
+        }),
     ),
   );
   for (const q of ['諾羅病毒會傳染多久', '諾羅病毒症狀', '諾羅病毒怎麼消毒']) {
@@ -162,7 +166,8 @@ test('#200 where can I get a flu shot／jab：shot＝vaccine，答地點、不�
 // ───────── #202 相關頁面的發布日與舊聞 ─────────
 
 test('#202 相關頁面：新聞稿／通函帶發布日與「舊聞」旗標，畫面顯示「發布」與「舊聞」', () => {
-  const r = ask('小孩發燒39度要去急診嗎');
+  // 合併後「小孩發燒39度要去急診嗎」已有內容組的 FAQ 直接回答（不再列相關頁面），改直接驗相關頁面清單本身
+  const r = { list: engine().traditionalList('流感疫苗接種踴躍', 'public', 'zh-TW', 20) };
   const news = (r.list ?? []).filter((x) => x.type === 'news');
   assert.ok(news.length, '相關頁面應含新聞稿');
   for (const n of news) {

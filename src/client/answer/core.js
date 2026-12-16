@@ -653,7 +653,9 @@ export function createEngine(rawDeps = {}, { lazyRoutes = false } = {}) {
     const queue = [...cands];
     const nextCand = () => {
       let bi = -1, bs = -Infinity;
-      queue.forEach((c, i) => { const eff = c.score - 0.6 * (perChunk.get(c.chunk.id) ?? 0) - 0.4 * (perChunk.get(c.chunk.contentId) ?? 0); if (eff > bs) { bs = eff; bi = i; } });
+      // 第九十八輪：分數差不到 0.001 視為平手，優先選還沒被引用的內容——否則誰先選中只看小數第五位，加減一則無關內容就翻盤（「MMR漏打要補嗎」少了補接種 FAQ）
+      const fresh = (c) => !perChunk.get(c.chunk.contentId);
+      queue.forEach((c, i) => { const eff = c.score - 0.6 * (perChunk.get(c.chunk.id) ?? 0) - 0.4 * (perChunk.get(c.chunk.contentId) ?? 0); if (eff > bs + 1e-3 || (eff > bs - 1e-3 && fresh(c) && !fresh(queue[bi]))) { bs = Math.max(bs, eff); bi = i; } });
       return bi < 0 ? null : queue.splice(bi, 1)[0];
     };
     for (let c = nextCand(); c; c = nextCand()) {
