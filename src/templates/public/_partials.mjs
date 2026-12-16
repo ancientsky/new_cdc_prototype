@@ -7,6 +7,7 @@ import * as JL from '../../../scripts/lib/jsonld.mjs';
 import { articlePath } from '../../client/bulletin-rules.js';
 import { glossaryTerm, glossaryTermInfo } from '../../client/glossary-term.js';
 import { sitMetricValue, sitBasis } from '../../client/situation-text.js';
+import { sitClassification } from '../../../scripts/lib/situation-provenance.mjs';
 
 let _uid = 0;
 export const uid = (p = 'u') => `${p}${++_uid}`;
@@ -315,16 +316,25 @@ export function translationBadge(ctx, kind, { text = null } = {}) {
   return html`<span class="c-translation-badge c-translation-badge--${kind in map ? kind : 'none'}">${text ?? ctx.t(k)}</span>`;
 }
 
+/** 第一百輪（#219）：「分級判讀／核定」一句話（頁面用；RSS／API 用 situation-provenance.mjs 的 classificationText） */
+export function sitClassLine(ctx) {
+  const c = sitClassification(ctx.site.situation);
+  return c.approved ? ctx.t('sit.class.approved', { by: c.approvedBy, date: ctx.fmtDate(c.approvedAt) }) : ctx.t('sit.class.proto');
+}
+
 /* ───────── 元件 8：疫情狀態標籤（含浮層） ───────── */
 export function statusTag(ctx, it, { label = null } = {}) {
   const { t, site, fmtDate } = ctx;
   const id = uid('stp-');
   const pub = site.situation.publisher;
+  // 第一百輪（#219）：分級是否經疫情中心核定另列一行；未核定時不寫「疫情中心人工發布」（scripts/lib/situation-provenance.mjs）
+  const cls = sitClassification(site.situation);
   return html`<span class="c-status"><span class="c-status-tag c-status-tag--${it.status}" tabindex="0" role="button" aria-describedby="${id}"${label ? raw(` aria-label="${esc(label)}"`) : ''}>${t(`status.${it.status}`)}</span><span class="c-status__pop" id="${id}" role="tooltip">
   <span><b>${t('status.pop.publisher')}</b> ${unitLink(ctx, pub)}</span>
   <span><b>${t('sit.label.published')}</b> ${fmtDate(site.situation.publishedAt)}</span>
+  <span><b>${t('sit.class.label')}</b> ${sitClassLine(ctx)}</span>
   <span><b>${t('status.pop.basis')}</b> ${sitField(ctx, it, 'basis')}</span>
-  <span class="c-status__pop-note">${t('status.pop.note')}</span></span></span>`;
+  <span class="c-status__pop-note">${t(cls.approved ? 'status.pop.note' : 'status.pop.note.proto')}</span></span></span>`;
 }
 
 /* ───────── 疫情態勢卡（首頁／態勢頁／任務頁共用） ───────── */
@@ -405,11 +415,11 @@ export function sitCard(ctx, it, { variant = 'compact' } = {}) {
   }
   if (style === 'chart') {
     const labels = it.weeklyLabels ?? [];
-    const title = `${name} · ${sitField(ctx, it, 'metricLabel')} · ${t('situation.weekly', { n: it.weekly.length })}：${it.weekly.join('、')}`;
+    const title = `${name} · ${sitField(ctx, it, 'metricLabel')} · ${t('situation.weekly', { n: it.weekly.length })}：${it.weekly.map((v, i) => `${labels[i] ? `${labels[i]} ` : ''}${v ?? t('sit.missing')}`).join('、')}`;
     return html`${open()}
   ${head}
   ${metric}
-  <figure class="c-sit-card__spark">${raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 220, height: 44, title }))}<figcaption>${labels.length ? html`<span>${labels[0]}</span><span>${t('situation.weekly', { n: it.weekly.length })}</span><span>${labels[labels.length - 1]}</span>` : t('situation.weekly', { n: it.weekly.length })}</figcaption></figure>
+  <figure class="c-sit-card__spark">${raw(sparklineSvg(it.weekly, { color: `var(--status-${it.status})`, width: 220, height: 44, title, missing: t('sit.missing') }))}<figcaption>${labels.length ? html`<span>${labels[0]}</span><span>${t('situation.weekly', { n: it.weekly.length })}</span><span>${labels[labels.length - 1]}</span>` : t('situation.weekly', { n: it.weekly.length })}</figcaption></figure>
   ${desc}
   ${when}
   ${dmLink}
@@ -749,6 +759,18 @@ export function multilingualScheduleCard(ctx) {
 }
 
 /* ───── 外部連結標記 ───── */
+/**
+ * 第一百輪（#231）：防疫專線 1922 的非語音管道（疾管署「與我聯繫」頁列的聽語障服務免付費傳真與電子郵件）。
+ * 號碼與信箱只存在 content/pages/contact.json 的 contactInfo（單一來源），聯絡頁、通報專區民眾提示、404 等處共用這一行。
+ * 寫明不是即時服務、緊急請撥 119、不要寄不必要的個資；不做成表單，本站不收這些訊息。
+ */
+export function nonVoiceLine(ctx) {
+  const ci = ctx.site.byId.get('page.contact')?.contactInfo ?? {};
+  if (!ci.ttyFax && !ci.ttyEmail) return '';
+  const { t } = ctx;
+  return html`<p class="c-nonvoice"><b>${t('contact.nonvoice.t')}</b> ${ci.ttyFax ? html`${t('contact.nonvoice.fax')} <span translate="no">${ci.ttyFax}</span>` : ''}${ci.ttyFax && ci.ttyEmail ? ' · ' : ''}${ci.ttyEmail ? html`${t('contact.nonvoice.mail')} <a href="mailto:${ci.ttyEmail}" translate="no">${ci.ttyEmail}</a>` : ''}<br><span class="muted">${t('contact.nonvoice.note')}</span></p>`;
+}
+
 export function extLink(ctx, href, label, { cls = '' } = {}) {
   return html`<a${cls ? raw(` class="${cls}"`) : ''} href="${href}" rel="noopener">${label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (${ctx.t('external')})</span></a>`;
 }

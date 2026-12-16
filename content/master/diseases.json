@@ -1301,6 +1301,7 @@
     "zhuyin": "ㄔ",
     "strokes": 13,
     "legalName": "腸病毒感染併發重症",
+    "legalNameEn": "Enterovirus infection with severe complications",
     "note": "法定通報項目為「腸病毒感染併發重症」；一般腸病毒輕症不須通報",
     "i18n": {
       "en": {
@@ -1359,7 +1360,7 @@
       "B20",
       "B24"
     ],
-    "notifyWithinHours": 168,
+    "notifyWithinHours": 24,
     "transmission": [
       "sexual",
       "bloodborne",
@@ -1369,7 +1370,7 @@
     "owner": "unit.chronic-infectious",
     "zhuyin": "ㄏ",
     "strokes": 9,
-    "note": "通報時限原型依第三類一週內登錄；實際以疾管署公告為準",
+    "note": "第一百輪（#229）：依疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂）與人類免疫缺乏病毒感染同列 24 小時內通報（原型先前誤植為一週內）",
     "i18n": {
       "en": {
         "name": "Acquired immunodeficiency syndrome (AIDS)"
@@ -1444,7 +1445,7 @@
     "icd10": [
       "A27"
     ],
-    "notifyWithinHours": 168,
+    "notifyWithinHours": 24,
     "transmission": [
       "zoonotic",
       "waterborne"
@@ -1457,7 +1458,8 @@
       "en": {
         "name": "Leptospirosis"
       }
-    }
+    },
+    "note": "第一百輪（#229）：依疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂）列 24 小時內通報（原型先前誤植為一週內）"
   },
   {
     "id": "disease.melioidosis",
@@ -1475,7 +1477,7 @@
       "A24.3",
       "A24.4"
     ],
-    "notifyWithinHours": 168,
+    "notifyWithinHours": 24,
     "transmission": [
       "other"
     ],
@@ -1487,7 +1489,8 @@
       "en": {
         "name": "Melioidosis"
       }
-    }
+    },
+    "note": "第一百輪（#229）：依疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂）列 24 小時內通報（原型先前誤植為一週內）"
   },
   {
     "id": "disease.botulism",
@@ -1513,6 +1516,31 @@
     "i18n": {
       "en": {
         "name": "Botulism"
+      }
+    }
+  },
+  {
+    "id": "disease.sfts",
+    "slug": "sfts",
+    "name": "發熱伴血小板減少綜合症",
+    "nameEn": "Severe fever with thrombocytopenia syndrome (SFTS)",
+    "aliases": [
+      "SFTS",
+      "發熱伴血小板減少症候群"
+    ],
+    "legalCategory": 4,
+    "notifyWithinHours": 24,
+    "transmission": [
+      "vector"
+    ],
+    "hasPage": false,
+    "owner": "unit.acute-infectious",
+    "zhuyin": "ㄈ",
+    "strokes": 12,
+    "note": "第一百輪（#229）：依疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂）補入（第四類、24 小時內通報）；病名、類別、時限已對照公告，ICD-10 與傳染途徑以外的欄位待權責單位確認",
+    "i18n": {
+      "en": {
+        "name": "Severe fever with thrombocytopenia syndrome (SFTS)"
       }
     }
   },
@@ -1778,6 +1806,7 @@
     "zhuyin": "ㄌ",
     "strokes": 10,
     "legalName": "流感併發重症",
+    "legalNameEn": "Influenza with severe complications",
     "note": "法定通報項目為「流感併發重症」（第四類）；疾病頁以「流感」為題",
     "i18n": {
       "en": {
@@ -1882,6 +1911,7 @@
     "zhuyin": "ㄒ",
     "strokes": 13,
     "legalName": "新冠併發重症",
+    "legalNameEn": "COVID-19 with severe complications",
     "note": "2023-03-20 起由第五類「嚴重特殊傳染性肺炎」改列第四類「新冠併發重症」；通報時限原型待權責單位確認",
     "i18n": {
       "en": {
@@ -1902,7 +1932,7 @@
     "icd10": [
       "A32"
     ],
-    "notifyWithinHours": 168,
+    "notifyWithinHours": 72,
     "transmission": [
       "foodborne",
       "vertical"
@@ -1911,7 +1941,7 @@
     "owner": "unit.acute-infectious",
     "zhuyin": "ㄌ",
     "strokes": 7,
-    "note": "2018 年起列為第四類；通報時限原型待確認",
+    "note": "2018 年起列為第四類；第一百輪（#229）：依疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂）列 72 小時內通報（原型先前誤植為一週內）",
     "i18n": {
       "en": {
         "name": "Listeriosis"

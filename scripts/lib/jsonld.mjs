@@ -14,6 +14,7 @@
 //          薪資以 description 文字呈現，不給 baseSalary；甄選名單不放進 JSON-LD）、
 //          tender → GovernmentService＋Offer（簡化：預算、公告／截止日、政府電子採購網連結、決標）
 //   aboutOrgJsonLd(ctx)             → GovernmentOrganization＋subOrganization[]（/about/ 組織架構，master/units＋site.gov.byOwner）
+import { classificationText } from './situation-provenance.mjs';
 import { authorNotes, categoryLabel } from '../../src/client/bulletin-rules.js';
 import { config, siteOrigin } from '../../site.config.mjs';
 import { mdToText } from './markdown.mjs';
@@ -413,7 +414,7 @@ export function situationJsonLd(ctx, situation) {
   return clean({
     '@context': CONTEXT(), '@type': 'Dataset', '@id': `${abs(ctx, '/situation/')}#situation`, url: abs(ctx, '/situation/'),
     name: '疫情態勢層', alternateName: 'Taiwan CDC epidemic situation', inLanguage: ctx?.lang ?? 'zh-TW',
-    description: '疫情中心依既有監測門檻人工發布的各疾病態勢（stable／rising／peak／declining），不由模型推論。',
+    description: `各疾病態勢（stable／rising／peak／declining），不由模型推論；${classificationText(s)}。`,
     datePublished: dt(s.publishedAt), dateModified: dt(s.publishedAt), temporalCoverage: s.dataDate, spatialCoverage: TAIWAN,
     creator: clean({ '@type': 'GovernmentOrganization', name: unit?.name ?? s.publisher, identifier: s.publisher }),
     publisher: { '@id': ORG_ID(), '@type': 'GovernmentOrganization', name: config.name },

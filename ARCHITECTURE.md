@@ -3314,3 +3314,17 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **#234 核准後分清合併／部署／通知**：送審件記 `delivery.merged`、`delivery.deploy`（pending／success／failure／scheduled）與 `notice`（none／outbox／queued／failed）；狀態欄只有部署回報成功才說「已上線」。通知包在 `notify()`，丟例外或非同步失敗都不撤銷核准。新增 `POST /api/gateway/deploy-status`（`GATEWAY_DEPLOY_TOKEN`，沒設就不開）與本機版本庫的 `isAncestor`（docs/admin-governance.md §8）。
 - **#215 健檢試算舊結果作廢**：`fhc-rules.js` 的 `fhcKeepDate`／`fhcFresh`／`fhcShareUrl`；換身分別（起計日定義不同就清日期）或改日期即收起結果、拿掉網址參數，列印與行事曆按鈕再檢查一次；ICS 連結用這次結果自己組（docs/foreign-worker-health-check.md §4）。
 - 測試：`tests/round100-fhc-stale.test.mjs`、`round100-apply-safety.test.mjs`、`round100-consent-sync.test.mjs`、`round100-search-url.test.mjs`、`round100-review-delivery.test.mjs`；既有 Playwright 測試的「已上線」字樣改為「併入網站版本」／「已核准，待部署」。
+
+### 101.3 疫情態勢的來源與版本、通報時限核對、接種時程互斥、非語音管道（#218 #219 #220 #221 #223 #229 #230 #231 #239）
+
+- **#229（P1，成立）**：通報時限表對疾管署「傳染病或疑似傳染病報告時限表」（2026/4/2 修訂，<https://www.cdc.gov.tw/File/Get/Kr81vvRsJv6TALQHoI9Bpg>）逐列核對 73 種：後天免疫缺乏症候群、鉤端螺旋體病、類鼻疽 24 小時，李斯特菌症 72 小時（原型誤植一週）；主檔補「發熱伴血小板減少綜合症」（第四類、24 小時）。時限表與智慧問答顯示法定通報名稱（腸病毒感染併發重症、流感併發重症）。表上方連官方表並寫「原型核對，待疫情中心確認」。教訓：通則（「第三類多為一週」）只能當預設，每列都要對官方表；測試內嵌官方表副本擋回歸。docs/guide-staff.md §11.1。
+- **#223（成立）**：`/report/#nidrs-fallback` 與服務頁依疾管署 NIDRS 專區的系統異常作業流程整理三步（健保 VPN 免帳號入口、資訊室值班、緊急個案報告單送衛生局），表單不再連待補頁；服務頁標 `verification: pending`。§12.1。
+- **#219（成立）**：數據來源與分級判讀／核定分開。`current.json` 的 `classification`（`prototype`／`approved`＋核定者與日期）由 `scripts/lib/situation-provenance.mjs` 單一判斷，首頁、疫情頁、狀態浮層、RSS、API、JSON-LD 共用；未核定不掛疫情中心的名。§4.1。
+- **#221（成立）**：每次核准發行有版本 id（第 1 版沿用 `situation.<日期>`，同日更正 `.r2`…）與帶時區的 `issuedAt`，RSS guid／pubDate 用它；重建同一版輸出不變。§4.1。
+- **#230（成立）**：圖表保留缺報週（`weekly` 填 `null`），長條圖該格標「未公布」、折線斷開、可讀文字寫「未公布」；W48、新冠 12/7 已補位。§4.1。
+- **#218（成立，合成情境）**：高峰首屏只用同一疾病的 Banner（`diseases` 或疫苗對應疾病），沒有就回退疾病頁。guide-staff §22 第 6 點。
+- **#220（成立）**：時程主檔加 `exclusiveGroup`（同季流感擇一，勾一列其他列改「本季已接種同類疫苗」）與 `eligibility: official`（加強型只說「依資格」並連官方公告）；每年一劑的勾選帶季別，下一季不承接。§18.2。
+- **#231（成立）**：聯絡頁（七語）、通報專區民眾提示、外籍旅客指引（四語）補疾管署「與我聯繫」頁列的聽語障服務傳真與電子郵件，寫明非即時、緊急撥 119、勿寄不必要個資、官方未說明受理語言。docs/a11y.md §15。
+- **#239（部分成立，屬上線程序）**：docs/deploy.md §42 驗收清單（八個失效情境、staging 合成流量、負責人與數字待機關決定）；原型能驗的「不靠 JS 的關鍵資訊」與版本 id 一致性入測試。
+- **預算**：本輪內容會讓答案頁資料再長，`ASK_DATA_BUDGET_KB` 不放寬；改成 `v1/answer/services.json` 只輸出答案引擎讀的九個欄位，en 473 → 460 KB、專業版 560 → 547 KB（deploy.md §42.5）。只在接種時程頁用的狀態字串放頁面資料島，不進全站 i18n 拆檔（引擎頁仍 239.6 KB）。
+- 測試：`tests/round100-notify.test.mjs`、`round100-situation.test.mjs`、`round100-home-vax.test.mjs`、`round100-contact.test.mjs`、`round100-golive.test.mjs`。

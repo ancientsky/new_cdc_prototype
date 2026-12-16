@@ -37,7 +37,7 @@ ${pageHead({ title: '疫情發布', what: '疫情中心在這裡發布首頁的�
     <div class="adm-grid adm-grid--2"><div class="adm-field"><label for="s-mlabel">指標名稱</label><input type="text" id="s-mlabel" placeholder="本週新增本土病例"></div>
       <div class="adm-field"><label for="s-mvalue">指標值</label><input type="text" id="s-mvalue" placeholder="本土 23 例"></div></div>
     <div class="adm-field"><label for="s-delta">變化說明（選填）</label><input type="text" id="s-delta" placeholder="連續四週增加"></div>
-    <div class="adm-field"><label for="s-weekly">近週數字（逗號分隔，舊→新）</label><input type="text" id="s-weekly" placeholder="4, 6, 9, 12, 17, 23"></div>
+    <div class="adm-field"><label for="s-weekly">近週數字（逗號分隔，舊→新；未公布的週填「-」，不要填 0）</label><input type="text" id="s-weekly" placeholder="4, 6, 9, 12, 17, 23"></div>
     <div class="adm-field"><label for="s-advice">一句話建議</label><input type="text" id="s-advice" maxlength="80"></div>
     <div class="adm-field"><label for="s-basis">依據門檻</label><input type="text" id="s-basis" placeholder="本土病例連續 4 週增加"><span class="adm-hint">寫疫情中心既有監測用語，會顯示在 /situation/ 的「發布依據」。</span></div>
     <div class="adm-grid adm-grid--3"><div class="adm-field"><label for="s-data">資料日</label><input type="date" id="s-data"></div>
@@ -67,7 +67,7 @@ ${pageHead({ title: '疫情發布', what: '疫情中心在這裡發布首頁的�
   <div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table"><thead><tr><th scope="col">疾病</th><th scope="col">狀態</th><th scope="col">趨勢</th><th scope="col">指標</th><th scope="col">近週</th><th scope="col">建議</th><th scope="col">樣版</th><th scope="col">依據門檻</th></tr></thead>
   <tbody>${sit.items.map((it) => html`<tr><td><strong>${dn(it.disease)}</strong>${it.pinned ? html` <span class="adm-badge adm-badge--gray">首頁</span>` : ''}${it.illustrative ? html` <span class="adm-badge adm-badge--warn">示意</span>` : ''}</td>
     <td><span class="c-status-tag c-status-tag--${it.status}">${STATUS[it.status]}</span></td><td>${TREND[it.trend]}</td><td>${it.metricLabel}<div><strong>${it.metricValue}</strong>${it.deltaText ? ` · ${it.deltaText}` : ''}</div></td>
-    <td>${(it.weekly ?? []).join('、')}</td><td>${it.advice}</td><td>${CARD_STYLES[it.cardStyle ?? 'standard']?.label ?? it.cardStyle}</td><td class="adm-muted">${it.basis}</td></tr>`)}</tbody></table></div>
+    <td>${(it.weekly ?? []).map((v) => v ?? '未公布').join('、')}</td><td>${it.advice}</td><td>${CARD_STYLES[it.cardStyle ?? 'standard']?.label ?? it.cardStyle}</td><td class="adm-muted">${it.basis}</td></tr>`)}</tbody></table></div>
   <h3>歷次發布</h3>
   ${hist.length ? html`<div class="adm-tablewrap" role="region" tabindex="0" aria-label="表格，可捲動"><table class="adm-table"><thead><tr><th scope="col">發布日</th><th scope="col">資料日</th><th scope="col">筆數</th><th scope="col">檔案</th></tr></thead><tbody>${hist.map((h) => html`<tr><td>${h.publishedAt}</td><td>${h.dataDate}</td><td>${(h.items ?? []).length}</td><td><code>${h.__file ?? ''}</code></td></tr>`)}</tbody></table></div>` : html`<p class="adm-muted">尚無歷次發布紀錄（content/situation/history/ 為空）。上一份正式檔案會在下次發布時移入。</p>`}
   <p class="adm-muted">前台：<a href="${url('/situation/')}">/situation/</a> · API：<a href="${url('/v1/situation.json', { noLang: true })}">/v1/situation.json</a></p></section>

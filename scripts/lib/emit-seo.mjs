@@ -8,6 +8,7 @@
 import { config } from '../../site.config.mjs';
 import { makeUrl } from './render.mjs';
 import { toRfc822 } from './dates.mjs';
+import { classificationText, sitReleases, sitVersion } from './situation-provenance.mjs';
 import { pathOf, mdPathOf, NOTICE_TYPES } from './governance.mjs';
 import { buildExtraFeeds } from './feeds-extra.mjs';
 // 第九輪（ARCHITECTURE 17.1）：排程中（publishAt 未到）內容不進 sitemap／llms.txt／RSS：各輸出函式先換成 publicView，再以 isPublic() 過濾
@@ -314,13 +315,18 @@ export function buildFeeds(fullSite) {
   }
   const docsXml = rss({ title: `${config.name} 文件版本異動`, link: absUrl('/documents/'), self: apiUrl('/feeds/documents.xml'), description: '手冊、指引、病例定義、接種建議的新版發布與取代關係（guid＝版本 id）。', lastBuild: maxDate(docs.map((d) => d.effectiveAt)) ?? site.today, items: docItems });
   const sit = site.situation ?? {};
-  const pubs = [sit, ...(sit.history ?? [])].filter((s) => s.publishedAt);
-  const seen = new Set();
-  const sitItems = pubs.filter((s) => (seen.has(s.publishedAt) ? false : seen.add(s.publishedAt))).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).map((s) => ({
-    title: `疫情態勢更新（${s.publishedAt} 發布，資料截至 ${s.dataDate ?? s.publishedAt}）`, link: absUrl('/situation/'), guid: `situation.${s.publishedAt}`, date: s.publishedAt, categories: ['situation'],
-    description: (s.items ?? []).map((it) => `${site.diseaseMasterById.get(it.disease)?.name ?? it.disease}：${{ stable: '平穩', rising: '上升', peak: '高峰', declining: '下降' }[it.status] ?? it.status}${it.metricValue ? `（${it.metricLabel ?? ''} ${it.metricValue}）` : ''}`).join('；'),
+  // 第一百輪（#219、#221）：guid 用每次核准發行的版本 id（同日更正是不同 guid）、pubDate 用含時區的發行時間；
+  // 描述開頭標明分級是否經疫情中心核定（scripts/lib/situation-provenance.mjs，與疫情頁同一份規則）
+  const sitItems = sitReleases(sit).map(({ s, v }) => ({
+    title: v.revision > 1 ? `疫情態勢更正（${s.publishedAt} 第 ${v.revision} 版，資料截至 ${s.dataDate ?? s.publishedAt}）` : `疫情態勢更新（${s.publishedAt} 發布，資料截至 ${s.dataDate ?? s.publishedAt}）`,
+    link: absUrl('/situation/'), guid: v.id, date: v.issuedAt, categories: ['situation', v.revision > 1 ? 'correction' : null].filter(Boolean),
+    description: [
+      `【${classificationText(s)}】`,
+      v.supersedes ? `本版取代 ${v.supersedes}${v.correction ? `；更正內容：${v.correction}` : ''}。` : '',
+      (s.items ?? []).map((it) => `${site.diseaseMasterById.get(it.disease)?.name ?? it.disease}：${{ stable: '平穩', rising: '上升', peak: '高峰', declining: '下降' }[it.status] ?? it.status}${it.metricValue ? `（${it.metricLabel ?? ''} ${it.metricValue}）` : ''}`).join('；'),
+    ].filter(Boolean).join(' '),
   }));
-  const sitXml = rss({ title: `${config.name} 疫情態勢`, link: absUrl('/situation/'), self: apiUrl('/feeds/situation.xml'), description: '疫情中心人工發布的各疾病態勢（四級）。', lastBuild: sit.publishedAt ?? site.today, items: sitItems });
+  const sitXml = rss({ title: `${config.name} 疫情態勢`, link: absUrl('/situation/'), self: apiUrl('/feeds/situation.xml'), description: `各疾病態勢（四級）。${classificationText(sit)}；數據來源：${sit.source ?? '—'}。同日更正以新版本（guid 加 .r<版次>）發出。`, lastBuild: sitVersion(sit).issuedAt ?? site.today, items: sitItems });
   // 出版品
   // 第二十九輪：出版品 RSS 同時列出疫情報導的每一篇全文文章（訂閱者看得到篇名與摘要，不必等整本 PDF）
   const artList = (c.articles ?? []).filter(live).map((a) => ({ ...a, _issue: site.byId.get(a.issueId) }));

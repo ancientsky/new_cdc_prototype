@@ -205,7 +205,7 @@ export const ENDPOINTS = [
   ['/v1/topics.json', 'content', '專區／專題（governance.ended；links[].status 外部連結檢查）', arr(withApi('Topic'))],
   ['/v1/services.json', 'content', '申請／服務（步驟、應備文件、處理天數、表單）', arr(withApi('Service'))],
   // 第四十九輪：答案頁用的精簡副本（與完整檔相同但去掉 i18n／languages；見 emit-api.mjs、docs/deploy.md §20.3）。一般 API 使用者請用完整檔
-  ['/v1/answer/services.json', 'content', '答案引擎用：申請／服務（與 /v1/services.json 相同、不含 i18n／languages 譯文欄位）', arr(withApi('Service'))],
+  ['/v1/answer/services.json', 'content', '答案引擎用：申請／服務（只含 id、slug、title、serviceType、steps、slaDays、fee、applyUrl、forms；完整欄位見 /v1/services.json）', arr({ type: 'object', required: ['id', 'title'], properties: { id: { type: 'string' }, slug: { type: 'string' }, title: { type: 'string' }, serviceType: { type: 'string' }, steps: { type: 'array' }, slaDays: { type: ['number', 'null'] }, fee: { type: 'string' }, applyUrl: { type: 'string' }, forms: { type: 'array' } } })],
   ['/v1/answer/media.json', 'content', '答案引擎用：影音宣導素材（與 /v1/media.json 相同、不含譯文欄位）', arr(withApi('Media'))],
   ['/v1/answer/datasets.json', 'data', '答案引擎用：資料目錄（與 /v1/datasets.json 相同、不含譯文欄位；第一百輪起不含 resources，改帶 downloads（只有驗證過的檔案）與 expectedBy）', arr(withApi('Dataset'))],
   ['/v1/answer/faq.json', 'content', '答案引擎用：Q&A（與 /v1/faq.json 相同、不含譯文欄位）', arr(withApi('Faq'))],

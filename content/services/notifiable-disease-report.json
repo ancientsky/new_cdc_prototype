@@ -4,7 +4,7 @@
   "title": "法定傳染病通報（醫師與醫療機構）",
   "owner": "unit.epidemic-intelligence",
   "publishedAt": "2024-01-01",
-  "reviewedAt": "2026-09-01",
+  "reviewedAt": "2026-12-15",
   "reviewPeriodMonths": 12,
   "status": "published",
   "audience": [
@@ -62,7 +62,7 @@
     "法醫師",
     "檢驗機構"
   ],
-  "introMarkdown": "依《傳染病防治法》第 39 條，醫師診治病人或法醫師檢驗屍體，發現傳染病或疑似傳染病時，應於規定期限內通報當地主管機關。\n\n- **通報時限**：依疾病類別而異，第一類、第二類及部分第三類為 24 小時內；多數第三類為一週內；第四、五類依個別規定。完整時限表由傳染病主檔自動產生，見通報專區（/report/）。\n- **通報管道**：傳染病通報系統（NIDRS）；系統異常時以電話或傳真通報衛生局。\n- **未依規定通報**：依法可處罰鍰。",
+  "introMarkdown": "依《傳染病防治法》第 39 條，醫師診治病人或法醫師檢驗屍體，發現傳染病或疑似傳染病時，應於規定期限內通報當地主管機關。\n\n- **通報時限**：依疾病類別而異，第一類、第二類及部分第三類為 24 小時內；多數第三類為一週內；第四、五類依個別規定。完整時限表由傳染病主檔自動產生，見通報專區（/report/）。\n- **通報管道**：傳染病通報系統（NIDRS）。沒有 NIDRS 帳號的診所，可先登入健保 VPN，使用「健保網域免帳號通報入口」。\n- **系統異常時**：先確認是否為系統公告的維護時段；不是維護時段請聯繫疾管署資訊室值班人員（02-2351-0982）。問題無法排除、又是需要立即通報的緊急個案，填寫「法定及新興傳染病個案（含疑似病例）報告單」，以電子郵件、傳真、電話或親送轄區衛生局，系統復原後由衛生局人員補登；非緊急個案待系統恢復再通報。完整步驟見通報專區（/report/#nidrs-fallback）。\n- **民眾**：不使用 NIDRS；發現疑似群聚請撥防疫專線 1922。\n- **未依規定通報**：依法可處罰鍰。",
   "requiredDocuments": [
     "病人基本資料",
     "臨床症狀與發病日",
@@ -110,9 +110,21 @@
   ],
   "forms": [
     {
-      "label": "傳染病個案報告單（系統異常備用）",
-      "href": "/pending/?ref=service.notifiable-disease-report&doc=傳染病個案報告單（系統異常備用）",
+      "label": "法定及新興傳染病個案（含疑似病例）報告單（自 2026-04-02 起適用；系統異常時的緊急個案用）",
+      "href": "https://www.cdc.gov.tw/File/Get/1_ani4j3CHq7K31U5wcsQQ",
       "format": "PDF",
+      "machineReadable": false
+    },
+    {
+      "label": "傳染病通報系統異常之醫療院所個案通報作業流程（2025-07-16 修訂）",
+      "href": "https://www.cdc.gov.tw/File/Get/lfzrEyscZuRu_VJB9W3K8g",
+      "format": "PDF",
+      "machineReadable": false
+    },
+    {
+      "label": "健保網域（VPN）免帳號通報入口（無 NIDRS 帳號診所適用，須先登入健保 VPN）",
+      "href": "https://nidrsvpn.cdc.gov.tw/vpn_login",
+      "format": "HTML",
       "machineReadable": false
     }
   ],
@@ -125,7 +137,11 @@
     },
     {
       "q": "NIDRS 當機怎麼辦？",
-      "a": "以電話或傳真通報轄區衛生局，系統恢復後補登。"
+      "a": "先確認是否為系統公告的維護時段；不是的話聯繫疾管署資訊室值班人員（02-2351-0982）。問題無法排除且屬需立即通報的緊急個案，填「法定及新興傳染病個案（含疑似病例）報告單」，以電子郵件、傳真、電話或親送轄區衛生局，系統復原後由衛生局人員補登；非緊急個案待系統恢復再登錄通報。"
+    },
+    {
+      "q": "診所沒有 NIDRS 帳號怎麼通報？",
+      "a": "先登入健保 VPN，再使用疾管署「健保網域（VPN）免帳號通報入口」通報（無 NIDRS 帳號診所適用）。"
     }
   ],
   "i18n": {
@@ -160,5 +176,30 @@
   },
   "legacyUrls": [
     "https://www.cdc.gov.tw/Category/MPage/{id}#notify"
-  ]
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "通報系統異常與無帳號診所的備援步驟依疾管署 NIDRS 專區公開文件整理，尚待疫情中心確認。",
+    "pendingItems": [
+      "系統異常備援流程（2025-07-16 修訂版）是否仍為現行版本",
+      "資訊室值班電話與報告單版本是否為最新",
+      "健保 VPN 免帳號入口的適用對象說明"
+    ],
+    "sources": [
+      {
+        "label": "疾管署 NIDRS 專區",
+        "url": "https://www.cdc.gov.tw/Category/MPage/g2B1VbUeuu_gEgdYmNiiKw",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "傳染病通報系統異常之醫療院所個案通報作業流程（2025-07-16 修訂）",
+        "url": "https://www.cdc.gov.tw/File/Get/lfzrEyscZuRu_VJB9W3K8g",
+        "accessedAt": "2026-12-15",
+        "official": true,
+        "verified": true
+      }
+    ]
+  }
 }

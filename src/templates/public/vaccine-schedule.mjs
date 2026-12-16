@@ -39,7 +39,9 @@ function payload(ctx, rows) {
   }
   return {
     lang: ctx.lang,
-    items: schedOf(ctx.site).map((i) => ({ id: i.id, v: i.vaccine, label: i.label, labelEn: i.labelEn ?? null, dose: i.dose ?? null, min: i.ageMinMonths, max: i.ageMaxMonths ?? null, ageMinMonths: i.ageMinMonths, ageMaxMonths: i.ageMaxMonths ?? null, age: i.ageLabel ?? null, stage: i.stage, funded: i.funded, group: i.group ?? null, interval: i.interval ?? null, recurring: i.recurring ?? null, startAt: i.startAt ?? null, endAt: i.endAt ?? null, note: i.note ?? null, src: i.source ? { title: i.source.title, url: link(ctx, i.source.url), ext: isExternal(i.source.url) } : null, ver: i.verified !== false,
+    // 第一百輪（#220）：只有這一頁用到的狀態文字放資料島，不進全站 i18n 拆檔（見 i18n.js ROWS_R100C 的說明）
+    txt: { 'vxs.status.official': ctx.t('vxsx.official'), 'vxs.status.official.d': ctx.t('vxsx.official.d'), 'vxs.status.covered': ctx.t('vxsx.covered') },
+    items: schedOf(ctx.site).map((i) => ({ id: i.id, v: i.vaccine, label: i.label, labelEn: i.labelEn ?? null, dose: i.dose ?? null, min: i.ageMinMonths, max: i.ageMaxMonths ?? null, ageMinMonths: i.ageMinMonths, ageMaxMonths: i.ageMaxMonths ?? null, age: i.ageLabel ?? null, stage: i.stage, funded: i.funded, group: i.group ?? null, interval: i.interval ?? null, recurring: i.recurring ?? null, ex: i.exclusiveGroup ?? null, elig: i.eligibility ?? null, startAt: i.startAt ?? null, endAt: i.endAt ?? null, note: i.note ?? null, src: i.source ? { title: i.source.title, url: link(ctx, i.source.url), ext: isExternal(i.source.url) } : null, ver: i.verified !== false,
       // 第四十輪：可接種上限只在主檔有填時才帶（沒有欄位＝不宣稱上限）；來源與核對狀態分開帶，因為上限常出自仿單而非時程表
       ...(i.hardLimitMonths != null ? { hardLimitMonths: i.hardLimitMonths, hardLimitNote: i.hardLimitNote ?? null, hardLimitSource: i.hardLimitSource ? { title: i.hardLimitSource.title, url: link(ctx, i.hardLimitSource.url), ext: isExternal(i.hardLimitSource.url) } : null, hardLimitVerified: i.hardLimitVerified === true } : {}) })),
     vaccines,

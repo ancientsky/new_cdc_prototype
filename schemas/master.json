@@ -392,6 +392,17 @@
             "yearly"
           ]
         },
+        "exclusiveGroup": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "第一百輪（#220）：互斥群組。同一群組的各列只需打其中一劑（例：influenza-season＝同一季的各列流感疫苗，一般型與加強型擇一）；接種時程工具勾了其中一列，其他列顯示「本季已接種其他流感疫苗」，不再列為應打"
+        },
+        "eligibility": {
+          "enum": [
+            "official"
+          ],
+          "description": "第一百輪（#220）：official＝資格另有出生日界線、開打日或身分條件，只看月齡判斷不了；接種時程工具年齡達下限時只顯示「依資格」並連 source 官方公告，不顯示「現在可打」"
+        },
         "startAt": {
           "type": "string",
           "format": "date"

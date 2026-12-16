@@ -171,12 +171,12 @@ test('索引：專業段只進專業版；每段一塊、帶 verification:pendin
   for (const c of [...pub, ...pro]) assert.equal(c.verification, 'pending', c.id);
   // 沒有 verification 的內容不帶這個欄位（索引不膨脹）
   // 第四十八輪：帶狀疱疹疫苗頁、其公費 FAQ、校園流感群聚 FAQ 也是 verification:pending（#95、#96）。
-  // 第二十九輪：疫情報導示範文章與第 42 卷第 2 期也是 verification:pending（內文為示範重寫、卷期資訊只看到搜尋摘要），一併排除；第三十五輪的第 42 卷第 19 期（真實文章，待同仁核對）亦同；第三十六輪的受害救濟服務頁與法規委員會頁（依官網分類整理，待急性傳染病組核對）亦同；第九十四輪的檔案應用申請服務頁（待秘書室核對）亦同；第四十輪的來臺旅客入境健康資訊（topic.visiting-taiwan，待檢疫組核對）與新手爸媽 4 則 FAQ（依已知接種原則保守撰寫，待預防醫學辦公室核對）亦同；第九十八輪的禽流感人傳人 FAQ（依官網新型A型流感疾病介紹摘寫，待新興傳染病整備組核對）亦同；第九十八輪的諾羅病毒、黴漿菌肺炎疾病頁與 FAQ、症狀就醫指引與小孩發燒／119 FAQ（依現行官網改寫，待權責單位確認，docs/content-governance-r98.md）亦同
+  // 第二十九輪：疫情報導示範文章與第 42 卷第 2 期也是 verification:pending（內文為示範重寫、卷期資訊只看到搜尋摘要），一併排除；第三十五輪的第 42 卷第 19 期（真實文章，待同仁核對）亦同；第三十六輪的受害救濟服務頁與法規委員會頁（依官網分類整理，待急性傳染病組核對）亦同；第九十四輪的檔案應用申請服務頁（待秘書室核對）亦同；第四十輪的來臺旅客入境健康資訊（topic.visiting-taiwan，待檢疫組核對）與新手爸媽 4 則 FAQ（依已知接種原則保守撰寫，待預防醫學辦公室核對）亦同；第九十八輪的禽流感人傳人 FAQ（依官網新型A型流感疾病介紹摘寫，待新興傳染病整備組核對）亦同；第九十八輪的諾羅病毒、黴漿菌肺炎疾病頁與 FAQ、症狀就醫指引與小孩發燒／119 FAQ（依現行官網改寫，待權責單位確認，docs/content-governance-r98.md）亦同；第一百輪的法定傳染病通報服務頁（NIDRS 系統異常備援，依疾管署 NIDRS 專區整理，待疫情中心確認，#223）亦同
   assert.ok(
     !site.searchIndex.public.some(
       (c) =>
         !c.contentId.match(
-          /antivenom|snakebite|^article\.|bulletin-42-\d+$|vaccine-injury-compensation|immunization-committees|visiting-taiwan|^faq\.(catch-up-vaccination|infant-flu-under-6-months|pregnancy-breastfeeding-vaccination|infant-rsv-prevention|zoster-vaccine-funding|flu-school-cluster|novel-influenza-a-human-to-human)$|^vaccine\.zoster$|^service\.archives-application$|^disease\.(norovirus|mycoplasma-pneumoniae)$|^faq\.(norovirus-contagious-period|norovirus-symptoms|norovirus-disinfect|mycoplasma-symptoms|mycoplasma-transmission|child-fever-er|when-to-call-119)$|^page\.symptom-care-guide$/,
+          /antivenom|snakebite|^article\.|bulletin-42-\d+$|vaccine-injury-compensation|immunization-committees|visiting-taiwan|^faq\.(catch-up-vaccination|infant-flu-under-6-months|pregnancy-breastfeeding-vaccination|infant-rsv-prevention|zoster-vaccine-funding|flu-school-cluster|novel-influenza-a-human-to-human)$|^vaccine\.zoster$|^service\.archives-application$|^disease\.(norovirus|mycoplasma-pneumoniae)$|^faq\.(norovirus-contagious-period|norovirus-symptoms|norovirus-disinfect|mycoplasma-symptoms|mycoplasma-transmission|child-fever-er|when-to-call-119)$|^page\.symptom-care-guide$|^service\.notifiable-disease-report$/,
         ) && 'verification' in c,
     ),
   );

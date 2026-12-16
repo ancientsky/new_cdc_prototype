@@ -12,6 +12,25 @@
     "source": { "type": "string" },
     "nextReviewAt": { "type": "string", "format": "date" },
     "note": { "type": "string" },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "description": "第一百輪（#219）：四級狀態是誰判讀、有沒有經疫情中心核定（和數據來源 source 分開）。approved 必須同時填 approvedBy 與 approvedAt，否則畫面與 RSS 一律當成未核定（scripts/lib/situation-provenance.mjs）",
+      "properties": {
+        "status": { "enum": ["prototype", "approved"] },
+        "classifiedBy": { "type": "string", "description": "誰判讀（例：原型團隊依新聞稿用語整理）" },
+        "method": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string", "format": "date" }
+      },
+      "if": { "properties": { "status": { "const": "approved" } } },
+      "then": { "required": ["approvedBy", "approvedAt"] }
+    },
+    "revision": { "type": "integer", "minimum": 1, "description": "第一百輪（#221）：同一發布日的第幾版（更正＝2、3…；沒填＝1）。版本 id：第 1 版 situation.<日期>，之後 situation.<日期>.r<版次>，也是 RSS guid" },
+    "issuedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(Z|[+-]\\d{2}:\\d{2})$", "description": "第一百輪（#221）：這一版核准發行的時間（必須帶時區，例 2026-12-15T17:30:00+08:00）；RSS pubDate 用它，同日兩版才排得出先後" },
+    "supersedes": { "type": "string", "pattern": "^situation\\.", "description": "第一百輪（#221）：本版取代的版本 id（更正版必填，見 docs/guide-staff.md）" },
+    "correction": { "type": "string", "description": "第一百輪（#221）：更正了什麼（一句話，會寫進 RSS 描述）" },
     "alertLevel": {
       "enum": ["normal", "elevated", "emergency"],
       "default": "normal",
@@ -32,7 +51,7 @@
           "metricUnit": { "enum": ["percent", "visits", "cases", "localCases"], "description": "第四十輪（#73）：數字的單位。外語頁由 metricNumeric＋單位樣板（i18n sit.unit.*）組字，不再顯示中文 metricValue；沒填則退回 i18n[lang].metricValue，再退回只顯示數字" },
           "metricImported": { "type": "number", "description": "第四十輪：其中境外移入數（如麻疹「29 例（境外移入 21 例）」），外語頁用樣板 sit.unit.imported 組字" },
           "deltaText": { "type": "string" },
-          "weekly": { "type": "array", "items": { "type": "number" } },
+          "weekly": { "type": "array", "items": { "type": ["number", "null"] }, "description": "第一百輪（#230）：缺報週填 null（不補值、不推估），weeklyLabels 照樣寫該週標籤；圖表保留空位、折線斷開，文字寫「未公布」" },
           "weeklyLabels": { "type": "array", "items": { "type": "string" } },
           "advice": { "type": "string" },
           "basis": { "type": "string", "description": "依據門檻（疫情中心既有監測用語）" },
