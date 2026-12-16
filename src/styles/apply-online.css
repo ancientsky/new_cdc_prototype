@@ -1,0 +1,33 @@
+/* 第九十四輪：線上申請（檔案應用、救濟申請與進度、滿意度問卷）。共用 careers.css 的步驟膠囊、步驟卡、確認清單、收執卡與時間軸，這裡只補選項卡與檔案列。 */
+.c-oa-opts{display:grid;gap:var(--sp-2);grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));margin-top:var(--sp-2)}
+.c-oa-rating .c-oa-opts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.c-oa-opt{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:var(--fs-sm)}
+.c-oa-opt input{width:20px;height:20px;flex:none;accent-color:var(--green-700)}
+.c-oa-opt:hover{border-color:var(--green-700);background:var(--green-50)}
+.c-oa-opt:has(input:checked){border:2px solid var(--green-700);background:var(--green-50);font-weight:700}
+.c-oa-opt:has(input:focus-visible){outline:var(--focus);outline-offset:2px}
+.c-oa-rating .c-oa-opt{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:8px 4px}
+.c-oa-rating .c-oa-opt strong{font-size:var(--fs-xl);line-height:1.1}
+.c-oa-rows__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
+.c-oa-row{display:grid;grid-template-columns:36px 1fr 200px;gap:var(--sp-2) var(--sp-3);align-items:end;padding:var(--sp-3);border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper)}
+.c-oa-row .c-field{margin:0}
+.c-oa-row__n{margin:0 0 10px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green-700);color:#fff;font-weight:800}
+.c-oa-row__rm{grid-column:2/-1;justify-self:start}
+.c-oa__bureau:not(:empty){margin:var(--sp-2) 0 0;padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--green-700);background:var(--green-50);font-weight:700}
+.c-oa__privacy{font-size:var(--fs-sm)}
+.c-oa-status__row{display:grid;grid-template-columns:2fr 1fr;gap:var(--sp-3)}
+.c-oa-result{max-width:820px;margin:var(--sp-4) 0;padding:var(--sp-4);border:2px solid var(--green-700);border-radius:var(--radius);background:#fff}
+.c-oa-result:focus{outline:var(--focus);outline-offset:3px}
+@media (max-width:640px){
+  .c-oa-row{grid-template-columns:1fr}
+  .c-oa-row__n{margin:0}
+  .c-oa-row__rm{grid-column:auto}
+  .c-oa-rating .c-oa-opts{grid-template-columns:1fr}
+  .c-oa-rating .c-oa-opt{flex-direction:row;justify-content:flex-start;text-align:left;gap:var(--sp-2)}
+  .c-oa-status__row{grid-template-columns:1fr}
+  .c-jtl{grid-template-columns:1fr;gap:var(--sp-2)}
+  .c-jtl .c-jtl__item{flex-direction:row;text-align:left}
+  .c-jtl .c-jtl__item::before{display:none}
+  .c-jtl .c-jtl__body{align-items:flex-start}
+}
+.c-oa__demo{font-family:var(--font-mono);white-space:nowrap}

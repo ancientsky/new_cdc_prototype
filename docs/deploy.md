@@ -519,6 +519,10 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 | 署長信箱 | `forms.directorMailbox` | `FORM_DIRECTOR_MAILBOX_ENDPOINT`、`_MODE`、`FORM_DIRECTOR_MAILBOX_PETITION_URL` | `mock`｜`post`｜`link`（建議） |
 | 電子報 | `forms.newsletter` | `FORM_NEWSLETTER_ENDPOINT`、`FORM_NEWSLETTER_MODE` | `mock`｜`post` |
 | 疫苗地圖院所資訊有誤回報（第八十三輪） | `forms.siteReport`（收件 `unit.it` 資訊室，Yulun 2026-12-15 決定；改收件單位只改 `receiver`） | `FORM_SITE_REPORT_ENDPOINT`、`FORM_SITE_REPORT_MODE` | `mock`｜`post`。**不收個資**（只有院所代碼、錯誤類型、說明），告知區塊不列個資法權利；見 [map-integration.md](map-integration.md) §2.3 |
+| 檔案應用線上申請（第九十四輪） | `forms.archivesApply`（收件 `unit.secretariat` 秘書室，推定待確認） | `FORM_ARCHIVES_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 預防接種受害救濟線上申請（第九十四輪） | `forms.vicpApply`（實際由接種所在地衛生局受理；`receiver` 寫彙辦的急性傳染病組） | `FORM_VICP_APPLY_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 救濟申請進度查詢（第九十四輪） | `forms.vicpStatus`；端點收 `{ form, caseNo, check }`，回 `{ ok, caseNo, stage, dates[], bureau, note }`，查不到或不符一律 `{ ok:false }` | `FORM_VICP_STATUS_ENDPOINT`、`_MODE` | `mock`｜`post` |
+| 署長信箱滿意度問卷（第九十四輪） | `forms.mailboxSurvey`（不收個資） | `FORM_MAILBOX_SURVEY_ENDPOINT`、`_MODE` | `mock`｜`post` |
 
 - 只給 `ENDPOINT`、不給 `MODE` ⇒ 自動為 `post`。端點必須是 `https://`（本機測試可用 `http://localhost`）。設定矛盾（`post` 沒端點、`link` 沒陳情系統網址、有端點卻設 `mock`）會讓建置失敗，不會默默退回模擬。
 - 例：`FORM_DIRECTOR_MAILBOX_MODE=link FORM_DIRECTOR_MAILBOX_PETITION_URL=https://（陳情系統） npm run build`。
@@ -2479,6 +2483,15 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 
 > 教訓：RSS 閱讀器與轉載網站不會跟著改網址，舊網址一旦 404，訂閱者只會看到「這個頻道不再更新」，不會知道新站有新頻道。RSS 網址要和網頁網址一樣列進移轉清單、一樣 301。
 
+## 38. 第九十四輪：GA4 與同意模式
+
+| 環境變數 | 值 | 說明 |
+| --- | --- | --- |
+| `GA4_MEASUREMENT_ID` | 空（預設）或 `G-XXXXXXX` | 空 ⇒ 不輸出任何統計程式、CSP 不加來源。有值 ⇒ 每頁上方出現同意橫幅，按「同意統計」後才載入 gtag.js；CSP 自動加 `www.googletagmanager.com`（script、connect、img）與 `*.google-analytics.com`、`*.analytics.google.com`（connect、img）。格式錯誤建置失敗。 |
+| `ANALYTICS_CONSENT_DEMO` | `on` | 沒有 GA4 編號也顯示橫幅（給同事看樣子），不載入任何東西。 |
+
+上線前要做：隱私權政策補上「統計用 Cookie」段落（公關室、資訊室），GA4 資源設定關閉 Google 信號與廣告個人化。完整說明見 [online-apply.md](online-apply.md) §5。
+
 ## 40. AI 輔助端點：影音逐字稿、摘要、圖片替代文字（第九十輪）
 
 寫入閘道新增 `/api/gateway/ai/*`。沒設任何服務時全部為 `off`（後台按鈕會引導改用字幕檔或手動填寫），所以**不設也能上線**；要啟用時設下列環境變數（祕密放金鑰保管服務，不進 Git）：
@@ -2494,3 +2507,4 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 - 閘道主機要能連出：`oauth2.googleapis.com`、`www.googleapis.com`（YouTube）、`ASR_URL` 與 `AI_LLM_URL` 的主機。
 - 稽核事件 `ai-assist`：op、provider、bytes、ms，不記內容。
 - 為什麼這樣設計、建議自架語音辨識的理由、上線前實測清單：見 [media-ai-assist.md](media-ai-assist.md) §6、§7。
+

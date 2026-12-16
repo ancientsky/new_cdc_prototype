@@ -1,0 +1,15 @@
+/* 第九十四輪（INT-17）：GA4 同意橫幅。只有統計開啟時才載入。放在頁面上方、隨內容捲動（不固定在畫面底部，不會遮住焦點）。 */
+.consent{background:var(--navy-900);color:#fff;border-bottom:4px solid var(--green-600)}
+.consent[hidden]{display:none}
+.consent__in{display:grid;grid-template-columns:auto 1fr auto;gap:var(--sp-2) var(--sp-4);align-items:center;padding-top:var(--sp-3);padding-bottom:var(--sp-3)}
+.consent__t{margin:0;font-size:var(--fs-md);color:#fff}
+.consent__b{margin:0;font-size:var(--fs-sm)}
+.consent__b a{color:#fff}
+.consent__acts{margin:0;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.consent__acts .c-btn{min-width:8em;background:#fff;color:var(--navy-900);border:2px solid #fff}
+.consent__acts .c-btn:hover{background:var(--green-50)}
+.consent__status{grid-column:1/-1;margin:0;font-size:var(--fs-sm)}
+.consent__status:empty{display:none}
+.site-footer__linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+@media (max-width:959px){.consent__in{grid-template-columns:1fr}}
+.consent__acts[hidden]{display:none}

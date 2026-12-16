@@ -3579,6 +3579,36 @@
       }
     },
     {
+      "id": "CH-SVC-archives-application-1",
+      "category": "service",
+      "source": "service.archives-application",
+      "style": "情境",
+      "split": "dev",
+      "q": "我想看疾管署以前的公文檔案要怎麼申請",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "service.archives-application"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
+      "id": "CH-SVC-archives-application-2",
+      "category": "service",
+      "source": "service.archives-application",
+      "style": "短句",
+      "split": "holdout",
+      "q": "檔案應用申請 複製費用",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "service.archives-application"
+        ],
+        "lowRelevance": false
+      }
+    },
+    {
       "id": "CH-SVC-media-interview-request-1",
       "category": "service",
       "source": "service.media-interview-request",

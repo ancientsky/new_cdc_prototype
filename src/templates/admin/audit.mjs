@@ -20,8 +20,10 @@ ${dataScript('adm-audit-data', { today: site.today, units: Object.fromEntries(si
 <div id="au-src" class="adm-box adm-box--note" role="status"><strong>示範站模式</strong>這裡沒有連上後台服務，下面查的是<strong>這台電腦</strong>的示範登入紀錄（登入、登出、拒絕存取、同意使用規範）。正式環境查的是後台服務的集中稽核檔。</div>
 <section class="adm-card" aria-labelledby="au-f-h"><h2 id="au-f-h">查詢條件</h2>
 <form id="au-form" class="adm-filters" role="search" aria-label="稽核紀錄查詢">
+  <fieldset class="adm-range"><legend class="sr-only">查詢期間</legend>
   <div class="adm-field"><label for="au-from">從（台北時間）</label><input type="date" id="au-from" value="${addDays(site.today, -30)}"></div>
   <div class="adm-field"><label for="au-to">到</label><input type="date" id="au-to" value="${site.today}"></div>
+  </fieldset>
   <div class="adm-field"><label for="au-action">事件</label><select id="au-action"><option value="">全部事件</option>${Object.entries(ACTION_LABEL).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></div>
   <div class="adm-field"><label for="au-result">結果</label><select id="au-result"><option value="">全部結果</option>${Object.entries(RESULT_LABEL).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></div>
   <div class="adm-field"><label for="au-actor">帳號或姓名</label><input type="search" id="au-actor" autocomplete="off" placeholder="例：demo-003"></div>
