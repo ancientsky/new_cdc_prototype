@@ -1847,7 +1847,8 @@ const ROWS_R30 = {
   // 第九十四輪：線上申請四張表單（頁面只有中文；英文供外語回退）
   'form.notice.purpose.archivesApply': ['蒐集目的：依檔案法受理您的檔案應用申請，並通知閱覽時間或複製費用。', 'Purpose: to process your request to access agency archives and tell you when and how.'],
   'form.notice.purpose.vicpApply': ['蒐集目的：受理預防接種受害救濟申請，轉送接種所在地衛生局與審議小組；病歷與身分證明由衛生局另外收取。', 'Purpose: to process your vaccine injury compensation application with the local health bureau and the review panel.'],
-  'form.notice.purpose.vicpStatus': ['用途：用案號與電話末 4 碼核對後顯示辦理進度；查詢內容不保存。', 'Purpose: to show the progress of your case after matching the case number and phone digits; queries are not kept.'],
+  // 第九十八輪（#196）：第二道驗證改為查詢密碼；為了失敗鎖定與告警，收件系統會記錄查詢（不記密碼），所以不能再寫「查詢內容不保存」
+  'form.notice.purpose.vicpStatus': ['用途：用案號與您申請時自設的查詢密碼核對後，顯示目前辦理階段（不顯示病情或補件內容）。為了防止有人猜測他人案號，系統會記錄查詢時間、來源與成功與否，不記錄密碼；連續輸錯 5 次暫停查詢 15 分鐘。', 'Purpose: to show the current stage of your case after matching the case number and the query password you set when applying (medical details are never shown). To stop others from guessing case numbers, the system logs the time, source and result of each query, but never the password; 5 wrong attempts in a row pause queries for 15 minutes.'],
   'form.notice.purpose.mailboxSurvey': ['用途：統計署長信箱回覆的滿意度，改善服務。只收評分與意見，不蒐集個人資料。', 'Purpose: to measure satisfaction with Director-General mailbox replies. Only ratings and comments; no personal data.'],
   // 第九十四輪（INT-17）：GA4 同意橫幅（只有設了 GA4_MEASUREMENT_ID 或 ANALYTICS_CONSENT_DEMO=on 才出現）
   'consent.t': ['統計用 Cookie', 'Analytics cookies', '統計用 Cookie', 'Cookie para sa estadistika', 'Cookie thống kê', 'Cookie analitik', 'คุกกี้สถิติ'],

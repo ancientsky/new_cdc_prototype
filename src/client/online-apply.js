@@ -1,7 +1,7 @@
 // 第九十四輪：線上申請頁的互動（只在這四頁載入）。規格與檢查都在 online-apply-rules.js，這裡只管畫面：
 //   分步顯示、逐步檢查與錯誤摘要、檔案列增減、救濟申請顯示收件衛生局、確認清單、送出（模擬或 POST）、進度查詢時間軸。
 // 不寫 localStorage／sessionStorage（申請內容有個資，重新整理就清空）。
-import { SPECS, validateStep, validateAll, messageOf, valuesFrom, payloadOf, summaryRows, bureauOf, checkStatusQuery, statusMessage, demoLookup, stageView } from './online-apply-rules.js';
+import { SPECS, validateStep, validateAll, messageOf, valuesFrom, payloadOf, summaryRows, bureauOf, checkStatusQuery, statusMessage, demoLookup, stageView, normalizeCaseNo } from './online-apply-rules.js';
 
 const $ = (root, sel) => /** @type {HTMLElement} */ (root.querySelector(sel));
 const $$ = (root, sel) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(sel)]);
@@ -141,9 +141,10 @@ function initWizard(root, cfg) {
     };
     if (cfg.mode !== 'post') {
       const pv = $(root, '[data-oa-preview]');
-      if (pv) pv.textContent = JSON.stringify({ form: cfg.form, page: location.pathname, fields }, null, 2);
+      // 查詢密碼不顯示在畫面上（正式送出時經 HTTPS 送給收件系統，收件系統只存雜湊）
+      if (pv) pv.textContent = JSON.stringify({ form: cfg.form, page: location.pathname, fields: fields.secret ? { ...fields, secret: '（查詢密碼，不顯示）' } : fields }, null, 2);
       const to = cfg.spec === 'vicp' ? bureauOf(v.county) : cfg.receiver;
-      finish(cfg.spec === 'survey' ? '原型模擬：問卷沒有真的送出。正式上線後，評分會進署長信箱的滿意度統計。' : `原型模擬：沒有真的送出。正式上線後，這份申請會送到${to}，並寄確認信到您留的電子郵件。`);
+      finish(cfg.spec === 'survey' ? '原型模擬：問卷沒有真的送出。正式上線後，評分會進署長信箱的滿意度統計。' : `原型模擬：沒有真的送出。正式上線後，這份申請會送到${to}，並寄確認信到您留的電子郵件${cfg.spec === 'vicp' ? '；衛生局受理後會給您案號（格式如 VICP-115-7K3M-9QX2-0），之後用案號加上剛才設定的查詢密碼查進度' : ''}。`);
       return;
     }
     const { sendToEndpoint } = await import('./form-post.js');
@@ -162,22 +163,33 @@ function initStatus(root, cfg) {
   const E = errorsUi(root);
   const result = $(root, '[data-oa-result]');
   const status = $(root, '[data-oa-status]');
+  const fail = (msg) => { result.hidden = true; status.textContent = msg; status.dataset.state = 'error'; status.hidden = false; status.focus(); };
+  const mins = (sec) => Math.max(1, Math.ceil(Number(sec || 0) / 60));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const q = { caseNo: String(new FormData(form).get('caseNo') ?? '').trim().toUpperCase(), check: String(new FormData(form).get('check') ?? '').trim() };
+    const fd = new FormData(form);
+    const q = { caseNo: normalizeCaseNo(fd.get('caseNo')), secret: String(fd.get('secret') ?? '') };
     const errs = checkStatusQuery(q);
     if (Object.keys(errs).length) { result.hidden = true; E.show(errs, (_n, c) => statusMessage(c)); return; }
     E.clear();
     let r;
     if (cfg.mode === 'post') {
-      // 正式：POST { form, caseNo, check } → 200 { ok, caseNo, stage, dates[], bureau, note }；查不到或不符一律 { ok:false }（不透露案號是否存在）
-      status.textContent = '查詢中…'; status.hidden = false;
+      // 正式契約（docs/online-apply.md §7）：POST { form, caseNo, secret } → 200 { ok:true, caseNo, stage, dates[], bureau }；
+      // 查不到或密碼不符一律 200 { ok:false }；同一案號失敗太多次 200 { ok:false, error:'locked', retryAfter }；同一來源太頻繁 429＋Retry-After。
+      status.textContent = '查詢中…'; status.hidden = false; delete status.dataset.state;
       try {
-        const res = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ form: cfg.form, ...q }), credentials: 'omit', mode: 'cors' });
-        r = res.ok ? await res.json() : { ok: false };
-      } catch { r = { ok: false }; }
-    } else r = demoLookup(q);
-    if (r?.ok !== true) { result.hidden = true; status.textContent = '查不到這個案號，或電話末 4 碼不符。請確認後再試；仍有問題請洽受理的衛生局。'; status.dataset.state = 'error'; status.hidden = false; status.focus(); return; }
+        const res = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ form: cfg.form, ...q }), credentials: 'omit', mode: 'cors', referrerPolicy: 'no-referrer' });
+        r = res.status === 429 ? { ok: false, error: 'rate', retryAfter: res.headers.get('Retry-After') } : res.ok ? await res.json() : { ok: false, error: 'server' };
+      } catch { r = { ok: false, error: 'server' }; }
+    } else r = await demoLookup(q);
+    const pw = /** @type {HTMLInputElement|null} */ (form.querySelector('[name="secret"]'));
+    if (pw) pw.value = ''; // 密碼不留在欄位裡
+    if (r?.ok !== true) {
+      if (r?.error === 'locked') return fail(`這個案號查詢失敗太多次，已暫停查詢，請 ${mins(r.retryAfter)} 分鐘後再試。忘記查詢密碼請洽受理的衛生局（會核對身分後協助重設）。`);
+      if (r?.error === 'rate') return fail(`查詢太頻繁，請 ${mins(r.retryAfter)} 分鐘後再試。`);
+      if (r?.error === 'server') return fail('查詢服務暫時無法使用，請稍後再試，或洽受理的衛生局。');
+      return fail('查不到這個案號，或查詢密碼不符。請確認後再試；連續輸錯 5 次會暫停查詢 15 分鐘。');
+    }
     status.hidden = true;
     $(result, '[data-oa-res-title]').textContent = `案號 ${r.caseNo}（${r.bureau}受理）`;
     const ol = $(result, '[data-oa-timeline]');
@@ -192,7 +204,7 @@ function initStatus(root, cfg) {
       li.querySelector('.c-jtl__d').textContent = s.state === 'done' ? `完成 ${s.date ?? ''}` : s.state === 'current' ? '目前在這一步' : '尚未開始';
       ol.append(li);
     }
-    $(result, '[data-oa-res-note]').textContent = r.note ?? '';
+    // 第九十八輪（#196）：不顯示備註。即使收件系統回了 note 之類的欄位也不畫（備註可能含疾病、缺哪份診斷證明，屬特種個資）
     result.hidden = false; result.focus();
   });
 }
