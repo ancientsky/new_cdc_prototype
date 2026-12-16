@@ -29,20 +29,20 @@ test('#124 .github/rulesets/main.json：禁止直接 push／force push／刪除�
   assert.match(cp, /^  test:\n/m, 'content-pr.yml 有叫 test 的 job');
   assert.ok(!checks.includes('lane'));
   // 繞過名單留空：匯入時帶 GitHub Actions app（Integration 15368）會被拒「invalid actor」，而且介面的繞過名單也沒有 GitHub Actions（2026-10-25 實測）。
-  // 回寫快照改走「部署金鑰」（可列入繞過）：有 SNAPSHOT_DEPLOY_KEY 就經 SSH 推；沒有就用 token 試推；兩條路失敗都只警告不讓建置失敗。
+  // 回寫快照改走「部署金鑰」（可列入繞過）。第九十八輪（#195）：回寫搬到獨立的 snapshot-writeback job，只用部署金鑰經 SSH 推；
+  // GITHUB_TOKEN 推 main 必定被規則集擋，不再試（該 job 的權杖只讀）。失敗只警告、不讓部署失敗。細節由 tests/round98-sec-ci.test.mjs 驗。
   assert.deepEqual(rs.bypass_actors, []);
   const pages = read('.github/workflows/pages.yml');
   assert.ok(pages.includes('SNAPSHOT_DEPLOY_KEY: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}'));
   assert.ok(
     pages.includes('git@github.com:${GITHUB_REPOSITORY}.git') && pages.includes('IdentitiesOnly=yes') && pages.includes('ssh-keyscan -t ed25519 github.com'),
   );
-  assert.ok(pages.includes('rm -f "$RUNNER_TEMP/snapshot_key"'), '私鑰用完就刪');
-  assert.ok(pages.includes('elif git push origin HEAD:main; then'));
-  // 2026-10-25 run #328：fetch 也改 content/datasets/，沒 add 進去 ⇒ git pull --rebase 以「You have unstaged changes」失敗、整個建置紅掉。
+  assert.ok(pages.includes(`trap 'rm -f "$RUNNER_TEMP/snapshot_key"' EXIT`), '私鑰用完就刪（任何結束路徑）');
+  assert.ok(!pages.includes('git push origin HEAD:main'), '不再用 GITHUB_TOKEN 試推');
+  // 2026-10-25 run #328：fetch 也改 content/datasets/，要一起提交。
   assert.ok(pages.includes('git add -A data/snapshots content/datasets'), '快照與 fetch 改到的資料目錄一起提交');
-  assert.ok(pages.includes('git pull --rebase --autostash origin main'), 'rebase 前自動 stash 其他未提交變更');
-  assert.match(pages, /if ! git pull --rebase --autostash origin main; then\n\s+echo "::warning::/, 'rebase 失敗只警告、不讓建置失敗');
-  assert.equal((pages.match(/::warning::[^\n]*規則集/g) || []).length, 2, '兩條路失敗都只警告');
+  assert.ok(pages.includes('git apply --3way --index'), '以三方合併把快照差異套到最新 main');
+  assert.equal((pages.match(/::warning::[^\n]*規則集/g) || []).length, 2, '金鑰沒設與推送被拒都只警告');
   assert.ok(!/SNAPSHOT_DEPLOY_KEY/.test(read('.github/workflows/content-pr.yml')), 'PR 的工作流程不能拿到部署金鑰');
   // 文件有匯入步驟
   const deploy = read('docs/deploy.md');

@@ -309,7 +309,7 @@ CI 任一項失敗即不部署：JSON Schema 與跨檔參照（`owner`、`basedO
 2. 在 `production` 的設定頁：**Deployment branches and tags** → 選 **Selected branches and tags** → Add deployment branch or tag rule → `main`。不用設 Required reviewers（每 2 小時的排程建置不該等人按）。
 3. 同一頁 **Environment secrets** → Add environment secret：`SNAPSHOT_DEPLOY_KEY`（私鑰全文，跟 §29.1 第 3 步同一份；手邊沒有就照 §29.1 重產一把並換掉舊的部署金鑰）、`INTL_FEED_TOKEN`（有設才搬）。`INTL_FEED_URL` 不是秘密，可留在 repo 層級。
 4. 確認環境秘密生效後，到 Settings → Secrets and variables → Actions 把 **repo 層級**的同名秘密刪掉（同名時環境的優先，但留著 repo 層級的就等於沒限制）。
-5. 驗證：Actions → Build and deploy to GitHub Pages → Run workflow（分支選 `main`，`refresh` 保持 true），看「Commit refreshed snapshots」印出「快照已以部署金鑰回寫 main」。再從任一個別的分支 Run workflow 一次：`build` 應該顯示 skipped。
+5. 驗證：Actions → Build and deploy to GitHub Pages → Run workflow（分支選 `main`，`refresh` 保持 true），看 `snapshot-writeback` job 印出「快照已以部署金鑰回寫 main」（第九十八輪起金鑰只在這個 job，§41）。再從任一個別的分支 Run workflow 一次：`build` 與 `snapshot-writeback` 應該都顯示 skipped。
 
 搬之前也不會壞：環境不存在時 GitHub 會在第一次執行時自動建立一個沒有限制的 `production`，repo 層級的秘密照樣讀得到，建置與回寫都照常。測試 `tests/round40-ci-isolation.test.mjs`（第七十三輪那一條）擋「用到 `GITHUB_TOKEN` 以外秘密的 job 沒有宣告 `environment: production`」，也擋手動執行的輸入直接展開進 `run`（`dast.yml` 的爬站分鐘數因此改成下拉選單、經環境變數傳入）。
 
@@ -402,7 +402,7 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 
 | 端點 | 說明 |
 | --- | --- |
-| `GET /api/health` → `{ok:true, service:'cdc-prototype-subscriptions'}` | 前端偵測用。正式版可保留同樣的 `service` 值，或在 `src/client/subscribe.js` 的 `HEALTH_SERVICE` 改成新值並同步後端 |
+| `GET /api/health` → `{ok:true, service:'cdc-prototype-subscriptions'}` | 本機模擬後端的偵測用。第九十八輪（#211）起前端**只在 localhost／127.x／[::1] 才探測**（GitHub Pages 等靜態主機必定 404，會在主控台與 WAF 紀錄留下雜訊）；正式站一律由建置時的 `FORM_NEWSLETTER_ENDPOINT`（`data-endpoint`）決定用 HTTP 後端，不探測，所以正式後端不必實作這個端點 |
 | `POST /api/subscriptions` | `{email, topics[], frequency, lang, consent:true}` → `202 {status:'pending'}`。**一律回 202**（含已訂閱者），驗證失敗 `400 {error:'invalid', fields}`，過頻 `429`＋`Retry-After`。寄確認信（48 小時有效）；已確認者只寄「管理／退訂」信、不改設定 |
 | `GET /api/subscriptions/confirm?token=` | 冪等；成功 `200 {status:'confirmed', manageToken}` 並寄歡迎信；逾期 `410 {error:'expired'}`；未知 `404` |
 | `GET /api/subscriptions/status?token=` | token＝manageToken，回遮罩信箱與偏好 |
@@ -2017,7 +2017,7 @@ PR 留言的表格多兩列：「變更範圍」（純內容／含程式或文�
 2. Settings → Deploy keys → Add deploy key：貼 `snapshot_key.pub`，勾 **Allow write access**。
 3. Settings → Secrets and variables → Actions → New repository secret：名稱 `SNAPSHOT_DEPLOY_KEY`，內容貼 `snapshot_key`（私鑰全文）。貼完把本機兩個檔刪掉。
 4. Settings → Rules → Rulesets → 這個規則集 → **Bypass list** → Add bypass → **Deploy keys**。
-5. 驗證：Actions → Build and deploy to GitHub Pages → Run workflow（`refresh` 保持 true），看「Commit refreshed snapshots」那一步印出「快照已以部署金鑰回寫 main」。
+5. 驗證：Actions → Build and deploy to GitHub Pages → Run workflow（`refresh` 保持 true），看 **`snapshot-writeback` job** 的「Commit refreshed snapshots back to main with the deploy key」那一步印出「快照已以部署金鑰回寫 main」（第九十八輪起回寫在這個獨立 job，不在 `build`，見 §41）。
    回寫成功後，那個快照 commit 會再觸發一次 push 建置。第六十八輪以前（`cancel-in-progress: true`）手動這一次會被它取消，Actions 頁上顯示「cancelled」（2026-10-25 第一次成功，commit 9735410，run #331 → #332 就是這樣）；第六十八輪起改為排隊不取消（§34.2），手動那次跑完，快照 commit 那次（標題「data: 官方資料快照更新」）排在後面跑，兩次都成功。
    只有手動 Run workflow 或 02 UTC 排程會走到這一步；合併 PR 觸發的建置與 `content-pr.yml` 代發的建置（`refresh=false`）不重抓資料，這一步顯示 skipped、不印任何字，不是沒設好。
 
@@ -2025,7 +2025,9 @@ PR 留言的表格多兩列：「變更範圍」（純內容／含程式或文�
 
 **第七十三輪補充**：`build` job 已宣告 `environment: production`、只在 `main` 上跑；請把 `SNAPSHOT_DEPLOY_KEY`（與 `INTL_FEED_TOKEN`）搬進只准 `main` 的 `production` 環境秘密，步驟見 §9.3；繞過名單與金鑰輪替的建議見 §9.4。
 
-為什麼可以接受：這把金鑰只在 `pages.yml` 的 `build` job 用到，PR 的工作流程（`content-pr.yml`）拿不到 secrets 也不引用它（測試 `round60-ruleset` 擋）；私鑰寫到 `$RUNNER_TEMP`、推完就刪；它推的只有 `data/snapshots/` 與 `content/datasets/` 裡由抓取更新的欄位（機器抓的官方資料與資料目錄的更新日期），不是人寫的內容。換成機關 GitLab 時對應的是 project deploy key 或 project access token（§14.4）。
+**第九十八輪（#195）更新：金鑰搬出 `build` job**。以前 `build` job 同時跑 `npm ci`（所有相依套件）、lint／測試、外部資料抓取，又在同一台 runner 把這把可繞過規則集的金鑰寫進 `$RUNNER_TEMP`——任何一個相依套件被植入惡意碼，都能等金鑰出現時讀走、直接推 `main`。現在 `build` job 只讀（`contents: read`、checkout 不留權杖），重抓到的快照以 artifact 交給新的 `snapshot-writeback` job；那個 job 不 setup-node、不 npm、不執行 repo 內任何程式，先驗 artifact（只准 `data/snapshots/*.json`、`content/datasets/*.json`，一般檔案、檔數與大小上限、每個檔 `jq` 解析得過），再檢出 `build` 建置的同一個 commit、換上兩個目錄、以三方合併（`git apply --3way`）套到最新 `main`、用金鑰推。行為差異：(1) 建置閘門失敗就不回寫（以前回寫在建置之前）；(2) 不再用 `GITHUB_TOKEN` 試推（必定被規則集擋），沒設金鑰只警告。細節與取捨見 §41。
+
+為什麼可以接受：這把金鑰只在 `pages.yml` 的 `snapshot-writeback` job 用到（第九十八輪以前是 `build` job），PR 的工作流程（`content-pr.yml`）拿不到 secrets 也不引用它（測試 `round60-ruleset` 擋）；私鑰寫到 `$RUNNER_TEMP`、推完就刪；它推的只有 `data/snapshots/` 與 `content/datasets/` 裡由抓取更新的欄位（機器抓的官方資料與資料目錄的更新日期），不是人寫的內容。換成機關 GitLab 時對應的是 project deploy key 或 project access token（§14.4）。
 
 **原型期沒做、留給正式環境的**：
 
@@ -2542,3 +2544,51 @@ npm run reassign-owner -- --from unit.a --to unit.b [--type disease,faq] [--dry-
 - 稽核事件 `ai-assist`：op、provider、bytes、ms，不記內容。
 - 為什麼這樣設計、建議自架語音辨識的理由、上線前實測清單：見 [media-ai-assist.md](media-ai-assist.md) §6、§7。
 
+## 41. 第九十八輪：建置 job 不持有寫入憑證——快照回寫拆成獨立 job、`npm ci --ignore-scripts`（#195，2026-12-16）
+
+**問題（Webcraft 複審 #195）**：`pages.yml` 的 `build` job 有 `contents: write`、checkout 沒設 `persist-credentials: false`（`GITHUB_TOKEN` 寫進 `.git/config`，之後每一步都讀得到），同一個 job 依序執行 `npm ci`、Playwright、lint／測試、`npm run fetch`，最後再把**可繞過分支保護**的部署金鑰 `SNAPSHOT_DEPLOY_KEY` 寫進 `$RUNNER_TEMP` 推回 `main`。供應鏈任何一個套件（或它的更新）被植入惡意碼，就能拿到寫入權杖或金鑰，#124 的規則集形同虛設。2025 年起 npm 生態系多次出現專偷 CI 權杖、會自我擴散的惡意套件，這不是假設性的風險。
+
+**原則**：執行不受信任程式碼（任何第三方套件都算）的 job 不持有寫入憑證；持有寫入憑證的 job 不執行任何第三方或 repo 內的程式。與 `content-pr.yml` 的 `test`／`lane` 分工（第四十輪 #81）同一個做法。
+
+### 41.1 改了什麼
+
+| job | 權限 | 執行什麼 | 憑證 |
+|---|---|---|---|
+| `build` | `contents: read`、`pull-requests: read` | `npm ci --ignore-scripts`、lint／測試、`npm run fetch`、建置、上傳 Pages artifact；重抓那次另上傳 `snapshots` artifact（只含 `data/snapshots`、`content/datasets`，在建置成功之後） | checkout `persist-credentials: false`；只有 `INTL_FEED_TOKEN`（讀取用） |
+| `snapshot-writeback`（新） | `contents: read` | 只有 runner 內建 bash／jq／git，和釘 SHA 的 `download-artifact`、`checkout` | `SNAPSHOT_DEPLOY_KEY`（推送）；GITHUB_TOKEN 只讀 |
+| `deploy` | `pages: write`、`id-token: write` | `deploy-pages` | 不變；**不依賴** `snapshot-writeback`，回寫失敗不影響上線 |
+
+`snapshot-writeback` 的步驟：
+
+1. 下載 `snapshots` artifact 到 `$RUNNER_TEMP`（不放進工作目錄）。
+2. **驗證（artifact 一律當不可信資料）**：兩個目錄都要在；只准一般檔案（符號連結、裝置檔都拒）；路徑必須符合 `^(data/snapshots|content/datasets)/[A-Za-z0-9][A-Za-z0-9._-]*\.json$`（不可能出現 `..`、子目錄、空白或換行）；檔數 1–300、單檔 20 MB 以下；每個檔 `jq -e .` 解析得過。任何一項不符整批不回寫、job 紅。
+3. 檢出 `build` 建置的同一個 commit（`github.sha`），把兩個目錄整個換成 artifact——差異恰好就是 fetch 改的部分（含刪除）；若兩個目錄以外出現變更就停。
+4. 設定金鑰（`umask 077`、`trap` 保證任何結束路徑都刪掉私鑰檔），以金鑰 `fetch` 最新 `main`，用 `git apply --3way` 把快照差異套上去（建置期間別人合併的變更不會被整份檔案蓋掉），commit、推；推送因競速被拒就重取 `main` 再套，最多 3 次。套不上（同一個檔在建置期間被人改過）或推送失敗只警告。
+5. 沒設金鑰：只警告、不推。`GITHUB_TOKEN` 推 `main` 必定被規則集擋（§29.1 實測），所以不再試，這個 job 也就不需要 `contents: write`——整個 `pages.yml` 已沒有任何 job 拿寫入權限。
+
+**仍然存在的風險（寫清楚，不假裝沒有）**：artifact 的**內容**仍由跑過 npm 套件的 `build` job 產生。被入侵的套件可以竄改快照裡的資料值（例如把某國旅遊等級改掉），寫回 `main` 後下一次建置就會用它。驗證步驟擋得住「推程式碼」「改 workflow」「放可執行檔」，擋不住「合法 JSON 但值是錯的」。緩解：(1) 下一次建置的 schema 與治理閘門仍會檢查格式；(2) 快照 commit 都在 `main` 歷史裡、標題固定「data: 官方資料快照更新」，可稽核、可還原；(3) 正式環境若要再收緊，把 `npm run fetch` 也拆到不裝 devDependencies 的獨立 job（fetch 只用 Node 內建模組與 `ajv`），或改由資料中心直接推送（docs/intl-epidemic.md 的推送端點模式）。
+
+### 41.2 `npm ci --ignore-scripts`
+
+`package-lock.json` 裡只有 `esbuild` 有 install script（`postinstall: node install.js`）。它只是驗證並最佳化平台二進位檔；二進位檔本身由 optionalDependencies 的 `@esbuild/linux-x64` 安裝，`--ignore-scripts` 下 `transform()` 照常可用（2026-12-16 在乾淨目錄以 `npm ci --ignore-scripts` 實測 esbuild 0.28.2 壓縮正常）。Playwright 的瀏覽器本來就由獨立步驟 `npx playwright install chromium` 下載，不靠 install script。所以四個 workflow（`pages.yml` 的 `build`／`verify`、`content-pr.yml`、`dast.yml`、`lighthouse.yml`）一律加 `--ignore-scripts`。`tests/round98-sec-ci.test.mjs` 會在 lock 檔出現**新的**有 install script 的套件時紅燈：屆時要確認它在 `--ignore-scripts` 下能用，不能用就在 workflow 對那一個套件單獨 `npm rebuild <套件>`，並更新本節。
+
+這擋的是「安裝階段」的惡意碼；套件被 `import` 時執行的惡意碼擋不住——那要靠上面的「不持有寫入憑證」。
+
+### 41.3 Node 版本：維持「大版號＋`check-latest`」，不鎖小版號
+
+Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用**，維持 §9.2／docs/node-upgrade.md 的既定做法：
+
+- **Dependabot 不會更新 `setup-node` 的 `node-version`**（它只管 action 的 SHA 與 npm 依賴），也不讀 `.nvmrc`。鎖到 `26.x.y` 等於每次 Node 安全修補都要有人記得手動開 PR；Node 的安全版本通常一個月內就有，延遲的風險比「每次建置版本略有不同」大。
+- `check-latest: true` 是向 `actions/node-versions` 的官方清單查當時最新的 26.x、從同一個來源下載，不是任意來源。關掉它反而是用 runner 映像內建、可能落後一兩週的版本。
+- 可重現性：`setup-node` 會在紀錄印出實際版本；要追查「某次建置用哪一版」看那次執行的紀錄即可。
+- 若機關資安規範要求鎖小版號：把 `node-version` 改成 `node-version-file: .nvmrc`、`.nvmrc` 寫完整版號，並把「每月檢查 Node 安全公告、更新 `.nvmrc`」排進維運排程（docs/node-upgrade.md §5）。這是機關政策決定，原型不替機關選。
+
+### 41.4 沙盒驗不到、要在 GitHub 上看的
+
+本輪在雲端沙盒無法執行 GitHub Actions：工作流程結構由 `tests/round98-sec-ci.test.mjs` 驗（含用本機 git 實際跑一次回寫腳本：建置期間有人合併、artifact 被塞進 workflow 檔／符號連結／壞 JSON），但**真正的 artifact 上傳下載、部署金鑰經 SSH 推送只有在 GitHub 上跑才算數**。合併後請 Yulun：
+
+1. 當天手動 Actions → Build and deploy to GitHub Pages → Run workflow（`refresh` 保持 true），確認：`build` 綠、`snapshot-writeback` 印出「artifact 驗證通過」與「快照已以部署金鑰回寫 main」（或「快照無變更」）、`deploy` 綠。
+2. 隔天看 02 UTC（台灣 10:00）那次排程是否同樣成功。
+3. 若 `Fetch PR previews` 印「previews 分支不存在」但其實有 PR 預覽：代表匿名 fetch 失敗（repo 改成私有時會這樣），要在那一步改用唯讀權杖。
+
+**換到機關 GitLab／Azure DevOps 時（#129、#133）**：同一原則寫進部署規格——跑相依套件的 job 只拿唯讀憑證；推回主幹的 job 不執行任何套件、只處理驗證過的 artifact；推回主幹用 project deploy key 或範圍最小的服務帳號權杖（§14.4）。

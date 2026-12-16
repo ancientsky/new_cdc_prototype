@@ -123,7 +123,7 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # 第三十輪（#55）：個資掃描。只掃這個 PR 改到（新增／修改）的檔，範圍外（程式、測試、文件）的檔由腳本自己略過；
       # 有命中（身分證、居留證、手機、個人信箱、名單語境裡的姓名）就擋合併。全庫範圍在下面的治理閘門（build.mjs --check）再掃一次。
