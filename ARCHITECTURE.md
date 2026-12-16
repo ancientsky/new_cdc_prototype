@@ -1208,7 +1208,7 @@ Result = {ok:true, …body} | {ok:false, error:'invalid'|'rate'|'expired'|'notfo
 
 - **`createBrowserBackend`（GitHub Pages 與沒有後端時）**：資料與「模擬收件匣」只存 `localStorage`（鍵 `cdc.subscribe.mock.v1`；讀寫失敗退回記憶體，私密視窗也能示範一整輪）。確認信不會寄出，而是出現在頁面上的「模擬收件匣」，點信裡的連結走完整流程。橫幅固定顯示「原型示範：資料只存在你的瀏覽器，不會寄出」（沿用 `/careers/{slug}/apply/` 的 `.c-demo-banner` 樣式與「資料只存本機」做法）。
 - **`createHttpBackend`（跑 `node scripts/serve.mjs` 時）**：呼叫下節的 `/api/subscriptions*`，信件寫成 `.local/outbox/*.eml`。正式寄信服務也走同一組端點，前端不用改。
-- **偵測 `detectBackend`**：先 `GET /api/health`（1.5 秒逾時，回應必須是 `{service:'cdc-prototype-subscriptions'}`），符合才用 HTTP；404（GitHub Pages）、格式不符、連線失敗、逾時、或網址帶 `?backend=browser` 一律退回瀏覽器模擬。為什麼要驗 `service` 名稱：避免某個主機剛好對所有 `/api/*` 回 200 HTML 就被誤判成有後端。已知的小代價：靜態主機上瀏覽器 Console 會多一行 `/api/health` 404。
+- **偵測 `detectBackend`**：先 `GET /api/health`（1.5 秒逾時，回應必須是 `{service:'cdc-prototype-subscriptions'}`），符合才用 HTTP；404（GitHub Pages）、格式不符、連線失敗、逾時、或網址帶 `?backend=browser` 一律退回瀏覽器模擬。為什麼要驗 `service` 名稱：避免某個主機剛好對所有 `/api/*` 回 200 HTML 就被誤判成有後端。~~已知的小代價：靜態主機上瀏覽器 Console 會多一行 `/api/health` 404。~~ 第九十八輪（#211）起只在 localhost／127.x／[::1] 才探測（99.1）。
 
 ### 30.3 HTTP 模擬後端的契約（正式版照這份實作，見 deploy.md §11）
 
@@ -3226,3 +3226,13 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
 
+## 99. 第九十八輪：Grokbot 第六批（#193–#212）
+
+### 99.1 資安（#193、#195、#196、#206、#211）
+
+- **#193 問句個資不留在網址**：遮蔽規則搬到 `src/client/pii-mask.js`（`answer/text.js` 轉匯出，規則仍只有一份）。每頁都載的 `ui.js` 在最前面以 `history.replaceState` 把 `?q=` 改成遮蔽版（之後才改語言切換連結、填問題框），並在 document 的 capture 階段把任何 `name="q"` 表單的值先遮蔽（首頁、疾病頁、專業首頁送出時網址就沒有原文）；答案頁顯示「已遮蔽」提醒（`ask.piiMasked`，伺服器端模板字串）；全文搜尋連結用 `r.query`；GA4 `page_location`／`page_referrer` 拿掉 `q`（`consent.js gaSafeUrl`）。引擎頁 JS 原本只剩 27 位元組：把只給同事的 BYOK 金鑰畫面搬到 `answer/llm-staff.js`、確認是同事工作階段才 `import()`，合計 240.0 → 238.9 KB，沒有放寬預算。做不到的：外站連結本身帶原文時，第一個請求已到伺服器，要靠正式站存取紀錄不記查詢字串。docs/ask-search-llm.md §22。
+- **#195 建置 job 不持有寫入憑證**：`pages.yml` 的 `build` 改 `contents: read`、checkout `persist-credentials: false`；重抓的快照以 artifact 交給新的 `snapshot-writeback` job（不 setup-node、不 npm、不執行 repo 程式；驗白名單路徑、一般檔案、大小、`jq` 解析；檢出同一 commit 換上兩個目錄後 `git apply --3way` 套到最新 `main`，用 `SNAPSHOT_DEPLOY_KEY` 推）。整個 `pages.yml` 已沒有 `contents: write`；不再用 `GITHUB_TOKEN` 試推。四個 workflow 一律 `npm ci --ignore-scripts`（只有 esbuild 有 postinstall，實測不需要）。Node 維持大版號＋`check-latest`（Dependabot 不更新 `node-version`，鎖小版號反而延遲安全修補）。沙盒無法跑 Actions，合併後要手動 Run workflow 一次並看隔天 02 UTC 排程。docs/deploy.md §29.1、§41。
+- **#196 救濟進度查詢契約**：案號改 `VICP-年度-亂數4碼-亂數4碼-檢查碼`（Crockford Base32、Luhn mod 32，`newVicpCaseNo`／`isValidCaseNo`）；第二道驗證改申請時自設的查詢密碼（不選 OTP：救濟申請電子郵件選填、不必新增寄送服務；收件系統只存 scrypt／Argon2id 雜湊）；同一案號連續 5 次失敗鎖 15 分鐘、24 小時 10 次鎖滿並通知，鎖定以送來的案號為鍵、不存在的案號同樣計數；來源每分鐘 10、每天 60 次（`rate-limit.mjs`）；稽核只記雜湊，鎖定／來源被擋／列舉標 `alert`；結果只回階段、前端不畫 `note`。核心 `createStatusLookup` 瀏覽器示範與伺服器參考實作 `scripts/lib/vicp-status.mjs` 共用。docs/online-apply.md §7。
+- **#206 隱私權政策跟上功能**：新增線上申請與查詢（救濟健康資料另段）、GA4 同意、WebMCP；本機儲存表格由登記簿 `src/data/storage-keys.json` 在 `loadSite()` 展開（`{{storage-keys}}`），問答紀錄天數展開自 `ASK_LOG_RETENTION_DAYS`（`{{ask-log-retention-days}}`）；測試掃 `src/client` 擋未登記的儲存鍵，並要求每個 `forms.*` 都寫進政策（`FORM_POLICY_TERMS`）。更正兩處與實作不符（沒有語言鍵、原型不存問答紀錄）。標 `verification: pending`（特定目的代號、保存期限待各收件單位）。docs/online-apply.md §8。
+- **#211 電子報頁不在靜態主機探測**：`detectBackend` 只在 loopback 主機探測 `/api/health`；正式站由建置時 `forms.newsletter.endpoint` 決定。
+- 測試：`tests/round98-sec.test.mjs`（含 Playwright 端到端：深連結與首頁送出都不留原文）、`round98-sec-ci.test.mjs`（含以本機 git 實跑回寫腳本）、`round98-sec-apply.test.mjs`、`round98-sec-privacy.test.mjs`；更新 `lanes`、`round60-ruleset`、`round94-online-apply`。
