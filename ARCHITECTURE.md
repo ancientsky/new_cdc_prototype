@@ -3226,3 +3226,15 @@ HM2310200C（外語片段要標 lang）補完後由警告改為擋合併；另�
 - 前提（改動時要守住）：背景的 `npm test` 與同時進行的步驟不共用檔案——測試不寫 repo `dist/`、`build --check` 不輸出、預覽／axe 用 `runner.temp/preview-dist`。若之後有步驟要寫 repo `dist/`，必須排在等結果的步驟之後。`pages.yml` 因為建置寫 repo `dist/`，刻意不做這個重疊。
 - 測試：`tests/round97-ci-parallel.test.mjs`。理由與數字：docs/ci-scaling.md 第 8 節。
 
+
+## 99. 第九十八輪：Grokbot 第六批（#193–#212）
+
+### 99.4 資料目錄與寬表格（#203、#204、#205、#207）
+
+- **規則集中**：`scripts/lib/dataset-meta.mjs`——`datasetFreshness`（`expectedBy`＝`lastUpdated`＋更新頻率容許天數，超過即 `stale`；`DATASET_FREQ_DAYS` 搬來此處，`governance.mjs` 轉出）、`licenseStatus`（ok／nonstandard／pending）、`isDownloadUrl`／`distributionOf`（DCAT `accessURL`／`downloadURL`／`mediaType`／`isLandingPage`）、`datasetMetaFindings`（介紹頁當下載、`schemaUrl` 是介紹頁、授權待確認）、`catalogSyncStatus`（CKAN 快照 `syncedAt`、`live`、`lastAttempt`、`failing`）。網頁、API、待辦、建置警告都呼叫這一份。
+- **#203**：CKAN 目錄從沒成功同步過（`ckan-packages.json` 仍是 10/1 示意快照；Actions 記錄 11/05、11/06、11/25、12/16 都是 `fetch failed`，同次執行 www.cdc.gov.tw 與 github.io 成功 ⇒ runner 連不到 data.cdc.gov.tw）。`npm run fetch` 結束時寫 `GITHUB_STEP_SUMMARY` 表格並對每個失敗來源發 `::warning::`（`scripts/lib/fetch-report.mjs`，pages.yml 不必改）；`fetch failed` 補上 `e.cause` 錯誤碼；成功時 `lastLiveAttempt` 改 `{ ok: true }`（以前沿用舊失敗紀錄）；治理待辦 `catalog-sync-failed`（unit.it、high，進每日待辦彙整）；`/data/` 頁首「目錄最後同步：YYYY-MM-DD」＋示意／失敗提示；API `governance.dataFreshness`（資料集）與 `v1/datasets.json` 的 `meta.catalogSync`。`/data/` 的「逾期」、`dataFreshness.stale`、`dataset-overdue` 同一函式。`governance.overdue` 仍是審閱逾期，不改義。
+- **#204**：所有 v1 meta 加 `licenseScope: "response"`；`v1/datasets.json` 的 `meta.licenseNote` 說明資料集以 `data[].license` 為準；`governance.licenseStatus`；`/data/` 對 pending 顯示「授權待確認，暫不建議再利用」；建置警告（不擋）＋已發布資料集 `license` 空白為錯誤。三筆待確認授權的決定留給權責單位。
+- **#205**：API `resources[]` 加 DCAT 欄位（`url` 保留）；JSON-LD `DataDownload` 只放真的檔案；建置警告 `⚠ [資料目錄]`；`/data/` 標「（介紹頁，非檔案）」。實數：35 個資源是介紹頁（39 個等於 canonical 中 4 個本身是檔案）、`schemaUrl` 是介紹頁 19 筆。`v1/answer/datasets.json` 不帶新欄位（答案頁資料預算）。
+- **#207**：`.pf-table-wrap` 全加 `role="region" tabindex="0" aria-label`（用表格自己的名稱，避免與 `<section aria-labelledby>` 同名觸發 landmark-unique）；`.pf { overflow-wrap: break-word }`、`.pf-dl`／`.pf-bar-row` 窄螢幕版面；`scripts/a11y.mjs` 加掃 `/developers/`、`/transparency/`。
+- 待辦（資訊室／權責單位）：runner 連 data.cdc.gov.tw、pages.yml 重抓判斷改「當天未成功就重抓」（GitHub 排程延遲使 02 UTC 判斷 11/1–12/16 只命中 4 次）、核對 `ckanName`、三筆授權、26 筆資料集的真實檔案網址與資料字典（建議 Frictionless Table Schema）、答案引擎附「資料可能過時」。
+- 文件：docs/open-data-catalog.md、docs/a11y.md 第 14 節。測試：`tests/round98-data.test.mjs`。
