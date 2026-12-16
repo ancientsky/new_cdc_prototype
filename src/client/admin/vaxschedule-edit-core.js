@@ -9,7 +9,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** 空表單 */
 export function emptyState(vaccine = '') {
-  return { id: '', vaccine, label: '', labelEn: '', dose: '', ageY: '', ageM: '', maxY: '', maxM: '', noMax: false, hardY: '', hardM: '', hardNote: '', hardSourceTitle: '', hardSourceUrl: '', hardVerified: false, ageLabel: '', stage: 'infant', funded: 'public', group: '', interval: '', recurring: false, startAt: '', endAt: '', note: '', sourceTitle: '', sourceUrl: '', verified: false };
+  return { id: '', vaccine, label: '', labelEn: '', dose: '', ageY: '', ageM: '', maxY: '', maxM: '', noMax: false, hardY: '', hardM: '', hardNote: '', hardSourceTitle: '', hardSourceUrl: '', hardVerified: false, ageLabel: '', stage: 'infant', funded: 'public', group: '', interval: '', recurring: false, startAt: '', endAt: '', note: '', sourceTitle: '', sourceUrl: '', verified: false, exclusiveGroup: '', eligibility: '' };
 }
 /** 月 → { y, m }；null ⇒ 空 */
 export const splitMonths = (mo) => (mo == null || mo === '' ? { y: '', m: '' } : { y: String(Math.floor(Number(mo) / 12)), m: String(Number(mo) % 12) });
@@ -29,6 +29,8 @@ export function stateFromItem(i) {
     hardY: h.y, hardM: h.m, hardNote: i.hardLimitNote ?? '', hardSourceTitle: i.hardLimitSource?.title ?? '', hardSourceUrl: i.hardLimitSource?.url ?? '', hardVerified: i.hardLimitVerified === true,
     ageLabel: i.ageLabel ?? '', stage: i.stage ?? 'infant', funded: i.funded ?? 'public', group: i.group ?? '', interval: i.interval ?? '', recurring: i.recurring === 'yearly',
     startAt: i.startAt ?? '', endAt: i.endAt ?? '', note: i.note ?? '', sourceTitle: i.source?.title ?? '', sourceUrl: i.source?.url ?? '', verified: i.verified !== false,
+    // 第一百輪（#220）：互斥群組與「依資格」旗標目前沒有表單欄位（由內容 PR 設定），編輯其他欄位時要原樣保留
+    exclusiveGroup: i.exclusiveGroup ?? '', eligibility: i.eligibility ?? '',
   };
 }
 const trim = (v) => String(v ?? '').trim();
@@ -59,6 +61,8 @@ export function buildItem(s) {
   if (trim(s.note)) out.note = trim(s.note);
   if (trim(s.sourceTitle) || trim(s.sourceUrl)) out.source = { title: trim(s.sourceTitle), url: trim(s.sourceUrl) };
   out.verified = !!s.verified;
+  if (trim(s.exclusiveGroup)) out.exclusiveGroup = trim(s.exclusiveGroup);
+  if (trim(s.eligibility)) out.eligibility = trim(s.eligibility);
   return out;
 }
 /**

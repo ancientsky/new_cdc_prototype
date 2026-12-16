@@ -96,6 +96,26 @@ export function parseDone(v) {
 export function formatDone(ids) {
   return [...new Set([...(ids ?? [])].filter((id) => /^sched\.[\w.-]+$/.test(id)))].sort().map((id) => id.slice(6)).join(',');
 }
+/**
+ * 第一百輪（#220）：每年一劑的項目（recurring: 'yearly'，例：流感）勾選要綁「哪一季」，下一季打開舊網址不能沿用上一季的勾選。
+ * 季別＝startAt 所在的流感季起始年（7 月以後算當年、1–6 月算前一年：2027-01-05 開打的加強型仍屬 2026 季）。
+ * 網址寫成 'influenza-older.s2026'；讀回時季別不符（或舊網址沒有季別）就丟掉。沒有 startAt 的項目不加季別。
+ */
+export function seasonOf(item) {
+  const m = /^(\d{4})-(\d{2})/.exec(String(item?.startAt ?? ''));
+  if (item?.recurring !== 'yearly' || !m) return null;
+  return Number(m[2]) >= 7 ? Number(m[1]) : Number(m[1]) - 1;
+}
+export const doneToken = (item) => (seasonOf(item) != null ? `${item.id}.s${seasonOf(item)}` : item.id);
+/** parseDone 的結果 → 這一季仍有效的時程 id（byId：id → 項目） */
+export function doneFromTokens(tokens, byId) {
+  const out = new Set();
+  for (const tk of tokens ?? []) {
+    const m = /^(.+)\.s(\d{4})$/.exec(tk); const id = m && byId.has(m[1]) ? m[1] : tk; const item = byId.get(id);
+    if (item && (seasonOf(item) == null ? !m : m && Number(m[2]) === seasonOf(item))) out.add(id);
+  }
+  return out;
+}
 
 /** 解析 location.hash：'#age=m3&vaccine=vaccine.mmr&sched=sched.x&done=hepatitis-b-1,pcv-1'，也接受單獨的 '#sched.xxx'（無 JS 時標記的錨點）。 */
 export function parseHash(hash) {
@@ -115,12 +135,12 @@ export function parseHash(hash) {
   }
   return out;
 }
-export function buildHash({ months = null, vaccine = null, sched = null, done = null } = {}) {
+export function buildHash({ months = null, vaccine = null, sched = null, done = null } = {}, byId = null) {
   const p = [];
   if (Number.isFinite(months) && months != null) p.push(`age=${formatAgeParam(months)}`);
   if (vaccine) p.push(`vaccine=${vaccine}`);
   if (sched) p.push(`sched=${sched}`);
-  const d = formatDone(done ?? []);
+  const d = formatDone([...(done ?? [])].map((id) => (byId?.get(id) ? doneToken(byId.get(id)) : id)));
   if (d) p.push(`done=${d}`);
   return p.length ? `#${p.join('&')}` : '';
 }
@@ -145,25 +165,40 @@ export function statusFor(item, months) {
   const min = item.ageMinMonths ?? item.min ?? 0;
   const max = item.ageMaxMonths !== undefined ? item.ageMaxMonths : item.max;
   if (months < min) return min - months <= SOON_MONTHS ? 'soon' : 'none';
+  // 第一百輪（#220）：eligibility: 'official'＝資格還有出生日界線、開打日、身分等條件（例：加強型流感疫苗 2027-01-05 起、民國 51 年 12 月 31 日以前出生），
+  // 只用月齡算不出來（1962-12-31 與 1963-01-01 出生可能同月齡）。年齡夠了也只說「依資格」並連官方公告，不說「現在可打」。
+  if ((item.eligibility ?? item.elig) === 'official') return 'official';
   const hard = hardLimitOf(item);
   if (hard != null && months >= hard) return 'past-limit';
   if (max != null && months > max) return 'completed-expected';
   return 'due';
 }
-/** 可以勾「已接種」的狀態：現在可打、應已完成、已超過上限（已打完的人勾掉，就不會再被提醒）。即將／尚早／依情況不給勾，避免誤勾未來的劑次。 */
-export const DONE_ELIGIBLE = ['due', 'completed-expected', 'past-limit'];
-/** 套上使用者的「已接種」勾選（Set 或陣列）：勾過且狀態可勾 ⇒ done；其餘照 statusFor */
-export function statusWithDone(item, months, done = null) {
-  const s = statusFor(item, months);
-  const has = done ? (typeof done.has === 'function' ? done.has(item.id) : done.includes(item.id)) : false;
-  return has && DONE_ELIGIBLE.includes(s) ? 'done' : s;
+/** 可以勾「已接種」的狀態：現在可打、應已完成、已超過上限、依資格（已打完的人勾掉，就不會再被提醒）。即將／尚早／依情況不給勾，避免誤勾未來的劑次。 */
+export const DONE_ELIGIBLE = ['due', 'completed-expected', 'past-limit', 'official'];
+const hasId = (done, id) => (done ? (typeof done.has === 'function' ? done.has(id) : done.includes(id)) : false);
+const groupOf = (item) => item?.exclusiveGroup ?? item?.ex ?? null;
+/**
+ * 第一百輪（#220）：互斥群組（exclusiveGroup，例：同一季的各列流感疫苗——一般型、加強型、原住民、65 歲以上——本季只打 1 劑）。
+ * 回傳「已勾過其中一列」的群組名稱；同群組其他列改成 covered（本季已接種其他流感疫苗），不再當成另一個應打項目。
+ */
+export function coveredGroups(items, months, done = null) {
+  const out = new Set();
+  for (const i of items ?? []) { const g = groupOf(i); if (g && hasId(done, i.id) && DONE_ELIGIBLE.includes(statusFor(i, months))) out.add(g); }
+  return out;
 }
-/** 結果區的群組順序：先看「現在能做什麼」，再看「之前該做的」，已勾的收到最後 */
-export const RESULT_ORDER = ['due', 'soon', 'completed-expected', 'past-limit', 'situational', 'done'];
+/** 套上使用者的「已接種」勾選（Set 或陣列）：勾過且狀態可勾 ⇒ done；同互斥群組已有一列勾過 ⇒ covered；其餘照 statusFor */
+export function statusWithDone(item, months, done = null, covered = null) {
+  const s = statusFor(item, months);
+  if (hasId(done, item.id) && DONE_ELIGIBLE.includes(s)) return 'done';
+  return covered && groupOf(item) && covered.has(groupOf(item)) && s !== 'none' ? 'covered' : s;
+}
+/** 結果區的群組順序：先看「現在能做什麼」，再看「之前該做的」，已勾的收到最後（covered 併入「已接種」組顯示，不另開一組） */
+export const RESULT_ORDER = ['due', 'soon', 'official', 'completed-expected', 'past-limit', 'situational', 'done'];
 /** 月齡＋勾選 → { 狀態: [項目…] }；每組依 byFunded 排（公費常規 → 符合條件公費 → 自費，同類再依與目前月齡的距離） */
 export function groupResults(items, months, done = null) {
   const out = Object.fromEntries(RESULT_ORDER.map((s) => [s, []]));
-  for (const i of items) { const s = statusWithDone(i, months, done); if (out[s]) out[s].push(i); }
+  const cov = coveredGroups(items, months, done);
+  for (const i of items) { const s = statusWithDone(i, months, done, cov); const k = s === 'covered' ? 'done' : s; if (out[k]) out[k].push(i); }
   for (const s of RESULT_ORDER) out[s].sort((a, b) => byFunded(a, b, months));
   return out;
 }
@@ -379,7 +414,7 @@ function init() {
   if (!dataEl || !root) return;
   let data;
   try { data = JSON.parse(dataEl.textContent); } catch { return; }
-  const T = (k, v) => window.CDC.t(k, v);
+  const T = (k, v) => data.txt?.[k] ?? window.CDC.t(k, v); // txt：只有本頁用的字串（第一百輪 #220）
   const items = data.items; const byId = new Map(items.map((i) => [i.id, i]));
   const $ = (s, el = root) => el.querySelector(s);
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
@@ -420,7 +455,8 @@ function init() {
   /* 年齡：標記狀態、游標線、結果清單 */
   function paintStatus() {
     const m = state.months;
-    const st = (id) => statusWithDone(byId.get(id), m, state.done);
+    const cov = coveredGroups(items, m, state.done);
+    const st = (id) => statusWithDone(byId.get(id), m, state.done, cov);
     $$('.vxs-mk', svg).forEach((a) => { a.dataset.status = st(a.dataset.id); });
     $$('tr[data-sched]').forEach((tr) => { const s = st(tr.dataset.sched); tr.dataset.status = s; const c = tr.querySelector('[data-vxs-st]'); if (c) c.textContent = m == null ? '' : s === 'none' ? '' : T(`vxs.status.${s}`); });
     if (m == null) cursor.setAttribute('hidden', ''); else { cursor.removeAttribute('hidden'); const x = xOf(m); cursor.querySelector('line').setAttribute('x1', x); cursor.querySelector('line').setAttribute('x2', x); const tx = cursor.querySelector('text'); tx.setAttribute('x', x); tx.textContent = formatAge(m, T); }
@@ -440,7 +476,7 @@ function init() {
     RESULT_ORDER.forEach((s) => {
       const list = groups[s];
       if (s === 'done' && !list.length) return; // 沒勾任何劑次就不出現「已接種（0）」
-      if (s === 'past-limit' && !list.length) return; // 只有主檔有上限欄位的項目會進這組；空的不顯示，免得讀者以為有「上限」這回事
+      if ((s === 'past-limit' || s === 'official') && !list.length) return; // 只有主檔有上限欄位的項目會進這組；空的不顯示，免得讀者以為有「上限」這回事
       // 摺疊規則：應已完成在嬰幼兒與學齡前（未滿 7 歲）展開，因為家長要在這裡勾已接種；成人看到二十筆嬰幼兒劑次只是雜訊，收起來。已接種一律收起。
       const fold = s === 'done' || (s === 'completed-expected' && m >= 84);
       const wrap = mk(fold ? 'details' : 'div', `vxs-result__grp vxs-result__grp--${s}`);
@@ -457,7 +493,8 @@ function init() {
           li.append(a);
           if (i.ver === false) li.append(' ', verPill());
           if (s === 'past-limit') { const h = hardLimitLabel(i, T); if (h) li.append(mk('span', 'vxs-result__hard', `${T('vxs.hard.label')}：${h}`)); }
-          if (s === 'done' || DONE_ELIGIBLE.includes(s)) {
+          if (s === 'done' && st(i.id) === 'covered') li.append(mk('span', 'muted vxs-result__hard', T('vxs.status.covered')));
+          else if (s === 'done' || DONE_ELIGIBLE.includes(s)) {
             const lb = mk('label', 'vxs-done'); const cb = mk('input'); cb.type = 'checkbox'; cb.checked = s === 'done'; cb.dataset.vxsDone = i.id; cb.dataset.grp = s;
             cb.setAttribute('aria-label', `${T('vxs.done.label')}：${label(i)}`);
             lb.append(cb, ` ${T('vxs.done.label')}`); li.append(lb);
@@ -496,7 +533,7 @@ function init() {
     const v = data.vaccines[i.v] ?? {};
     const h = mk('h3', null, label(i)); zh(h);
     const badges = mk('p', 'vxs-detail__badges'); badges.append(fundedPill(i.funded)); if (i.ver === false) badges.append(' ', verPill());
-    const st = statusWithDone(i, state.months, state.done); if (st !== 'none') badges.append(' ', mk('span', `c-pill c-pill--${st === 'due' || st === 'done' ? 'ok' : st === 'soon' || st === 'situational' ? 'info' : 'warn'}`, T(`vxs.status.${st}`)));
+    const st = statusWithDone(i, state.months, state.done, coveredGroups(items, state.months, state.done)); if (st !== 'none') badges.append(' ', mk('span', `c-pill c-pill--${st === 'due' || st === 'done' || st === 'covered' ? 'ok' : st === 'soon' || st === 'situational' || st === 'official' ? 'info' : 'warn'}`, T(`vxs.status.${st}`)));
     const dl = mk('dl', 'vxs-detail__dl');
     const row = (k, val, isZh) => { if (!val) return; const d = mk('div'); const dd = mk('dd', null, val); if (isZh) zh(dd); d.append(mk('dt', null, T(k)), dd); dl.appendChild(d); };
     row('vxs.col.age', document.documentElement.lang === 'zh-TW' ? i.age : `${ageRangeLabel(i, T)}`, false);
@@ -520,7 +557,7 @@ function init() {
   }
 
   function writeHash() {
-    const h = buildHash(state);
+    const h = buildHash(state, byId);
     try { history.replaceState(null, '', location.pathname + location.search + h); } catch { /* 忽略 */ }
   }
   function select(id, { scroll = false } = {}) {
@@ -610,7 +647,7 @@ function init() {
     state.vaccine = h.vaccine;
     state.sched = byId.has(h.sched) ? h.sched : null;
     state.months = h.months;
-    state.done = new Set(h.done.filter((id) => byId.has(id)));
+    state.done = doneFromTokens(h.done, byId);
     if (h.months != null) { fy.value = Math.floor(h.months / 12); fm.value = h.months % 12; } else { fy.value = ''; fm.value = ''; }
     if (state.vaccine && state.tab !== 'all') state.tab = 'all';
     if (state.sched) ensureTab(byId.get(state.sched));

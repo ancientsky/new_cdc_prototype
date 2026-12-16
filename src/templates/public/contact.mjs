@@ -8,7 +8,7 @@
 import { html, raw } from '../../../scripts/lib/render.mjs';
 import { md } from '../../../scripts/lib/markdown.mjs';
 import { config } from '../../../site.config.mjs';
-import { ldFor, pageHead, unitName, unitLink, unitPath } from './_partials.mjs';
+import { ldFor, pageHead, unitName, unitLink, unitPath, nonVoiceLine } from './_partials.mjs';
 import { formOf, formNotice } from './_forms.mjs';
 import { pick, langAttr, shownNote } from './_listing.mjs';
 
@@ -40,7 +40,8 @@ function infoColumn(ctx) {
   const body = p ? pick(ctx, p, 'bodyMarkdown') : { text: '' };
   return html`<section class="c-contact__col" aria-labelledby="ct-1"><h2 id="ct-1">${t('contact.info')}</h2>
   <div class="c-callout c-callout--hotline"><p class="c-callout__big"><a href="tel:1922">1922</a></p><p>${t('contact.1922')}</p>
-    <ul class="c-linklist"><li>${t('contact.toll')}：<a href="tel:0800001922">0800-001922</a></li><li>${t('contact.intl')}：<a href="tel:${config.hotlineIntl.replace(/[^+\d]/g, '')}">${config.hotlineIntl}</a></li></ul></div>
+    <ul class="c-linklist"><li>${t('contact.toll')}：<a href="tel:0800001922">0800-001922</a></li><li>${t('contact.intl')}：<a href="tel:${config.hotlineIntl.replace(/[^+\d]/g, '')}">${config.hotlineIntl}</a></li></ul>
+    ${nonVoiceLine(ctx)}</div>
   ${body.text ? html`${shownNote(ctx, body)}<div class="c-prose"${langAttr(ctx, body)}>${raw(md(body.text))}</div>` : ''}
   ${p ? html`<p class="c-about__prov muted">${t('prov.owner')}：${unitLink(ctx, p.owner)} · ${t('prov.reviewed')} ${ctx.fmtDate(p.reviewedAt)}</p>` : ''}
   <p class="muted">${t('contact.emergency')}</p>

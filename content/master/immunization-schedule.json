@@ -334,7 +334,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.covid-child",
@@ -421,7 +422,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.hpv",
@@ -497,7 +499,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.influenza-adult-50",
@@ -516,7 +519,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.influenza-indigenous",
@@ -535,7 +539,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.pcv-adult-risk",
@@ -628,7 +633,8 @@
       "title": "本站流感疫苗頁（2026–2027 年度計畫）",
       "url": "/vaccines/influenza/"
     },
-    "verified": false
+    "verified": false,
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.zoster",
@@ -665,7 +671,8 @@
       "url": "/vaccines/influenza/"
     },
     "verified": false,
-    "note": "可改打加強型流感疫苗，見下一列；本季只打 1 劑流感疫苗，不必兩種都打"
+    "note": "可改打加強型流感疫苗，見下一列；本季只打 1 劑流感疫苗，不必兩種都打",
+    "exclusiveGroup": "influenza-season"
   },
   {
     "id": "sched.influenza-older-enhanced",
@@ -685,7 +692,9 @@
       "url": "https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9"
     },
     "verified": false,
-    "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國 65 歲以上尚未接種本季流感疫苗者。本季已打過一般流感疫苗的人不必再打加強型"
+    "note": "2026-10-01 起先提供安養、長照機構 65 歲以上住民及工作人員；2027-01-05 起擴大至全國 65 歲以上尚未接種本季流感疫苗者。本季已打過一般流感疫苗的人不必再打加強型",
+    "exclusiveGroup": "influenza-season",
+    "eligibility": "official"
   },
   {
     "id": "sched.pcv-older",
