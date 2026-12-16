@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "title": "傳染病主題覆蓋清單（現行官網「傳染病介紹」→ 新站）",
+  "source": "https://www.cdc.gov.tw/Disease/Index",
+  "fetchedAt": "2026-12-16",
+  "method": "抓取現行官網「傳染病介紹」索引頁「依法定傳染病」分頁的全部疾病連結（第一至第五類與其他傳染病），以疾病主檔（content/master/diseases.json）名稱、別名與人工對照表比對新站疾病頁。",
+  "statusLegend": {
+    "migrated": "新站已有疾病頁",
+    "pending": "待搬（尚未決定或尚未撰寫）",
+    "not-migrating": "刻意不搬（需權責單位決定並寫明理由與去向）"
+  },
+  "note": "「刻意不搬」目前沒有任何一筆：哪些主題不搬（例如抗藥性檢測、已根除疾病併入專區）是權責單位的決定，不由原型代填。外語版本（機器翻譯或人工翻譯）一律未提供，另列於各疾病頁 languages。",
+  "items": [
+    {
+      "name": "狂犬病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/u5dFJL5s1K6uh0EcWVzJYQ",
+      "legalCategory": 1,
+      "diseaseId": "disease.rabies",
+      "status": "migrated"
+    },
+    {
+      "name": "鼠疫",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/nZ12n2-2csE8zkEt-5Qeyw",
+      "legalCategory": 1,
+      "diseaseId": "disease.plague",
+      "status": "pending"
+    },
+    {
+      "name": "嚴重急性呼吸道症候群",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/j5QtbRPVkmFMg9BwiGezZA",
+      "legalCategory": 1,
+      "diseaseId": "disease.sars",
+      "status": "pending"
+    },
+    {
+      "name": "天花",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/r-efSTx60KilIEf_MlwknA",
+      "legalCategory": 1,
+      "diseaseId": "disease.smallpox",
+      "status": "pending"
+    },
+    {
+      "name": "M痘",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/G3A6nyt8JmqIUcUF5Pek6w",
+      "legalCategory": 2,
+      "diseaseId": "disease.mpox",
+      "status": "migrated"
+    },
+    {
+      "name": "登革熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/WYbKe3aE7LiY5gb-eA8PBw",
+      "legalCategory": 2,
+      "diseaseId": "disease.dengue",
+      "status": "migrated"
+    },
+    {
+      "name": "屈公病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/NvKXcB74Wh3-1vGaYMigDw",
+      "legalCategory": 2,
+      "diseaseId": "disease.chikungunya",
+      "status": "migrated"
+    },
+    {
+      "name": "瘧疾",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/LIpswK4wuXPnlNNMHUn8nA",
+      "legalCategory": 2,
+      "diseaseId": "disease.malaria",
+      "status": "migrated"
+    },
+    {
+      "name": "茲卡病毒感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/ZkG69TzhnvazzfwwMA4BgA",
+      "legalCategory": 2,
+      "diseaseId": "disease.zika",
+      "status": "pending"
+    },
+    {
+      "name": "西尼羅熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/JZfpaa5JOvYAmIEUuBMauA",
+      "legalCategory": 2,
+      "diseaseId": "disease.west-nile-fever",
+      "status": "pending"
+    },
+    {
+      "name": "流行性斑疹傷寒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/-Bwx4k9nuXzv1znntQ-DhA",
+      "legalCategory": 2,
+      "diseaseId": "disease.epidemic-typhus",
+      "status": "pending"
+    },
+    {
+      "name": "腸道出血性大腸桿菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/8j7ht_y-FpmDZTO4eYxyUw",
+      "legalCategory": 2,
+      "diseaseId": "disease.ehec",
+      "status": "pending"
+    },
+    {
+      "name": "傷寒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/wp-kiiztSq_5cFd6H96f9w",
+      "legalCategory": 2,
+      "diseaseId": "disease.typhoid-fever",
+      "status": "pending"
+    },
+    {
+      "name": "副傷寒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/Kd-mMp_vtDEegjXoyya9hQ",
+      "legalCategory": 2,
+      "diseaseId": "disease.paratyphoid-fever",
+      "status": "pending"
+    },
+    {
+      "name": "桿菌性痢疾",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/DXJzRq9tI4559p0A6MX3rw",
+      "legalCategory": 2,
+      "diseaseId": "disease.shigellosis",
+      "status": "pending"
+    },
+    {
+      "name": "阿米巴性痢疾",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/r0w7-NmfmIEmsJIcqyBe6A",
+      "legalCategory": 2,
+      "diseaseId": "disease.amoebic-dysentery",
+      "status": "pending"
+    },
+    {
+      "name": "霍亂",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/FNpFzvcM-QKKt6XBHJkyxA",
+      "legalCategory": 2,
+      "diseaseId": "disease.cholera",
+      "status": "pending"
+    },
+    {
+      "name": "急性病毒性A型肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/817zKI1D5najSwVzuiPYMQ",
+      "legalCategory": 2,
+      "diseaseId": "disease.hepatitis-a",
+      "status": "migrated"
+    },
+    {
+      "name": "小兒麻痺症/急性無力肢體麻痺",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/FIm0Yh1XffviByRaoMhTqw",
+      "legalCategory": 2,
+      "status": "pending"
+    },
+    {
+      "name": "炭疽病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/lq5xAX9vQqrebMILzYvMCQ",
+      "legalCategory": 2,
+      "diseaseId": "disease.anthrax",
+      "status": "pending"
+    },
+    {
+      "name": "多重抗藥性結核病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/MDmwWa4Ffh5--tMDfvK_WA",
+      "legalCategory": 2,
+      "diseaseId": "disease.mdr-tb",
+      "status": "pending"
+    },
+    {
+      "name": "麻疹",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/PZZIpHAC-pjbSdEdboTBCw",
+      "legalCategory": 2,
+      "diseaseId": "disease.measles",
+      "status": "migrated"
+    },
+    {
+      "name": "德國麻疹",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/zr_if7hmAx6OrLVRhHuIGQ",
+      "legalCategory": 2,
+      "diseaseId": "disease.rubella",
+      "status": "migrated"
+    },
+    {
+      "name": "白喉",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/z-qdbqHk7Op2ePc-Le9H0Q",
+      "legalCategory": 2,
+      "diseaseId": "disease.diphtheria",
+      "status": "pending"
+    },
+    {
+      "name": "流行性腦脊髓膜炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/S3bWvDNewVa3FspPkOkvHg",
+      "legalCategory": 2,
+      "diseaseId": "disease.meningococcal-meningitis",
+      "status": "pending"
+    },
+    {
+      "name": "漢他病毒症候群",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/C6xqTECywd28HiYIG9VZ_w",
+      "legalCategory": 2,
+      "diseaseId": "disease.hantavirus",
+      "status": "pending"
+    },
+    {
+      "name": "急性病毒性B型肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/MApdR8IIYvl-JIL7_DK7tw",
+      "legalCategory": 3,
+      "diseaseId": "disease.hepatitis-b",
+      "status": "pending"
+    },
+    {
+      "name": "日本腦炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/FWEo643r7uqDO3-xM-zQ_g",
+      "legalCategory": 3,
+      "diseaseId": "disease.japanese-encephalitis",
+      "status": "migrated"
+    },
+    {
+      "name": "急性病毒性C型肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/doMF09qGF5gl7twtgRD-SA",
+      "legalCategory": 3,
+      "diseaseId": "disease.hepatitis-c",
+      "status": "pending"
+    },
+    {
+      "name": "腸病毒感染併發重症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/m3zdUk3u9GJVvddeSnhkiA",
+      "legalCategory": 3,
+      "diseaseId": "disease.enterovirus",
+      "status": "migrated"
+    },
+    {
+      "name": "急性病毒性D型肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/dSdOReaVnOT8b4_k6U5ZUw",
+      "legalCategory": 3,
+      "diseaseId": "disease.hepatitis-d",
+      "status": "pending"
+    },
+    {
+      "name": "結核病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/j5_xY8JbRq3IzXAqxbnAvQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.tuberculosis",
+      "status": "migrated"
+    },
+    {
+      "name": "先天性德國麻疹症候群",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/Ba6DI2kXzQDk4zeVaT8amQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.congenital-rubella-syndrome",
+      "status": "pending"
+    },
+    {
+      "name": "急性病毒性E型肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/eEGcfcrF_6wTjQL36KmkxA",
+      "legalCategory": 3,
+      "diseaseId": "disease.hepatitis-e",
+      "status": "pending"
+    },
+    {
+      "name": "流行性腮腺炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/RzOCJlOb68o5g0TEg873DQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.mumps",
+      "status": "pending"
+    },
+    {
+      "name": "百日咳",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/gJ7r9uf6cgWWczRSeMRibA",
+      "legalCategory": 3,
+      "diseaseId": "disease.pertussis",
+      "status": "migrated"
+    },
+    {
+      "name": "侵襲性b型嗜血桿菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/T8cxu9oK6AvF_uCkyS0v1w",
+      "legalCategory": 3,
+      "diseaseId": "disease.hib",
+      "status": "pending"
+    },
+    {
+      "name": "退伍軍人病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/mrl8S_96ADvSpl0j2kwX9A",
+      "legalCategory": 3,
+      "diseaseId": "disease.legionellosis",
+      "status": "pending"
+    },
+    {
+      "name": "人類免疫缺乏病毒(愛滋病毒)感染",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/3s96eguiLtdGQtgNv7Rk1g",
+      "legalCategory": 3,
+      "diseaseId": "disease.hiv",
+      "status": "migrated"
+    },
+    {
+      "name": "梅毒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/0m_BXsu8AnI7slMt75OUaQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.syphilis",
+      "status": "pending"
+    },
+    {
+      "name": "先天性梅毒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/1s7E2BErloh0I3okXTYiuQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.congenital-syphilis",
+      "status": "pending"
+    },
+    {
+      "name": "淋病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/nWvBNnt9UvaZzdrzbQcfBA",
+      "legalCategory": 3,
+      "diseaseId": "disease.gonorrhea",
+      "status": "pending"
+    },
+    {
+      "name": "破傷風",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/EV01ORLYYgeN-4LdmfQZOw",
+      "legalCategory": 3,
+      "diseaseId": "disease.tetanus",
+      "status": "pending"
+    },
+    {
+      "name": "新生兒破傷風",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/5DGa_EE_lbJETeYvUqn1yg",
+      "legalCategory": 3,
+      "diseaseId": "disease.neonatal-tetanus",
+      "status": "pending"
+    },
+    {
+      "name": "漢生病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/oCOSaTTkOdBcnJ5_Dz_aDQ",
+      "legalCategory": 3,
+      "diseaseId": "disease.leprosy",
+      "status": "pending"
+    },
+    {
+      "name": "急性病毒性肝炎未定型",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/qCrz8c8pRVrpdDBo5S2kQg",
+      "legalCategory": 3,
+      "diseaseId": "disease.hepatitis-unspecified",
+      "status": "pending"
+    },
+    {
+      "name": "新冠併發重症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/N6XvFa1YP9CXYdB0kNSA9A",
+      "legalCategory": 4,
+      "diseaseId": "disease.covid-19",
+      "status": "migrated"
+    },
+    {
+      "name": "李斯特菌症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/yrsLujIBevFlvrtmgzz7Tg",
+      "legalCategory": 4,
+      "diseaseId": "disease.listeriosis",
+      "status": "pending"
+    },
+    {
+      "name": "水痘併發症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/ipoIA74yjikLAewcRSjXjw",
+      "legalCategory": 4,
+      "diseaseId": "disease.varicella",
+      "status": "migrated"
+    },
+    {
+      "name": "恙蟲病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/4Q2S4vQH2s5ECf9ciWEu9g",
+      "legalCategory": 4,
+      "diseaseId": "disease.scrub-typhus",
+      "status": "pending"
+    },
+    {
+      "name": "地方性斑疹傷寒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/k_5c9-5H66BQ49i1QNrLng",
+      "legalCategory": 4,
+      "diseaseId": "disease.endemic-typhus",
+      "status": "pending"
+    },
+    {
+      "name": "發熱伴血小板減少綜合症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/Wpss42uAl9aMRA9XDVJGhg",
+      "legalCategory": 4,
+      "status": "pending"
+    },
+    {
+      "name": "萊姆病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/a3ehnb-7K1HBseL0yXv8OA",
+      "legalCategory": 4,
+      "diseaseId": "disease.lyme-disease",
+      "status": "pending"
+    },
+    {
+      "name": "肉毒桿菌中毒",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/WcUjPeATneXReDw_6JilYg",
+      "legalCategory": 4,
+      "diseaseId": "disease.botulism",
+      "status": "pending"
+    },
+    {
+      "name": "庫賈氏病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/nF4Iyqv-feP6RE5rWPMtGw",
+      "legalCategory": 4,
+      "diseaseId": "disease.cjd",
+      "status": "pending"
+    },
+    {
+      "name": "弓形蟲感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/dnJViM3tqyy13hLh2n_s4w",
+      "legalCategory": 4,
+      "diseaseId": "disease.toxoplasmosis",
+      "status": "pending"
+    },
+    {
+      "name": "布氏桿菌病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/zs7y9ag-DLeJwCDGj2XQHA",
+      "legalCategory": 4,
+      "diseaseId": "disease.brucellosis",
+      "status": "pending"
+    },
+    {
+      "name": "流感併發重症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/x7jzGIMMuIeuLM5izvwg_g",
+      "legalCategory": 4,
+      "diseaseId": "disease.influenza",
+      "status": "migrated"
+    },
+    {
+      "name": "侵襲性肺炎鏈球菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/oAznsrFTsYK-p12_juf0kw",
+      "legalCategory": 4,
+      "diseaseId": "disease.ipd",
+      "status": "pending"
+    },
+    {
+      "name": "Q熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/vnMfnLfuWmf6aJL-FP_rpA",
+      "legalCategory": 4,
+      "diseaseId": "disease.q-fever",
+      "status": "pending"
+    },
+    {
+      "name": "類鼻疽",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/WGBQSsyqfj6SiFQ4aMXXUg",
+      "legalCategory": 4,
+      "diseaseId": "disease.melioidosis",
+      "status": "pending"
+    },
+    {
+      "name": "鉤端螺旋體病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/T5nLeG_WEMafixCPa1M7Jw",
+      "legalCategory": 4,
+      "diseaseId": "disease.leptospirosis",
+      "status": "pending"
+    },
+    {
+      "name": "兔熱病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/kYFAo47cX6jLoYrELP4iHg",
+      "legalCategory": 4,
+      "diseaseId": "disease.tularemia",
+      "status": "pending"
+    },
+    {
+      "name": "疱疹B病毒感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/D44rDbFMnmnxVf0ZzBfS8Q",
+      "legalCategory": 4,
+      "diseaseId": "disease.herpes-b",
+      "status": "pending"
+    },
+    {
+      "name": "新型A型流感",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/8Yt_gKjz-BEr3QJZGOa0fQ",
+      "legalCategory": 5,
+      "diseaseId": "disease.novel-influenza-a",
+      "status": "pending"
+    },
+    {
+      "name": "黃熱病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/tzX-qyodDiY0th8Cyb5yfw",
+      "legalCategory": 5,
+      "diseaseId": "disease.yellow-fever",
+      "status": "pending"
+    },
+    {
+      "name": "裂谷熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/g2mQTLYyDOeMnAPh4MBkSw",
+      "legalCategory": 5,
+      "diseaseId": "disease.rift-valley-fever",
+      "status": "pending"
+    },
+    {
+      "name": "中東呼吸症候群冠狀病毒感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/Ao8QOtJXN-BThS3MPpKS8Q",
+      "legalCategory": 5,
+      "diseaseId": "disease.mers",
+      "status": "pending"
+    },
+    {
+      "name": "拉薩熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/gObCGj40QjXsqD4AZ8sz1w",
+      "legalCategory": 5,
+      "diseaseId": "disease.lassa-fever",
+      "status": "pending"
+    },
+    {
+      "name": "馬堡病毒出血熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/vLH0m6fNqOMv870WokABDQ",
+      "legalCategory": 5,
+      "diseaseId": "disease.marburg",
+      "status": "pending"
+    },
+    {
+      "name": "伊波拉病毒感染",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/3DGpsvfGoSlTJyTGmn-pbw",
+      "legalCategory": 5,
+      "diseaseId": "disease.ebola",
+      "status": "pending"
+    },
+    {
+      "name": "立百病毒感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/MLQ64xwSdQU7UJHUOq7zSg",
+      "legalCategory": 5,
+      "diseaseId": "disease.nipah",
+      "status": "pending"
+    },
+    {
+      "name": "兒童急性嚴重不明原因肝炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/1FYd5Fxevaam6xBazeiSRA",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "社區型MRSA",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/fzBArZD9KqldFihuEknKaQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "棘狀阿米巴",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/pJpNnSLeEAG8TbSPzsVUTQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "福氏內格里阿米巴腦膜腦炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/N5Rp7f-HlNiS5rXr1ZLxfw",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "沙門氏菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/1eaJi1denSmW8L3FD2Bybw",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "廣東住血線蟲感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/XL8BjStUl52JYsw3Rr9ShA",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "肺吸蟲感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/DsDOkPNK_cqAXmWYHyuAFQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "細菌性腸胃炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/wTInIZJSawB0PRRubP1unA",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "病毒性腸胃炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/j1rqZjBCeR9vtCRUHefN3g",
+      "legalCategory": null,
+      "diseaseId": "disease.norovirus",
+      "status": "migrated",
+      "note": "新站以「諾羅病毒感染」頁承接（最常見病原）；輪狀病毒等其他病原尚未寫入，待權責單位決定是否另立頁面"
+    },
+    {
+      "name": "旋毛蟲感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/TjfRPEL5yuvaWGWFleyY9A",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "肺囊蟲肺炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/1yyEHADlGlsJkqyjTMsf8w",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "人芽囊原蟲感染",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/kT5kIYks2DR1G6JqaeKauQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "隱球菌症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/XqLmL3AsGvrsZyD29hXUCQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "鸚鵡熱",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/7R8K5mmR035CEmBqa-y0Nw",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "疥瘡感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/WEvUvZalpojC48AvqLMfBQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "頭蝨感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/wlhaYJXKOgV-xmjC7i9Mag",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "亨德拉病毒感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/aOH9YQ6Xn72BaPz8aXv2vQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "貓抓病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/aqnxpMDvYMnPPCOV4pwq0Q",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "VISA/VRSA抗藥性檢測",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/kZuxGtL8uJu77TQHcyB2DA",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "CRE抗藥性檢測",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/XE0kRC83F4xbWn42IufaMg",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "常見腸道寄生蟲病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/uzjQodThOrXY_CSe5gP3Mg",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "淋巴絲蟲病",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/sj0UyYO8dh8ynsjIrNzH-g",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "第二型豬鏈球菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/v1aYuhcLOrC17Cn6o4rVAw",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "中華肝吸蟲感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/bLTJKs46lP3q20opq3EGRA",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "肺炎黴漿菌感染症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/3RrXho4Rz3cqtHUGHpVVhw",
+      "legalCategory": null,
+      "diseaseId": "disease.mycoplasma-pneumoniae",
+      "status": "migrated"
+    },
+    {
+      "name": "球黴菌症",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/Op-cST_gPKXqSdwDSwZtJQ",
+      "legalCategory": null,
+      "status": "pending"
+    },
+    {
+      "name": "不明原因腦炎",
+      "legacyUrl": "https://www.cdc.gov.tw/Disease/SubIndex/xssPAz-UExUUGWCVUkKzGw",
+      "legalCategory": null,
+      "status": "pending"
+    }
+  ]
+}

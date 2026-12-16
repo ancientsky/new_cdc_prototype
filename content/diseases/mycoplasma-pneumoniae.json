@@ -1,0 +1,182 @@
+{
+  "id": "disease.mycoplasma-pneumoniae",
+  "type": "disease",
+  "slug": "mycoplasma-pneumoniae",
+  "title": "肺炎黴漿菌感染症",
+  "nameEn": "Mycoplasma pneumoniae infection",
+  "aliases": [
+    "黴漿菌肺炎",
+    "黴漿菌",
+    "肺炎黴漿菌",
+    "黴漿菌感染",
+    "Mycoplasma pneumoniae",
+    "Mycoplasma",
+    "會走路的肺炎",
+    "walking pneumonia"
+  ],
+  "legalCategory": null,
+  "icd10": [
+    "J15.7"
+  ],
+  "incubation": {
+    "min": 1,
+    "max": 4,
+    "unit": "week",
+    "text": "約 1–4 週"
+  },
+  "transmission": [
+    "droplet"
+  ],
+  "owner": "unit.preparedness",
+  "steward": "新興傳染病整備組承辦人",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 12,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.mycoplasma-pneumoniae"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "肺炎黴漿菌經咳嗽、打噴嚏的飛沫傳染，潛伏期約 1 至 4 週。最常見是支氣管炎：喉嚨痛、倦怠、發燒與可長達數週的咳嗽；約一成會變成肺炎，症狀較輕但拖得久，俗稱「會走路的肺炎」。目前沒有疫苗。",
+  "keywords": [
+    "黴漿菌",
+    "肺炎黴漿菌",
+    "黴漿菌肺炎",
+    "久咳",
+    "會走路的肺炎",
+    "巨環類抗生素"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Disease/SubIndex/3RrXho4Rz3cqtHUGHpVVhw",
+    "https://www.cdc.gov.tw/Category/Page/IJdbbqfuYQG9IfiWaKk3yQ",
+    "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「肺炎黴漿菌感染症」疾病介紹與 Q&A 整理（原文已逐字核對），文字經改寫，尚待權責單位確認",
+    "pendingItems": [
+      "確認改寫後的白話文字與原文意思一致",
+      "現行官網疾病介紹最後更新 2019/10/17、Q&A 2020/8/20；抗藥性與治療建議是否有更新"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「肺炎黴漿菌感染症」疾病介紹（最後更新 2019/10/17）",
+        "url": "https://www.cdc.gov.tw/Category/Page/IJdbbqfuYQG9IfiWaKk3yQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「肺炎黴漿菌感染症」Q&A（最後更新 2020/8/20）",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "keyFacts": {
+    "incubation": "約 1–4 週",
+    "symptoms": "喉嚨痛、倦怠、發燒、可長達數週甚至數月的咳嗽；約 10% 發展為肺炎（黏液痰、發燒發冷、呼吸困難、胸痛）",
+    "transmission": "咳嗽或打噴嚏的飛沫，人傳人；家戶內傳播最常見",
+    "prevention": "有呼吸道症狀戴口罩、咳嗽禮節、肥皂勤洗手；目前沒有疫苗",
+    "notify": "非法定傳染病"
+  },
+  "blocks": [
+    {
+      "key": "what-to-do",
+      "heading": "我該怎麼辦",
+      "cards": [
+        {
+          "if": "咳嗽拖了好幾週不好",
+          "title": "就醫評估",
+          "text": "肺炎黴漿菌造成的咳嗽可長達數週甚至數月；久咳不癒請就醫，由醫師判斷是否需要檢查或用藥。"
+        },
+        {
+          "if": "醫師開了抗生素",
+          "title": "照醫囑吃完整個療程",
+          "text": "不要自行停藥，以減緩抗藥性產生。"
+        },
+        {
+          "if": "呼吸困難、胸痛或喘",
+          "title": "儘速就醫",
+          "text": "可能是肺炎或其他併發症；5 歲以下幼兒出現喘鳴（呼吸有咻咻聲）也要就醫。"
+        }
+      ]
+    },
+    {
+      "key": "symptoms",
+      "heading": "症狀與警示徵象",
+      "markdown": "症狀一般輕微，可持續 1 至 4 週。最常見的是**支氣管炎**（特別是孩童）：喉嚨痛、倦怠、發燒，以及**長達數週甚至數月的咳嗽**。\n\n估計約 **10% 會得到肺炎**：黏液痰、發燒和發冷、呼吸困難、胸痛及倦怠。黴漿菌肺炎通常症狀較輕但持續較久，所以又稱「會走路的肺炎」（walking pneumonia）。**5 歲以下孩童**感染時發燒較少見，但可能有喘鳴（wheezing）、嘔吐或腹瀉。",
+      "warning": "少數病人會出現嚴重肺炎、氣喘發作、腦炎、溶血性貧血、腎功能異常或嚴重皮膚疾病（史蒂芬強生症候群等）；呼吸困難、胸痛、意識改變請立即就醫。"
+    },
+    {
+      "key": "transmission",
+      "heading": "怎麼傳染",
+      "markdown": "人傳人，經由**咳嗽或打噴嚏產生的飛沫**傳播；沒有症狀的人也可能在鼻腔或喉嚨帶菌。各年齡層都可能感染，較常見於年輕人及學齡兒童；**家戶內傳播最常見**，學校、宿舍、軍隊、護理之家及醫院的人風險較高。一年四季都可能感染。"
+    },
+    {
+      "key": "prevention",
+      "heading": "如何預防",
+      "markdown": "- 有呼吸道症狀（尤其是咳嗽）時戴口罩。\n- 咳嗽或打噴嚏用紙巾蓋住口鼻並立即丟棄；沒有紙巾就用上臂或手肘，不要直接用手。\n- 用肥皂勤洗手、至少搓揉 20 秒；沒有水時可用乾洗手液。\n- 感染過不會終生免疫，之後仍可能再感染。"
+    },
+    {
+      "key": "treatment",
+      "heading": "診斷與治療",
+      "markdown": "多數感染者可自行痊癒；若發展為肺炎，醫師通常會開立抗生素。肺炎黴漿菌**沒有細胞壁**，許多常見抗生素對它無效；首選為巨環類抗生素，替代藥物為氟喹諾酮類或四環黴素類。近年各國研究顯示對巨環類抗生素的**抗藥性增加**，醫師會依年齡與病情嚴重度判斷。**請遵照醫囑完成療程，不要自行停藥。**"
+    },
+    {
+      "key": "vaccine",
+      "heading": "疫苗",
+      "markdown": "肺炎黴漿菌**目前沒有疫苗**可預防。"
+    },
+    {
+      "key": "situation",
+      "heading": "目前疫情與統計",
+      "markdown": "肺炎黴漿菌不是法定傳染病，本站沒有週統計。疾管署 2026 年 12 月 10 日新聞稿說明，目前流行的呼吸道病原體以流感病毒為多，黴漿菌也在同時流行的病原體之列；請見[新聞稿](/news/2026-12-10-no-new-virus-clarification/)。"
+    },
+    {
+      "key": "faq",
+      "heading": "常見問題"
+    }
+  ],
+  "professional": {
+    "notifyNote": "非法定傳染病，不需個案通報。"
+  }
+}

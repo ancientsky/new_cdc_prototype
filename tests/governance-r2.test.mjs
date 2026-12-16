@@ -190,7 +190,7 @@ test('R12 檢驗：送驗時限 > 主檔通報時限 ⇒ labtest-inconsistent（
 });
 
 // ── R13 通報時限表 ──
-test('R13 通報時限表：依類別分組、每種主檔疾病恰一列、含疾病頁／病例定義／檢驗項目連結', () => {
+test('R13 通報時限表：依類別分組、每種法定傳染病恰一列（非法定的 legalCategory: null 不列，第九十八輪）、含疾病頁／病例定義／檢驗項目連結', () => {
   const site = govern(TODAY, (s) => {
     addItem(s, mk({ type: 'labtest', id: 'lab.test-measles', disease: 'disease.measles', sendWithinHours: 24 }));
   });
@@ -203,7 +203,8 @@ test('R13 通報時限表：依類別分組、每種主檔疾病恰一列、含�
     for (const d of g.diseases) for (const k of ['id', 'slug', 'name', 'nameEn', 'notifyWithinHours', 'hasPage']) assert.ok(k in d, `${d.id}.${k}`);
   }
   const rows = table.flatMap((g) => g.diseases);
-  assert.equal(rows.length, site.master.diseases.length);
+  assert.equal(rows.length, site.master.diseases.filter((d) => d.legalCategory != null).length);
+  assert.ok(!rows.some((r) => r.id === 'disease.norovirus'), '諾羅病毒不是法定傳染病，不進通報時限表');
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
   const dengue = rows.find((r) => r.id === 'disease.dengue');
   assert.equal(dengue.hasPage, true); assert.equal(dengue.path, '/diseases/dengue/');

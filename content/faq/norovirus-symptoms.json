@@ -1,0 +1,81 @@
+{
+  "id": "faq.norovirus-symptoms",
+  "type": "faq",
+  "title": "感染諾羅病毒有哪些症狀？",
+  "question": "感染諾羅病毒有哪些症狀？",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.norovirus"
+  ],
+  "diseases": [
+    "disease.norovirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "噁心、嘔吐、腹瀉、腹絞痛，可能合併發燒、寒顫、倦怠、頭痛、肌肉酸痛；潛伏期 10–50 小時，通常 1–3 天痊癒，嬰幼兒與長者留意脫水。",
+  "keywords": [
+    "諾羅病毒",
+    "症狀",
+    "嘔吐",
+    "腹瀉",
+    "潛伏期"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「諾羅病毒Q&A」整理",
+    "pendingItems": [
+      "確認脫水徵象的白話寫法（原文只寫「體液流失可能導致脫水」）"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「諾羅病毒Q&A」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "主要症狀是**噁心、嘔吐、腹瀉及腹絞痛**，也可能合併發燒、寒顫、倦怠、頭痛及肌肉酸痛；年紀較小的幼童嘔吐較明顯。潛伏期一般 **10 至 50 小時**，症狀通常持續 **1 至 3 天**後逐漸痊癒。\n\n嬰幼兒、長者、免疫功能不良及長期照護者要特別注意**脫水**：無法進食喝水、尿量明顯減少、精神變差，請儘速就醫。"
+}

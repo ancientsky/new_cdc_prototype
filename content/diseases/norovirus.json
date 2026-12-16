@@ -1,0 +1,185 @@
+{
+  "id": "disease.norovirus",
+  "type": "disease",
+  "slug": "norovirus",
+  "title": "諾羅病毒感染",
+  "nameEn": "Norovirus infection",
+  "aliases": [
+    "諾羅病毒",
+    "諾羅",
+    "Norovirus",
+    "類諾瓦克病毒",
+    "病毒性腸胃炎"
+  ],
+  "legalCategory": null,
+  "icd10": [
+    "A08.1"
+  ],
+  "incubation": {
+    "min": 10,
+    "max": 50,
+    "unit": "hour",
+    "text": "10–50 小時"
+  },
+  "transmission": [
+    "foodborne",
+    "waterborne",
+    "contact",
+    "droplet"
+  ],
+  "owner": "unit.preparedness",
+  "steward": "新興傳染病整備組承辦人",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 12,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.norovirus"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "諾羅病毒是病毒性腸胃炎最常見的病原，傳染力非常強，主要症狀是噁心、嘔吐、腹瀉與腹絞痛，通常持續 1 至 3 天。臺灣好發於 11 月到隔年 3 月；嘔吐物與排泄物要用 5,000 ppm 漂白水清理，酒精效果不佳。",
+  "keywords": [
+    "諾羅病毒",
+    "腸胃炎",
+    "嘔吐",
+    "腹瀉",
+    "漂白水",
+    "消毒",
+    "腹瀉群聚"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Disease/SubIndex/j1rqZjBCeR9vtCRUHefN3g",
+    "https://www.cdc.gov.tw/Category/Page/sndL3ibQOtZXgLelyyteHQ",
+    "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「病毒性腸胃炎」疾病介紹與「諾羅病毒Q&A」整理（原文已逐字核對），文字經改寫，尚待權責單位確認",
+    "pendingItems": [
+      "確認改寫後的白話文字與原文意思一致",
+      "腹瀉群聚事件的通報與處理流程要不要放在本頁（現行官網另有「腹瀉群聚事件處理作業原則」）",
+      "學校、餐飲、長照機構的返校、返工建議（本頁未寫，現行官網原文也沒有統一天數）"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「病毒性腸胃炎」疾病介紹（最後更新 2025/4/18）",
+        "url": "https://www.cdc.gov.tw/Category/Page/sndL3ibQOtZXgLelyyteHQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「諾羅病毒Q&A」（最後更新 2025/4/21）",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "keyFacts": {
+    "incubation": "10–50 小時",
+    "symptoms": "噁心、嘔吐、腹瀉、腹絞痛，可能合併發燒、寒顫、倦怠、頭痛、肌肉酸痛；通常 1–3 天",
+    "transmission": "糞口傳染：吃到受汙染的食物或水、接觸病人或其嘔吐物與排泄物、吸入嘔吐物產生的飛沫",
+    "prevention": "肥皂洗手（酒精效果不佳）、帶殼水產品煮熟、嘔吐物用 5,000 ppm 漂白水清理",
+    "notify": "非法定傳染病；機構或學校發生腹瀉群聚請通知衛生局"
+  },
+  "blocks": [
+    {
+      "key": "what-to-do",
+      "heading": "我該怎麼辦",
+      "cards": [
+        {
+          "if": "家人上吐下瀉",
+          "title": "少量多次補充水分與電解質",
+          "text": "諾羅病毒沒有特效藥，最重要是補充水分與電解質、防止脫水；清淡飲食、少量多餐。嬰幼兒、長者、慢性病人要特別留意脫水。"
+        },
+        {
+          "if": "要清理嘔吐物或排泄物",
+          "title": "戴手套口罩，用 5,000 ppm 漂白水",
+          "text": "100 毫升市售漂白水加 1 公升清水（約 5,000 ppm）；環境表面用 20 毫升加 1 公升（約 1,000 ppm）。酒精對諾羅病毒效果不佳。"
+        },
+        {
+          "if": "出現脫水徵象或症狀加重",
+          "title": "儘速就醫",
+          "text": "尿量明顯變少、口乾、精神變差、嬰幼兒哭時沒有眼淚，或無法進食喝水，請儘速就醫。"
+        }
+      ]
+    },
+    {
+      "key": "symptoms",
+      "heading": "症狀與警示徵象",
+      "markdown": "主要症狀是**噁心、嘔吐、腹瀉及腹絞痛**，也可能合併發燒、寒顫、倦怠、頭痛及肌肉酸痛。年紀較小的幼童嘔吐較明顯。通常感染後 10–50 小時發病，症狀持續 **1 至 3 天**後逐漸痊癒。\n\n大部分人可以完全恢復、沒有後遺症；但嬰幼兒、年長者、免疫功能不良者及需要長期照護者，若嘔吐腹瀉流失的水分與電解質補不回來，可能脫水、電解質不平衡，進而抽搐，甚至死亡。",
+      "warning": "嬰幼兒、長者、免疫功能不良或長期臥床者出現無法進食喝水、尿量明顯減少、精神變差或抽搐，請立即就醫。"
+    },
+    {
+      "key": "transmission",
+      "heading": "怎麼傳染",
+      "markdown": "主要透過**糞口途徑**傳播：吃到受病毒汙染的食物或水、與病人密切接觸（分享食物、水、器皿；接觸病人的嘔吐物、排泄物或碰過的物品表面），或**吸入病人嘔吐物及排泄物產生的飛沫**，都可能感染。人是諾羅病毒唯一的帶病毒者。\n\n傳染力非常強；**有些人恢復後兩星期內糞便仍有病毒**，仍具感染力。國內好發於餐飲旅宿場所、學校、醫院、軍營、長照機構及矯正機構。"
+    },
+    {
+      "key": "prevention",
+      "heading": "如何預防與消毒",
+      "markdown": "- 備餐前、進食前、如廁後及照顧病人後（包括換尿布、處理排泄物），用**肥皂或洗手乳**正確洗手。\n- 蔬果洗乾淨，避免生食生飲；**蚵、貝類等帶殼水產品要澈底煮熟**；共食使用公筷母匙。\n- 清理嘔吐物或排泄物時戴口罩、手套。\n\n**漂白水配製**（市售漂白水約含 5–6% 次氯酸鈉；1 湯匙約 20 毫升；當天配製、24 小時後丟棄）：\n\n| 用途 | 濃度 | 少量 | 大量 |\n| --- | --- | --- | --- |\n| 環境、器物表面 | 1,000 ppm | 20 毫升漂白水＋1 公升清水 | 200 毫升＋10 公升清水 |\n| 嘔吐物、排泄物 | 5,000 ppm | 100 毫升漂白水＋1 公升清水 | 1,000 毫升＋10 公升清水 |\n\n受汙染的衣物、床單立即更換，視汙染情況用 1,000–5,000 ppm 漂白水消毒。**酒精性消毒劑對腸胃炎病毒效果不佳**。"
+    },
+    {
+      "key": "treatment",
+      "heading": "診斷與治療",
+      "markdown": "目前**沒有治療諾羅病毒的特效藥**，治療原則是適度補充水分與電解質，防止脫水。家中有嬰幼兒可在藥局備口服電解質溶液。生病期間少量多餐、清淡飲食，避免過油或高糖分食物加劇腹瀉。"
+    },
+    {
+      "key": "vaccine",
+      "heading": "疫苗",
+      "markdown": "目前**沒有疫苗**可預防諾羅病毒。諾羅病毒基因變異大、型別多，感染一次不會對其他型別產生保護力，之後仍可能再感染。（輪狀病毒是另一種腸胃炎病毒，有自費疫苗，請見[疫苗專區](/vaccines/)。）"
+    },
+    {
+      "key": "situation",
+      "heading": "目前疫情與統計",
+      "markdown": "臺灣諾羅病毒主要流行季節為 **11 月到隔年 3 月**。本站目前沒有諾羅病毒的週統計；腹瀉群聚與相關新聞請見疾管署新聞稿。"
+    },
+    {
+      "key": "faq",
+      "heading": "常見問題"
+    }
+  ],
+  "professional": {
+    "notifyNote": "非法定傳染病。學校、餐飲、長照等機構發生腹瀉群聚時，依現行官網「腹瀉群聚事件處理作業原則」通知衛生單位（本頁未轉載流程，待權責單位確認）。",
+    "specimen": "依現行官網「腹瀉群聚事件處理作業原則」採檢（本頁未轉載，待權責單位確認）。"
+  }
+}

@@ -2148,5 +2148,70 @@
         "name": "Nipah virus infection"
       }
     }
+  },
+  {
+    "id": "disease.norovirus",
+    "slug": "norovirus",
+    "name": "諾羅病毒感染",
+    "nameEn": "Norovirus infection",
+    "aliases": [
+      "諾羅病毒",
+      "諾羅",
+      "Norovirus",
+      "類諾瓦克病毒",
+      "病毒性腸胃炎"
+    ],
+    "legalCategory": null,
+    "icd10": [
+      "A08.1"
+    ],
+    "notifyWithinHours": null,
+    "transmission": [
+      "foodborne",
+      "waterborne",
+      "contact",
+      "droplet"
+    ],
+    "hasPage": true,
+    "owner": "unit.preparedness",
+    "zhuyin": "ㄋ",
+    "strokes": 16,
+    "note": "第九十八輪（#208）：非法定傳染病（現行官網「其他傳染病」→「病毒性腸胃炎」，諾羅病毒為最常見病原）",
+    "i18n": {
+      "en": {
+        "name": "Norovirus infection"
+      }
+    }
+  },
+  {
+    "id": "disease.mycoplasma-pneumoniae",
+    "slug": "mycoplasma-pneumoniae",
+    "name": "肺炎黴漿菌感染症",
+    "nameEn": "Mycoplasma pneumoniae infection",
+    "aliases": [
+      "黴漿菌肺炎",
+      "黴漿菌",
+      "肺炎黴漿菌",
+      "Mycoplasma pneumoniae",
+      "會走路的肺炎"
+    ],
+    "legalCategory": null,
+    "icd10": [
+      "J15.7"
+    ],
+    "notifyWithinHours": null,
+    "transmission": [
+      "droplet"
+    ],
+    "hasPage": true,
+    "owner": "unit.preparedness",
+    "zhuyin": "ㄈ",
+    "strokes": 8,
+    "note": "第九十八輪（#208）：非法定傳染病（現行官網「其他傳染病」→「肺炎黴漿菌感染症」）",
+    "i18n": {
+      "en": {
+        "name": "Mycoplasma pneumoniae infection"
+      }
+    }
   }
 ]

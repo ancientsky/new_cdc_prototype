@@ -1,0 +1,81 @@
+{
+  "id": "faq.mycoplasma-symptoms",
+  "type": "faq",
+  "title": "黴漿菌肺炎有哪些症狀？",
+  "question": "黴漿菌肺炎有哪些症狀？",
+  "owner": "unit.preparedness",
+  "publishedAt": "2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.mycoplasma-pneumoniae"
+  ],
+  "diseases": [
+    "disease.mycoplasma-pneumoniae"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-15"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "none"
+    },
+    "ja": {
+      "status": "none"
+    },
+    "tl": {
+      "status": "none"
+    },
+    "vi": {
+      "status": "none"
+    },
+    "id": {
+      "status": "none"
+    },
+    "th": {
+      "status": "none"
+    }
+  },
+  "summary": "多為支氣管炎：喉嚨痛、倦怠、發燒、咳嗽可達數週至數月；約 10% 變成肺炎（黏液痰、發冷、呼吸困難、胸痛），俗稱「會走路的肺炎」。",
+  "keywords": [
+    "黴漿菌",
+    "黴漿菌肺炎",
+    "症狀",
+    "久咳",
+    "會走路的肺炎"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「肺炎黴漿菌感染症」Q&A 整理",
+    "pendingItems": [
+      "確認 Q&A（2020/8/20）內容是否仍為現行說法"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「肺炎黴漿菌感染症」Q&A",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/LxTz8CuZr9W_u_EqZCCdVw",
+        "accessedAt": "2026-12-16",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "黴漿菌肺炎（肺炎黴漿菌感染）的症狀，最常見的是**支氣管炎**（特別是孩童）：喉嚨痛、倦怠、發燒，以及**長達數週甚至數月的咳嗽**。\n\n估計約 **10% 會得到肺炎**，常見黏液痰、發燒和發冷、呼吸困難、胸痛及倦怠；症狀通常較一般肺炎輕但持續較久，所以又稱「會走路的肺炎」。\n\n**5 歲以下孩童**發燒較少見，但可能有喘鳴、嘔吐或腹瀉。少數會出現嚴重肺炎、氣喘發作、腦炎等併發症；呼吸困難、胸痛請儘速就醫。"
+}
