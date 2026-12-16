@@ -55,6 +55,9 @@ const META = {
     etag: { type: 'string', description: '本檔 data 內容 sha1 前 12 碼（靜態站無法送 ETag header，請以此判斷是否變更）', pattern: '^[0-9a-f]{12}$' },
     lastModified: { type: ['string', 'null'], description: '集合內最大 reviewedAt（或資料日）' },
     count: { type: 'integer' }, provenance: { type: 'object' }, aliasOf: { type: 'string' },
+    licenseScope: { const: 'response', description: '第九十八輪（#204）：license 指這份 API 回應本身（中繼資料與本站內容）的授權；資料集本身以 data[].license 為準' },
+    licenseNote: { type: 'string', description: 'v1/datasets.json：授權範圍說明' },
+    catalogSync: { type: 'object', description: 'v1/datasets.json：CKAN 目錄最後同步狀態（syncedAt、live、lastAttempt、failing）', properties: { source: { type: ['string', 'null'] }, mode: { type: 'string' }, live: { type: 'boolean' }, syncedAt: { type: ['string', 'null'], format: 'date' }, lastAttempt: { type: ['object', 'null'] }, failing: { type: 'boolean' } } },
   },
 };
 const GOV = {
@@ -70,6 +73,8 @@ const GOV = {
     closed: { type: 'boolean', description: '公告已截止（不退白名單）' }, closingSoon: { type: 'boolean', description: '7 日內截止' },
     ended: { type: 'boolean', description: '專區已結束（topic.endAt < today）' }, upcoming: { type: 'boolean' },
     mediaOutdated: { type: 'boolean', description: '影音製作日早於依據正本現行版生效日' }, hasTranscript: { type: 'boolean' },
+    dataFreshness: { type: 'object', description: '資料集：依 updateFrequency＋lastUpdated 判斷是否過時（與 /data/ 的「逾期」同一規則；第九十八輪 #203）', properties: { updateFrequency: { type: ['string', 'null'] }, lastUpdated: { type: ['string', 'null'], format: 'date' }, allowanceDays: { type: ['number', 'null'] }, expectedBy: { type: ['string', 'null'], format: 'date', description: '最晚應更新日（lastUpdated＋容許天數）' }, lagDays: { type: ['integer', 'null'] }, stale: { type: 'boolean' } } },
+    licenseStatus: { enum: ['ok', 'nonstandard', 'pending'], description: '資料集授權狀態；pending＝授權待權責單位確認，暫不建議再利用（第九十八輪 #204）' },
     campaignStatus: { enum: ['active', 'upcoming', 'ended'] },
     linkHealth: { type: 'object', properties: { total: { type: 'integer' }, ok: { type: 'integer' }, broken: { type: 'integer' }, unchecked: { type: 'integer' } } },
     labtestCheck: { type: 'object', properties: { disease: { type: 'string' }, notifyWithinHours: { type: ['integer', 'null'] }, sendWithinHours: { type: ['integer', 'null'] }, consistent: { type: 'boolean' }, diseasePage: { type: ['string', 'null'] }, diseaseSpecimen: { type: 'boolean' } } },
