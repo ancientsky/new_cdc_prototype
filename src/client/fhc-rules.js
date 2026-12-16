@@ -90,3 +90,18 @@ export function fhcIcs(base, rows, { title = '受聘僱外國人定期健康檢�
   lines.push('END:VCALENDAR');
   return `${lines.map(fold).join('\r\n')}\r\n`;
 }
+
+/*
+ * 第一百輪（#215）：換身分別或改日期之後，舊結果、分享網址與行事曆檔不能還留著。
+ * 畫面上的結果記成 shown = { cat, base }（算出它的身分別與起計日）；目前的輸入跟它不一樣 ⇒ 結果作廢（收起、拿掉網址參數、不給下載）。
+ */
+/** 換身分別時日期能不能留著：只有兩邊的起計日是同一種（都是聘僱許可生效日，或都是入國日）才留；不同定義的日期留著就會被拿去算錯 */
+export const fhcKeepDate = (from, to) => !!FHC_CATEGORIES[from]?.base && FHC_CATEGORIES[from]?.base === FHC_CATEGORIES[to]?.base;
+/** 畫面上的結果是否仍對應目前的身分別與日期欄 */
+export const fhcFresh = (shown, cat, raw) => !!shown && shown.cat === cat && FHC_CATEGORIES[cat]?.periodic === true && shown.base === parseDate(raw);
+/** 分享（書籤）網址：shown 有值 ⇒ 帶 cat 與 d；null ⇒ 兩個都拿掉（其他參數與 #hash 原樣保留） */
+export function fhcShareUrl(href, shown) {
+  const u = new URL(href);
+  if (shown) { u.searchParams.set('cat', shown.cat); u.searchParams.set('d', shown.base); } else { u.searchParams.delete('cat'); u.searchParams.delete('d'); }
+  return u.href;
+}
