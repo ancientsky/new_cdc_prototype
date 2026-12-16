@@ -2,79 +2,79 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-11-25T02:11:08.755Z",
+  "fetchedAt": "2026-12-16T02:12:20.553Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-11-24T23:56:18Z",
-    "latestOnset": "2026-11-22",
+    "generatedAt": "2026-12-15T16:53:42Z",
+    "latestOnset": "2026-12-12",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-11-24T23:56:18Z"
+        "fetchedAt": "2026-12-15T16:53:42Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-11-25",
-    "latestOnset": "2026-11-22",
+    "asOf": "2026-12-16",
+    "latestOnset": "2026-12-12",
     "year": 2026,
     "ytd": {
-      "local": 23,
-      "imported": 233
+      "local": 32,
+      "imported": 252
     },
     "last7": {
-      "local": 3,
-      "imported": 4
+      "local": 0,
+      "imported": 1
     },
     "last14": {
-      "local": 5,
-      "imported": 8
+      "local": 1,
+      "imported": 10
     },
     "last30": {
-      "local": 8,
-      "imported": 21
+      "local": 13,
+      "imported": 23
     },
     "prevYtd": {
       "local": 29,
-      "imported": 201
+      "imported": 245
     },
     "byCounty": {
       "10002": {
         "local": 0,
-        "imported": 4
+        "imported": 5
       },
       "10004": {
         "local": 0,
@@ -122,19 +122,19 @@
       },
       "63000": {
         "local": 0,
-        "imported": 35
+        "imported": 40
       },
       "64000": {
-        "local": 18,
-        "imported": 41
+        "local": 27,
+        "imported": 43
       },
       "65000": {
         "local": 1,
-        "imported": 38
+        "imported": 42
       },
       "66000": {
         "local": 0,
-        "imported": 25
+        "imported": 30
       },
       "67000": {
         "local": 0,
@@ -142,27 +142,22 @@
       },
       "68000": {
         "local": 0,
-        "imported": 28
+        "imported": 30
       }
     },
     "topTowns14": [
       [
         "64000020",
-        3,
-        0
-      ],
-      [
-        "64000090",
-        1,
-        1
-      ],
-      [
-        "64000110",
         1,
         0
       ],
       [
-        "10018010",
+        "66000060",
+        0,
+        2
+      ],
+      [
+        "10002010",
         0,
         1
       ],
@@ -172,38 +167,43 @@
         1
       ],
       [
-        "63000110",
+        "63000050",
         0,
         1
       ],
       [
-        "64000060",
+        "63000070",
         0,
         1
       ],
       [
-        "66000070",
+        "66000050",
         0,
         1
       ],
       [
-        "66000080",
+        "66000140",
         0,
         1
       ],
       [
-        "67000310",
+        "68000030",
+        0,
+        1
+      ],
+      [
+        "68000050",
         0,
         1
       ]
     ],
     "townNames": {
-      "10018010": {
-        "county": "10018",
-        "countyZh": "新竹市",
-        "countyEn": "Hsinchu City",
-        "zh": "東區",
-        "en": "East District"
+      "10002010": {
+        "county": "10002",
+        "countyZh": "宜蘭縣",
+        "countyEn": "Yilan County",
+        "zh": "宜蘭市",
+        "en": "Yilan City"
       },
       "63000040": {
         "county": "63000",
@@ -212,12 +212,19 @@
         "zh": "中山區",
         "en": "Zhongshan District"
       },
-      "63000110": {
+      "63000050": {
         "county": "63000",
         "countyZh": "臺北市",
         "countyEn": "Taipei City",
-        "zh": "士林區",
-        "en": "Shilin District"
+        "zh": "中正區",
+        "en": "Zhongzheng District"
+      },
+      "63000070": {
+        "county": "63000",
+        "countyZh": "臺北市",
+        "countyEn": "Taipei City",
+        "zh": "萬華區",
+        "en": "Wanhua District"
       },
       "64000020": {
         "county": "64000",
@@ -226,47 +233,40 @@
         "zh": "鼓山區",
         "en": "Gushan District"
       },
-      "64000060": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "新興區",
-        "en": "Xinxing District"
-      },
-      "64000090": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "前鎮區",
-        "en": "Qianzhen District"
-      },
-      "64000110": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "小港區",
-        "en": "Xiaogang District"
-      },
-      "66000070": {
+      "66000050": {
         "county": "66000",
         "countyZh": "臺中市",
         "countyEn": "Taichung City",
-        "zh": "南屯區",
-        "en": "Nantun District"
+        "zh": "北區",
+        "en": "North District"
       },
-      "66000080": {
+      "66000060": {
         "county": "66000",
         "countyZh": "臺中市",
         "countyEn": "Taichung City",
-        "zh": "北屯區",
-        "en": "Beitun District"
+        "zh": "西屯區",
+        "en": "Xitun District"
       },
-      "67000310": {
-        "county": "67000",
-        "countyZh": "臺南市",
-        "countyEn": "Tainan City",
-        "zh": "永康區",
-        "en": "Yongkang District"
+      "66000140": {
+        "county": "66000",
+        "countyZh": "臺中市",
+        "countyEn": "Taichung City",
+        "zh": "梧棲區",
+        "en": "Wuqi District"
+      },
+      "68000030": {
+        "county": "68000",
+        "countyZh": "桃園市",
+        "countyEn": "Taoyuan City",
+        "zh": "大溪區",
+        "en": "Daxi District"
+      },
+      "68000050": {
+        "county": "68000",
+        "countyZh": "桃園市",
+        "countyEn": "Taoyuan City",
+        "zh": "蘆竹區",
+        "en": "Luzhu District"
       }
     }
   }

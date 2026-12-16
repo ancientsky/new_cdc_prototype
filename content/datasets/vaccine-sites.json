@@ -61,12 +61,12 @@
     "hospitals.json"
   ],
   "provenance": {
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-16",
     "mode": "snapshot",
     "sourceUrl": "https://vaxmap.cdc.gov.tw/"
   },
   "updateFrequency": "twice-daily",
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-16",
   "formats": [
     "JSON"
   ],
