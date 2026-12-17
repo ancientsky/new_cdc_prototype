@@ -227,7 +227,7 @@ html[data-theme] .brand::after{content:"";flex:none;width:36px;height:36px;backg
   .c-status-tag[role=button]{box-sizing:border-box;border-block:.5625rem solid transparent;background-clip:padding-box}
   .c-carousel__dots{gap:0}
 }
-/* 第一百零三輪：分頁籤的非預設面板在 HTML 就帶 hidden（JS 執行前不會先全部展開再收起，首頁不跳動）；沒有 JS 時全部展開 */
+/* 第一百零四輪：分頁籤的非預設面板在 HTML 就帶 hidden（JS 執行前不會先全部展開再收起，首頁不跳動）；沒有 JS 時全部展開 */
 html:not(.js) .c-tabs__panel[hidden]{display:block!important}
 /* 同輪：首頁主欄是 grid 子項，預設 min-width:auto 會被頁籤列（不換行、自己橫向捲動）的寬度撐開，320 px 與文字 200% 時整頁橫向捲動；
    設 0 讓頁籤列在欄內自己捲。放這裡而不是 components.css：後者只剩幾十位元組預算（tests/css-budget.test.mjs）。 */

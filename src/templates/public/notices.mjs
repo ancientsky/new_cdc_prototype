@@ -19,7 +19,7 @@ export function render(ctx) {
   ];
   const nJobs = jobsOf(site).filter((j) => jobStage(site, j) === 'open').length;
   const nTenders = tendersOf(site).filter((x) => tenderStage(site, x) === 'open').length;
-  // 第一百零三輪：舊站「其他訊息」的去處對照（規則與舊站匯入共用 scripts/lib/notice-routes.mjs）；徵才、採購已有上方入口卡，仍列出以免漏看
+  // 第一百零四輪：舊站「其他訊息」的去處對照（規則與舊站匯入共用 scripts/lib/notice-routes.mjs）；徵才、採購已有上方入口卡，仍列出以免漏看
   const moved = NOTICE_ROUTES.filter((r) => !r.stay);
   const entry = (href, title, desc, n, nKey) => html`<li class="c-entrycard"><a class="c-entrycard__a" href="${ctx.url(href)}"><strong class="c-entrycard__t">${title} <span aria-hidden="true">→</span></strong><span class="c-entrycard__s">${desc}</span><span class="c-pill c-pill--${n ? 'ok' : 'neutral'}">${t(nKey, { n })}</span></a></li>`;
   return html`${pageHead(ctx, { trail: [{ label: t('notices.title') }], h1: t('notices.title'), lead: t('notices.lead'), actions: html`<a class="c-btn c-btn--ghost c-btn--sm" href="${ctx.url('/news/')}">${t('nav.news')}</a>` })}

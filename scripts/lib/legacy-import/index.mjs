@@ -676,7 +676,7 @@ export function runImport(opts) {
       const isLetter = bt?.newsType === 'letter' || letterNo != null;
       if (isLetter && bt?.newsType !== 'letter') issue('news-type-hint', 'info', '標題是致醫界通函，草稿建成 letter（typeid 不是通函類別）');
       if (isLetter && letterNo == null) issue('field-guessed', 'info', '通函標題看不出號次，letterNo 待補');
-      // 第一百零三輪：其他訊息（typeid 11）依標題給建議去處（scripts/lib/notice-routes.mjs）。舊站把徵才結果、年度作業手冊、補助申請說明都塞在這一欄，
+      // 第一百零四輪：其他訊息（typeid 11）依標題給建議去處（scripts/lib/notice-routes.mjs）。舊站把徵才結果、年度作業手冊、補助申請說明都塞在這一欄，
       // 新站讀者會去徵才、文件庫、申請專區找；留在 /notices/ 的只有民調、服務異動、法定公告、結果名單與分不出來的
       if (!isLetter && (bt?.newsType ?? 'other') === 'other') {
         const route = routeOtherNotice(title);

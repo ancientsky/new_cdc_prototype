@@ -283,7 +283,7 @@ qsa('[data-tabs]').forEach((box) => {
   // 第七十一輪（4.4）：容器帶 data-tabs-pro="<tab id>" 時，專業版視角（html[data-view="pro"]）預設選那個 tab（疾病索引：法定類別）；
   // 依 id 找、不寫死順序，tab 增減不必改這裡。找不到就退回第一個。無 JS 時 CSS 讓全部 panel 展開，不受影響。
   const proId = root.dataset.view === 'pro' ? box.dataset.tabsPro : '';
-  // 第一百零三輪：容器帶 data-tabs-remember="<key>" 時記住上次選的 tab（localStorage，只存 tab id，不含個資）。
+  // 第一百零四輪：容器帶 data-tabs-remember="<key>" 時記住上次選的 tab（localStorage，只存 tab id，不含個資）。
   // 首頁「最新消息」：記者回來直接看到新聞稿、醫師直接看到通函；沒選過才用專業版預設，再沒有就第一個。
   const memKey = box.dataset.tabsRemember ? `cdc.tab.${box.dataset.tabsRemember}` : '';
   let remembered = '';
@@ -319,7 +319,7 @@ document.addEventListener('click', (e) => {
   filterState.set(id, st);
   qsa('button[data-v]', bar).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   applyFilter(id);
-  // 第一百零三輪：篩選列帶 data-param 時同步到網址（/news/?type=letter），重新整理、分享、上一頁都停在同一類
+  // 第一百零四輪：篩選列帶 data-param 時同步到網址（/news/?type=letter），重新整理、分享、上一頁都停在同一類
   if (bar.dataset.param) {
     const u = new URL(location.href);
     if (b.dataset.v) u.searchParams.set(bar.dataset.param, b.dataset.v); else u.searchParams.delete(bar.dataset.param);

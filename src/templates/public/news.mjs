@@ -6,7 +6,7 @@ import { ldFor, breadcrumb, pageHead, sectionHead, provenance, alerts, pageData,
 import { pick, langAttr, shownNote, zhText } from './_listing.mjs';
 import { kindOf, dedupeClarifications, KIND_FEED, KIND_PARAM } from '../../client/news-kinds.js';
 
-// 第一百零三輪：分類規則搬到 src/client/news-kinds.js（首頁頁籤、RSS、這裡共用）
+// 第一百零四輪：分類規則搬到 src/client/news-kinds.js（首頁頁籤、RSS、這裡共用）
 export { kindOf };
 const KINDS = ['press', 'letter', 'clarification', 'other'];
 
@@ -17,11 +17,11 @@ export function meta(ctx, props = {}) {
 
 function listPage(ctx) {
   const { site, t, fmtDate } = ctx;
-  // 第一百零三輪：新聞型澄清稿與澄清專區同一件事時只列一次（以前「澄清 (11)」其中 2 則是重複）
+  // 第一百零四輪：新聞型澄清稿與澄清專區同一件事時只列一次（以前「澄清 (11)」其中 2 則是重複）
   const items = dedupeClarifications([...publishedOf(site, 'news').filter((n) => !isNotice(n)), ...publishedOf(site, 'clarifications')]).sort(byDateDesc);
   const years = [...new Set(items.map((n) => n.publishedAt.slice(0, 4)))].sort().reverse();
   const count = (k) => items.filter((n) => kindOf(n) === k).length;
-  // 第一百零三輪：每一類都有自己的 RSS（對應舊站三個獨立頻道）；類型篩選同步到網址 ?type=，可分享、加書籤、從首頁頁籤直接帶過來
+  // 第一百零四輪：每一類都有自己的 RSS（對應舊站三個獨立頻道）；類型篩選同步到網址 ?type=，可分享、加書籤、從首頁頁籤直接帶過來
   const feed = (k) => ctx.url(KIND_FEED[k], { noLang: true });
   return html`${pageHead(ctx, { trail: [{ label: t('nav.news') }], h1: t('nav.news'), lead: t('news.lead'), actions: html`<a class="c-btn c-btn--ghost c-btn--sm" href="${feed('all')}">RSS</a> <a class="c-btn c-btn--ghost c-btn--sm" href="${ctx.url('/v1/news.json', { noLang: true })}">JSON API</a>` })}
 <p class="c-note c-note--inline">${t('news.notices.hint')} <a href="${ctx.url('/notices/')}">${t('notices.title')} →</a></p>

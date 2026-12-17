@@ -253,8 +253,8 @@ export const ENDPOINTS = [
 
 const FEEDS = [
   ['/feeds/news.xml', '新聞稿＋致醫界通函＋澄清稿合併 RSS 2.0（guid＝內容 id；category 第一個為 press／letter／clarification）'],
-  ['/feeds/press.xml', '新聞稿 RSS 2.0（第一百零三輪；最新 20 則，description 為全文 HTML，結構比照現行官網新聞稿頻道，舊網址 301 到這裡）'],
-  ['/feeds/letters.xml', '致醫界通函 RSS 2.0（第一百零三輪；最新 20 則，description 為全文 HTML，結構比照現行官網致醫界通函頻道，舊網址 301 到這裡）'],
+  ['/feeds/press.xml', '新聞稿 RSS 2.0（第一百零四輪；最新 20 則，description 為全文 HTML，結構比照現行官網新聞稿頻道，舊網址 301 到這裡）'],
+  ['/feeds/letters.xml', '致醫界通函 RSS 2.0（第一百零四輪；最新 20 則，description 為全文 HTML，結構比照現行官網致醫界通函頻道，舊網址 301 到這裡）'],
   ['/feeds/documents.xml', '文件版本異動 RSS 2.0'],
   ['/feeds/situation.xml', '疫情發布 RSS 2.0'],
   ['/feeds/publications.xml', '出版品 RSS 2.0（疫情報導卷期、年報、手冊）'],
