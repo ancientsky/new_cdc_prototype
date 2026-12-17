@@ -3371,3 +3371,12 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **RSS**：`feeds/press.xml`、`feeds/letters.xml`（舊站形狀，與澄清專區共用 `legacyShapedFeed`）；舊網址各自 301 到同類頻道（`LEGACY_RSS` 與 `legacy-services.json` 同步）；`feeds/news.xml` 只收三類。不進 `feedCatalog`（Email 主題不變）。
 - **其他訊息**：`scripts/lib/notice-routes.mjs` 依標題分流（徵才→/careers/、年度手冊→/documents/、補助→/apply/、意見徵求→/procurement/、研習→/pro/、活動→/campaigns/、戰報→/publications/；民調、服務異動、法定公告、得獎名單留 /notices/）。舊站匯入對 typeid 11 出 `other-route` 問題；`/notices/` 列出去處對照。以 184 則真實標題驗證（`tests/fixtures/legacy-other-notices-2026-12-17.json`）。
 - 詳見 docs/news-and-notices.md。
+
+## 106. 第一百零六輪：國內桌機排程直連採購網（2026-12-18）
+
+- **問題**：採購網擋境外連線，GitHub Actions 只能讀官網 PDF（§103）；正式主機到位前，Yulun 想先用自己的 Ubuntu 桌機（國內）讓原型讀採購網。
+- **決定**：`scripts/local/cdc-tender-sync.sh` ＋ systemd 使用者計時器（`install-tender-sync.sh`）。桌機跑**同一支** `fetch-data.mjs --tenders`（來源 `auto`），只把 `data/snapshots/pcc-tenders.json` 用部署金鑰推回 `main`——沿用快照回寫「只有快照、用部署金鑰」的權限邊界（deploy §41），不新增寫入路徑或內容寫入權。
+- **兩邊不互蓋**：`syncTenders` 在來源 `cdc-pdf` 時，若快照是 36 小時內的直連資料就不覆寫（`PCC_FRESH_HOURS`）；桌機每 12 小時至少推一次讓資料保持新鮮。桌機停機超過 36 小時，GitHub 自動回到官網 PDF。
+- **實測更正**：沙箱取得了採購網查詢結果頁（文字列印頁仍被擋），列表連結是 `tpam?pk=`、案名由腳本畫出；`parsePccList` 依真實頁面改寫（fixture `pcc-list.html`），同案號去重 `latestPerTender`，查詢結束日用台灣日期。
+- 詳見 docs/tender-sync.md §8。
+

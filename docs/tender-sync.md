@@ -35,7 +35,7 @@
 | 來源（`TENDER_SYNC_SOURCE`） | 怎麼抓 | 什麼時候用 |
 | --- | --- | --- |
 | `cdc-pdf`（預設） | 官網採購公告列表 → 每則 PDF → pdf.js 抽文字 | **過渡期**：秘書室還在官網貼 PDF。原型沙箱與 GitHub Actions 都連得到 www.cdc.gov.tw，已用 12/17 的 6 案實測 |
-| `pcc` | 採購網依機關名稱、近 30 天公告日查詢 → 每案文字列印頁 → 去 HTML 標籤 | **正式上線**：之後秘書室不必再列印 PDF。解析器相同，但查詢結果頁版面**未經實測**（原型沙箱連不到採購網，見 §6） |
+| `pcc` | 採購網依機關名稱、近 30 天公告日查詢 → 每案文字列印頁 → 去 HTML 標籤 | **正式上線**：之後秘書室不必再列印 PDF。查詢結果頁已依 2026-12-17 實際頁面寫測試（§8.6）；文字列印頁從境外被擋，由**國內桌機排程**（§8）或國內主機執行 |
 | `auto` | 先試 `pcc`，失敗或 0 筆退回 `cdc-pdf` | 兩條都開放時的過渡設定 |
 
 **為什麼解析「文字列印」而不是一般網頁版面**：文字列印頁是採購網給人存檔用的固定格式，欄位名稱就是法定公告欄位，版面改版機率最低；而且兩條來源能共用解析器與測試，換來源時不必重寫。
@@ -92,7 +92,7 @@ node scripts/fetch-data.mjs --tenders --dry           # 只抓、只印結果，
 
 ## 6. 還沒做、要確認的事
 
-1. **採購網只接受國內連線（2026-12-17 實測）**：用境外雲端瀏覽器開 Yulun 提供的查詢網址，採購網自己的防火牆回「Web Page Blocked」（附 Attack ID），不是本專案網路白名單的問題。GitHub Actions 的執行主機也在境外，所以**原型（GitHub Pages）只能繼續讀官網 PDF**。正式環境在機關內網或 Azure 台灣區時設 `TENDER_SYNC_SOURCE=pcc`（或 `auto`）即可直連，不必再經過 PDF；上線前在那台主機跑一次 `TENDER_SYNC_SOURCE=pcc node scripts/fetch-data.mjs --tenders --dry` 確認列表頁版面（列表只認 `pkPmsMain=` 網址樣式，細節頁去標籤後走同一支解析器）。採購網若再有驗證碼或流量限制，改用工程會的資料交換或政府資料開放平臺的採購資料集，不繞過。
+1. **採購網擋境外連線（2026-12-17 實測，第一百零六輪更正）**：境外雲端瀏覽器開查詢網址被採購網防火牆擋下（「Web Page Blocked」）；原型沙箱可以取得**查詢結果列表頁**，但**每案的文字列印頁**同樣被擋。GitHub Actions 的主機在境外，所以 GitHub 上只能讀官網 PDF。解法是在國內的電腦跑排程（§8），或正式環境放在機關內網／Azure 台灣區時設 `TENDER_SYNC_SOURCE=pcc`（或 `auto`）。被擋時不換 User-Agent、不改連線方式繞過；採購網若再加驗證碼或流量限制，改用工程會的資料交換或政府資料開放平臺的採購資料集。
 2. **決標公告**：目前只同步招標公告；決標仍由秘書室在手動檔補 `award`（決標逾期待辦照舊）。採購網的決標公告也有文字列印版，日後可用同一支解析器補上。
 3. **示意資料已移除（第一百零三輪）**：`content/tenders/` 原有 8 筆示意標案（案號 CDC-115-…）已移到 `tests/fixtures/tenders-demo/`，網站上只剩採購網同步的真實標案。測試透過 `CDC_TEST_TENDERS_DIR`（`tests/pin-env.mjs` 自動設定）載入它們，所以決標、流標、異動、決標逾期待辦、後台編輯表單與閘道的測試仍有覆蓋。舊站採購欄目移轉清單（`content/migration/procurement.json`）改為依實際讀到的列表撰寫，不再指向示意標案；評估題 NC005 改問真實標案的截止日。
 4. **示範時鐘**：同步案件的公告日是真實日期，可能晚於示範日（`DEMO_TODAY`），仍照常顯示。
@@ -102,3 +102,80 @@ node scripts/fetch-data.mjs --tenders --dry           # 只抓、只印結果，
 - **pdf.js 抽出的字不一定是一般漢字**：這批 PDF 的「文、日、金、人」是康熙部首（U+2F00 區），「民」是部首補充（U+2EA0），肉眼一樣，但「[預算⾦額]」比對不到「預算金額」。修法是只把這兩個區段換回一般漢字（`normalizeCjk`）；**不要對整段做 NFKC**，那會把全形「，（）：」也換成半形，中文排版變難看。pdftotext 抽同一份 PDF 沒有這個問題，所以換抽取工具時要重跑測試。
 - **同一份公告，兩條來源，一支解析器**：先找出「PDF 其實是哪一頁的列印」，就不必為 PDF 另寫版面還原；正式上線換來源時，測試與欄位對應都不用動。
 - **原文要保留、結構化欄位要守規則**：公告原文本來就公開承辦人姓氏與信箱，但本站結構化資料比照手動建檔不放姓名；附加說明遮蔽後保留，完整原文以採購網為準。
+
+## 8. 在自己的 Ubuntu 桌機排程直連採購網（第一百零六輪）
+
+> 給誰看：想在正式主機到位前，先用國內的電腦讓原型讀採購網的同事（Yulun 用 Ubuntu 26.04 桌機）。
+
+### 8.1 它做什麼
+
+`scripts/local/cdc-tender-sync.sh` 每兩小時（07:10–21:10）執行一次：
+
+1. 在專用資料夾 `~/.local/share/cdc-tender-sync/repo` 對齊 GitHub 上最新的 `main`（第一次會 clone；這個資料夾只給排程用，不要在裡面改東西）。
+2. `package-lock.json` 變了才 `npm ci --ignore-scripts`。
+3. 跑同一支同步程式 `node scripts/fetch-data.mjs --tenders`，來源預設 `auto`：先直連採購網，失敗或 0 筆再讀官網 PDF。
+4. 只有 `data/snapshots/pcc-tenders.json` 有變（案件資料變了，或直連資料超過 12 小時沒推）才 commit，用部署金鑰推回 `main`；別的檔案被動到就整批放棄。推送被拒（`main` 剛好有新 commit）會對齊後重跑，最多三次。
+5. 失敗跳桌面通知；紀錄在 `~/.local/state/cdc-tender-sync/sync.log` 與 `journalctl --user -u cdc-tender-sync`，採購網原始頁面存在同一層的 `debug/`。
+
+GitHub 上每次建置仍會跑 `--tenders`（來源 `cdc-pdf`），但**快照是 36 小時內的直連資料時就不覆寫**（`PCC_FRESH_HOURS`，環境變數 `TENDER_SYNC_PCC_FRESH_HOURS` 可調，0 表示關掉）。桌機關機超過 36 小時，GitHub 自動改回讀官網 PDF，不會停在舊資料。
+
+**需要**：Node.js 22.13 以上（建議 26）、git、systemd（Ubuntu 桌面版都有）。Ubuntu 套件庫的 `nodejs` 若版本不夠，用 NodeSource 或 nvm 安裝；安裝程式會檢查版本。
+
+### 8.2 安裝
+
+```bash
+git clone https://github.com/ancientsky/new_cdc_prototype.git
+cd new_cdc_prototype
+bash scripts/local/install-tender-sync.sh
+```
+
+安裝程式（不需要 sudo，可重複執行）會：把執行程式複製到 `~/.local/bin/cdc-tender-sync`、建立設定檔 `~/.config/cdc-tender-sync/env`（預設 `PUSH=no`）、產生一把部署金鑰、建立並啟用 systemd 使用者計時器 `cdc-tender-sync.timer`。已有的設定檔與金鑰不會被覆寫。
+
+裝好後先手動試一次（只抓、只印，不寫檔不推送）：
+
+```bash
+~/.local/bin/cdc-tender-sync --dry
+```
+
+看到「✓ 採購公告同步（pcc）：列表 N 則…」就表示直連成功；如果是「（cdc-pdf）」代表採購網沒抓到、退回官網 PDF，原因在上面幾行，原始頁面在 `~/.local/state/cdc-tender-sync/debug/`。
+
+### 8.3 讓它推回 GitHub
+
+1. 到 repo 的 Settings → Deploy keys → Add deploy key（安裝程式會印出網址與公鑰）：Title 填「desktop tender sync」，貼上 `~/.config/cdc-tender-sync/deploy_key.pub`，勾 **Allow write access**。
+2. 把 `~/.config/cdc-tender-sync/env` 的 `PUSH=no` 改成 `PUSH=yes`。下一次排程就會推。
+3. 想登出後也照跑：`sudo loginctl enable-linger $USER`（只要做一次）。
+
+**為什麼用部署金鑰而不是個人帳號**：`main` 的規則集只准經 PR 合併，繞過名單只有部署金鑰（deploy §29、§41）。部署金鑰只對這一個 repo 有效，隨時可以在 Deploy keys 頁刪掉，不會碰到個人帳號的其他權限。代價：規則集是「所有有寫入權的部署金鑰」都能繞過，所以多一把就多一個能直推 `main` 的鑰匙——私鑰只放在這台桌機（權限 600），換電腦或不用了就把 Deploy keys 上那把刪掉。也可以維持 `PUSH=no`：排程照跑、只在本機留結果，不推。
+
+**排程跑的是 `main` 上的程式**：和 GitHub Actions 一樣，合併進 `main` 的程式會在這台桌機執行（`npm ci` 不跑套件安裝腳本）。持有金鑰的執行程式是安裝時複製的那份，不會隨 `main` 自動更新；改了腳本要重新跑一次安裝程式。
+
+### 8.4 常用指令
+
+```bash
+systemctl --user list-timers cdc-tender-sync.timer   # 下次什麼時候跑
+systemctl --user start cdc-tender-sync.service       # 現在跑一次
+journalctl --user -u cdc-tender-sync -n 50           # 最近的紀錄
+bash scripts/local/install-tender-sync.sh --uninstall # 移除（保留設定、金鑰、紀錄）
+```
+
+設定檔可調：`TENDER_SYNC_SOURCE`（auto／pcc／cdc-pdf）、`PUSH`、`HEARTBEAT_HOURS`（資料沒變時多久仍推一次，預設 12；要小於 GitHub 端的 36 小時）、`NOTIFY`。時間表改 `~/.config/systemd/user/cdc-tender-sync.timer` 的 `OnCalendar` 後執行 `systemctl --user daemon-reload`。
+
+### 8.5 沒有 systemd 的電腦
+
+用 cron：`crontab -e` 加一行 `10 7-21/2 * * * $HOME/.local/bin/cdc-tender-sync >/dev/null 2>&1`（先跑一次安裝程式取得設定檔與金鑰，再 `systemctl --user disable --now cdc-tender-sync.timer` 或忽略它的錯誤訊息）。
+
+### 8.6 採購網列表頁實際長相（2026-12-17）
+
+- 結果表格是 `table#tpam`，每列連到 `/prkms/urlSelector/common/tpam?pk=<base64>`，**不是**原本假設的 `pkPmsMain=`；這個 `pk` 與文字列印頁的 `pkPmsMain` 是同一個值（官網 6 份 PDF 頁尾印的網址逐一比對相同），所以照樣組出 `searchTenderDetail?pkPmsMain=…&method=text`。
+- 案名不在 HTML 文字裡，而是頁面腳本 `pageCode2Img("案名")` 畫成圖；解析器從腳本參數取案名，只用於紀錄，完整欄位仍以文字列印頁為準。
+- 列表另有「傳輸次數」（第幾次公告，更正會加 1）、公告日、截止投標日、預算。同一次查詢同案號出現多次時只留公告日最新的一筆（`latestPerTender`），避免列表順序讓舊公告蓋掉更正。
+- 查詢的結束日用**台灣日期**（`taipeiDate`）：早上 7 點跑時 UTC 還是前一天。
+- 當天採購網列出 **8 案**，官網 PDF 只有 6 案（YJ115084、YJ115090 兩案在 12/18 公告、官網還沒貼）——這正是直連的好處：不必等秘書室列印。
+- 列表有回應但一筆案件連結都沒有、也沒有「查無資料」字樣 ⇒ 視為被擋或改版，整次失敗、沿用舊快照，並把原始頁面存在除錯資料夾。
+
+### 8.7 學到的事
+
+- **先在境外試到的是「部分被擋」**：列表頁過得了、每案頁面被擋，同一個網站不同路徑的防火牆規則不同。只看列表頁會誤以為直連可行；只看雲端瀏覽器會誤以為全擋。結論以「真正要抓的那一頁」為準。
+- **排程程式只准動一個檔**：持有能直推 `main` 的金鑰，所以推送前檢查工作目錄只有快照變更，任何意外變更都整批放棄；不用 `git add -A`、不強制推送。
+- **資料沒變就不推**：每兩小時一次 commit 會觸發每次重新部署、灌滿歷史；只有案件資料變了才推，另外每 12 小時推一次「定時確認」讓 GitHub 知道直連資料仍新鮮（36 小時內不被官網 PDF 覆寫）。
+

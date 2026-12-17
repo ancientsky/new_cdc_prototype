@@ -26,7 +26,7 @@
 | [assets-policy.md](assets-policy.md) | 附件、圖片、資料檔放哪裡、怎麼命名、建置時檢查什麼，PDF 可及性與下架 |
 | [pdf-ingest.md](pdf-ingest.md) | PDF 怎麼轉成分章、帶頁碼的機讀版，讓智慧問答查得到也引用得到 |
 | [news-and-notices.md](news-and-notices.md) | 首頁最新消息怎麼排（頁籤、記住選擇）、新聞稿／通函／澄清各自的 RSS 與舊網址、舊站「其他訊息」184 則逐類搬到哪 |
-| [tender-sync.md](tender-sync.md) | 採購公告每天自動從政府電子採購網（過渡期讀官網 PDF）同步、排成好讀的標案頁 |
+| [tender-sync.md](tender-sync.md) | 採購公告每天自動從政府電子採購網（過渡期讀官網 PDF）同步、排成好讀的標案頁；§8 在國內桌機排程直連採購網 |
 | [media-ai-assist.md](media-ai-assist.md) | 影音上架自動取得逐字稿（字幕檔、YouTube、影片聽寫）與摘要；上傳圖片的模型建議替代文字；資訊室要設定的服務 |
 | [bulletin.md](bulletin.md) | 《疫情報導》改成 MMWR 式全文閱讀：資料模型、卷期目錄、上傳 PDF 自動帶入 |
 | [immunization-ia.md](immunization-ia.md) | 預防接種專區：官網分類子項對應到新站型別的對照與承辦人待辦 |
