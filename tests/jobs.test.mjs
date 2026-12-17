@@ -243,7 +243,14 @@ test('redirects：舊 /news/{slug}/ → /careers/{slug}/、/procurement/{slug}/�
   const lists = site.migration.lists.filter((l) => ['migration.careers', 'migration.procurement'].includes(l.id));
   assert.equal(lists.length, 2);
   assert.equal(lists.find((l) => l.id === 'migration.careers').owner, 'unit.personnel'); assert.equal(lists.find((l) => l.id === 'migration.procurement').owner, 'unit.secretariat');
-  for (const l of lists) { assert.equal(l.scope.kind, 'category'); assert.ok(l.items.length >= 6 && l.items.length <= 8); assert.ok(l.items.every((i) => i.verified === false)); assert.ok(l.legacyRoot.startsWith('https://www.cdc.gov.tw/Category/List/')); }
+  for (const l of lists) assert.equal(l.scope.kind, 'category');
+  const careers = lists.find((l) => l.id === 'migration.careers');
+  assert.ok(careers.items.length >= 6 && careers.items.length <= 8); assert.ok(careers.items.every((i) => i.verified === false)); assert.ok(careers.legacyRoot.startsWith('https://www.cdc.gov.tw/Category/List/'));
+  // 第一百零三輪：採購欄目依實際讀到的舊站列表改寫——各案 PDF 由採購網同步取代、不逐頁對照（示意標案已移除）
+  const proc = lists.find((l) => l.id === 'migration.procurement');
+  assert.equal(proc.legacyRoot, 'https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw');
+  assert.ok(proc.items.some((i) => i.key === 'tender-pdf-notices' && i.verified === true && i.status === 'dropped'));
+  assert.ok(proc.items.every((i) => !String(i.target ?? '').startsWith('tender.')), '不再指向示意標案');
   assert.ok(byId('job.2026-08-10-system-analyst').gov.legacy?.count >= 2);
 });
 
