@@ -1,19 +1,265 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-16T02:12:20.822Z",
-    "dataDate": "2026-12-15",
+    "fetchedAt": "2026-12-17T05:31:21.570Z",
+    "dataDate": "2026-12-16",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
     "count": 75,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-16T02:12:20.822Z",
+    "importedAt": "2026-12-17T05:31:21.570Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-16T08:02:50+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-16T08:02:50+08:00",
+      "expires": "2027-03-16T08:02:50+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-漢他病毒症候群",
+      "description": "泛美衛⽣組織(PAHO)於12/11發布美洲區流⾏病學警⽰，今年截⾄第48週共計10國報告確定病例，累計265例確定病例、76例死亡，多數病例集中於南錐地區(Southern Cone)。有2個國家的病例數較前⼀年增加，分別為阿根廷今年截⾄第47週累計69例確定病例，⾼於2024-25累計65例；智利今年截⾄第47週累計60例確定病例，⾼於去年全年44例。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=SfMksRyx9LoNBn8VHT8T-Q",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "漢他病毒症候群",
+      "areaDesc": "阿根廷,智利",
+      "areaDesc_EN": "Argentina,Chile",
+      "circle": "-35.17,-65.91",
+      "ISO3166": "AR,CL",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "漢他病毒症候群",
+      "Country": "阿根廷,智利",
+      "CountryEn": "Argentina,Chile",
+      "ISO2": "AR",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-16",
+      "Summary": "泛美衛⽣組織(PAHO)於12/11發布美洲區流⾏病學警⽰，今年截⾄第48週共計10國報告確定病例，累計265例確定病例、76例死亡，多數病例集中於南錐地區(Southern Cone)。有2個國家的病例數較前⼀年增加，分別為阿根廷今年截⾄第47週累計69例確定病例，⾼於2024-25累計65例；智利今年截⾄第47週累計60例確定病例，⾼於去年全年44例。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=SfMksRyx9LoNBn8VHT8T-Q",
+      "id": "SfMksRyx9LoNBn8VHT8T-Q",
+      "status": "published",
+      "areas": [
+        {
+          "country": "阿根廷",
+          "countryEn": "Argentina",
+          "iso2": "AR"
+        },
+        {
+          "country": "智利",
+          "countryEn": "Chile",
+          "iso2": "CL"
+        }
+      ],
+      "iso2s": [
+        "AR",
+        "CL"
+      ],
+      "body": "泛美衛⽣組織(PAHO)於12/11發布美洲區流⾏病學警⽰，今年截⾄第48週共計10國報告確定病例，累計265例確定病例、76例死亡，多數病例集中於南錐地區(Southern Cone)。有2個國家的病例數較前⼀年增加，分別為阿根廷今年截⾄第47週累計69例確定病例，⾼於2024-25累計65例；智利今年截⾄第47週累計60例確定病例，⾼於去年全年44例。",
+      "diseaseId": "disease.hantavirus",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-17T05:31:21.570Z",
+        "by": "ci",
+        "hash": "fkwsqbu54y"
+      }
+    },
+    {
+      "sent": "2026-12-16T08:01:12+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-16T08:01:12+08:00",
+      "expires": "2027-03-16T08:01:12+08:00",
+      "senderName": "疾病管制署",
+      "headline": "法國-⽩喉",
+      "description": "法國於12/5報告⾥爾(Lille)1例幼童確定病例，經擴⼤篩檢後，於同住家⼈中檢出2例無症狀者，包含1例成⼈及1例兒童。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=TeJ9nIVspN9E2h2Smi4rFw",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "白喉",
+      "areaDesc": "法國",
+      "areaDesc_EN": "France",
+      "circle": "46.67,2.46",
+      "ISO3166": "FR",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "白喉",
+      "Country": "法國",
+      "CountryEn": "France",
+      "ISO2": "FR",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-16",
+      "Summary": "法國於12/5報告⾥爾(Lille)1例幼童確定病例，經擴⼤篩檢後，於同住家⼈中檢出2例無症狀者，包含1例成⼈及1例兒童。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=TeJ9nIVspN9E2h2Smi4rFw",
+      "id": "TeJ9nIVspN9E2h2Smi4rFw",
+      "status": "published",
+      "areas": [
+        {
+          "country": "法國",
+          "countryEn": "France",
+          "iso2": "FR"
+        }
+      ],
+      "iso2s": [
+        "FR"
+      ],
+      "body": "法國於12/5報告⾥爾(Lille)1例幼童確定病例，經擴⼤篩檢後，於同住家⼈中檢出2例無症狀者，包含1例成⼈及1例兒童。",
+      "diseaseId": "disease.diphtheria",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-17T05:31:21.570Z",
+        "by": "ci",
+        "hash": "b619ykqh7u"
+      }
+    },
+    {
+      "sent": "2026-12-16T07:56:53+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-16T07:56:53+08:00",
+      "expires": "2027-03-16T07:56:53+08:00",
+      "senderName": "疾病管制署",
+      "headline": "美洲-⿇疹",
+      "description": "  \r美洲區疫情持續，今年第1‒47週共17個國家/地區報告60,752例確定病例、90例死亡，致死率(CFR)0.15%，其中以⽠地⾺拉34,949例為多，其次為墨西哥14,167例、美國6,943例、秘魯3,232例及加拿⼤1,128例。最近2週(第45‒46週)新增963例，其中以美國780例為多。泛美衛⽣組織(PAHO)提醒，年底假期⼈⼝移動頻繁、聚會增加，可能使疫情擴散⾄其他地區，或增加境外移⼊⾵險。 \r美國俄亥俄州於12/13宣布該州⾸例⿇疹相關死亡案例，為⾱恩郡(Wayne County)1例未接種疫苗之17歲青少年，該州今年截⾄12/10累計495例確定病例，其中50例住院，為1990年(549例)以來最⾼。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=psbX7f6mCvnXYTj0h88KPQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "麻疹",
+      "areaDesc": "加拿大,瓜地馬拉,墨西哥,秘魯,美國",
+      "areaDesc_EN": "Canada,Guatemala,Mexico,Peru,USA",
+      "circle": "54.77,-104.76",
+      "ISO3166": "CA,GT,MX,PE,US",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "麻疹",
+      "Country": "加拿大,瓜地馬拉,墨西哥,秘魯,美國",
+      "CountryEn": "Canada,Guatemala,Mexico,Peru,USA",
+      "ISO2": "CA",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-16",
+      "Summary": "  \r美洲區疫情持續，今年第1‒47週共17個國家/地區報告60,752例確定病例、90例死亡，致死率(CFR)0.15%，其中以⽠地⾺拉34,949例為多，其次為墨西哥14,167例、美國6,943例、秘魯3,232例及加拿⼤1,128例。最近2週(第45‒46週)新增963例，其中以美國780例為多。泛美衛⽣組織(PAHO)提醒，年底假期⼈⼝移動頻繁、聚會增加，可能使疫情擴散⾄其他地區，或增加境外移⼊⾵險。 \r美國俄亥俄州於12/13宣布該州⾸例⿇疹相關死亡案例，為⾱恩郡(Wayne County)1例未接種疫苗之17歲青少年，該州今年截⾄12/10累計495例確定病例，其中50例住院，為1990年(549例)以來最⾼。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=psbX7f6mCvnXYTj0h88KPQ",
+      "id": "psbX7f6mCvnXYTj0h88KPQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "加拿大",
+          "countryEn": "Canada",
+          "iso2": "CA"
+        },
+        {
+          "country": "瓜地馬拉",
+          "countryEn": "Guatemala",
+          "iso2": "GT"
+        },
+        {
+          "country": "墨西哥",
+          "countryEn": "Mexico",
+          "iso2": "MX"
+        },
+        {
+          "country": "秘魯",
+          "countryEn": "Peru",
+          "iso2": "PE"
+        },
+        {
+          "country": "美國",
+          "countryEn": "USA",
+          "iso2": "US"
+        }
+      ],
+      "iso2s": [
+        "CA",
+        "GT",
+        "MX",
+        "PE",
+        "US"
+      ],
+      "body": "美洲區疫情持續，今年第1‒47週共17個國家/地區報告60,752例確定病例、90例死亡，致死率(CFR)0.15%，其中以⽠地⾺拉34,949例為多，其次為墨西哥14,167例、美國6,943例、秘魯3,232例及加拿⼤1,128例。最近2週(第45‒46週)新增963例，其中以美國780例為多。泛美衛⽣組織(PAHO)提醒，年底假期⼈⼝移動頻繁、聚會增加，可能使疫情擴散⾄其他地區，或增加境外移⼊⾵險。\n美國俄亥俄州於12/13宣布該州⾸例⿇疹相關死亡案例，為⾱恩郡(Wayne County)1例未接種疫苗之17歲青少年，該州今年截⾄12/10累計495例確定病例，其中50例住院，為1990年(549例)以來最⾼。",
+      "diseaseId": "disease.measles",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-17T05:31:21.570Z",
+        "by": "ci",
+        "hash": "1s07rnxyo31"
+      }
+    },
+    {
+      "sent": "2026-12-16T07:53:21+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-16T07:53:21+08:00",
+      "expires": "2027-03-16T07:53:21+08:00",
+      "senderName": "疾病管制署",
+      "headline": "⽇本/韓國/歐洲-流感",
+      "description": "  \r⽇本疫情持續上升，今年第49週(11/30-12/6)定醫平均報告22.63例，⾼於上週15.74例，低於去年同期(38.51例)，病例數最⾼之前三個⾏政區為⻑野縣(50.98例)、埼⽟縣(37.59例)及⼭梨縣(34.09例)，全國有45(/47)個⾏政區之病例數較上週增加。另定醫於今年第49週報告住院2,854例，較上週(2,189例)增加，其中以70歲以上⻑者(1,687例)佔59.1%為主。 \r韓國疫情持續上升，第49週類流感⾨診就診率為每千名⾨診病⼈54.1例，⾼於上週48.2例，以7-12歲族群為多(125.9例)，流⾏型別以A(H1N1)為主。 \r英國第49週陽性率為26.4%，較上週(24.2%)上升，每10萬⼈住院率為14.93例，亦較上週(12.72例)上升。UKHSA \r歐洲區疫情上升，第49週定點樣本陽性率14.8%，歐洲疾病預防控制中(ECDC)於12/14提醒⺠眾和醫療專業⼈員需採取預防措施，以減少傳播。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=mo14lc6XAUtAJG0Pk0T7ZQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "流感併發重症",
+      "areaDesc": "日本,韓國,英國",
+      "areaDesc_EN": "Japan,Korea(South Korea),United Kingdom of Great Britain and Northern Ireland",
+      "circle": "34.30,138.51",
+      "ISO3166": "JP,KR,GB",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "流感併發重症",
+      "Country": "日本,韓國,英國",
+      "CountryEn": "Japan,Korea(South Korea),United Kingdom of Great Britain and Northern Ireland",
+      "ISO2": "JP",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-16",
+      "Summary": "  \r⽇本疫情持續上升，今年第49週(11/30-12/6)定醫平均報告22.63例，⾼於上週15.74例，低於去年同期(38.51例)，病例數最⾼之前三個⾏政區為⻑野縣(50.98例)、埼⽟縣(37.59例)及⼭梨縣(34.09例)，全國有45(/47)個⾏政區之病例數較上週增加。另定醫於今年第49週報告住院2,854例，較上週(2,189例)增加，其中以70歲以上⻑者(1,687例)佔59.1%為主。 \r韓國疫情持續上升，第49週類流感⾨診就診率為每千名⾨診病⼈54.1例，⾼於上週48.2例，以7-12歲族群為多(125.9例)，流⾏型別以A(H1N1)為主。 \r英國第49週陽性率為26.4%，較上週(24.2%)上升，每10萬⼈住院率為14.93例，亦較上週(12.72例)上升。UKHSA \r歐洲區疫情上升，第49週定點樣本陽性率14.8%，歐洲疾病預防控制中(ECDC)於12/14提醒⺠眾和醫療專業⼈員需採取預防措施，以減少傳播。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=mo14lc6XAUtAJG0Pk0T7ZQ",
+      "id": "mo14lc6XAUtAJG0Pk0T7ZQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "日本",
+          "countryEn": "Japan",
+          "iso2": "JP"
+        },
+        {
+          "country": "韓國",
+          "countryEn": "Korea(South Korea)",
+          "iso2": "KR"
+        },
+        {
+          "country": "英國",
+          "countryEn": "United Kingdom of Great Britain and Northern Ireland",
+          "iso2": "GB"
+        }
+      ],
+      "iso2s": [
+        "JP",
+        "KR",
+        "GB"
+      ],
+      "body": "⽇本疫情持續上升，今年第49週(11/30-12/6)定醫平均報告22.63例，⾼於上週15.74例，低於去年同期(38.51例)，病例數最⾼之前三個⾏政區為⻑野縣(50.98例)、埼⽟縣(37.59例)及⼭梨縣(34.09例)，全國有45(/47)個⾏政區之病例數較上週增加。另定醫於今年第49週報告住院2,854例，較上週(2,189例)增加，其中以70歲以上⻑者(1,687例)佔59.1%為主。\n韓國疫情持續上升，第49週類流感⾨診就診率為每千名⾨診病⼈54.1例，⾼於上週48.2例，以7-12歲族群為多(125.9例)，流⾏型別以A(H1N1)為主。\n英國第49週陽性率為26.4%，較上週(24.2%)上升，每10萬⼈住院率為14.93例，亦較上週(12.72例)上升。UKHSA\n歐洲區疫情上升，第49週定點樣本陽性率14.8%，歐洲疾病預防控制中(ECDC)於12/14提醒⺠眾和醫療專業⼈員需採取預防措施，以減少傳播。",
+      "diseaseId": "disease.influenza",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-17T05:31:21.570Z",
+        "by": "ci",
+        "hash": "1n0004dtb26"
+      }
+    },
     {
       "sent": "2026-12-15T08:27:52+08:00",
       "Source": "CDC",
@@ -4259,224 +4505,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "mu0l0w1z5l"
-      }
-    },
-    {
-      "sent": "2026-11-16T08:25:58+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-16T08:25:58+08:00",
-      "expires": "2027-02-16T08:25:58+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-新型A型流感(每週更新)",
-      "description": "  \r⼈類疫情：本週新增1例。全球今年截⾄11/12，累計報告51例，分別為37例H9N2、9例H5N1、3例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄11/15，累計72國家/地區通報4,521起⾼/低病原性禽流感疫情。  \r\r○ 共2國於2026/11/10-13期間報告2起H5(N untyped)疫情，冰島/拉脫維亞各1起。 \r\r○ 共15國於2026/11/7-13期間報告99起H5N1疫情，德國44 起、荷蘭18起、秘魯7起、瑞典/芬蘭/英國各4起、加拿⼤/ 印度/⽴陶宛各3起、奧地利/挪威/⽇本各2起、哥倫⽐亞/愛沙亞/拉脫維亞各1起。 \r\r○ 共1國於2026/11/10期間報告1起H5N5疫情，冰島1起。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=TZetRfKvJEnGCtctwrxt_Q",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "新型A型流感",
-      "areaDesc": null,
-      "areaDesc_EN": null,
-      "circle": null,
-      "ISO3166": null,
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "新型A型流感",
-      "Country": null,
-      "CountryEn": null,
-      "ISO2": null,
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-16",
-      "Summary": "  \r⼈類疫情：本週新增1例。全球今年截⾄11/12，累計報告51例，分別為37例H9N2、9例H5N1、3例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄11/15，累計72國家/地區通報4,521起⾼/低病原性禽流感疫情。  \r\r○ 共2國於2026/11/10-13期間報告2起H5(N untyped)疫情，冰島/拉脫維亞各1起。 \r\r○ 共15國於2026/11/7-13期間報告99起H5N1疫情，德國44 起、荷蘭18起、秘魯7起、瑞典/芬蘭/英國各4起、加拿⼤/ 印度/⽴陶宛各3起、奧地利/挪威/⽇本各2起、哥倫⽐亞/愛沙亞/拉脫維亞各1起。 \r\r○ 共1國於2026/11/10期間報告1起H5N5疫情，冰島1起。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=TZetRfKvJEnGCtctwrxt_Q",
-      "id": "TZetRfKvJEnGCtctwrxt_Q",
-      "status": "published",
-      "areas": [
-        {
-          "country": "全球"
-        }
-      ],
-      "iso2s": [],
-      "body": "⼈類疫情：本週新增1例。全球今年截⾄11/12，累計報告51例，分別為37例H9N2、9例H5N1、3例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。\n禽/動物疫情(WAHIS)：今年截⾄11/15，累計72國家/地區通報4,521起⾼/低病原性禽流感疫情。\n\n○ 共2國於2026/11/10-13期間報告2起H5(N untyped)疫情，冰島/拉脫維亞各1起。\n\n○ 共15國於2026/11/7-13期間報告99起H5N1疫情，德國44 起、荷蘭18起、秘魯7起、瑞典/芬蘭/英國各4起、加拿⼤/ 印度/⽴陶宛各3起、奧地利/挪威/⽇本各2起、哥倫⽐亞/愛沙亞/拉脫維亞各1起。\n\n○ 共1國於2026/11/10期間報告1起H5N5疫情，冰島1起。",
-      "diseaseId": "disease.novel-influenza-a",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "2chq7gngos2"
-      }
-    },
-    {
-      "sent": "2026-11-16T08:24:01+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-16T08:24:01+08:00",
-      "expires": "2027-02-16T08:24:01+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-新冠併發重症(每週更新) ",
-      "description": "  \r全球陽性率於今年第42週(10/19-25)為5.66%，美洲及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以XFG、JN.1、NB.1.8.1、PQ.16.1.1及BA.3.2為主。 \r中國疫情處低點，第45週(11/2-8)⾨急診陽性率為0.8%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第45週陽性率0.19%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(99.9%)為主。 \r韓國疫情下降，第45週陽性率為7.8%，新增196例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Mm_4o47nYFIVHcibM_zj6A",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "新冠併發重症",
-      "areaDesc": "中國大陸,香港特別行政區,韓國",
-      "areaDesc_EN": "China,Hong Kong SAR,Korea(South Korea)",
-      "circle": "34.307144,103.974609",
-      "ISO3166": "CN,HK,KR",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "新冠併發重症",
-      "Country": "中國大陸,香港特別行政區,韓國",
-      "CountryEn": "China,Hong Kong SAR,Korea(South Korea)",
-      "ISO2": "CN",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-16",
-      "Summary": "  \r全球陽性率於今年第42週(10/19-25)為5.66%，美洲及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以XFG、JN.1、NB.1.8.1、PQ.16.1.1及BA.3.2為主。 \r中國疫情處低點，第45週(11/2-8)⾨急診陽性率為0.8%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第45週陽性率0.19%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(99.9%)為主。 \r韓國疫情下降，第45週陽性率為7.8%，新增196例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Mm_4o47nYFIVHcibM_zj6A",
-      "id": "Mm_4o47nYFIVHcibM_zj6A",
-      "status": "published",
-      "areas": [
-        {
-          "country": "中國大陸",
-          "countryEn": "China",
-          "iso2": "CN"
-        },
-        {
-          "country": "香港特別行政區",
-          "countryEn": "Hong Kong SAR",
-          "iso2": "HK"
-        },
-        {
-          "country": "韓國",
-          "countryEn": "Korea(South Korea)",
-          "iso2": "KR"
-        }
-      ],
-      "iso2s": [
-        "CN",
-        "HK",
-        "KR"
-      ],
-      "body": "全球陽性率於今年第42週(10/19-25)為5.66%，美洲及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以XFG、JN.1、NB.1.8.1、PQ.16.1.1及BA.3.2為主。\n中國疫情處低點，第45週(11/2-8)⾨急診陽性率為0.8%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。\n香港疫情處低點，第45週陽性率0.19%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(99.9%)為主。\n韓國疫情下降，第45週陽性率為7.8%，新增196例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。",
-      "diseaseId": "disease.covid-19",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "13c9pi5fx19"
-      }
-    },
-    {
-      "sent": "2026-11-16T08:22:53+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-16T08:22:53+08:00",
-      "expires": "2027-02-16T08:22:53+08:00",
-      "senderName": "疾病管制署",
-      "headline": "剛果⺠主共和國-伊波拉病毒感染",
-      "description": " \r\r剛果⺠主共和國(DRC)持續新增病例，11/12新增57例確定病例，其中34例死亡，發⽣於北基伍省(26例)、伊圖⾥省(25例)、上⾱萊省(4例)及喬波省(2例)。該國迄11/12累計11,254例確定病例(5,505例死亡、3,054例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69.2%及當⽇新增病例數為43.9% ；北基伍省則占當⽇新增病例數為45.6%，致死率為55.3%，⾼於全國平均。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=tceunE4eeGCf83llk2AmDw",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "伊波拉病毒感染",
-      "areaDesc": "剛果民主共和國",
-      "areaDesc_EN": "Congo,Democratic Republic of the",
-      "circle": "-3.07,24.52",
-      "ISO3166": "CD",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "伊波拉病毒感染",
-      "Country": "剛果民主共和國",
-      "CountryEn": "Congo,Democratic Republic of the",
-      "ISO2": "CD",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-16",
-      "Summary": " \r\r剛果⺠主共和國(DRC)持續新增病例，11/12新增57例確定病例，其中34例死亡，發⽣於北基伍省(26例)、伊圖⾥省(25例)、上⾱萊省(4例)及喬波省(2例)。該國迄11/12累計11,254例確定病例(5,505例死亡、3,054例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69.2%及當⽇新增病例數為43.9% ；北基伍省則占當⽇新增病例數為45.6%，致死率為55.3%，⾼於全國平均。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=tceunE4eeGCf83llk2AmDw",
-      "id": "tceunE4eeGCf83llk2AmDw",
-      "status": "published",
-      "areas": [
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        }
-      ],
-      "iso2s": [
-        "CD"
-      ],
-      "body": "剛果⺠主共和國(DRC)持續新增病例，11/12新增57例確定病例，其中34例死亡，發⽣於北基伍省(26例)、伊圖⾥省(25例)、上⾱萊省(4例)及喬波省(2例)。該國迄11/12累計11,254例確定病例(5,505例死亡、3,054例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69.2%及當⽇新增病例數為43.9% ；北基伍省則占當⽇新增病例數為45.6%，致死率為55.3%，⾼於全國平均。",
-      "diseaseId": "disease.ebola",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "19sb03f7l7n"
-      }
-    },
-    {
-      "sent": "2026-11-16T08:21:20+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-16T08:21:20+08:00",
-      "expires": "2027-02-16T08:21:20+08:00",
-      "senderName": "疾病管制署",
-      "headline": "美洲-⿇疹",
-      "description": " \r\r美國今年截⾄11/12累計47個⾏政區報告5,412例確定病例，為去年全年(2,289例確定病例)的2.4倍，據報導，PAHO⿇疹消除審查委員會，將撤銷美國⾃2000年起維持26年的消除認證資，為美洲第2個失去認證的國家(加拿⼤於去年11⽉)，預計11/17公布相關結果報告。該國須阻斷疫情且連續⾄少12個⽉沒有地⽅性傳播，才能恢復相關認證。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=P_WEThPqO0LF-bbf9TRNFg",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "麻疹",
-      "areaDesc": "加拿大,美國",
-      "areaDesc_EN": "Canada,USA",
-      "circle": "54.77,-104.76",
-      "ISO3166": "CA,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "麻疹",
-      "Country": "加拿大,美國",
-      "CountryEn": "Canada,USA",
-      "ISO2": "CA",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-16",
-      "Summary": " \r\r美國今年截⾄11/12累計47個⾏政區報告5,412例確定病例，為去年全年(2,289例確定病例)的2.4倍，據報導，PAHO⿇疹消除審查委員會，將撤銷美國⾃2000年起維持26年的消除認證資，為美洲第2個失去認證的國家(加拿⼤於去年11⽉)，預計11/17公布相關結果報告。該國須阻斷疫情且連續⾄少12個⽉沒有地⽅性傳播，才能恢復相關認證。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=P_WEThPqO0LF-bbf9TRNFg",
-      "id": "P_WEThPqO0LF-bbf9TRNFg",
-      "status": "published",
-      "areas": [
-        {
-          "country": "加拿大",
-          "countryEn": "Canada",
-          "iso2": "CA"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "CA",
-        "US"
-      ],
-      "body": "美國今年截⾄11/12累計47個⾏政區報告5,412例確定病例，為去年全年(2,289例確定病例)的2.4倍，據報導，PAHO⿇疹消除審查委員會，將撤銷美國⾃2000年起維持26年的消除認證資，為美洲第2個失去認證的國家(加拿⼤於去年11⽉)，預計11/17公布相關結果報告。該國須阻斷疫情且連續⾄少12個⽉沒有地⽅性傳播，才能恢復相關認證。",
-      "diseaseId": "disease.measles",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1iloj7hld6u"
       }
     }
   ]

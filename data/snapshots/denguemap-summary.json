@@ -2,62 +2,62 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-16T02:12:20.553Z",
+  "fetchedAt": "2026-12-17T05:31:21.341Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-15T16:53:42Z",
-    "latestOnset": "2026-12-12",
+    "generatedAt": "2026-12-17T00:58:33Z",
+    "latestOnset": "2026-12-14",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-15T16:53:42Z"
+        "fetchedAt": "2026-12-17T00:58:33Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-16",
-    "latestOnset": "2026-12-12",
+    "asOf": "2026-12-17",
+    "latestOnset": "2026-12-14",
     "year": 2026,
     "ytd": {
       "local": 32,
-      "imported": 252
+      "imported": 253
     },
     "last7": {
       "local": 0,
-      "imported": 1
+      "imported": 2
     },
     "last14": {
       "local": 1,
@@ -65,11 +65,11 @@
     },
     "last30": {
       "local": 13,
-      "imported": 23
+      "imported": 24
     },
     "prevYtd": {
       "local": 29,
-      "imported": 245
+      "imported": 247
     },
     "byCounty": {
       "10002": {
@@ -122,7 +122,7 @@
       },
       "63000": {
         "local": 0,
-        "imported": 40
+        "imported": 41
       },
       "64000": {
         "local": 27,
@@ -157,7 +157,7 @@
         2
       ],
       [
-        "10002010",
+        "63000010",
         0,
         1
       ],
@@ -198,12 +198,12 @@
       ]
     ],
     "townNames": {
-      "10002010": {
-        "county": "10002",
-        "countyZh": "宜蘭縣",
-        "countyEn": "Yilan County",
-        "zh": "宜蘭市",
-        "en": "Yilan City"
+      "63000010": {
+        "county": "63000",
+        "countyZh": "臺北市",
+        "countyEn": "Taipei City",
+        "zh": "松山區",
+        "en": "Songshan District"
       },
       "63000040": {
         "county": "63000",
