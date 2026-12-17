@@ -197,7 +197,7 @@ function detail(ctx, x) {
         <div class="c-tablewrap" role="region" tabindex="0" aria-label="${t('a11y.scrollTable')}"><table class="c-table c-table--kv"><tbody>
           ${row(t('proc.tenderNo'), x.tenderNo)}${row(t('proc.method'), x.method)}${row(t('proc.category'), x.category)}${rowK(t('proc.budget'), x.budgetNtd != null ? money(x.budgetNtd) : '')}${row(t('proc.unit'), x.requestingUnit ? unitName(ctx, x.requestingUnit) : '')}
           ${row(t('proc.announced'), x.announcedAt ? html`<time datetime="${x.announcedAt}">${fmtDate(x.announcedAt)}</time>` : '')}${rowK(t('proc.deadline'), x.deadlineAt ? html`${deadlineText(ctx, x)} ${tenderCountdown(ctx, x, stage)}` : '')}${row(t('proc.briefing'), x.briefingAt ? html`<time datetime="${x.briefingAt}">${fmtDate(x.briefingAt)}</time>` : '')}${rowK(t('proc.opening'), x.openingAt ? openingText(ctx, x) : '')}${rowK(t('proc.awardRule'), x.awardRule)}${rowK(t('proc.contract'), x.contractPeriod)}
-          ${x.pccUrl ? row(t('proc.pcc'), extLink(ctx, x.pccUrl, x.pccUrl.replace(/^https?:\/\//, '').slice(0, 48))) : ''}
+          ${x.pccUrl ? row(t('proc.pcc'), extLink(ctx, x.pccUrl, x.pcc ? `${t('proc.pcc')}（${x.tenderNo}）` : x.pccUrl.replace(/^https?:\/\//, '').slice(0, 48))) : ''}
         </tbody></table></div></section>
       ${x.scope?.length ? html`<section class="c-block" id="scope" aria-labelledby="h-scope"><h2 id="h-scope">${t('proc.s.scope')}</h2><ul class="c-bullets">${x.scope.map((v) => html`<li>${v}</li>`)}</ul></section>` : ''}
       ${x.specialTerms?.length ? html`<section class="c-block" id="terms" aria-labelledby="h-terms"><h2 id="h-terms">${t('proc.s.terms')}</h2><ul class="c-bullets">${x.specialTerms.map((v) => html`<li>${v}</li>`)}</ul></section>` : ''}
