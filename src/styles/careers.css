@@ -139,3 +139,20 @@ html:not(.js) .c-apply__step[hidden]{display:block}
 .c-sitereport .c-checkrow{margin:6px 0}
 .c-sitereport .c-fieldset{margin:0 0 var(--sp-4)}
 .c-sitereport__related{margin-top:var(--sp-5)}
+
+/* ───── 第一百零二輪：採購網同步標案的「重點一覽」（procurement.mjs syncKeyFacts） ───── */
+.c-tkey{border:1px solid var(--line);border-left:6px solid var(--green-700);border-radius:var(--radius);background:var(--green-50);padding:var(--sp-4)}
+.c-tkey h2{margin-top:0}
+.c-tkey,.c-tkey__grid{min-width:0;max-width:100%}
+.c-tkey .c-pill,.c-tkey .c-deadline,.c-tender-detail .c-deadline{white-space:normal}
+.c-tkey__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:var(--sp-3) var(--sp-4);margin:0}
+.c-tkey__item{min-width:0}
+.c-tkey__item--wide{grid-column:1/-1}
+.c-tkey__item dt{color:var(--ink-3);font-size:var(--fs-sm)}
+.c-tkey__item dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.c-tkey .c-alert{margin:var(--sp-3) 0 0}
+.c-tsync-notes summary{cursor:pointer;min-height:24px}
+.c-tsync-notes p{white-space:pre-line}
+.c-tsync-src{font-size:var(--fs-sm)}
+/* 採購網原文的招標方式很長（「經公開評選或公開徵求之限制性招標」），文字 200%／390 px 時 nowrap 會撐出橫向捲動（WCAG 1.4.10）：卡片與頁首的標籤允許換行 */
+.c-job__meta .c-pill,.c-tender-detail .c-article__meta .c-pill{white-space:normal;max-width:100%}

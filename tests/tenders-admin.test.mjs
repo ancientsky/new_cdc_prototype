@@ -136,7 +136,9 @@ test('後台 /admin/tenders/edit/：表單四區、預覽與匯出、資料島�
   assert.ok(m2, '資料島');
   const data = JSON.parse(m2[1]);
   assert.equal(data.today, SITE_DAY);
-  assert.equal(data.tenders.length, tenders.length);
+  // 第一百零二輪：同步自政府電子採購網、沒有手動檔的標案不進表單（不是 content 檔，docs/tender-sync.md §4）
+  assert.equal(data.tenders.length, tenders.filter((x) => !x.pcc || x.pcc.mergedWith).length);
+  assert.ok(tenders.some((x) => x.pcc) && !data.tenders.some((x) => x.pcc && !x.pcc.mergedWith));
   assert.ok(data.tenders.every((x) => !('gov' in x) && !('__file' in x) && !('sourceHash' in x)));
   assert.ok(data.units.some((u) => u.id === 'unit.secretariat' && u.name));
   assert.deepEqual(data.enums.category, ['財物', '勞務', '工程']);

@@ -704,7 +704,10 @@ export function applyGovernance(site) {
 
     // R22 上線後複核（快車道／緊急發布）
     const laneDef = lanesCfg.lanes?.[gov.lane];
-    if (laneDef?.postPublishReviewHours && isPublic(item, now)) {
+    // 第一百零二輪：同步自政府電子採購網、沒有手動檔的標案不開上線後複核待辦——內容是秘書室已在採購網發出的法定公告原文整理，
+    // 不是本站承辦人寫的稿；要補白話說明時另建同案號手動檔（走一般快車道與複核）。docs/tender-sync.md §4
+    if (item.type === 'tender' && item.pcc && !item.pcc.mergedWith) gov.postPublishReview = { required: false, status: 'synced' };
+    else if (laneDef?.postPublishReviewHours && isPublic(item, now)) {
       const st = item.postPublishReview?.status ?? null;
       const since = lanesCfg.rules?.postPublishReviewSince ?? '0000-00-00';
       const inScope = !!item.postPublishReview || item.urgent === true || !!item.publishAt || (item.publishedAt ?? '') >= since;

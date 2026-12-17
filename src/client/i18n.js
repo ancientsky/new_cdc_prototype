@@ -2542,6 +2542,44 @@ const ROWS_R100C = {
 };
 for (const [key, vals] of Object.entries(ROWS_R100C)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 
+// 第一百零二輪：政府電子採購網同步的標案頁（procurement.mjs 的重點一覽、怎麼投標…；只在伺服器端模板用，key 前綴 tsync. 不出現在 client 原始碼，不進 i18n.<lang>.js）
+const ROWS_R102 = {
+  'tsync.badge': ['採購網同步', 'Synced from e-Procurement'],
+  'tsync.key': ['重點一覽', 'Key facts'],
+  'tsync.opening.tba': ['另行通知', 'To be announced'],
+  'tsync.bid': ['投標方式', 'How to submit'],
+  'tsync.bid.e': ['可電子投標', 'Electronic bids accepted'],
+  'tsync.bid.paper': ['紙本投標（不提供電子投標）', 'Paper bids only (no electronic bidding)'],
+  'tsync.bid.paper.at': ['紙本投標，送達：{place}', 'Paper bids only, deliver to: {place}'],
+  'tsync.deposit': ['押標金', 'Bid bond'],
+  'tsync.deposit.yes': ['需繳納', 'Required'],
+  'tsync.deposit.no': ['免繳', 'Not required'],
+  'tsync.bond': ['履約保證金', 'Performance bond'],
+  'tsync.docs': ['領標', 'Tender documents'],
+  'tsync.docs.e': ['可電子領標', 'Available electronically'],
+  'tsync.docs.e.fee': ['可電子領標，費用合計 {fee} 元', 'Available electronically, total fee NT$ {fee}'],
+  'tsync.docs.no': ['不提供電子領標', 'Not available electronically'],
+  'tsync.lang': ['投標文字', 'Bid language'],
+  'tsync.howbid': ['怎麼投標', 'How to bid'],
+  'tsync.howbid.note': ['以上摘自招標公告；領標、投標與文件規定以招標文件與政府電子採購網為準。', 'Summarised from the tender notice; the tender documents and the e-Procurement System are authoritative.'],
+  'tsync.qual': ['廠商資格摘要', 'Bidder qualifications'],
+  'tsync.perf': ['履約期限與地點', 'Contract period and place'],
+  'tsync.place': ['履約地點', 'Place of performance'],
+  'tsync.notes': ['附加說明', 'Additional notes'],
+  'tsync.notes.show': ['展開公告的附加說明（承辦人姓名已遮蔽）', 'Show the notice\u2019s additional notes (officer names masked)'],
+  'tsync.fields': ['公告原始欄位', 'Notice details'],
+  'tsync.kind': ['公告種類', 'Notice type'],
+  'tsync.status': ['招標狀態', 'Tender round'],
+  'tsync.level': ['採購金額級距', 'Value threshold'],
+  'tsync.basis': ['依據法條', 'Legal basis'],
+  'tsync.unit': ['單位名稱', 'Unit'],
+  'tsync.pdf': ['公告 PDF', 'Notice PDF'],
+  'tsync.src.pcc': ['本頁重點由政府電子採購網招標公告自動整理（{date} 同步），內容如有出入以政府電子採購網為準。', 'Key facts are compiled automatically from the e-Procurement tender notice (synced {date}); the e-Procurement System is authoritative.'],
+  'tsync.src.pdf': ['本頁重點由政府電子採購網招標公告（現行官網公告 PDF）自動整理（{date} 同步），內容如有出入以政府電子採購網為準。', 'Key facts are compiled automatically from the e-Procurement tender notice (PDF on the current site, synced {date}); the e-Procurement System is authoritative.'],
+  'tsync.deadline.changed': ['採購網公告已更正截止投標日：由 {from} 改為 {to}。', 'The deadline was amended on the e-Procurement System from {from} to {to}.'],
+};
+for (const [key, vals] of Object.entries(ROWS_R102)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
+
 // translation.bar.reviewed 的 {lang} 佔位：zh 版用語言名稱
 STRINGS['zh-TW']['translation.bar.reviewed'] = STRINGS['zh-TW']['translation.bar.reviewed'].replace('{lang}', '翻譯');
 

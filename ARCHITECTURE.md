@@ -3347,3 +3347,13 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **未改的引擎檔**：本節沒有動 `answer/core.js`、`rules.js`。
 - **待權責單位／資訊室**：NHCC 圖檔搬入新站並驗收（應變處）；新住民／移工專區補健保與就醫通譯段落或決定是否連來台指引（編輯政策）；正式網域實測兩次條件式 GET（資訊室）。
 - **測試**：`tests/round100-media.test.mjs`、`tests/round100-api.test.mjs`、`tests/round100-pages.test.mjs`；調整 `tests/round90-media-ai-assist.test.mjs`、`tests/travel-ui.test.mjs`。
+
+## 102. 第一百零二輪：採購公告自動同步（2026-12-17）
+
+- **問題**：招標公告的正本在政府電子採購網；秘書室再把等標期內的案件列印成 PDF 貼到官網，新站原本也是手動建檔（guide-staff §17）。資料搬兩次、官網只有 PDF、展延更正不會同步。
+- **決定**：同步結果放**快照**（`data/snapshots/pcc-tenders.json`），不寫 `content/`。理由：沿用既有快照回寫的權限邊界（build job 只讀、回寫 job 只收 `data/snapshots/*.json`，deploy §41），不需要讓排程程式經過發布閘道或持有內容寫入權；同步內容是已發出的法定公告，不需要本站審核，治理引擎對沒有手動檔的同步案件不開上線後複核待辦。
+- **合併規則**（`mergeSyncedTenders`，`scripts/lib/load.mjs` 載入時）：依 `tenderNo`；官方事實欄位（`OFFICIAL_FIELDS`：案名、日期、預算、方式、類別、採購網連結、履約期限、`pcc`）以同步為準，其餘（白話摘要、標的重點、翻譯、決標、流標／取消、異動、附件）以手動檔為準，id 與網址沿用手動檔。
+- **來源**：`cdc-pdf`（官網 PDF，pdf.js 抽字，與後台疫情報導 PDF 匯入共用 `linesFromItems`）與 `pcc`（採購網文字列印頁去標籤），共用 `parseTenderText`；環境變數 `TENDER_SYNC_SOURCE` 切換。
+- **Schema**：`tender.pcc`（`additionalProperties:false`）存同步來的原文欄位；`method`／`awardRule` 仍用本站列舉，對不上的原文只留在 `pcc.*Text`。
+- 詳見 docs/tender-sync.md。
+

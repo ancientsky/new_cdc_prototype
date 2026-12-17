@@ -486,8 +486,8 @@ test('端到端：四個編輯頁開啟每一筆既有內容、不改就匯出�
     assert.deepEqual((await page.getAttribute('#jf-changed', 'data-changed')).split(' '), ['languages', 'title']);
     assert.deepEqual(diffKeys(jf, await outOf('#jf-out')), ['languages', 'reviewedAt', 'title']);
 
-    // ② 採購：全部
-    for (const x of site.collections.tenders) {
+    // ② 採購：全部 content 檔（第一百零二輪：同步自政府電子採購網的標案不是 content 檔，不進表單）
+    for (const x of site.collections.tenders.filter((t) => !t.pcc)) {
       await page.goto(`${base}/admin/tenders/edit/?id=${x.id}&gateway=off`);
       await waitOut('#tf-out');
       const file = fileOf(x);

@@ -1,5 +1,6 @@
 // 讀取 content/ 與 data/snapshots/ → site.collections（第七輪加 jobs、tenders；＋ site.migrationLists：content/migration/*.json；
 // 底線開頭的 content/migration/_*.json 是模板 → site.migrationTemplates，ARCHITECTURE 14.1；第七十八輪＋ site.shortlinks：content/shortlinks/*.json）
+import { mergeSyncedTenders } from './pcc-tenders.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -76,7 +77,8 @@ export function loadSite(config) {
     articles: readDirJSON(path.join(CONTENT, 'articles')).map((a) => (a.articleType ? { ...a, articleType: normalizeCategory(a.articleType) } : a)), // 舊代號（outbreak-report…）對應到分類主檔
     // 第七輪（ARCHITECTURE 15.1）：人才招募（人事室）與採購公告（秘書室）
     jobs: readDirJSON(path.join(CONTENT, 'jobs')),
-    tenders: readDirJSON(path.join(CONTENT, 'tenders')),
+    // 第一百零二輪：＋ 政府電子採購網同步快照（data/snapshots/pcc-tenders.json），依案號與手動檔合併（scripts/lib/pcc-tenders.mjs、docs/tender-sync.md）
+    tenders: mergeSyncedTenders(readDirJSON(path.join(CONTENT, 'tenders')), readJSON(path.join(SNAPSHOTS, 'pcc-tenders.json'), { data: [] }).data ?? []),
     // 第六十輪（Issue #127）：節慶主題（公關室；有生效區間的頁首裝飾，不是頁面：不進索引、sitemap、目錄。scripts/lib/theme.mjs）
     themes: readDirJSON(path.join(CONTENT, 'themes')),
     // 第六十二輪：互動模組（彩蛋、歷史上的今天、兒童測驗、決策模擬；有 enabled 開關與選填檔期。scripts/lib/interactives.mjs）
