@@ -2791,21 +2791,21 @@
       "id": "NC005",
       "category": "notice",
       "requires": [
-        "tender.2026-02-20-flu-vaccine-115"
+        "tender.2026-12-08-la115041"
       ],
-      "q": "流感疫苗採購案決標了嗎？",
+      "q": "國家防疫一體聯合行動方案專案辦公室採購案什麼時候截止投標？",
       "expect": {
         "refuse": false,
         "intent": "procurement",
         "mustCite": [
-          "tender.2026-02-20-flu-vaccine-115"
+          "tender.2026-12-08-la115041"
         ],
         "mustInclude": [
-          "決標"
+          "截止"
         ],
         "action": "/procurement/"
       },
-      "note": "指名標案：引用決標結構化句"
+      "note": "指名標案：引用結構化句（第一百零三輪：原題問示意標案的決標，示意標案已移除，改問採購網同步的真實標案）"
     },
     {
       "id": "NC006",
