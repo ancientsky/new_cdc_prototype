@@ -465,6 +465,9 @@ test('pages.yml：每 2 小時建置；fetch 只在手動或 02 UTC；previews �
     'git fetch --depth 1 origin', 'origin/previews', 'PREVIEWS_DIR', 'previews 分支不存在', 'dist/preview',
     'path: dist', 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1', 'permissions:\n  contents: read', 'pages: write', 'id-token: write', 'npm test', 'npm run build',
   ], rel);
+  // 第一百零一輪（docs/deploy.md §43）：排程會延遲或跳過，02 時以後當天還沒有快照 commit 就重抓；查詢失敗才退回只在 02 時
+  has(text, ['$((10#$H)) -ge 2', 'path=data/snapshots&since=${TODAY}T00:00:00Z', 'GH_TOKEN: ${{ github.token }}', 'if [ "$H" = "02" ]; then REFRESH=true; fi'], rel);
+  assert.ok(!text.includes('[ "$(date -u +%H)" = "02" ]'), '不再只認排程剛好落在 02 時');
   assert.ok(!text.includes("cron: '0 3 * * *'"));
   assert.ok(!/if: github.event_name != 'push'/.test(text), '快照回寫不再以 push 與否判斷');
   // 第三十八輪：只放還開著的 PR 的預覽（已合併／關閉的 pr-N/ 在取出時就略過；查不到狀態保留）
