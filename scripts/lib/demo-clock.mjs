@@ -11,7 +11,7 @@
 import { todayISO } from './render.mjs';
 
 /** 原型示範站凍結的「今天」（YYYY-MM-DD）。要換日請用 `npm run demo:clock -- --to=…`，不要只改這一行。 */
-export const DEMO_TODAY = '2026-12-15';
+export const DEMO_TODAY = '2026-12-17';
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 

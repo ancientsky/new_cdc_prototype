@@ -1,0 +1,127 @@
+{
+  "id": "faq.zika-symptoms",
+  "type": "faq",
+  "title": "感染茲卡病毒會有什麼症狀？",
+  "question": "感染茲卡病毒會有什麼症狀？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.zika"
+  ],
+  "diseases": [
+    "disease.zika"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "約 8 成感染者沒有症狀；有症狀多為發燒（微燒）、紅疹、關節痛、結膜炎，比登革熱輕微，潛伏期 3–14 天、症狀持續 2–7 天；孕婦感染可能導致胎兒小頭畸形。",
+  "keywords": [
+    "茲卡",
+    "症狀",
+    "紅疹",
+    "關節痛",
+    "結膜炎",
+    "潛伏期"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」與疾病介紹整理",
+    "pendingItems": [
+      "確認「約 8 成沒有症狀」與「少數 GBS」的白話寫法與原文一致"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「茲卡病毒感染症」疾病介紹",
+        "url": "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "茲卡病毒感染的典型症狀是**發燒（通常是微燒）、紅疹、關節痛（主要是手腳小關節）或結膜炎（紅眼）**，也可能有頭痛、後眼窩痛、肌肉痛、食慾不振、腹痛及噁心。不過約 **8 成感染者沒有明顯症狀**。\n\n潛伏期通常 **3 至 14 天**，症狀約持續 2 至 7 天，和登革熱相似但較輕微。**孕婦感染可能導致胎兒小頭畸形**；少數人會出現急性多發性神經炎（GBS）等併發症。去過流行地區或國內疫情風險區後出現上述症狀，請儘速就醫並告知旅遊活動史。",
+  "i18n": {
+    "en": {
+      "question": "What are the symptoms of Zika virus infection?",
+      "answerMarkdown": "About **8 in 10 infected people have no obvious symptoms**. Typical symptoms are **fever (usually mild), rash, joint pain (mainly small joints of the hands and feet) or conjunctivitis (red eyes)**, sometimes with headache, pain behind the eyes, muscle pain and nausea.\n\nThe incubation period is **3–14 days** and symptoms last about 2–7 days; they resemble dengue but are milder. **Infection during pregnancy can cause microcephaly in the baby.** If you develop these symptoms after visiting an affected area or a local risk area, see a doctor promptly and say where you have been.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "question": "ジカウイルスに感染するとどんな症状が出ますか？",
+      "answerMarkdown": "感染者の**約8割は目立った症状がありません**。典型的な症状は**発熱（多くは微熱）、発疹、関節痛（主に手足の小関節）、結膜炎（目の充血）**で、頭痛、眼の奥の痛み、筋肉痛、吐き気を伴うこともあります。\n\n潜伏期間は**3〜14日**、症状は2〜7日ほど続き、デング熱に似ていますがより軽症です。**妊娠中の感染は胎児の小頭症の原因となることがあります。**流行地域や国内のリスク地域を訪れた後に症状が出たら、早めに受診し行動歴を伝えてください。",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "question": "Ano ang mga sintomas ng impeksiyon ng Zika virus?",
+      "answerMarkdown": "Mga **8 sa 10 nahawa ay walang halatang sintomas**. Ang karaniwang sintomas ay **lagnat (kadalasang mababa), pantal, pananakit ng kasukasuan (lalo na sa kamay at paa) o pamumula ng mata**, minsan may sakit ng ulo, sakit sa likod ng mata, pananakit ng kalamnan at pagduduwal.\n\nAng incubation period ay **3–14 araw** at tumatagal ang sintomas nang mga 2–7 araw; kahawig ng dengue pero mas magaan. **Ang impeksiyon habang buntis ay maaaring magdulot ng microcephaly sa sanggol.** Kung magkasintomas pagkagaling sa apektadong lugar, magpatingin agad at sabihin kung saan ka nanggaling.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "question": "Nhiễm vi-rút Zika có những triệu chứng gì?",
+      "answerMarkdown": "Khoảng **8/10 người nhiễm không có triệu chứng rõ ràng**. Triệu chứng điển hình là **sốt (thường nhẹ), phát ban, đau khớp (chủ yếu khớp nhỏ ở tay chân) hoặc viêm kết mạc (đỏ mắt)**, có thể kèm đau đầu, đau sau hốc mắt, đau cơ và buồn nôn.\n\nThời gian ủ bệnh **3–14 ngày**, triệu chứng kéo dài khoảng 2–7 ngày, giống sốt xuất huyết nhưng nhẹ hơn. **Nhiễm khi mang thai có thể khiến thai nhi bị tật đầu nhỏ.** Nếu có triệu chứng sau khi đến vùng dịch, hãy đi khám sớm và cho bác sĩ biết nơi đã đến.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "question": "Apa gejala infeksi virus Zika?",
+      "answerMarkdown": "Sekitar **8 dari 10 orang yang terinfeksi tidak bergejala jelas**. Gejala khas adalah **demam (biasanya ringan), ruam, nyeri sendi (terutama sendi kecil tangan dan kaki) atau konjungtivitis (mata merah)**, kadang disertai sakit kepala, nyeri di belakang mata, nyeri otot dan mual.\n\nMasa inkubasi **3–14 hari** dan gejala berlangsung sekitar 2–7 hari; mirip demam berdarah tetapi lebih ringan. **Infeksi saat hamil dapat menyebabkan mikrosefali pada bayi.** Jika muncul gejala setelah dari daerah terjangkit, segera periksa ke dokter dan sebutkan tempat yang dikunjungi.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "question": "ติดเชื้อไวรัสซิกามีอาการอย่างไร",
+      "answerMarkdown": "ผู้ติดเชื้อราว **8 ใน 10 คนไม่มีอาการชัดเจน** อาการที่พบบ่อยคือ **ไข้ (มักเป็นไข้ต่ำ) ผื่น ปวดข้อ (ส่วนใหญ่ข้อเล็กของมือและเท้า) หรือตาแดง** อาจมีปวดศีรษะ ปวดหลังเบ้าตา ปวดกล้ามเนื้อ และคลื่นไส้\n\nระยะฟักตัว **3–14 วัน** อาการเป็นอยู่ราว 2–7 วัน คล้ายไข้เลือดออกแต่เบากว่า **การติดเชื้อขณะตั้งครรภ์อาจทำให้ทารกศีรษะเล็ก** หากมีอาการหลังไปพื้นที่ระบาด ให้รีบพบแพทย์และแจ้งสถานที่ที่ไปมา",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}

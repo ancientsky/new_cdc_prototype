@@ -78,8 +78,8 @@ test('75 種疾病（73 種法定＋第九十八輪 2 種其他傳染病；第�
   assert.equal(m.stats.derived, m.lists.filter((l) => l.derived).length);
   assert.equal(m.stats.curated, site0.migrationLists.length, '每份人工清單一份');
   assert.equal(m.stats.hasPage, pagesPublished.length);
-  assert.equal(m.stats.hasPage, 18);
-  assert.equal(m.stats.noPage, 75 - 18);
+  assert.equal(m.stats.hasPage, 19); // 2026-12-17 茲卡（首例本土病例）新增疾病頁
+  assert.equal(m.stats.noPage, 75 - 19);
   assert.equal(m.stats.noPage, m.lists.filter((l) => l.status === 'no-page').length);
   assert.equal(m.stats.derivedItems + m.stats.curatedItems, m.stats.total);
   // 既有欄位相容（只加不減）
@@ -90,10 +90,10 @@ test('75 種疾病（73 種法定＋第九十八輪 2 種其他傳染病；第�
   assert.ok(intl.items.length >= 10 && intl.items.length <= 12); assert.ok(intl.items.every((i) => i.verified === false));
 });
 
-test('有疾病頁的 18 份清單：推導項依 mapTo 判定 merged／migrated／pending，數字合理', () => {
+test('有疾病頁的 19 份清單：推導項依 mapTo 判定 merged／migrated／pending，數字合理', () => {
   const m = site0.migration;
   const withPage = m.lists.filter((l) => l.hasPage);
-  assert.equal(withPage.length, 18);
+  assert.equal(withPage.length, 19);
   for (const l of withPage) {
     const st = l.stats;
     assert.equal(st.migrated + st.merged + st.archived + st.pending + st.dropped, st.total, l.slug);
@@ -127,7 +127,7 @@ test('有疾病頁的 18 份清單：推導項依 mapTo 判定 merged／migrated
 test('無疾病頁 ⇒ 清單 status:no-page、全部 pending，只開一則待辦「疾病頁尚未建立」，優先度依法定類別', () => {
   const m = site0.migration;
   const noPage = m.lists.filter((l) => l.status === 'no-page');
-  assert.equal(noPage.length, 57);
+  assert.equal(noPage.length, 56);
   const todos = site0.gov.todos.filter((t) => t.kind === 'migration-pending');
   for (const l of noPage) {
     assert.equal(l.hasPage, false);
@@ -208,7 +208,7 @@ test('v1/migration：index.json 各清單摘要＋每份 {slug}.json 完整清�
   assert.equal(idx.meta.api, 'v1');
   assert.equal(idx.data.length, site.migration.lists.length);
   assert.equal(idx.meta.stats.lists, site.migration.lists.length);
-  assert.equal(idx.meta.stats.noPage, 57);
+  assert.equal(idx.meta.stats.noPage, 56);
   for (const s of idx.data) {
     assert.ok(files.has(`v1/migration/${s.slug}.json`), s.slug);
     assert.equal(s.path, `/v1/migration/${s.slug}.json`);
