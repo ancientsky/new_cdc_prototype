@@ -41,7 +41,7 @@
 | 地圖整合（登革熱、疫苗） | §60；§81（不離站、我的縣市、附近接種點）、§83（登革熱同步）、§84（疫苗地圖嵌入、院所回報） | `src/client/county-pref.js`、`county-boot.js`、`map-sheet.js`、`vaxsites.js`、`denguemap-sync.js`、`vaxmap-sync.js`、`scripts/lib/vaxmap.mjs`、`content/master/counties.json` | `round80-vaccine-sites.test.mjs`、`round80-county.test.mjs`、`round82-denguemap-sync.test.mjs`、`round83-vaxmap-sync.test.mjs`、`round83-site-report.test.mjs` | map-integration.md、denguemap-integration.md、vaxmap-integration.md | 第八十三輪（§84） |
 | 影音與圖片 AI 輔助 | §85 | `src/client/admin/media-assist-core.js`、`media-assist.js`、`scripts/lib/gateway/ai-assist.mjs` | `round90-media-ai-assist.test.mjs` | media-ai-assist.md、deploy.md §40、guide-staff.md §64 | 第九十輪（§85） |
 | 通知與推播 | §88 | `scripts/lib/gateway/notify.mjs`、`scripts/lib/letter-push.mjs`、`scripts/lib/admin-digest.mjs` | `round86-chat-letterpush.test.mjs`、`round92-admin-governance.test.mjs` | deploy.md §36、admin-governance.md §5 | 第九十二輪（§94 每日待辦） |
-| RSS 與舊網址 | §89；§91（每系列 RSS） | `scripts/lib/feeds-extra.mjs`、`content/migration/legacy-services.json` | `round87-feeds.test.mjs` | deploy.md §37、migration-playbook.md | 第八十九輪（§91） |
+| RSS 與舊網址 | §89；§91（每系列 RSS）；§103（新聞稿／通函分頻道） | `scripts/lib/feeds-extra.mjs`、`content/migration/legacy-services.json` | `round87-feeds.test.mjs`、`news-and-notices.test.mjs` | deploy.md §37、migration-playbook.md | 第八十九輪（§91） |
 | 院所名單、定期報告 | §90（`facilitylist`）、§91（`reportseries`） | `src/client/facility-rules.js`、`src/client/report-rules.js`、`src/templates/{public,admin}/facilities.mjs`、`reports.mjs`、`periodic-reports.mjs` | `round88-facilities.test.mjs`、`round89-reports.test.mjs` | facilities.md、reports.md | 第八十九輪（§91） |
 | 旅遊等級後台 | §78（寫入路徑）、§93（矩陣、預約、中英、CSV） | `scripts/lib/travel-level-publish.mjs`、`travel-level-schedule.mjs`、`src/client/travel-matrix-rules.js`、`src/client/admin/travel-levels.js` | `round77-travel-levels.test.mjs`、`round91-travel-matrix.test.mjs` | travel-levels-admin.md、mcp.md | 第九十一輪（§93） |
 | 後台治理工具 | §94 | `src/client/admin/audit.js`、`audit-rules.js`、`ods.js`、`due.js`、`auth-rules.js`（`CONSENT_VERSION`） | `round92-admin-governance.test.mjs` | admin-governance.md | 第九十二輪（§94） |
@@ -3357,3 +3357,12 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **Schema**：`tender.pcc`（`additionalProperties:false`）存同步來的原文欄位；`method`／`awardRule` 仍用本站列舉，對不上的原文只留在 `pcc.*Text`。
 - 詳見 docs/tender-sync.md。
 
+## 103. 第一百零三輪：最新消息分頁籤、分類 RSS、舊站「其他訊息」分流（2026-12-17）
+
+- **問題**：首頁最新消息把新聞稿／通函／澄清混排，右側澄清專區又列一次；「全部新聞稿」連到三類合併列表；第八十七輪把舊站新聞稿與致醫界通函兩個 RSS 都 301 到合併的 `feeds/news.xml`（只訂通函的訂戶會突然收到新聞稿）；`feeds/news.xml` 還混入其他訊息。
+- **單一分類規則**：`src/client/news-kinds.js`（`kindOf`、`dedupeClarifications`、`KIND_FEED`），首頁、`/news/`、三個 RSS、澄清專區共用。去重依既有 `relatedClarification`，留澄清專區那筆。
+- **首頁**：頁籤 全部／新聞稿／致醫界通函（各 6 則），`data-tabs-pro` 專業版預設通函、`data-tabs-remember` 記住上次選擇（`cdc.tab.*`，已登記 `src/data/storage-keys.json`）；非預設面板 HTML 就 `hidden`（`base.css` 無 JS 時展開）。主欄 grid 子項 `min-width:0`（放 `base.css`，components.css 預算只剩幾十位元組）。
+- **/news/**：篩選列 `data-param="type"`，`ui.js` 進頁依網址選、點選時 `history.replaceState` 同步。
+- **RSS**：`feeds/press.xml`、`feeds/letters.xml`（舊站形狀，與澄清專區共用 `legacyShapedFeed`）；舊網址各自 301 到同類頻道（`LEGACY_RSS` 與 `legacy-services.json` 同步）；`feeds/news.xml` 只收三類。不進 `feedCatalog`（Email 主題不變）。
+- **其他訊息**：`scripts/lib/notice-routes.mjs` 依標題分流（徵才→/careers/、年度手冊→/documents/、補助→/apply/、意見徵求→/procurement/、研習→/pro/、活動→/campaigns/、戰報→/publications/；民調、服務異動、法定公告、得獎名單留 /notices/）。舊站匯入對 typeid 11 出 `other-route` 問題；`/notices/` 列出去處對照。以 184 則真實標題驗證（`tests/fixtures/legacy-other-notices-2026-12-17.json`）。
+- 詳見 docs/news-and-notices.md。

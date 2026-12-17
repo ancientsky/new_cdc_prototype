@@ -1,0 +1,927 @@
+{
+ "source": "https://www.cdc.gov.tw/Bulletin/List/OZTyKl2eXvfD_YjYbfBT7w",
+ "fetchedAt": "2026-12-17",
+ "note": "現行官網「其他訊息」全部 21 頁的標題、日期與舊網址（公開資訊）；第一百零三輪用來驗證 scripts/lib/notice-routes.mjs 的分流規則。",
+ "items": [
+  {
+   "date": "2026-11-12",
+   "title": "衛生福利部疾病管制署116年度補助地方衛生局辦理傳染病防治計畫作業手冊(115年11月修訂版)",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/h-SnS86HHTpHg3k42YoY6Q?typeid=11"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "衛生福利部疾病管制署116年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/2RiF6xRQHC9Onu4hi9iuTQ?typeid=11"
+  },
+  {
+   "date": "2025-12-29",
+   "title": "115年地方衛生機關防疫業務考評作業手冊-1151101修正",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/BvdIYyI8ryNOBOvVyTykVA?typeid=11"
+  },
+  {
+   "date": "2025-11-28",
+   "title": "衛生福利部疾病管制署115年度補助地方衛生局辦理傳染病防治計畫作業手冊-115年3月修訂版",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/B0Gt1X6d2szZ_PjcvEWwMw?typeid=11"
+  },
+  {
+   "date": "2025-11-11",
+   "title": "【防蚊大作戰 蚊子別來亂！】登革熱防治線上衛教活動獲得衛教品名單公告",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/RTOLyxGFrmZuIi_H8SXAgA?typeid=11"
+  },
+  {
+   "date": "2025-10-20",
+   "title": "【防蚊大作戰 蚊子別來亂】線上衛教遊戲活動上線公告",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/dxhfTP1BnvifhLp39Rk9Rw?typeid=11"
+  },
+  {
+   "date": "2025-08-26",
+   "title": "資源循環再利用推廣宣導",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/PNY2v7JLFcDhzuW1Asqazw?typeid=11"
+  },
+  {
+   "date": "2024-12-30",
+   "title": "114年地方衛生機關防疫業務考評作業手冊-1140219勘誤",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/fEZI8eyU8PS7ahg2dUeWFQ?typeid=11"
+  },
+  {
+   "date": "2024-12-17",
+   "title": "衛生福利部疾病管制署114年度補助地方衛生局辦理傳染病防治計畫作業手冊-114年3月修訂版",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Ig_ECoLcBMIfPH0CC7RBXg?typeid=11"
+  },
+  {
+   "date": "2024-11-06",
+   "title": "公告智慧防疫資料分析平臺需求規格廠商意見徵求作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/d7ikzt960bXWEIEju5Ywow?typeid=11"
+  },
+  {
+   "date": "2023-12-20",
+   "title": "113年地方衛生機關防疫業務考評作業手冊-1130503更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/W8f00c8kAaghAqwyc0ZmTQ?typeid=11"
+  },
+  {
+   "date": "2023-06-02",
+   "title": "衛生福利部疾病管制署113年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/tK8Fxl0GJDzgnNTlvJmP4Q?typeid=11"
+  },
+  {
+   "date": "2022-12-16",
+   "title": "112年地方衛生機關防疫業務考評作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/6yDyIG1fl-ryjhtUOvsi-w?typeid=11"
+  },
+  {
+   "date": "2022-07-22",
+   "title": "「法定傳染病嚴重特殊傳染性肺炎(COVID-19)個人資料請求」自111年6月1日起停止受理，請有需求之民眾改以「數位新冠病毒健康證明平台」或「全民健保行動快易通-健康存摺App應用程式」電子化方式申請",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/nlKirEFvjQHdUEEVXoFxzw?typeid=11"
+  },
+  {
+   "date": "2022-04-01",
+   "title": "衛生福利部疾病管制署112年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/UKriQyCmy5vSFj_ReFnXmw?typeid=11"
+  },
+  {
+   "date": "2022-03-21",
+   "title": "324世界結核病日記者會直播&網路抽獎",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Ygfjv4S21Qp8vP9hRphQQQ?typeid=11"
+  },
+  {
+   "date": "2022-01-12",
+   "title": "公告本署檢疫組約用人員徵才案(徵才案號：0507)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/4g9LCvtGigoLSDRpd_ZKmg?typeid=11"
+  },
+  {
+   "date": "2021-12-24",
+   "title": "111年地方衛生機關防疫業務考評作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Y_cTXA-RBSS1MjAEFDP3TQ?typeid=11"
+  },
+  {
+   "date": "2021-12-24",
+   "title": "公告本署慢性傳染病組約用人員徵才案(徵才案號：0309)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/vN_TxnDuv7GamvGxnZXEdw?typeid=11"
+  },
+  {
+   "date": "2021-12-20",
+   "title": "公告本署公共關係室約用人員徵才案(徵才案號：0708)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/7UJRpdDRbQNIZWyyEfHdHQ?typeid=11"
+  },
+  {
+   "date": "2021-11-15",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1057、1058)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/u9ej71cxiu9bJqO0gMxdOQ?typeid=11"
+  },
+  {
+   "date": "2021-10-27",
+   "title": "公告本署師(三)級護理師甄選之口試日程相關事宜(口試名單公告)。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/_EjXyzKBrURN93eoTpH45Q?typeid=11"
+  },
+  {
+   "date": "2021-10-25",
+   "title": "公告本署急性傳染病組約用人員徵才案(徵才案號：1105)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/6_WqkhWC-GJV1mcZ8hGpEg?typeid=11"
+  },
+  {
+   "date": "2021-10-08",
+   "title": "公告本署師(三)級護理師外補案初審(書面審查)合格名單及筆試事宜(含口試預告)。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/YWBBW4Tm-0q6a0RKFLetzw?typeid=11"
+  },
+  {
+   "date": "2021-10-04",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1056，含延長公告)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/IMjB7AM0tmh_4UbgIPYQkw?typeid=11"
+  },
+  {
+   "date": "2021-10-04",
+   "title": "公告本署臺北區管制中心約用人員徵才案(徵才案號：1418)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/n8BN8XqNn6wsDOPu0ak7gA?typeid=11"
+  },
+  {
+   "date": "2021-09-11",
+   "title": "公告本署臺北區管制中心中約用人員徵才案(徵才案號：1417)初審名單。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/-zhGDg9I_sWRlExB_K5Prw?typeid=11"
+  },
+  {
+   "date": "2021-09-09",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1054)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rFed8UMfycA0pqEVji-0Sg?typeid=11"
+  },
+  {
+   "date": "2021-09-06",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1055，含延長公告)初審名單。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/cjJTOPCrUIASXfOVRPK8dw?typeid=11"
+  },
+  {
+   "date": "2021-07-26",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1053)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/HMILF1h4r32vzIA8X-KP7Q?typeid=11"
+  },
+  {
+   "date": "2021-05-10",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1052)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/JpQ33slNNsO__w2ZUf02HA?typeid=11"
+  },
+  {
+   "date": "2021-04-20",
+   "title": "公告本署公共關係室約用人員徵才案(徵才案號：0707)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/JwJTz6fqSXXErUrkpPWU-w?typeid=11"
+  },
+  {
+   "date": "2021-04-20",
+   "title": "公告本署檢驗及疫苗研製中心約用人員徵才案(徵才案號：1051)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/lXWx9TZnMpFRfSD0ze9vwQ?typeid=11"
+  },
+  {
+   "date": "2021-03-29",
+   "title": "公告本署慢性傳染病組110年約用人員徵才案(徵才案號：0308)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/vWJ0oe82S4ErNkunCu-JGg?typeid=11"
+  },
+  {
+   "date": "2021-03-17",
+   "title": "公告本署檢驗及疫苗研製中心110年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/UnnQpUnOvSMgaNFhR9bw6A?typeid=11"
+  },
+  {
+   "date": "2021-03-15",
+   "title": "公告本署檢驗及疫苗研製中心110年約用人員徵才案(徵才案號：1049)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/h2pIMDFS4Wl2dbbDgbFj-w?typeid=11"
+  },
+  {
+   "date": "2021-03-08",
+   "title": "公告本署慢性傳染病組110年約用人員徵才案(徵才案號：0307)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/hUqqWKREcDfYrDvOP0f2OA?typeid=11"
+  },
+  {
+   "date": "2021-03-08",
+   "title": "公告本署檢驗及疫苗研製中心110年約用人員徵才案(徵才案號：1050)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/P6QJMOtqaEKExIp989JnSg?typeid=11"
+  },
+  {
+   "date": "2021-02-24",
+   "title": "公告本署檢驗及疫苗研製中心110年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/G_yTKLYHVHUbTQ70tA8qQg?typeid=11"
+  },
+  {
+   "date": "2021-02-18",
+   "title": "111年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/sdA8nGv5Q0NgcCQ1OMr31Q?typeid=11"
+  },
+  {
+   "date": "2021-01-20",
+   "title": "公告本署檢驗及疫苗研製中心110年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Tu5ZnhAJESH14cJNBZbC4w?typeid=11"
+  },
+  {
+   "date": "2021-01-05",
+   "title": "公告本署慢性傳染病組110年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Kjha6l2yL4ovIII-K1_wyQ?typeid=11"
+  },
+  {
+   "date": "2021-01-05",
+   "title": "110年地方衛生機關防疫業務考評作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/-8abvX71yelfleLyv23A_g?typeid=11"
+  },
+  {
+   "date": "2020-11-11",
+   "title": "公告本署檢驗及疫苗研製中心109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/UARFPcyAzNcADsFMflOhGA?typeid=11"
+  },
+  {
+   "date": "2020-10-13",
+   "title": "公告本署109年約用人員徵才案(案別如內文)初審名單。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/4fSUgJYnQa6bOdabapOgLg?typeid=11"
+  },
+  {
+   "date": "2020-10-08",
+   "title": "衛生福利部109年2月6日衛授疾字第1090100221號居家檢疫停止適用",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/mT_NpyCo-4nuG2h4wA1QSA?typeid=11"
+  },
+  {
+   "date": "2020-09-14",
+   "title": "公告本署109年約用人員徵才案(案別如內文)初審名單",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/DXFo69zhDxDoRI0PATmeMQ?typeid=11"
+  },
+  {
+   "date": "2020-07-13",
+   "title": "公告本署主計室109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Fv_Q9G1kO_y3NgQNgh4fYQ?typeid=11"
+  },
+  {
+   "date": "2020-07-02",
+   "title": "「戰勝潛伏結核 贏得健康抽大獎」109年山地原鄉潛伏結核感染治療宣導暨抽獎活動辦法",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/cqqexGJKf7Gn65qLL5CXxw?typeid=11"
+  },
+  {
+   "date": "2020-06-26",
+   "title": "公告本署109年約用人員徵才案(案別如內文)初審合格名單及口試事宜",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/C1sxlu39_N5R6FpG92pMOg?typeid=11"
+  },
+  {
+   "date": "2020-03-24",
+   "title": "110年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/l08Q_n5QJBQVTadticFfOA?typeid=11"
+  },
+  {
+   "date": "2020-02-07",
+   "title": "公告具中港澳旅遊史，於入境日起需居家檢疫14天",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/pu94jZhVKHz7rwgTYvWkNQ?typeid=11"
+  },
+  {
+   "date": "2019-12-30",
+   "title": "公告本署主計室109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/y5_BbOctQ7VX8GbjcmWfWw?typeid=11"
+  },
+  {
+   "date": "2019-12-19",
+   "title": "109年地方衛生機關防疫業務考評作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/U5VxtO1SEWYawQ8MlDibUg?typeid=11"
+  },
+  {
+   "date": "2019-11-26",
+   "title": "公告本署疫情中心108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/bi5qoy5XBf_HGI-_aoFKUg?typeid=11"
+  },
+  {
+   "date": "2019-11-26",
+   "title": "公告本署感管組109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/H2K1EULC8atlFco-8z-p9w?typeid=11"
+  },
+  {
+   "date": "2019-11-26",
+   "title": "108年「實驗室傳染病自動通報系統」資料品質獎勵作業績優醫院名單",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/XKNWjRSLk4aooQR9r3Bj5w?typeid=11"
+  },
+  {
+   "date": "2019-11-26",
+   "title": "公告本署109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/qfPdmGcZgtyFfkJt8bMy7g?typeid=11"
+  },
+  {
+   "date": "2019-11-15",
+   "title": "公告本署於108/11/16至11/22進行108年愛滋防治政策民意調查",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/znqNwP6CfDurAFK_4Bmu4g?typeid=11"
+  },
+  {
+   "date": "2019-11-13",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/BnkmqJps_zUfWhmftvhRXQ?typeid=11"
+  },
+  {
+   "date": "2019-11-11",
+   "title": "公告本署109年約用人員徵才案(案別如內文)初審合格名單及甄試事宜",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/1yL9ftImlM_3PUK82-qmpw?typeid=11"
+  },
+  {
+   "date": "2019-10-02",
+   "title": "公告本署於108/09/30至10/04進行108年新型A型流感防治民意調查",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/wSKwIBNgux18SNbA701-LA?typeid=11"
+  },
+  {
+   "date": "2019-10-01",
+   "title": "108年防疫研發成果產業交流會議",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/R7W0RBoQTcZpqOYy_QIKcg?typeid=11"
+  },
+  {
+   "date": "2019-09-26",
+   "title": "公告本署108年約用人員徵才案(徵才案號:0911)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rEU4KwZ0J3qG5KlcT3lxaA?typeid=11"
+  },
+  {
+   "date": "2019-09-06",
+   "title": "「接受治療 戰勝潛伏結核 健康抽大獎」108年潛伏結核感染治療宣導暨抽獎活動辦法",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/sQvFLk3sey4AfOxvtiR9RA?typeid=11"
+  },
+  {
+   "date": "2019-09-03",
+   "title": "公告本署108年公關室約用助理徵才案公開甄選結果",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/FEXaGKRwqnHlTGf5hLjc2w?typeid=11"
+  },
+  {
+   "date": "2019-08-16",
+   "title": "公告本署108年資訊室約用資訊助理徵才案公開甄選結果",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/6Uxx3PKYM3vKWwYmHI8now?typeid=11"
+  },
+  {
+   "date": "2019-08-06",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/e0O0LU3-VaNUsfZa2s9KBA?typeid=11"
+  },
+  {
+   "date": "2019-07-31",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/HTxtyQHntPh4MBKh42IplQ?typeid=11"
+  },
+  {
+   "date": "2019-07-08",
+   "title": "108年度「醫療機構雙向介接所屬結核病/結核病接觸者/LTBI治療個案加值訊息補助計畫」",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/welAhJ0psmolCXqqgQVVYg?typeid=11"
+  },
+  {
+   "date": "2019-05-24",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/_KQqUJWdh2vICo2Dzmf1kw?typeid=11"
+  },
+  {
+   "date": "2019-04-24",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/nt5bkGlvWACKiB4HyZtFfw?typeid=11"
+  },
+  {
+   "date": "2019-03-19",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rX5vAqNqOzdC8M2fV-LRMg?typeid=11"
+  },
+  {
+   "date": "2019-02-26",
+   "title": "衛生福利部疾病管制署109年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/vG3XpfopDUsW2IMM3FB5Hw?typeid=11"
+  },
+  {
+   "date": "2019-02-01",
+   "title": "公告本署108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/NoAdRNsw0C5onJsTGBsXeQ?typeid=11"
+  },
+  {
+   "date": "2019-01-24",
+   "title": "本署107年補助地方衛生局辦理傳染病防治計畫期末報告審查結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/vbvpBbWHbqAwNkW1EP51Hg?typeid=11"
+  },
+  {
+   "date": "2019-01-23",
+   "title": "公告本署108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/v9hjaZdBnYh5FsJJIBw0TQ?typeid=11"
+  },
+  {
+   "date": "2019-01-16",
+   "title": "疾病管制署「運用醫院電子病歷進行傳染病通報」108年申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rF5pvZ2s3a9qYlD212sfCw?typeid=11"
+  },
+  {
+   "date": "2019-01-16",
+   "title": "疾病管制署「實驗室傳染病自動通報系統」108年申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/42taWpcQCzTAzCnYMEKY4g?typeid=11"
+  },
+  {
+   "date": "2019-01-11",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Ka26cLUukubM3j5dtkouLw?typeid=11"
+  },
+  {
+   "date": "2018-12-28",
+   "title": "108年地方衛生機關防疫業務考評作業手冊-1080905更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/1aSyXrFm_YP7PCAxFsHWqw?typeid=11"
+  },
+  {
+   "date": "2018-12-28",
+   "title": "公告本署檢驗及疫苗研製中心108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/pBtChTZFoqxw5SeZz5tdpg?typeid=11"
+  },
+  {
+   "date": "2018-12-24",
+   "title": "公告本署研檢及疫苗中心108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/69QIIeYMKYGfybY0T0B12A?typeid=11"
+  },
+  {
+   "date": "2018-12-03",
+   "title": "公告本署研檢及疫苗中心108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/8EwmDB_BGcyY_m78rYmEqQ?typeid=11"
+  },
+  {
+   "date": "2018-11-28",
+   "title": "公告本署108年約用人員徵才案(案別如內文)甄試結果。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/0dIAP1XpGc2Pn_O3Vud_Fw?typeid=11"
+  },
+  {
+   "date": "2018-11-16",
+   "title": "公告本署研檢及疫苗中心108年約用人員徵才案甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/7OF-rpNhlRMeZCk-AI-82Q?typeid=11"
+  },
+  {
+   "date": "2018-11-16",
+   "title": "疾病管制署「108年結核病防治教育訓練補助計畫」申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/a7BTDHT2wZY8lwqgr79o_Q?typeid=11"
+  },
+  {
+   "date": "2018-11-12",
+   "title": "公告本署108年約用人員徵才案筆試之應考須知及注意事項。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/VgwPebpdJgAShKfpNH14dw?typeid=11"
+  },
+  {
+   "date": "2018-11-09",
+   "title": "公告本署研檢及疫苗中心108年約用人員徵才案初審合格名單。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/SLzCKKAa0xIsrWrWIpu-Jw?typeid=11"
+  },
+  {
+   "date": "2018-11-05",
+   "title": "公告本署108年約用人員徵才案(案別如內文)初審合格名單及甄試事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/BNmZEQ9RtDcl6YpikJN06A?typeid=11"
+  },
+  {
+   "date": "2018-10-23",
+   "title": "本署研檢及疫苗中心108年約用人員徵才案(案別如內文)延長公告期間至107年10月29日止。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/jZ-taPYLqZzSH6V8iZi1cA?typeid=11"
+  },
+  {
+   "date": "2018-10-18",
+   "title": "本署108年約用人員徵才案(案別如內文)延長公告期間至107年10月24日止。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/gkfyx3au9pG_WYOxByHTEg?typeid=11"
+  },
+  {
+   "date": "2018-07-19",
+   "title": "107年「醫療機構介接取回所屬結核病照護個案加值訊息補助計畫」申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/3IoMMoIDkS9CK3B35Eb2gg?typeid=11"
+  },
+  {
+   "date": "2018-05-18",
+   "title": "衛生福利部107年度防疫獎勵實施計畫",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/MJqOZ2geWmtXuga-4hkW4w?typeid=11"
+  },
+  {
+   "date": "2018-05-17",
+   "title": "107年診所傳染病自動通報功能推廣案(2019.8.20更新操作手冊)",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/CcwKwM3H_1cBeUTsKydjjw?typeid=11"
+  },
+  {
+   "date": "2018-01-05",
+   "title": "疾病管制署「運用醫院電子病歷進行傳染病通報」107年申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/h3duv0ZZNnO3TGWegQjyEw?typeid=11"
+  },
+  {
+   "date": "2018-01-05",
+   "title": "疾病管制署「實驗室傳染病自動通報系統暨跨院所實驗室資料雲端交換平台」107年申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/td84S1saBU5RwuxXcNVODg?typeid=11"
+  },
+  {
+   "date": "2017-12-27",
+   "title": "107年地方衛生機關防疫業務考評作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/GdIqHBDfjxuiTVNrI9omkg?typeid=11"
+  },
+  {
+   "date": "2017-12-25",
+   "title": "衛生福利部疾病管制署108年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/m3hOxnfY8L8Tq9EqL-U2lw?typeid=11"
+  },
+  {
+   "date": "2017-12-12",
+   "title": "106年「實驗室傳染病自動通報系統」資料品質獎勵作業績優醫院名單",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/H0o9-vBGju2sXsFvm3_ZZQ?typeid=11"
+  },
+  {
+   "date": "2017-05-05",
+   "title": "結核及愛滋用藥資料自動介接工作說明書 V2.1 - 106/10/18更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/JiDA7Zp9BZY_ouKZUeUVmw?typeid=11"
+  },
+  {
+   "date": "2017-03-21",
+   "title": "106年地方衛生機關防疫業務考評作業手冊-106年10月更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/kgfiy00HE0N6tXESuY0YCg?typeid=11"
+  },
+  {
+   "date": "2017-03-20",
+   "title": "愛滋感染者就醫紀錄及檢驗資料自動介接工作說明書Version 1.7",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Avc8IzDVzZ1uNAQDHaZHzQ?typeid=11"
+  },
+  {
+   "date": "2017-03-15",
+   "title": "衛生福利部疾病管制署107年度補助地方衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/1FYOf9GPE6AUoZFrSYsYNQ?typeid=11"
+  },
+  {
+   "date": "2017-01-25",
+   "title": "疾病管制署「實驗室傳染病自動通報系統暨跨院所實驗室資料雲端交換平台」106年申請作業說明-106/3/7更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/i_A_3PcHZ2vUAgR5scxBMg?typeid=11"
+  },
+  {
+   "date": "2017-01-25",
+   "title": "疾病管制署「運用醫院電子病歷進行傳染病通報」106年申請作業說明-106/3/8更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/PJuuNFqDDi83nzkzgub4QA?typeid=11"
+  },
+  {
+   "date": "2016-09-30",
+   "title": "徵求試辦以民間經營模式提供診所免費登革熱自動通報功能服務之合作廠商-106/8/8更新",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/eyY2g43gsDXV_FDd1zhz0Q?typeid=11"
+  },
+  {
+   "date": "2016-07-27",
+   "title": "流感疫苗教育訓練數位課程",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/TikqThVXlXh3GwQbpDJLEw?typeid=11"
+  },
+  {
+   "date": "2016-03-15",
+   "title": "衛生福利部105年度防疫獎勵實施計畫",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/WYktzZpGTg81p8qenpVdYw?typeid=11"
+  },
+  {
+   "date": "2015-12-23",
+   "title": "105年防疫雲發展計畫「運用醫院電子病歷進行傳染病通報計畫」捐補助案之申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/t5BSU_bXrqBVMpxLNEVevg?typeid=11"
+  },
+  {
+   "date": "2015-12-23",
+   "title": "105年防疫雲發展計畫「實驗室傳染病自動通報系統」捐補助案之申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/tIyiJdlj5l_bbBa8xSdqJg?typeid=11"
+  },
+  {
+   "date": "2015-12-03",
+   "title": "106年度補助縣市衛生局辦理「傳染病防治計畫」作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/T5o1icBBPBJGiEF_BfKr8A?typeid=11"
+  },
+  {
+   "date": "2015-10-08",
+   "title": "10/8誤發疫情報導第26卷第三期之說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Cm7He0O88gaM3ZHjoE6Oew?typeid=11"
+  },
+  {
+   "date": "2015-07-09",
+   "title": "104年醫事人員流感疫苗教育訓練-7月11日桃園場次延期辦理",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ezmcSAm1bd0YntxELl7L5g?typeid=11"
+  },
+  {
+   "date": "2015-06-18",
+   "title": "「卡介苗」、「抗蛇毒血清」及「破傷風類毒素 (含磷酸鋁佐劑)」產製技術移轉說明會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/9oMwGLuE3l5lFCqlaks6tw?typeid=11"
+  },
+  {
+   "date": "2015-01-07",
+   "title": "104年防疫雲發展計畫「運用醫院電子病歷進行傳染病通報計畫」捐補助案之申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/PBojOEp83Z-9qg7vooPdKQ?typeid=11"
+  },
+  {
+   "date": "2015-01-07",
+   "title": "104年防疫雲發展計畫「實驗室傳染病自動通報系統」捐補助案之申請作業說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/6HMYvDJGxuKCvtrEdVywtQ?typeid=11"
+  },
+  {
+   "date": "2014-04-20",
+   "title": "中區腸病毒基層醫療研討會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ciHkFa8o-SuswG9_SjcNGQ?typeid=11"
+  },
+  {
+   "date": "2014-04-13",
+   "title": "中區腸病毒基層醫療研討會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/xf_Ud7bOi7BQmwYqdhHpbA?typeid=11"
+  },
+  {
+   "date": "2014-02-26",
+   "title": "103年度防疫雲發展計畫捐助案申請作業要點",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/LUjmbXC7NJHR2EMZYBatdg?typeid=11"
+  },
+  {
+   "date": "2013-12-27",
+   "title": "台灣健康雲之防疫雲子計畫捐補助案申請作業要點",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Pf9TDNHzKABPuQDNhZX3Nw?typeid=11"
+  },
+  {
+   "date": "2013-09-17",
+   "title": "衛生福利部疾病管制署抗生素管理計畫輔導醫院獎補助案申請作業要點",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/3BW4tGJxYFTOzN32uUx5wg?typeid=11"
+  },
+  {
+   "date": "2013-08-06",
+   "title": "102年狂犬病防治暨臨床處置教育訓練(高雄場)-附件下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rtKs6VNT4J27faXNwqTBcg?typeid=11"
+  },
+  {
+   "date": "2013-08-02",
+   "title": "102年中區狂犬病防治暨臨床處置教育訓練(台中場)-附件下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/qA8iA1OnlGlBiNTsCVkw_A?typeid=11"
+  },
+  {
+   "date": "2013-08-01",
+   "title": "102年度學校護理人員傳染病防治講習(臺北場)-講義下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/_8fMR-q9qn7v4eu9IAnnJQ?typeid=11"
+  },
+  {
+   "date": "2013-07-31",
+   "title": "102年狂犬病防治暨臨床處置教育訓練(臺北區暨北區)-附件下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/aByKS8rdElsFyaZsENV-Lw?typeid=11"
+  },
+  {
+   "date": "2013-07-24",
+   "title": "102年度學校護理人員傳染病防治講習(臺中場)-講義下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/igUAGESABDLFD0BC_iq_lw?typeid=11"
+  },
+  {
+   "date": "2013-07-18",
+   "title": "疾病管制局於102年7月23日改制為衛生福利部疾病管制署。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/s3aaY3EC89xRX1tOv0W43g?typeid=11"
+  },
+  {
+   "date": "2013-07-18",
+   "title": "102年度學校護理人員傳染病防治講習(高雄場)-講義下載",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/y_2KPWxpO9S066g5-xpjLw?typeid=11"
+  },
+  {
+   "date": "2013-03-05",
+   "title": "102年登革熱病媒蚊孳生源管理講習",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/bhtUpVh6KI0N5J25-TaIZg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "101年度傳染病數位學習網研討會(免費)",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ozLSZ8x_ShngZA3-hY0pCQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "「醫事人員登革出血熱防治研討會」議程表及報名事宜",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/fZ8kobVAJT-ZKF7ErekvxQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "9/19~10/30 守護你我的健康 疾管局「防疫者聯盟」線上開跑!!",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/6FP-Xmco_YLmR7x5HEw-mQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "衛生署疾病管制局102年委託縣市衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ZsZlw2AGVeGMzoX99zapXg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "101年度防疫物資－個人防護裝備整備教育訓練課",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/HR574GDyagZ_VAqvR1zF9A?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "兩岸共同召開傳染病防治及檢驗檢疫工作組會議",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/tlpd1FkhXkxlAag26PQO5w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "專文-傳染病與國家競爭力",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/_gbcGHy-NiNjRWQvo4UTRw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "4/23~6/7「輕鬆防疫-全民聯防」疾管局與您一同向傳染病宣戰!!",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Z331QYtK2u43pVJomeblyg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "「登革熱病媒蚊孳生源管理講習」及「蟲媒傳染病之診斷及治療訓練」之課程內容及報名方式",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/7-G-RD7QCOcD5NBQnVZqyA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "救命任務-抗蛇毒血清的旅程",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/PSAEyhDOG_CPPkjzV0j8Ew?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "抗流感!!!疾管局發送萬只口罩，籲請跨年及返鄉朋友「生病回家休息，咳嗽請戴口罩」!勿參加跨年相關活動!",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/h5P7zLFkHBPUHAf1fMUrjg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "公費流感抗病毒藥劑擴大適用期之使用對象",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/sfVIS5_nvHpn_yTsOjTa0Q?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "預防接種受害救濟基金委託調查研究費用",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/aHgcHbFi_8EWneTh3FUgqg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "97年度委託科技研究計畫執行作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rqzgrVY8oAP4uC9w3WMt4w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "2008年社區防疫網計畫審核結果",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ynVcV1sGHv40D86hnFE4XQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "衛生署疾病管制局與縣市衛生局合作辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/YMY2rmN82okMI8-wRclUMQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "97年高普考試增額實務訓練職缺簡介",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Yz4GvSOYndetPPQTRl9__w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "行政院衛生署疾病管制局流感疫苗研發計畫成果發表會,將於4月3日舉辦,歡迎踴躍報名參加.",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/IUAB1RThNbYpHNbW8JXPHA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "1922『濕搓沖捧擦、戰勝腸病毒』兒童節call in活動",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/anpXmXUC1r1WkZDPZ8HZTQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "97年度社區防疫網優良計畫評選結果",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/2Gt9sGqnqxbrctyfVbuMBg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "公告「H1N1新型流感專區」位置修正事宜。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/rIMV6GV1fOS6pAMoabPQ1w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "『疫情地理管理資訊系統-病媒蚊調查』因故變更入口，造成不便尚請見諒",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/BdMw5cRqQmYKK4kH3FjOtw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "98年防疫獎勵得獎名單",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/yBokqyCpI3TqcIkO4zr3_Q?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "99年委託科技研究計畫徵求說明會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/sViORcLdJfZlk-C4C8VvnQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "99年衛生署疾病管制局委託縣市衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/fpIM1UH9e4a5NZ9hick-VQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "全民抗流感，競拍獎5萬－「抗流感達人」1分鐘宣導短片徵選活動",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/h_ORSgrVgZVtbTGZYiwQ7Q?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "「傳染病防治創意教案設計競賽」、「防疫教材研發工作坊」開始報名囉！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/K0FXRqc9pN0kjTMDSnLrtA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "【2010第二屆高中生防疫夏令營】第二階段錄取名單公布",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/p9iF6oS1lWacmgj9tAm4JA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "「傳染病防治創意教案設計競賽」報名至8月31日止，快來下載簡章報名!",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/V9WpBLRKKszW4t6LpfHjww?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "99年度補助民間團體辦理生物防護訓練研習營計畫申請說明",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ZQWVp4rBWdpPx2YmJ3j2Bg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "9/11-10/5【防疫行動博物館-偏鄉巡迴宣導活動】邀您共襄盛舉!",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/9RnBem1A1C-glgohtbKd3g?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "本局自9/14起，每周定期發行「登革熱戰報」，歡迎各界參閱。",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/l9DQtPgfBI_TfuOQmRkrxA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "100年衛生署疾病管制局委託縣市衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Uxxsva34rGz8tZYe0efmLw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "更正100年委託科技研究計畫需求說明書（99年10月8日下午5時截止收件）",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/4Iztuv03IvTYdVg2VSYu5w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "2010「防流感 徵健康」流感防治創意徵選活動",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/1-wFklQvt51z0jeIFUlFRQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "台奧傳染病國際研討會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/XswEoYwKeKJQBdvSktNPXQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "防流感「徵」健康，創意海報科工館開展，等你來！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/Zp7WULmP2t9uO4HBsgdjAQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "100年度防疫績優獎開始受理推薦",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/R24qr3tVI79B21XzjY35ig?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "100年全國防疫業務聯繫會議報名相關事宜",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/0nsui0USDhapCMFLXzhTfA?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "響應世界衛生組織4/7 World Health Day「全球抗菌 台灣行動」論壇開始報名！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/a06bOyrMk6sUhtgZmrrCoQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "系統維護公告",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/ImXTU_TQ9s8QqltoXxp0Lg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "【防疫攻手 健康讚略】防疫12招徵選活動開始，與小嫻一起做防疫，創意投稿拿大獎！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/WSQXpeXYmXugWazWf_-SoQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "議程-公開徵求腸病毒71型疫苗合作開發廠商說明會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/3u2jfJWed3l2VIk_rxnB2w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "【2011防疫夏令營PART3-防疫達人實驗室】延長報名至6月13日止！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/4F3b9YDpGZntEkZ8BaQgeQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "GSN基礎服務系統網路設備更新作業公告",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/94yFASTP2QJbDGVmTOqqdw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "【2011防疫夏令營PART3-防疫達人實驗室】參與學員名單公佈",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/2_Y35Q7dMSDwY-GSIaqoYw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "100年防疫獎勵得獎名單",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/AB5Y6Nzckqx89uPEi-JzNQ?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "原訂明(8/30)日13:30假疾管局B1大禮堂舉辦「防疫攻手 健康讚略」防疫12招徵選頒獎典禮記者會，因颱風因素將延期，後續舉辦時間將另行電話通知得獎者",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/pbzri8wTaOtjntiUFQdcpw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "101年衛生署疾病管制局委託縣市衛生局辦理傳染病防治計畫作業手冊",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/geq4F3DFNAgjyw3dhM05qw?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "因應選舉將近，籲請全國公務人員嚴守公務人員行政中立法相關規定",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/RjRk6IwFAJjNsVvZh-NKwg?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "12/6至12/20上網參加「玫瑰進行曲」線上遊戲並回答問卷內容，就有機會拿獎品！",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/KoA9vJFmzxkHY9bpTGDN0w?typeid=11"
+  },
+  {
+   "date": "2012-10-01",
+   "title": "抗蛇毒血漿與學術或民間機構合作生產公開說明會",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/83agThr8TlSpl-KXBPN-4w?typeid=11"
+  },
+  {
+   "date": "2012-03-29",
+   "title": "1922防疫專線新增聽語障服務",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/KwV3DfO6UvEDS6JnDrApCg?typeid=11"
+  },
+  {
+   "date": "2011-04-18",
+   "title": "100年蟲媒傳染病之診斷及治療訓練",
+   "url": "https://www.cdc.gov.tw/Bulletin/Detail/3WLgaNJtp9ET5Gof8fgKzA?typeid=11"
+  }
+ ]
+}
