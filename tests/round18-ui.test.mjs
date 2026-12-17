@@ -119,7 +119,8 @@ test('每個單位都有介紹頁（zh-TW 與 en），路徑 /about/units/{slug}
   const html = str(units.render(ctxOf('zh-TW', unitPath(u)), { unit: u }));
   assert.match(html, /<h1>急性傳染病組<\/h1>/);
   assert.match(html, /id="h-duties"/);
-  assert.match(html, /diseases\/dengue\//, '列出該單位維護的登革熱頁');
+  // 清單依最後審閱日新到舊、每類有上限：2026-12-17 新增茲卡頁後登革熱（7/15 審閱）被擠出前幾筆，改驗「有列疾病頁」而不是寫死哪一頁
+  assert.match(html, /diseases\/[a-z0-9-]+\//, '列出該單位維護的疾病頁');
   assert.match(html, /尚待該單位確認/);
   assert.match(html, /CdcOrganization\/Index\/cBX61rWwT5TKpS7BbMzKag/, '連到現行官網組織與職掌頁');
   assert.match(html, /b_NCRMZiFLmXGmwIIY334w/);

@@ -1,0 +1,126 @@
+{
+  "id": "faq.zika-pregnancy",
+  "type": "faq",
+  "title": "懷孕可以去茲卡病毒流行地區嗎？懷孕要怎麼預防茲卡？",
+  "question": "懷孕可以去茲卡病毒流行地區嗎？懷孕要怎麼預防茲卡？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.zika"
+  ],
+  "diseases": [
+    "disease.zika"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "孕婦感染茲卡可能導致胎兒小頭畸形，孕婦及計畫懷孕者非必要暫緩前往流行地區；必須前往要全程防蚊、懷孕全程性行為使用保險套；有暴露史且 2 週內出現症狀請儘速就醫。",
+  "keywords": [
+    "茲卡",
+    "懷孕",
+    "孕婦",
+    "小頭畸形",
+    "流行地區"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」與疾病介紹整理",
+    "pendingItems": [
+      "確認「伴侶從流行地區回來，懷孕全程使用保險套」的寫法與原文一致"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「茲卡病毒感染症」疾病介紹",
+        "url": "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "懷孕或計畫懷孕的女性，**非必要請暫緩前往茲卡病毒流行地區（國家）**。孕婦感染茲卡病毒**可能導致胎兒小頭畸形**等先天異常。\n\n如果必須前往：全程穿淺色長袖衣褲、皮膚裸露處使用含敵避（DEET）、派卡瑞丁（Picaridin）或伊默克（IR3535）的防蚊液，住有紗窗或空調的房間；返國後自主健康監測至少 2 週，**懷孕全程性行為都使用保險套**（伴侶從流行地區回來也一樣）。\n\n懷孕期間有流行地區活動史或相關暴露史，且**暴露後 2 週內出現疑似症狀**，請儘速就醫並告知醫師，醫師會通報採檢，必要時做胎兒超音波；沒有症狀但有疑慮，也可以請醫師評估是否需要檢驗。",
+  "i18n": {
+    "en": {
+      "question": "Can I travel to a Zika-affected area while pregnant? How can I prevent Zika during pregnancy?",
+      "answerMarkdown": "Zika infection during pregnancy **can cause microcephaly** and other birth defects, so **pregnant women and women planning a pregnancy should postpone non-essential travel to affected areas**.\n\nIf you must go, avoid mosquito bites throughout: light-coloured long sleeves, repellent with DEET, picaridin or IR3535, and rooms with screens or air conditioning. After returning, monitor your health for at least 2 weeks and **use condoms throughout the pregnancy** (also if your partner has returned from an affected area).\n\nIf you were exposed while pregnant and **develop symptoms within 2 weeks**, see a doctor promptly; the doctor will report and test, with a fetal ultrasound if needed. If you have no symptoms but are worried, ask your doctor whether testing is needed.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "question": "妊娠中にジカ熱の流行地域へ行ってもよいですか？妊娠中の予防は？",
+      "answerMarkdown": "妊娠中のジカウイルス感染は**胎児の小頭症**などの原因となることがあるため、**妊婦と妊娠を計画している女性は、不要不急の流行地域への渡航を延期してください**。\n\nやむを得ず渡航する場合は、明るい色の長袖・長ズボン、DEET・イカリジン・IR3535を含む虫よけ、網戸やエアコンのある部屋で蚊に刺されないようにしてください。帰国後は2週間以上健康観察を行い、**妊娠期間中は性行為の際に必ずコンドームを使用**してください（パートナーが流行地域から帰国した場合も同様）。\n\n妊娠中に曝露があり**2週間以内に症状が出た**場合は、早めに受診してください。",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "question": "Puwede bang pumunta sa lugar na may Zika habang buntis? Paano maiiwasan ang Zika habang buntis?",
+      "answerMarkdown": "Ang Zika habang buntis ay **maaaring magdulot ng microcephaly** at iba pang depekto, kaya **ang mga buntis at nagbabalak magbuntis ay dapat ipagpaliban ang hindi kailangang biyahe sa apektadong lugar**.\n\nKung kailangang pumunta, umiwas sa kagat ng lamok: mapusyaw na mahabang manggas, repellent na may DEET, picaridin o IR3535, at kuwartong may screen o aircon. Pagbalik, bantayan ang kalusugan nang 2 linggo at **gumamit ng condom sa buong pagbubuntis** (pati kung ang kapareha ang galing sa apektadong lugar).\n\nKung na-expose habang buntis at **nagkasintomas sa loob ng 2 linggo**, magpatingin agad.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "question": "Mang thai có nên đến vùng có dịch Zika không? Phòng Zika khi mang thai thế nào?",
+      "answerMarkdown": "Nhiễm Zika khi mang thai **có thể khiến thai nhi bị tật đầu nhỏ** và dị tật khác, vì vậy **phụ nữ mang thai và phụ nữ dự định mang thai nên hoãn các chuyến đi không cần thiết đến vùng dịch**.\n\nNếu bắt buộc phải đi: mặc áo dài tay sáng màu, dùng thuốc chống muỗi có DEET, picaridin hoặc IR3535, ở phòng có lưới hoặc điều hòa. Sau khi về, theo dõi sức khỏe ít nhất 2 tuần và **dùng bao cao su suốt thai kỳ** (kể cả khi bạn tình trở về từ vùng dịch).\n\nNếu có phơi nhiễm khi mang thai và **xuất hiện triệu chứng trong 2 tuần**, hãy đi khám sớm.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "question": "Bolehkah ibu hamil pergi ke daerah terjangkit Zika? Bagaimana mencegah Zika saat hamil?",
+      "answerMarkdown": "Infeksi Zika saat hamil **dapat menyebabkan mikrosefali** dan cacat lahir lain, jadi **ibu hamil dan wanita yang merencanakan kehamilan sebaiknya menunda perjalanan yang tidak penting ke daerah terjangkit**.\n\nJika harus pergi, cegah gigitan nyamuk: baju lengan panjang berwarna terang, obat antinyamuk dengan DEET, picaridin atau IR3535, kamar berkasa atau ber-AC. Setelah pulang, pantau kesehatan minimal 2 minggu dan **gunakan kondom selama kehamilan** (juga bila pasangan baru pulang dari daerah terjangkit).\n\nJika terpapar saat hamil dan **muncul gejala dalam 2 minggu**, segera periksa ke dokter.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "question": "ตั้งครรภ์ไปพื้นที่ระบาดซิกาได้ไหม ป้องกันซิกาขณะตั้งครรภ์อย่างไร",
+      "answerMarkdown": "การติดเชื้อซิกาขณะตั้งครรภ์ **อาจทำให้ทารกศีรษะเล็ก** และพิการแต่กำเนิดอื่น ๆ **หญิงตั้งครรภ์และผู้ที่วางแผนตั้งครรภ์จึงควรเลื่อนการเดินทางที่ไม่จำเป็นไปพื้นที่ระบาด**\n\nหากจำเป็นต้องไป ให้ป้องกันยุงกัดตลอด: เสื้อแขนยาวสีอ่อน ยากันยุงที่มี DEET, picaridin หรือ IR3535 และห้องที่มีมุ้งลวดหรือแอร์ หลังกลับมาเฝ้าระวังอาการอย่างน้อย 2 สัปดาห์ และ **ใช้ถุงยางอนามัยตลอดการตั้งครรภ์** (รวมถึงเมื่อคู่กลับจากพื้นที่ระบาด)\n\nหากได้รับเชื้อขณะตั้งครรภ์และ **มีอาการภายใน 2 สัปดาห์** ให้รีบพบแพทย์",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}
