@@ -2704,8 +2704,15 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 
 > 給誰看：資訊室、維護 CI 的同事。說明見 [tender-sync.md](tender-sync.md)。
 
-- **對外連線**：過渡期（`TENDER_SYNC_SOURCE=cdc-pdf`，預設）只需要 `www.cdc.gov.tw`（列表頁與 `/Uploads/files/*.pdf`）。正式上線改 `pcc` 或 `auto` 時要放行 `web.pcc.gov.tw`；原型沙箱目前沒有放行，所以採購網直連未實測。
+- **對外連線**：過渡期（`TENDER_SYNC_SOURCE=cdc-pdf`，預設）只需要 `www.cdc.gov.tw`（列表頁與 `/Uploads/files/*.pdf`）。正式上線改 `pcc` 或 `auto` 時要放行 `web.pcc.gov.tw`，而且主機要在國內：採購網擋境外連線（列表頁有時過得了，每案文字列印頁被擋；§45、tender-sync §6、§8）。
 - **排程**：pages.yml 每日完整重抓（§43）會一起同步並回寫快照；其餘每次建置前跑 `node scripts/fetch-data.mjs --tenders`（`continue-on-error`、不回寫），秘書室上午貼的新案最慢約一個建置週期上架。
 - **相依**：pdf.js（`pdfjs-dist` legacy build）由 `npm ci` 安裝；不需要系統的 poppler。抽出的康熙部首字在解析前換回一般漢字（tender-sync §7）。
 - **失敗時**：沿用已提交的快照；一半以上解析失敗整批不寫，原因記在快照 `meta.lastLiveAttempt`，並列在 Actions 執行摘要。
 
+## 45. 第一百零六輪：桌機排程直連採購網的部署金鑰（2026-12-18）
+
+> 給誰看：repo 管理者。操作步驟見 [tender-sync.md](tender-sync.md) §8。
+
+- **多一把有寫入權的部署金鑰**（Title「desktop tender sync」）：放在國內桌機，只用來把 `data/snapshots/pcc-tenders.json` 推回 `main`。規則集的繞過名單是「所有部署金鑰」（§9 已列為待收斂的取捨，§29 的回寫金鑰設定），所以這把也能直推 `main`；私鑰只在那台桌機（600），桌機換手、停用或懷疑外洩就到 Settings → Deploy keys 刪除。
+- **與 GitHub 上的建置共存**：建置仍跑 `--tenders`（`cdc-pdf`），但快照是 36 小時內的直連資料時不覆寫（`TENDER_SYNC_PCC_FRESH_HOURS`，預設 36，0 關閉）。02 UTC 的快照回寫若與桌機同時推，後到的一方會被拒、對齊後重跑。
+- **正式環境**：主機在國內時直接在建置／排程設 `TENDER_SYNC_SOURCE=pcc`（或 `auto`），不需要這把桌機金鑰；屆時把它從 Deploy keys 刪掉。

@@ -238,15 +238,40 @@ export function parseCdcBulletinList(html, base = 'https://www.cdc.gov.tw') {
 }
 
 /** 政府電子採購網查詢結果頁 → 各案「文字列印」網址（pkPmsMain 去重）。版面未經實測（沙箱連不到採購網），只認網址樣式。 */
+/**
+ * 採購網基本查詢結果 → [{ pkPmsMain, url, tenderNo?, title?, seq?, announcedAt?, deadlineAt? }]
+ * 第一百零六輪（2026-12-17 實際取得列表頁，tests/fixtures/pcc-tenders/pcc-list.html）：結果表格 table#tpam，每列連到
+ * `/prkms/urlSelector/common/tpam?pk=<base64>`（不是 pkPmsMain=），案名由頁面腳本 `pageCode2Img("…")` 畫出來（純文字裡沒有）。
+ * pk 與文字列印頁的 pkPmsMain 是同一個值（都是案件主鍵的 base64），所以照樣組出 searchTenderDetail?pkPmsMain=…&method=text。
+ * 列表欄位（案號、傳輸次數、公告日、截止投標）留給同案去重與記錄用；完整欄位仍以文字列印頁為準。
+ */
 export function parsePccList(html) {
+  const src = String(html);
   const seen = new Set();
   const out = [];
-  for (const m of String(html).matchAll(/pkPmsMain=([A-Za-z0-9%=_-]+)/g)) {
-    const pk = decodeURIComponent(m[1]);
-    if (seen.has(pk)) continue;
+  const add = (pk, extra = {}) => {
+    if (!pk || seen.has(pk)) return;
     seen.add(pk);
-    out.push({ pkPmsMain: pk, url: `${PCC_DETAIL_BASE}?pkPmsMain=${encodeURIComponent(pk)}&method=text` });
+    out.push({ pkPmsMain: pk, url: `${PCC_DETAIL_BASE}?pkPmsMain=${encodeURIComponent(pk)}&method=text`, ...extra });
+  };
+  const table = /<table[^>]*id="tpam"[^>]*>([\s\S]*?)<\/table>/i.exec(src)?.[1];
+  if (table) {
+    for (const row of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const pk = /tpam\?pk=([A-Za-z0-9%=_+\/-]+)/.exec(row[1])?.[1];
+      if (!pk) continue;
+      const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
+      const text = (c) => decodeEntities(String(c ?? '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      add(decodeURIComponent(pk), {
+        tenderNo: /^\s*([A-Za-z0-9-]+)/.exec(text(cells[2]))?.[1] ?? null,
+        title: /pageCode2Img\("([^"]*)"\)/.exec(cells[2] ?? '')?.[1] ?? null,
+        seq: Number(text(cells[3])) || null,
+        announcedAt: rocToISO(text(cells[6]))?.date ?? null,
+        deadlineAt: rocToISO(text(cells[7]))?.date ?? null,
+      });
+    }
   }
+  // 舊版／其他頁面：直接帶 pkPmsMain= 的連結
+  for (const m of src.matchAll(/pkPmsMain=([A-Za-z0-9%=_-]+)/g)) add(decodeURIComponent(m[1]));
   return out;
 }
 
@@ -275,6 +300,19 @@ const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400e
  * 列表上已經沒有的舊案（等標期過了，秘書室從官網列表撤下）保留，讓「已截止／已開標」頁籤還看得到，截止逾 KEEP_DAYS_AFTER_DEADLINE 天才移除。
  * 同案號的「第二次公告」（流標後重新招標）在採購網是同一案號，這裡也是覆蓋為最新一次公告。
  */
+/**
+ * 第一百零六輪：同一次抓取裡同案號出現多次（採購網近 30 天查詢會同時列出原公告與更正公告）⇒ 只留公告日最新的一筆；
+ * 公告日相同時留後面那筆（列表較後出現者）。不去重的話 mergeSnapshot 會讓「列表排在後面的那筆」蓋掉前面的，順序一反就變成舊公告蓋新公告。
+ */
+export function latestPerTender(items = []) {
+  const byNo = new Map();
+  for (const x of items) {
+    const old = byNo.get(x.tenderNo);
+    if (!old || String(x.announcedAt ?? '') >= String(old.announcedAt ?? '')) byNo.set(x.tenderNo, x);
+  }
+  return [...byNo.values()];
+}
+
 export function mergeSnapshot(prev = [], fresh = [], { today }) {
   const byNo = new Map(prev.map((x) => [x.tenderNo, x]));
   const changes = { added: [], updated: [], kept: 0, pruned: [] };

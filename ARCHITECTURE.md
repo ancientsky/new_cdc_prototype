@@ -3362,3 +3362,11 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **示意標案**：`content/tenders/` 的 8 筆示意標案搬到 `tests/fixtures/tenders-demo/`。`load.mjs` 只有在 `CDC_TEST_TENDERS_DIR` 有設時才額外載入這個目錄；`tests/pin-env.mjs` 為所有測試設定它（`TEST_NO_DEMO_TENDERS=1` 可關）。**為什麼不直接刪**：決標、流標、公告異動、決標逾期待辦、後台表單來回、閘道送審這些情境，真實同步資料在短期內不會出現（同步只有招標公告），刪掉就失去測試覆蓋。依賴 dist 的端到端測試（round52）只逐筆檢查 dist 表單裡實際有的標案；採購表單的逐筆來回改由 round53（直接渲染模板）涵蓋。
 - **採購網直連**：境外連線被採購網防火牆拒絕（不是本專案白名單），GitHub Actions 也在境外。原型維持 `cdc-pdf`；`pcc` 來源留給機關內網或 Azure 台灣區（docs/tender-sync.md §6）。
 
+## 106. 第一百零六輪：國內桌機排程直連採購網（2026-12-18）
+
+- **問題**：採購網擋境外連線，GitHub Actions 只能讀官網 PDF（§103）；正式主機到位前，Yulun 想先用自己的 Ubuntu 桌機（國內）讓原型讀採購網。
+- **決定**：`scripts/local/cdc-tender-sync.sh` ＋ systemd 使用者計時器（`install-tender-sync.sh`）。桌機跑**同一支** `fetch-data.mjs --tenders`（來源 `auto`），只把 `data/snapshots/pcc-tenders.json` 用部署金鑰推回 `main`——沿用快照回寫「只有快照、用部署金鑰」的權限邊界（deploy §41），不新增寫入路徑或內容寫入權。
+- **兩邊不互蓋**：`syncTenders` 在來源 `cdc-pdf` 時，若快照是 36 小時內的直連資料就不覆寫（`PCC_FRESH_HOURS`）；桌機每 12 小時至少推一次讓資料保持新鮮。桌機停機超過 36 小時，GitHub 自動回到官網 PDF。
+- **實測更正**：沙箱取得了採購網查詢結果頁（文字列印頁仍被擋），列表連結是 `tpam?pk=`、案名由腳本畫出；`parsePccList` 依真實頁面改寫（fixture `pcc-list.html`），同案號去重 `latestPerTender`，查詢結束日用台灣日期。
+- 詳見 docs/tender-sync.md §8。
+
