@@ -42,7 +42,9 @@ const gitOut = (dir, args) => execFileSync('git', ['-C', dir, ...args], { encodi
 const GIT_WORDS = /分支|branch|commit|提交|合併請求|merge|pull request|\bPR\b|\bMR\b|GitLab|GitHub|\bgit\b/i;
 const validator = createValidator();
 const site = govern(TODAY);
-const readRel = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+// 第一百零三輪：示意標案移到 tests/fixtures/tenders-demo/（content/tenders/ 只剩真實同步資料）。閘道測試版本庫仍放在 content/tenders/，讀正本時對應過去
+const srcRel = (rel) => rel.replace(/^content\/tenders\//, 'tests/fixtures/tenders-demo/');
+const readRel = (rel) => fs.readFileSync(path.join(ROOT, srcRel(rel)), 'utf8');
 const fileItem = (rel) => JSON.parse(readRel(rel));
 const SCHED_REL = 'content/master/immunization-schedule.json';
 const SCHED = fileItem(SCHED_REL);
@@ -82,7 +84,8 @@ function makeSeed() {
   const seedDir = path.join(tmpDir('r53-seed-'), 'seed');
   for (const sub of ['jobs', 'tenders', 'master', 'faq']) fs.mkdirSync(path.join(seedDir, sub), { recursive: true });
   for (const sub of ['jobs', 'tenders'])
-    for (const f of fs.readdirSync(path.join(ROOT, 'content', sub))) fs.copyFileSync(path.join(ROOT, 'content', sub, f), path.join(seedDir, sub, f));
+    for (const f of fs.readdirSync(path.join(ROOT, srcRel(`content/${sub}/`))))
+      if (f.endsWith('.json')) fs.copyFileSync(path.join(ROOT, srcRel(`content/${sub}/`), f), path.join(seedDir, sub, f));
   fs.copyFileSync(path.join(ROOT, SCHED_REL), path.join(seedDir, 'master', 'immunization-schedule.json'));
   fs.copyFileSync(path.join(ROOT, 'content/faq/tb-cough-two-weeks.json'), path.join(seedDir, 'faq', 'tb-cough-two-weeks.json'));
   return seedDir;
@@ -284,7 +287,7 @@ test('版本碼：主檔整份算（列的順序算、每一列的鍵順序不�
   assert.match(J.html, /<ol class="adm-jf-steps" data-gw-hide>/, '有閘道時隱藏「下載後開 PR」的步驟');
   // 採購
   const T = island(tendersTpl, '/admin/tenders/edit/', 'adm-tenders-data');
-  for (const f of fs.readdirSync(path.join(ROOT, 'content/tenders'))) {
+  for (const f of fs.readdirSync(path.join(ROOT, srcRel('content/tenders/')))) {
     const raw = readRel(`content/tenders/${f}`);
     const id = JSON.parse(raw).id;
     assert.equal(T.data.versions[id], versionOfText(raw), id);
@@ -951,6 +954,10 @@ test(
   '端到端（採購編輯頁＋真的閘道）：開啟後別人先上線 ⇒ 存檔被擋、載入最新版保留我的修改（含我加的異動紀錄）；送審、審核人看到異動紀錄逐筆、核准',
   { timeout: 180000 },
   async (t) => {
+    // 第一百零三輪：示意標案只在測試建置裡（CDC_TEST_TENDERS_DIR）；用正式設定建的 dist 沒有這筆 ⇒ 跳過
+    const editHtml = path.join(DIST, 'admin/tenders/edit/index.html');
+    if (fs.existsSync(editHtml) && !fs.readFileSync(editHtml, 'utf8').includes(`"${TEN}"`))
+      return t.skip('dist 沒有示意標案（請在 npm test 的環境下建置，或設 CDC_TEST_TENDERS_DIR=tests/fixtures/tenders-demo）');
     const E = await startE2E(t, { file: 'tenders-edit.js', global: '__admTenders' });
     if (!E) return;
     try {

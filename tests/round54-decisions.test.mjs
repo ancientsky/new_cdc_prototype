@@ -31,7 +31,9 @@ const tmpDir = (p = 'r54-') => fs.mkdtempSync(path.join(os.tmpdir(), p));
 const acct = (sub) => DEMO_ACCOUNTS.find((a) => a.sub === sub);
 const P = (sub) =>
   principalFrom({ account: normAccount(sub), name: acct(sub).name, email: `${sub}@cdc-prototype.invalid`, groups: adGroupsOf(acct(sub)) }, 'dev');
-const readRel = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+// 第一百零三輪：示意標案移到 tests/fixtures/tenders-demo/（content/tenders/ 只剩真實同步資料）。閘道測試版本庫仍放在 content/tenders/，讀正本時對應過去
+const srcRel = (rel) => rel.replace(/^content\/tenders\//, 'tests/fixtures/tenders-demo/');
+const readRel = (rel) => fs.readFileSync(path.join(ROOT, srcRel(rel)), 'utf8');
 const fileItem = (rel) => JSON.parse(readRel(rel));
 const gitShow = (repo, rel) => execFileSync('git', ['-C', repo, 'show', `main:${rel}`], { encoding: 'utf8' });
 const LANES = loadLanes();
@@ -113,7 +115,8 @@ function makeApi(extra = {}) {
   const seedDir = path.join(d, 'seed');
   for (const sub of ['jobs', 'tenders']) {
     fs.mkdirSync(path.join(seedDir, sub), { recursive: true });
-    for (const f of fs.readdirSync(path.join(ROOT, 'content', sub))) fs.copyFileSync(path.join(ROOT, 'content', sub, f), path.join(seedDir, sub, f));
+    for (const f of fs.readdirSync(path.join(ROOT, srcRel(`content/${sub}/`))))
+      if (f.endsWith('.json')) fs.copyFileSync(path.join(ROOT, srcRel(`content/${sub}/`), f), path.join(seedDir, sub, f));
   }
   const git = createLocalGit({ dir: path.join(d, 'repo'), seedDir });
   let t = Date.parse('2026-10-15T02:00:00Z');

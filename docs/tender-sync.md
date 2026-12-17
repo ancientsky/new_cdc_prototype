@@ -92,9 +92,9 @@ node scripts/fetch-data.mjs --tenders --dry           # 只抓、只印結果，
 
 ## 6. 還沒做、要確認的事
 
-1. **採購網直連未實測**：原型沙箱的網路白名單沒有 `web.pcc.gov.tw`。`pcc` 來源的查詢網址照 Yulun 提供的條件組（機關名稱、招標公告、公告日區間），列表只認 `pkPmsMain=` 網址樣式、細節頁去標籤後走同一支解析器。放行後要跑一次 `TENDER_SYNC_SOURCE=pcc npm run sync:tenders --dry` 確認。採購網若有反爬蟲或驗證碼，正式環境改用工程會提供的資料交換（如有）或機關內網排程，不繞過。
+1. **採購網只接受國內連線（2026-12-17 實測）**：用境外雲端瀏覽器開 Yulun 提供的查詢網址，採購網自己的防火牆回「Web Page Blocked」（附 Attack ID），不是本專案網路白名單的問題。GitHub Actions 的執行主機也在境外，所以**原型（GitHub Pages）只能繼續讀官網 PDF**。正式環境在機關內網或 Azure 台灣區時設 `TENDER_SYNC_SOURCE=pcc`（或 `auto`）即可直連，不必再經過 PDF；上線前在那台主機跑一次 `TENDER_SYNC_SOURCE=pcc node scripts/fetch-data.mjs --tenders --dry` 確認列表頁版面（列表只認 `pkPmsMain=` 網址樣式，細節頁去標籤後走同一支解析器）。採購網若再有驗證碼或流量限制，改用工程會的資料交換或政府資料開放平臺的採購資料集，不繞過。
 2. **決標公告**：目前只同步招標公告；決標仍由秘書室在手動檔補 `award`（決標逾期待辦照舊）。採購網的決標公告也有文字列印版，日後可用同一支解析器補上。
-3. **示範資料**：`content/tenders/` 原有 8 案是示意資料（案號 CDC-115-…），與同步的真實案件並列，用來展示「已決標／流標」頁籤；正式上線前刪除。
+3. **示意資料已移除（第一百零三輪）**：`content/tenders/` 原有 8 筆示意標案（案號 CDC-115-…）已移到 `tests/fixtures/tenders-demo/`，網站上只剩採購網同步的真實標案。測試透過 `CDC_TEST_TENDERS_DIR`（`tests/pin-env.mjs` 自動設定）載入它們，所以決標、流標、異動、決標逾期待辦、後台編輯表單與閘道的測試仍有覆蓋。舊站採購欄目移轉清單（`content/migration/procurement.json`）改為依實際讀到的列表撰寫，不再指向示意標案；評估題 NC005 改問真實標案的截止日。
 4. **示範時鐘**：同步案件的公告日是真實日期，可能晚於示範日（`DEMO_TODAY`），仍照常顯示。
 
 ## 7. 學到的事

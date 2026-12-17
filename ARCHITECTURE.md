@@ -3357,6 +3357,11 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **Schema**：`tender.pcc`（`additionalProperties:false`）存同步來的原文欄位；`method`／`awardRule` 仍用本站列舉，對不上的原文只留在 `pcc.*Text`。
 - 詳見 docs/tender-sync.md。
 
+## 103. 第一百零三輪：示意標案移出 content、採購網直連的實測結果（2026-12-17）
+
+- **示意標案**：`content/tenders/` 的 8 筆示意標案搬到 `tests/fixtures/tenders-demo/`。`load.mjs` 只有在 `CDC_TEST_TENDERS_DIR` 有設時才額外載入這個目錄；`tests/pin-env.mjs` 為所有測試設定它（`TEST_NO_DEMO_TENDERS=1` 可關）。**為什麼不直接刪**：決標、流標、公告異動、決標逾期待辦、後台表單來回、閘道送審這些情境，真實同步資料在短期內不會出現（同步只有招標公告），刪掉就失去測試覆蓋。依賴 dist 的端到端測試（round52）只逐筆檢查 dist 表單裡實際有的標案；採購表單的逐筆來回改由 round53（直接渲染模板）涵蓋。
+- **採購網直連**：境外連線被採購網防火牆拒絕（不是本專案白名單），GitHub Actions 也在境外。原型維持 `cdc-pdf`；`pcc` 來源留給機關內網或 Azure 台灣區（docs/tender-sync.md §6）。
+
 ## 104. 第一百零四輪：最新消息分頁籤、分類 RSS、舊站「其他訊息」分流（2026-12-17）
 
 - **問題**：首頁最新消息把新聞稿／通函／澄清混排，右側澄清專區又列一次；「全部新聞稿」連到三類合併列表；第八十七輪把舊站新聞稿與致醫界通函兩個 RSS 都 301 到合併的 `feeds/news.xml`（只訂通函的訂戶會突然收到新聞稿）；`feeds/news.xml` 還混入其他訊息。

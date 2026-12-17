@@ -17,3 +17,8 @@ if (process.env.TEST_KEEP_ENV !== '1') {
   if ('BASE_PATH' in process.env && !('CALLER_BASE_PATH' in process.env)) process.env.CALLER_BASE_PATH = process.env.BASE_PATH;
   for (const k of ['BASE_PATH', 'SITE_URL', 'SITE_MODE', 'ADMIN_ORIGIN']) delete process.env[k]; // 第六十三輪：ADMIN_ORIGIN 會把後台連結改成絕對網址
 }
+
+// 第一百零三輪：示意標案（決標、流標、異動、決標逾期等情境）移到 tests/fixtures/tenders-demo/，只給測試載入（scripts/lib/load.mjs）。
+// 正式建置與示範站只有政府電子採購網同步的真實標案。TEST_NO_DEMO_TENDERS=1 可關掉。
+if (process.env.TEST_NO_DEMO_TENDERS !== '1' && !process.env.CDC_TEST_TENDERS_DIR) process.env.CDC_TEST_TENDERS_DIR = 'tests/fixtures/tenders-demo';
+
