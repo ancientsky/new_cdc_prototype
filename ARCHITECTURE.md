@@ -3380,3 +3380,11 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **實測更正**：沙箱取得了採購網查詢結果頁（文字列印頁仍被擋），列表連結是 `tpam?pk=`、案名由腳本畫出；`parsePccList` 依真實頁面改寫（fixture `pcc-list.html`），同案號去重 `latestPerTender`，查詢結束日用台灣日期。
 - 詳見 docs/tender-sync.md §8。
 
+
+## 107. 第一百零七輪：電子報名單管理後台（2026-12-18）
+
+- **問題**：電子報的民眾端（訂閱、雙重確認、管理、退訂）在第二十八輪就做了，但同事沒有任何地方看名單、處理「沒收到信」「幫我退訂」。
+- **決定**：`/admin/newsletter/`（公關室總編輯、資訊室平台管理）＋閘道 `/api/gateway/newsletter/*`（`scripts/lib/gateway/newsletter.mjs`）。規則一份 `src/client/newsletter-admin-rules.js`，閘道與示範站共用：預設只有人數與遮罩信箱、查單一信箱回遮罩、停寄留抑制紀錄不寄信、完整信箱只有平台管理能匯出且必填原因；附註與原因擋信箱、電話；AI 代理人一律拒絕；稽核不寫完整信箱。
+- **資料**：閘道與訂閱模擬後端讀寫同一個 `.local/subscriptions.json`；示範站讀 `cdc.subscribe.mock.v1`（鍵名移到 `subscribe-rules.js` 的 `SUBSCRIBE_STORE_KEY`）。正式版只換 `load`／`save`。
+- **檢查**：`tests/round107-newsletter-admin.test.mjs`；`/admin/newsletter/` 加入 axe 掃描清單。
+- 理由見 docs/architecture-decisions.md §19.1，規格 docs/deploy.md §11.6，同仁手冊 §65。

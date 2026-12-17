@@ -41,6 +41,8 @@
 //        國際疫情匯入要先 dry-run 拿 confirmToken，正式匯入必須帶回同一份資料的 confirmToken（30 分鐘內）
 //   第九十輪（docs/media-ai-assist.md）：/api/gateway/ai/status、/ai/youtube-captions、/ai/transcribe、/ai/summarize、/ai/alt-text
 //        影音逐字稿（YouTube 字幕、影片自動聽寫）、摘要改寫、圖片替代文字建議；本體上限 16 MB（聲音檔分段送）。細節見 ai-assist.mjs 檔首
+//   第一百零七輪（docs/deploy.md §11.6）：/api/gateway/newsletter/summary、/list（GET）、/lookup、/suppress、/export（POST）
+//        電子報名單管理：只給內容總編輯與平台管理；名單遮罩，完整信箱只有平台管理匯出且要寫原因；AI 代理人一律拒絕。細節見 newsletter.mjs 檔首
 //   GET  /api/gateway/intl-epidemic/status   → { lastRun, history }   國際疫情匯入紀錄（第四十三輪；docs/intl-epidemic.md）
 //   POST /api/gateway/intl-epidemic/import   { feed, mode?, dry? }    後台手動匯入（feed：v1 物件、舊官網匯出列或 CSV 字串；本體 ≤ 2 MB）
 //        只有疫情中心的編輯／審核或跨單位角色可用；與推送端點同一段上架流程（scripts/lib/intl-epidemic-publish.mjs），held → 202
@@ -57,6 +59,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createGoogleAuth, createDirectoryLookup } from './google.mjs';
+import { createNewsletterAdmin } from './newsletter.mjs';
+import { readSubscriptions, writeSubscriptions, DEFAULT_DATA_FILE as SUBSCRIPTIONS_FILE } from '../subscribe-mock.mjs';
 import { config } from '../../../site.config.mjs';
 import { ROOT, readJSON } from '../load.mjs';
 import { md } from '../markdown.mjs';
@@ -183,7 +187,7 @@ function lanesFrom(file) {
 }
 
 /**
- * @param {Partial<ReturnType<typeof configFromEnv>> & { now?: () => number, gitProvider?: any, authAdapter?: any, allowHostOrigin?: boolean, validator?: any, directory?: any, lanesCfg?: any, intl?: { snapshotsDir?: string, today?: string }, aiAssist?: any, fetchImpl?: any }} [opts]
+ * @param {Partial<ReturnType<typeof configFromEnv>> & { now?: () => number, gitProvider?: any, authAdapter?: any, allowHostOrigin?: boolean, validator?: any, directory?: any, lanesCfg?: any, intl?: { snapshotsDir?: string, today?: string }, aiAssist?: any, fetchImpl?: any, subscriptionsFile?: string, newsletterStore?: { load: () => any, save: (d: any) => void } }} [opts]
  */
 export function createGatewayApi(opts = {}) {
   const cfg = { ...configFromEnv(), ...opts };
@@ -212,6 +216,9 @@ export function createGatewayApi(opts = {}) {
   const trustedProxy = ipMatcher(cfg.auth?.header?.trustedProxies ?? []);
   // 第九十輪：AI 輔助（逐字稿、摘要、圖片替代文字；ai-assist.mjs）。本機開發身分沒接外部服務時用示範回應
   const ai = createAiAssist(opts.aiAssist ?? aiAssistFromEnv(process.env, { dev: auth.mode === 'dev' }), { audit, now, ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}) });
+  // 第一百零七輪：電子報名單管理（newsletter.mjs）。與訂閱模擬後端讀寫同一份資料；正式版把 load／save 換成機關資料庫
+  const nlFile = opts.subscriptionsFile ?? process.env.SUBSCRIPTIONS_FILE ?? SUBSCRIPTIONS_FILE;
+  const newsletter = createNewsletterAdmin({ load: opts.newsletterStore?.load ?? (() => readSubscriptions(nlFile)), save: opts.newsletterStore?.save ?? ((d) => writeSubscriptions(nlFile, d)), audit, now });
   /** 記一次；超過就寫稽核（只在「剛開始被擋」那一次，避免被灌時稽核檔跟著被灌）並回 429。回傳 true＝已回應 */
   function limited(scope, key, ip, req, res, sub, actor) {
     if (!limiters) return false;
@@ -447,9 +454,11 @@ export function createGatewayApi(opts = {}) {
           return true;
         }
         if (sub === '/ai/status') return send(res, 200, await ai.route('GET', sub, null, p));
+        if (sub.startsWith('/newsletter/')) { const r = newsletter.route('GET', sub, searchParams, null, p, agent); return send(res, r.status, r.body); }
         return err(res, 404, 'notfound', '找不到');
       }
 
+      if (sub.startsWith('/newsletter/')) { const r = newsletter.route('POST', sub, null, await readBody(req, 4096), p, agent); return send(res, r.status, r.body); }
       if (sub.startsWith('/ai/')) {
         const b = await readBody(req, AI_MAX_BODY);
         const r = ai.route('POST', sub, b, p);
