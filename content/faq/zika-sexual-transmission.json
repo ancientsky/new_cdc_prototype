@@ -1,0 +1,126 @@
+{
+  "id": "faq.zika-sexual-transmission",
+  "type": "faq",
+  "title": "茲卡病毒會人傳人嗎？會透過性行為傳染嗎？",
+  "question": "茲卡病毒會人傳人嗎？會透過性行為傳染嗎？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.zika"
+  ],
+  "diseases": [
+    "disease.zika"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "茲卡主要經斑蚊叮咬傳播，但也會經性行為、母嬰垂直與輸血傳染。返國後男性 3 個月、女性 2 個月使用保險套或避免性行為。",
+  "keywords": [
+    "茲卡",
+    "人傳人",
+    "性行為",
+    "輸血",
+    "傳染"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」與疾病介紹整理",
+    "pendingItems": [
+      "確認是否要補充「一般生活接觸會不會傳染」（現行官網 Q&A 沒有這一題，本題不寫）"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「茲卡病毒感染症」疾病介紹",
+        "url": "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "茲卡病毒**主要經由斑蚊叮咬傳播**，但也會**透過性行為**（精液中可找到病毒，已有經性接觸傳染的案例）、**懷孕時母嬰垂直傳染**及**輸血**傳給別人。\n\n所以從流行地區回來，無論有沒有症狀，**男性 3 個月內、女性 2 個月內**，性行為請使用保險套或避免性行為；男性的伴侶懷孕，請持續到伴侶分娩。確診的人發病後 7 天內要待在室內或蚊帳內，避免蚊子叮咬後再傳給家人與鄰居。",
+  "i18n": {
+    "en": {
+      "question": "Does Zika spread from person to person? Can it be sexually transmitted?",
+      "answerMarkdown": "Zika is **spread mainly by Aedes mosquito bites**, but it can also pass **through sex** (the virus is found in semen and sexual transmission has been reported), **from mother to baby during pregnancy**, and **by blood transfusion**.\n\nSo after returning from an affected area, with or without symptoms, **men for 3 months and women for 2 months** should use condoms or avoid sex; if a man's partner is pregnant, continue until delivery. Confirmed patients should stay indoors or under a mosquito net for 7 days after onset so mosquitoes do not pass it to family and neighbours.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "question": "ジカウイルスは人から人へうつりますか？性行為で感染しますか？",
+      "answerMarkdown": "ジカウイルスは**主に蚊の刺咬で感染**しますが、**性行為**（精液からウイルスが見つかり、性行為による感染例があります）、**妊娠中の母子感染**、**輸血**でも感染します。\n\n流行地域から帰国後は、症状の有無にかかわらず**男性は3か月、女性は2か月**、コンドームを使用するか性行為を避けてください。男性のパートナーが妊婦なら出産まで続けてください。",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "question": "Naipapasa ba ang Zika sa tao? Naipapasa ba sa pakikipagtalik?",
+      "answerMarkdown": "Ang Zika ay **pangunahing naipapasa sa kagat ng lamok na Aedes**, pero maaari ring maipasa **sa pakikipagtalik** (natagpuan ang virus sa semilya), **mula sa ina papunta sa sanggol habang buntis**, at **sa pagsasalin ng dugo**.\n\nKaya pagbalik mula sa apektadong lugar, may sintomas man o wala, **lalaki 3 buwan at babae 2 buwan**: gumamit ng condom o iwasan ang pakikipagtalik; kung buntis ang kapareha ng lalaki, hanggang manganak.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "question": "Zika có lây từ người sang người không? Có lây qua quan hệ tình dục không?",
+      "answerMarkdown": "Zika **lây chủ yếu qua muỗi Aedes đốt**, nhưng cũng lây **qua quan hệ tình dục** (đã tìm thấy vi-rút trong tinh dịch), **từ mẹ sang con khi mang thai** và **qua truyền máu**.\n\nVì vậy sau khi về từ vùng dịch, dù có triệu chứng hay không, **nam giới 3 tháng, nữ giới 2 tháng** nên dùng bao cao su hoặc tránh quan hệ; nếu bạn tình của nam giới mang thai thì đến khi sinh.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "question": "Apakah Zika menular dari orang ke orang? Apakah menular lewat hubungan seksual?",
+      "answerMarkdown": "Zika **terutama menular lewat gigitan nyamuk Aedes**, tetapi juga dapat menular **lewat hubungan seksual** (virus ditemukan dalam air mani), **dari ibu ke bayi saat hamil**, dan **lewat transfusi darah**.\n\nJadi setelah pulang dari daerah terjangkit, dengan atau tanpa gejala, **pria 3 bulan dan wanita 2 bulan** sebaiknya memakai kondom atau menghindari seks; bila pasangan pria hamil, sampai melahirkan.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "question": "ซิกาติดต่อจากคนสู่คนได้ไหม ติดต่อทางเพศสัมพันธ์ได้ไหม",
+      "answerMarkdown": "ซิกา **ติดต่อส่วนใหญ่จากยุงลายกัด** แต่ยังติดต่อ **ทางเพศสัมพันธ์** (พบเชื้อในน้ำอสุจิ) **จากแม่สู่ลูกขณะตั้งครรภ์** และ **ทางการรับเลือด** ได้\n\nดังนั้นหลังกลับจากพื้นที่ระบาด ไม่ว่ามีอาการหรือไม่ **ผู้ชาย 3 เดือน ผู้หญิง 2 เดือน** ควรใช้ถุงยางอนามัยหรืองดเพศสัมพันธ์ หากคู่ของผู้ชายตั้งครรภ์ ให้ทำจนคลอด",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}
