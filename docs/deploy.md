@@ -1984,6 +1984,7 @@ PR 留言的表格多兩列：「變更範圍」（純內容／含程式或文�
 | `round62-interactives.test.mjs` | `content/interactives/` 互動模組：schema、位置白名單、`basedOn` 參照、開關／檔期／緊急關閉、首頁與 /play/ 渲染、後台開關頁 |
 | `round88-facilities.test.mjs` | `content/facilities/` 院所名單：上傳 CSV 檢查（縣市、電話、服務代碼）、下載再上傳不變、篩選、`/v1/facilities*.json` 與 CSV 輸出 |
 | `round89-reports.test.mjs` | `content/reports/` 定期報告與公開揭露：期別格式與重複、疫情週推算、下一期預填、逾期、`/v1/reports*.json` 與每系列 RSS、移轉清單指向 |
+| `round102-tender-sync.test.mjs` | 採購公告同步（docs/tender-sync.md）：6 份真實公告的解析與 schema、個資遮蔽、官網列表與採購網列表解析、快照合併與整批保留、建置合併規則、提交的快照 |
 | `shortlinks.test.mjs` | 第七十八輪：`content/shortlinks/` 短網址的 schema、碼的格式與衝突（重複、只差大小寫、撞退役碼都擋建置）、目標解析、at 對照檔與 QR 輸出。改一筆短網址或退役清單就可能失敗，而短網址走快車道，這裡是合併前唯一的檢查。見 [shortlinks.md](shortlinks.md) |
 | `sourcelang.test.mjs` | 來源語言與譯文欄位 |
 | `travel.test.mjs`、`travel-data.test.mjs` | 旅遊疫情快照的等級分布與資料契約 |
@@ -2698,4 +2699,13 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 **取捨**：如果官方資料當天完全沒變（回寫 job 印「快照無變更」，不會產生 commit），之後每次排程都會再抓一次。以目前一天 2–3 次排程，這只是對官方站多幾次讀取；抓失敗（`continue-on-error`）的日子反而因此會在下一次排程自動重試。若日後排程變得準時、一天真的跑 12 次，可再加「今天已試過」的快取標記。
 
 **教訓（換到機關 GitLab／Azure DevOps 也適用）**：任何 CI 排程都要當成「至少一次、時間不準」。每天要做一次的事，條件寫成「今天還沒做成功就做」，並以做成功留下的紀錄（commit、artifact、狀態 API）判斷，而不是比對執行當下的時鐘。合併當天也要手動跑一次只有排程才會走的路徑（§29.1、§41.4），不要等排程。
+
+## 44. 第一百零二輪：採購公告同步要放行的網路與排程（2026-12-17）
+
+> 給誰看：資訊室、維護 CI 的同事。說明見 [tender-sync.md](tender-sync.md)。
+
+- **對外連線**：過渡期（`TENDER_SYNC_SOURCE=cdc-pdf`，預設）只需要 `www.cdc.gov.tw`（列表頁與 `/Uploads/files/*.pdf`）。正式上線改 `pcc` 或 `auto` 時要放行 `web.pcc.gov.tw`；原型沙箱目前沒有放行，所以採購網直連未實測。
+- **排程**：pages.yml 每日完整重抓（§43）會一起同步並回寫快照；其餘每次建置前跑 `node scripts/fetch-data.mjs --tenders`（`continue-on-error`、不回寫），秘書室上午貼的新案最慢約一個建置週期上架。
+- **相依**：pdf.js（`pdfjs-dist` legacy build）由 `npm ci` 安裝；不需要系統的 poppler。抽出的康熙部首字在解析前換回一般漢字（tender-sync §7）。
+- **失敗時**：沿用已提交的快照；一半以上解析失敗整批不寫，原因記在快照 `meta.lastLiveAttempt`，並列在 Actions 執行摘要。
 

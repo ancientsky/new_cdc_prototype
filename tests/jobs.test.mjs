@@ -338,7 +338,8 @@ test('答案引擎 procurement：列招標中標案（案號、預算、投標�
   const eng = engineFromSite(site);
   const r = eng.answer('疾管署最近有哪些標案在招標？');
   assert.equal(r.intent, 'procurement');
-  const open = tenders.filter((x) => x.gov.tenderStage === 'open').map((x) => x.id).sort();
+  // 第一百零二輪：加入政府電子採購網同步的真實標案後，招標中超過 5 案；引擎只列截止日最近的 5 案（route-procurement.js）
+  const open = tenders.filter((x) => x.gov.tenderStage === 'open').sort((a, b) => String(a.deadlineAt).localeCompare(String(b.deadlineAt)) || a.id.localeCompare(b.id)).slice(0, 5).map((x) => x.id).sort();
   assert.deepEqual(r.procurement.items.map((x) => x.id).sort(), open);
   assert.ok(r.sentences.some((x) => x.text.includes('投標截止日')));
   const a = eng.answer('流感疫苗採購案決標了嗎');

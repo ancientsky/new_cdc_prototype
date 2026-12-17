@@ -23,12 +23,14 @@ const area = (id, ph = '', rows = 3) => html`<textarea id="${id}" rows="${rows}"
 
 export function render(ctx) {
   const { site, url } = ctx;
-  const tenders = allTenders(site).map(stripBuild).sort((a, b) => String(b.announcedAt ?? '').localeCompare(String(a.announcedAt ?? '')));
+  // 第一百零二輪：同步自政府電子採購網、沒有手動檔的標案不進表單（它們不是 content 檔，改了也匯不回去）；有手動檔的合併案編輯的是手動檔本身（docs/tender-sync.md §4）
+  const editable = allTenders(site).filter((t) => !t.pcc || t.pcc.mergedWith).map((t) => t.__manual ?? t);
+  const tenders = editable.map(stripBuild).sort((a, b) => String(b.announcedAt ?? '').localeCompare(String(a.announcedAt ?? '')));
   const units = site.master.units.filter((u) => u.publishes !== false).map((u) => ({ id: u.id, name: u.name }));
   // 第五十二輪（docs/deploy.md §24）：sourceHashes＝建置算的正本雜湊；修改既有標案改到中文時，用它把既有英譯標成「依舊版翻譯」
-  const sourceHashes = Object.fromEntries(allTenders(site).map((t) => [t.id, t.sourceHash ?? null]));
+  const sourceHashes = Object.fromEntries(editable.map((t) => [t.id, t.sourceHash ?? null]));
   // 第五十三輪（docs/deploy.md §25）：每一筆 content 檔的版本碼（經寫入閘道存檔時告訴閘道「我是依哪一版改的」）
-  const versions = Object.fromEntries(allTenders(site).map((t) => [t.id, t.__file ? versionOfText(readFileSync(new URL(`../../../${t.__file}`, import.meta.url), 'utf8')) : null]));
+  const versions = Object.fromEntries(editable.map((t) => [t.id, t.__file ? versionOfText(readFileSync(new URL(`../../../${t.__file}`, import.meta.url), 'utf8')) : null]));
   const data = { today: site.today, tenders, units, enums: ENUMS, stages: STAGE_LABEL, amendKinds: AMEND_KIND_LABEL, sourceHashes, versions };
   return html`
 ${pageHead({

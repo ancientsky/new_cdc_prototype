@@ -35,6 +35,7 @@ import { importDenguemap, taipeiMinute } from './lib/denguemap.mjs';
 import { importVaxmap } from './lib/vaxmap.mjs';
 import { config as siteConfig } from '../site.config.mjs';
 import { describeFetchError, reportFetchResults } from './lib/fetch-report.mjs';
+import { syncTenders } from './lib/pcc-sync.mjs';
 
 // 欄位正規化移到 scripts/lib/travel-normalize.mjs（第四十三輪：國際疫情匯入器也要用，避免循環匯入）；這裡轉出維持既有 API
 export { LEVEL_TEXT, LEVEL_NONE, normalizeLevel, toISODate, normalizeTravelRow };
@@ -50,6 +51,7 @@ const CHECK_LINKS = args.has('--check-links');
 const REAGGREGATE = args.has('--reaggregate');
 const DENGUEMAP_ONLY = args.has('--denguemap');
 const VAXMAP_ONLY = args.has('--vaxmap');
+const TENDERS_ONLY = args.has('--tenders'); // 第一百零二輪：只同步採購公告（docs/tender-sync.md）
 const UA = 'cdc-ai-ready-prototype/0.2 (+github pages build)';
 const TIMEOUT_MS = 20000;
 const log = (...m) => console.log('[fetch]', ...m);
@@ -799,13 +801,23 @@ async function refreshVaxmap() {
   if (r.ok && !NO_SYNC) { const d = syncVaxmapDataset(r.snapshot, { dry: DRY }); if (d.length) log(`  資料目錄 ${VAXMAP_DATASET_FILE}：${d.join('、')}${DRY ? '（dry，未寫入）' : ''}`); }
 }
 
+// ── 第一百零二輪：採購公告（政府電子採購網招標公告；scripts/lib/pcc-sync.mjs、docs/tender-sync.md）──
+async function refreshTenders() {
+  const label = '採購公告（政府電子採購網招標公告）';
+  try {
+    const r = await syncTenders({ root: ROOT, snapshotsDir: SNAPSHOTS, dry: DRY, logger: log });
+    record(label, r.ok, r.ok ? `${r.data?.length ?? '?'} 案（${r.source}）` : r.error);
+  } catch (e) { log(`✗ ${label}（${e.message}）→ 沿用既有快照`); record(label, false, e.message); }
+}
+
 // ── 主流程 ────────────────────────────────────────────
 async function main() {
   if (CHECK_LINKS) { await checkLinks({ dry: DRY }); return; }
   if (REAGGREGATE) { reaggregate(); return; }
-  if (DENGUEMAP_ONLY || VAXMAP_ONLY) {
+  if (DENGUEMAP_ONLY || VAXMAP_ONLY || TENDERS_ONLY) {
     if (DENGUEMAP_ONLY) await refreshDenguemap();
     if (VAXMAP_ONLY) await refreshVaxmap();
+    if (TENDERS_ONLY) await refreshTenders();
     return;
   }
   if (DRY) log('dry-run：只抓取與比對，不寫入檔案');
@@ -813,6 +825,7 @@ async function main() {
   if (!SYNC_ONLY) {
     await refreshDenguemap();
     await refreshVaxmap();
+    await refreshTenders();
     for (const s of SOURCES) {
       if (s.importer) {
         try {
@@ -843,7 +856,7 @@ async function main() {
 }
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-const reportMode = () => (DENGUEMAP_ONLY || VAXMAP_ONLY ? [DENGUEMAP_ONLY && '--denguemap', VAXMAP_ONLY && '--vaxmap'].filter(Boolean).join(' ') : SYNC_ONLY ? '--sync-only' : 'full');
+const reportMode = () => (DENGUEMAP_ONLY || VAXMAP_ONLY || TENDERS_ONLY ? [DENGUEMAP_ONLY && '--denguemap', VAXMAP_ONLY && '--vaxmap', TENDERS_ONLY && '--tenders'].filter(Boolean).join(' ') : SYNC_ONLY ? '--sync-only' : 'full');
 if (isCli) main().catch((e) => { log(`未預期錯誤（${e.message}）→ 保留既有快照`); record('fetch-data 主流程', false, e.message); }).finally(() => {
   // 第九十八輪（#203）：失敗看得見——Actions 執行摘要＋每個失敗來源一則 ::warning::；仍 exit 0（快照照常可用，不讓建置停擺）
   if (!CHECK_LINKS && !REAGGREGATE) for (const w of reportFetchResults(RESULTS, { mode: reportMode() })) console.log(w);

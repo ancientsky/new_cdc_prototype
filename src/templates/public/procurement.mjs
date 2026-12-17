@@ -45,12 +45,68 @@ function amendRecent(ctx, x) {
 
 const pccLink = (ctx, x) => (x.pccUrl ? extLink(ctx, x.pccUrl, ctx.t('proc.pcc')) : '');
 
+/* ── 第一百零二輪：政府電子採購網同步的標案（x.pcc；docs/tender-sync.md）──
+   同步來的公告有幾十個「[欄位] 值」，原文照貼對廠商不好讀。這裡挑出投標前最常查的幾項放在頁首「重點一覽」，
+   其餘依「怎麼投標 → 廠商資格 → 履約 → 附加說明 → 公告原始欄位」排列；全文仍連到採購網與 PDF。 */
+const timeOf = (t) => (t ? ` ${t}` : '');
+const yn = (ctx, v, y, n) => (v == null ? null : ctx.t(v ? y : n));
+function deadlineText(ctx, x) {
+  return html`<time datetime="${x.deadlineAt}${x.pcc?.deadlineTime ? `T${x.pcc.deadlineTime}` : ''}">${ctx.fmtDate(x.deadlineAt)}${timeOf(x.pcc?.deadlineTime)}</time>`;
+}
+function openingText(ctx, x) {
+  if (x.openingAt) return html`<time datetime="${x.openingAt}${x.pcc?.openingTime ? `T${x.pcc.openingTime}` : ''}">${ctx.fmtDate(x.openingAt)}${timeOf(x.pcc?.openingTime)}</time>`;
+  return ctx.t('tsync.opening.tba');
+}
+function syncKeyFacts(ctx, x, stage) {
+  const p = x.pcc;
+  if (!p) return '';
+  const { t } = ctx;
+  const bidHow = p.eBid === true ? t('tsync.bid.e') : p.eBid === false ? t('tsync.bid.paper') : null;
+  const facts = [
+    { k: t('proc.deadline'), v: html`${deadlineText(ctx, x)} ${tenderCountdown(ctx, x, stage)}`, wide: true },
+    { k: t('proc.opening'), v: openingText(ctx, x) },
+    { k: t('proc.budget'), v: money(x.budgetNtd) },
+    { k: t('proc.method'), v: p.tenderWay ?? x.method, zh: true },
+    { k: t('proc.awardRule'), v: p.awardRuleText ?? x.awardRule, zh: true },
+    { k: t('tsync.bid'), v: bidHow },
+    { k: t('tsync.deposit'), v: yn(ctx, p.depositRequired, 'tsync.deposit.yes', 'tsync.deposit.no') },
+    { k: t('proc.contract'), v: x.contractPeriod, wide: true, zh: true },
+  ].filter((f) => f.v != null && f.v !== '');
+  const zh = ctx.lang === 'zh-TW' ? '' : ' lang="zh-TW"';
+  return html`<section class="c-block c-tkey" id="key-facts" aria-labelledby="h-tkey"><h2 id="h-tkey">${t('tsync.key')}</h2>
+  <dl class="c-tkey__grid">${facts.map((f) => html`<div class="c-tkey__item${f.wide ? ' c-tkey__item--wide' : ''}"><dt>${f.k}</dt><dd${raw(f.zh ? zh : '')}>${f.v}</dd></div>`)}</dl>
+  ${p.previousDeadlineAt && p.previousDeadlineAt !== x.deadlineAt ? html`<p class="c-alert c-alert--info" role="note">${t('tsync.deadline.changed', { from: ctx.fmtDate(p.previousDeadlineAt), to: ctx.fmtDate(x.deadlineAt) })}</p>` : ''}
+</section>`;
+}
+function syncDetails(ctx, x) {
+  const p = x.pcc;
+  if (!p) return '';
+  const { t, fmtDate } = ctx;
+  const dl = (rows) => { const r = rows.filter(([, v]) => v != null && v !== ''); return r.length ? html`<dl class="c-deflist">${r.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>` : ''; };
+  const docs = p.eDocs == null ? null : p.eDocs ? (p.docFeeNtd != null ? t('tsync.docs.e.fee', { fee: p.docFeeNtd.toLocaleString('en-US') }) : t('tsync.docs.e')) : t('tsync.docs.no');
+  const bid = p.eBid === true ? t('tsync.bid.e') : p.eBid === false ? (p.bidDeliveryPlace ? t('tsync.bid.paper.at', { place: p.bidDeliveryPlace }) : t('tsync.bid.paper')) : null;
+  const syncedAt = String(p.syncedAt ?? '').slice(0, 10);
+  return html`
+  <section class="c-block" id="how-to-bid" aria-labelledby="h-howbid"><h2 id="h-howbid">${t('tsync.howbid')}</h2>
+    ${dl([[t('tsync.docs'), docs], [t('tsync.bid'), bid], [t('tsync.lang'), p.bidLanguage], [t('tsync.deposit'), p.deposit], [t('tsync.bond'), p.performanceBond],
+      [t('proc.opening'), html`${openingText(ctx, x)}${p.openingPlace ? html`<br><span class="muted">${p.openingPlace}</span>` : ''}`]])}
+    <p class="muted">${t('tsync.howbid.note')}</p></section>
+  ${p.qualifications?.length ? html`<section class="c-block" id="qualifications" aria-labelledby="h-qual"><h2 id="h-qual">${t('tsync.qual')}</h2><ul class="c-bullets">${p.qualifications.map((q) => html`<li>${q}</li>`)}</ul></section>` : ''}
+  ${p.deliveryPlace ? html`<section class="c-block" id="performance" aria-labelledby="h-perf"><h2 id="h-perf">${t('tsync.place')}</h2>${dl([[t('tsync.place'), p.deliveryPlace]])}</section>` : ''}
+  ${p.notes ? html`<section class="c-block" id="notes" aria-labelledby="h-notes"><h2 id="h-notes">${t('tsync.notes')}</h2><details class="c-tsync-notes"><summary>${t('tsync.notes.show')}</summary><p>${p.notes}</p></details></section>` : ''}
+  <section class="c-block" id="notice-fields" aria-labelledby="h-nf"><h2 id="h-nf">${t('tsync.fields')}</h2>
+    ${dl([[t('tsync.kind'), p.noticeKind], [t('tsync.status'), p.tenderStatus], [t('proc.category'), p.subject], [t('tsync.level'), p.amountLevel], [t('tsync.basis'), p.legalBasis], [t('tsync.unit'), p.agencyUnit],
+      [t('proc.announced'), x.announcedAt ? html`<time datetime="${x.announcedAt}">${fmtDate(x.announcedAt)}</time>` : null]])}
+    <p class="c-tsync-src muted">${t(p.syncedFrom === 'pcc' ? 'tsync.src.pcc' : 'tsync.src.pdf', { date: syncedAt ? fmtDate(syncedAt) : '—' })}
+      ${p.pdfUrl ? html` ${extLink(ctx, p.pdfUrl, t('tsync.pdf'))}` : ''}${x.pccUrl ? html` ${extLink(ctx, x.pccUrl, t('proc.pcc'))}` : ''}</p></section>`;
+}
+
 function tenderCard(ctx, x) {
   const { t, fmtDate, site } = ctx;
   const stage = tenderStage(site, x);
   return html`<li class="c-job c-tender" data-stage="${stage}">
   <div class="c-job__main">
-    <p class="c-job__meta">${x.method ? zhPill(ctx, x.method, 'info') : ''} ${x.category ? zhPill(ctx, x.category, 'neutral') : ''}${stage === 'cancelled' ? html` ${stagePill(ctx, stage, 'tender')}` : ''}${x.amendments?.length && AMEND_PILL_STAGES.includes(stage) ? html` ${pill(t('proc.amend.badge'), 'warn')}` : ''}</p>
+    <p class="c-job__meta">${x.method ? zhPill(ctx, x.pcc?.tenderWay ?? x.method, 'info') : ''} ${x.category ? zhPill(ctx, x.category, 'neutral') : ''}${stage === 'cancelled' ? html` ${stagePill(ctx, stage, 'tender')}` : ''}${x.amendments?.length && AMEND_PILL_STAGES.includes(stage) ? html` ${pill(t('proc.amend.badge'), 'warn')}` : ''}${x.pcc ? html` ${pill(t('tsync.badge'), 'ok')}` : ''}</p>
     <h3 class="c-job__t">${titleLink(ctx, { ...x, type: 'tender' })}</h3>
     <dl class="c-job__facts">
       <div><dt>${t('proc.tenderNo')}</dt><dd>${x.tenderNo ?? '—'}</dd></div>
@@ -62,7 +118,7 @@ function tenderCard(ctx, x) {
   </div>
   <div class="c-job__side">
     ${tenderCountdown(ctx, x, stage)}
-    <span class="c-job__date muted">${t('proc.deadline')} <time datetime="${x.deadlineAt}">${fmtDate(x.deadlineAt)}</time></span>
+    <span class="c-job__date muted">${t('proc.deadline')} <time datetime="${x.deadlineAt}">${fmtDate(x.deadlineAt)}${timeOf(x.pcc?.deadlineTime)}</time></span>
     ${pccLink(ctx, x)}
   </div>
 </li>`;
@@ -123,6 +179,8 @@ function detail(ctx, x) {
   const stage = tenderStage(site, x);
   const langStatus = x.languages?.[lang]?.status;
   const row = (k, v) => (v == null || v === '' ? '' : html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`);
+  // 第一百零二輪：同步標案的截止、開標、預算、決標方式、履約期限已在「重點一覽」，標案資訊表不再重複
+  const rowK = (k, v) => (x.pcc ? '' : row(k, v));
   return html`${breadcrumb(ctx, trailOf(ctx, x))}
 <article class="c-article c-tender-detail" data-tender="${x.id}" data-stage="${stage}">
   <header class="c-pagehead"><div class="c-pagehead__main">
@@ -134,14 +192,16 @@ function detail(ctx, x) {
   </div>${x.pccUrl ? html`<div class="c-pagehead__actions">${extLink(ctx, x.pccUrl, t('proc.pcc'), { cls: 'c-btn c-btn--ghost' })}</div>` : ''}</header>
   <div class="c-cols c-cols--2">
     <div class="c-cols__main">
+      ${syncKeyFacts(ctx, x, stage)}
       <section class="c-block" id="info" aria-labelledby="h-info"><h2 id="h-info">${t('proc.s.info')}</h2>
         <div class="c-tablewrap" role="region" tabindex="0" aria-label="${t('a11y.scrollTable')}"><table class="c-table c-table--kv"><tbody>
-          ${row(t('proc.tenderNo'), x.tenderNo)}${row(t('proc.method'), x.method)}${row(t('proc.category'), x.category)}${row(t('proc.budget'), x.budgetNtd != null ? money(x.budgetNtd) : '')}${row(t('proc.unit'), x.requestingUnit ? unitName(ctx, x.requestingUnit) : '')}
-          ${row(t('proc.announced'), x.announcedAt ? html`<time datetime="${x.announcedAt}">${fmtDate(x.announcedAt)}</time>` : '')}${row(t('proc.deadline'), x.deadlineAt ? html`<time datetime="${x.deadlineAt}">${fmtDate(x.deadlineAt)}</time> ${tenderCountdown(ctx, x, stage)}` : '')}${row(t('proc.briefing'), x.briefingAt ? html`<time datetime="${x.briefingAt}">${fmtDate(x.briefingAt)}</time>` : '')}${row(t('proc.opening'), x.openingAt ? html`<time datetime="${x.openingAt}">${fmtDate(x.openingAt)}</time>` : '')}${row(t('proc.awardRule'), x.awardRule)}${row(t('proc.contract'), x.contractPeriod)}
+          ${row(t('proc.tenderNo'), x.tenderNo)}${row(t('proc.method'), x.method)}${row(t('proc.category'), x.category)}${rowK(t('proc.budget'), x.budgetNtd != null ? money(x.budgetNtd) : '')}${row(t('proc.unit'), x.requestingUnit ? unitName(ctx, x.requestingUnit) : '')}
+          ${row(t('proc.announced'), x.announcedAt ? html`<time datetime="${x.announcedAt}">${fmtDate(x.announcedAt)}</time>` : '')}${rowK(t('proc.deadline'), x.deadlineAt ? html`${deadlineText(ctx, x)} ${tenderCountdown(ctx, x, stage)}` : '')}${row(t('proc.briefing'), x.briefingAt ? html`<time datetime="${x.briefingAt}">${fmtDate(x.briefingAt)}</time>` : '')}${rowK(t('proc.opening'), x.openingAt ? openingText(ctx, x) : '')}${rowK(t('proc.awardRule'), x.awardRule)}${rowK(t('proc.contract'), x.contractPeriod)}
           ${x.pccUrl ? row(t('proc.pcc'), extLink(ctx, x.pccUrl, x.pccUrl.replace(/^https?:\/\//, '').slice(0, 48))) : ''}
         </tbody></table></div></section>
       ${x.scope?.length ? html`<section class="c-block" id="scope" aria-labelledby="h-scope"><h2 id="h-scope">${t('proc.s.scope')}</h2><ul class="c-bullets">${x.scope.map((v) => html`<li>${v}</li>`)}</ul></section>` : ''}
       ${x.specialTerms?.length ? html`<section class="c-block" id="terms" aria-labelledby="h-terms"><h2 id="h-terms">${t('proc.s.terms')}</h2><ul class="c-bullets">${x.specialTerms.map((v) => html`<li>${v}</li>`)}</ul></section>` : ''}
+      ${syncDetails(ctx, x)}
       <section class="c-block" id="timeline" aria-labelledby="h-timeline"><h2 id="h-timeline">${t('proc.timeline')}</h2>${timeline(ctx, x, stage)}</section>
       ${amendSection(ctx, x)}
       ${x.bodyMarkdown ? html`<div class="c-prose">${raw(md(L(ctx, x, 'bodyMarkdown') ?? x.bodyMarkdown))}</div>` : ''}
@@ -174,6 +234,16 @@ export function markdown(ctx, { item: x }) {
   lines.push('', `- 標案案號：${x.tenderNo ?? ''}`, `- 採購方式：${x.method ?? ''}`, `- 標的分類：${x.category ?? ''}`, `- 預算：${money(x.budgetNtd)}`, `- 需求單位：${x.requestingUnit ? unitName(ctx, x.requestingUnit) : ''}`);
   lines.push(`- 公告日：${x.announcedAt ?? ''}`, `- 投標截止：${x.deadlineAt ?? ''}`, `- 開標：${x.openingAt ?? '—'}`);
   if (x.pccUrl) lines.push(`- 政府電子採購網：${x.pccUrl}`);
+  const p = x.pcc;
+  if (p) {
+    lines.push('', '## 投標重點（同步自政府電子採購網）', '');
+    if (p.deadlineTime) lines.push(`- 截止投標時間：${x.deadlineAt} ${p.deadlineTime}`);
+    if (x.openingAt || p.openingPlace) lines.push(`- 開標：${x.openingAt ? `${x.openingAt}${p.openingTime ? ` ${p.openingTime}` : ''}` : '另行通知'}${p.openingPlace ? `（${p.openingPlace}）` : ''}`);
+    for (const [k, v] of [['招標方式', p.tenderWay], ['決標方式', p.awardRuleText], ['電子投標', p.eBid == null ? null : p.eBid ? '是' : '否（紙本）'], ['收受投標文件地點', p.bidDeliveryPlace], ['押標金', p.deposit], ['履約期限', x.contractPeriod], ['履約地點', p.deliveryPlace], ['採購金額級距', p.amountLevel], ['招標狀態', p.tenderStatus]]) if (v) lines.push(`- ${k}：${v}`);
+    if (p.qualifications?.length) lines.push('', '### 廠商資格摘要', '', ...p.qualifications.map((q) => `- ${q}`));
+    if (p.notes) lines.push('', '### 附加說明', '', p.notes);
+    lines.push('', `> 本段由同步程式自政府電子採購網招標公告整理（${String(p.syncedAt).slice(0, 10)}），內容以政府電子採購網為準。`);
+  }
   if (x.award) lines.push('', '## 決標資訊', '', `- 決標日：${x.award.date}`, `- 得標廠商：${x.award.winner}`, ...(x.award.amountNtd != null ? [`- 決標金額：${money(x.award.amountNtd)}`] : []), ...(x.award.note ? [`- 備註：${x.award.note}`] : []));
   const am = amendsOf(x);
   if (am.length) lines.push('', '## 公告異動', '', ...am.map((a) => `- ${a.date}［${ctx.t(`proc.amend.kind.${a.kind}`)}］${a.text}${a.refNo ? `（${a.refNo}）` : ''}`));

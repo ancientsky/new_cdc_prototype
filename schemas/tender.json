@@ -63,6 +63,44 @@
         "note": { "type": "string" }
       }
     },
-    "note": { "type": "string", "description": "給同事看的說明" }
+    "note": { "type": "string", "description": "給同事看的說明" },
+    "pcc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["syncedFrom", "syncedAt"],
+      "description": "第一百零二輪：同步程式自政府電子採購網招標公告產生的欄位（scripts/lib/pcc-tenders.mjs、docs/tender-sync.md）。手動建檔不填；同案號的手動檔與同步資料在建置時合併，這一塊以同步為準。",
+      "properties": {
+        "syncedFrom": { "enum": ["pcc", "cdc-pdf"], "description": "pcc＝直接讀政府電子採購網；cdc-pdf＝讀現行官網採購公告的列印版 PDF（過渡期）" },
+        "syncedAt": { "type": "string", "format": "date-time" },
+        "mergedWith": { "type": "string", "description": "建置時合併的手動檔 id（建置時加，快照裡沒有）" },
+        "pdfUrl": { "type": "string", "pattern": "^https://", "description": "現行官網上的公告 PDF" },
+        "pkPmsMain": { "type": "string", "description": "採購網標案主鍵" },
+        "noticeKind": { "type": "string", "description": "公告種類原文，如「公開招標公告」" },
+        "tenderWay": { "type": "string", "description": "招標方式原文" },
+        "awardRuleText": { "type": "string", "description": "決標方式原文（如「參考最有利標精神」）" },
+        "tenderStatus": { "type": "string", "description": "招標狀態，如「第一次公開招標」" },
+        "subject": { "type": "string", "description": "標的分類原文" },
+        "amountLevel": { "type": "string", "description": "採購金額級距" },
+        "legalBasis": { "type": "string", "description": "依據法條" },
+        "agencyUnit": { "type": "string", "description": "單位名稱原文（需求單位/採購單位）" },
+        "deadlineTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "openingTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "openingPlace": { "type": "string", "description": "開標地點（或「另行通知」的說明）" },
+        "eBid": { "type": "boolean", "description": "是否提供電子投標" },
+        "eDocs": { "type": "boolean", "description": "是否提供電子領標" },
+        "docFeeNtd": { "type": "integer", "minimum": 0, "description": "領標費用總計（元）" },
+        "deposit": { "type": "string", "description": "押標金原文" },
+        "depositRequired": { "type": "boolean" },
+        "performanceBond": { "type": "string", "description": "履約保證金原文" },
+        "bidLanguage": { "type": "string" },
+        "bidDeliveryPlace": { "type": "string", "description": "收受投標文件地點" },
+        "deliveryPlace": { "type": "string", "description": "履約地點" },
+        "qualifications": { "type": "array", "items": { "type": "string" }, "description": "廠商資格摘要（條列）" },
+        "notes": { "type": "string", "description": "附加說明（承辦人姓名已遮、電子郵件已刪）" },
+        "multipleAward": { "type": "boolean" },
+        "englishNotice": { "type": "boolean" },
+        "previousDeadlineAt": { "type": "string", "format": "date", "description": "採購網更正公告改了截止日時，上一次同步到的截止日" }
+      }
+    }
   }
 }

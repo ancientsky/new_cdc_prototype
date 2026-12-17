@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "label": "採購公告（政府電子採購網招標公告）",
+    "mode": "live",
+    "source": "cdc-pdf",
+    "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
+    "fetchedAt": "2026-12-17T12:10:09.901Z",
+    "count": 6,
+    "listed": 6,
+    "lastLiveAttempt": {
+      "at": "2026-12-17T12:10:09.901Z",
+      "ok": true,
+      "source": "cdc-pdf"
+    },
+    "lastChanges": {
+      "added": [
+        "LA115032",
+        "HP115057",
+        "CY115047",
+        "YJ115097",
+        "CY115046",
+        "LA115041"
+      ],
+      "updated": [],
+      "pruned": []
+    },
+    "rejected": [],
+    "note": "每日由 scripts/fetch-data.mjs 重抓；建置時與 content/tenders/ 依案號合併（docs/tender-sync.md）。"
+  },
+  "data": [
+    {
+      "id": "tender.2026-12-17-la115032",
+      "type": "tender",
+      "title": "我國第二次國際衛生條例聯合外部評核會議委託專業服務",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-17",
+      "reviewedAt": "2026-12-17",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，公開取得報價單或企劃書，預算 145 萬元，2026 年 12 月 21 日 17:00 截止投標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "LA115032"
+      ],
+      "slug": "la115032",
+      "requestingUnit": "unit.planning",
+      "tenderNo": "LA115032",
+      "method": "公開取得報價或企劃書",
+      "budgetNtd": 1450000,
+      "category": "勞務",
+      "announcedAt": "2026-12-17",
+      "deadlineAt": "2026-12-21",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzAyODc%3D",
+      "contractPeriod": "自決標日起至評核作業結束後1個月 (實地評核會議日期暫訂於2027年3-4月間，視國際評核專家邀請情形而定)",
+      "contact": "疾管署秘書室：(02)23959825#3034/3711",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/4b721788-7e2b-4a19-ab07-68c5f8a8714b.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/4b721788-7e2b-4a19-ab07-68c5f8a8714b.pdf",
+        "pkPmsMain": "NzE0MzAyODc=",
+        "noticeKind": "公開取得報價單或企劃書公告",
+        "tenderWay": "公開取得報價單或企劃書",
+        "awardRuleText": "參考最有利標精神",
+        "tenderStatus": "第一次公開取得",
+        "subject": "勞務類 911 - 政府行政服務",
+        "amountLevel": "未達公告金額",
+        "legalBasis": "採購法第49條",
+        "agencyUnit": "企劃組/秘書室",
+        "deadlineTime": "17:00",
+        "openingPlace": "本案須俟完成投標文件審查，另行通知合格廠商正式開標時間及地點辦理比、議價開標。",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "未達公告金額之採購，爭議屬政府採購法第31條規定不予發還或追繳押標金之爭議，始得提出申訴。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-16-hp115057",
+      "type": "tender",
+      "title": "115年2樓訓練教室視訊影音設備更新案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-16",
+      "reviewedAt": "2026-12-16",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "財物採購，公開取得報價單或企劃書，預算 90.8 萬元，2026 年 12 月 21 日 17:00 截止投標。",
+      "keywords": [
+        "採購公告",
+        "財物採購",
+        "HP115057"
+      ],
+      "slug": "hp115057",
+      "requestingUnit": "unit.preventive-medicine",
+      "tenderNo": "HP115057",
+      "method": "公開取得報價或企劃書",
+      "budgetNtd": 908093,
+      "category": "財物",
+      "announcedAt": "2026-12-16",
+      "deadlineAt": "2026-12-21",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgyNTk%3D",
+      "contractPeriod": "自決標日次日起算60個工作日天內完成交貨、安裝測試及設備操作教育訓練。",
+      "contact": "疾管署秘書室：(02)23959825#3785",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/562802c1-cd83-43eb-8fa6-36cbf332b8b1.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/562802c1-cd83-43eb-8fa6-36cbf332b8b1.pdf",
+        "pkPmsMain": "NzE0MjgyNTk=",
+        "noticeKind": "公開取得報價單或企劃書公告",
+        "tenderWay": "公開取得報價單或企劃書",
+        "awardRuleText": "參考最有利標精神",
+        "tenderStatus": "第一次公開取得",
+        "subject": "財物類 47 - 收音機、電視, 通訊器材及儀器",
+        "amountLevel": "未達公告金額",
+        "legalBasis": "採購法第49條",
+        "agencyUnit": "預防醫學辦公室/秘書室",
+        "deadlineTime": "17:00",
+        "openingPlace": "俟資格規格審查通過並辦畢評審後依序洽請符合需要廠商參與議價事宜。",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "未達公告金額之採購，爭議屬政府採購法第31條規定不予發還或追繳押標金之爭議，始得提出申訴。一、請詳閱本案招標文件之採購規格及說明及契約內容。二、廠商提出投標資料如下: 1.投標標價清單一份及招標投標及契約三用文件< 此文件需檢附一式2份>。 2.投標廠商資格證明文件< 詳如上述廠商資格摘要>。 3.投標廠商聲明書。 4.投標廠商資格暨規格審查表。 5.投標廠商授權書。 6.企劃書6份(其中1份勿裝訂)三、依「中央機關未達公告金額採購招標辦法」第3條規定，本案已簽定如辦理第一次公開取得結果未達3家法定家數時，改採限制性招標。四、本案本署於截止收件後，依前開辦法第2條第1項第3款規定，參考最有利標精神擇符合需要者辦理議價，議價時間另行通知。五、本案規格聯絡人為本署預醫辦，○小姐 電話：（02）23959825轉3182、本案採購聯絡人為秘書室、○小姐，電話：02-2395-9825 #3785。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-15-cy115047",
+      "type": "tender",
+      "title": "「116年藥敏四分格培養基一批」採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-15",
+      "reviewedAt": "2026-12-15",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "財物採購，公開取得報價單或企劃書，預算 17.5 萬元，2026 年 12 月 21 日 17:00 截止投標。",
+      "keywords": [
+        "採購公告",
+        "財物採購",
+        "CY115047"
+      ],
+      "slug": "cy115047",
+      "requestingUnit": "unit.lab",
+      "tenderNo": "CY115047",
+      "method": "公開取得報價或企劃書",
+      "awardRule": "最低標",
+      "budgetNtd": 175000,
+      "category": "財物",
+      "announcedAt": "2026-12-15",
+      "deadlineAt": "2026-12-21",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjY1NTI%3D",
+      "contractPeriod": "116年1月1日起至116年12月31日止(倘於116年1月1日之後決標，則履約期限自決標日起至116年12月31日止)。",
+      "contact": "疾管署秘書室：(02)23959825#3728",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/6c7c9490-d992-48ce-9ec3-cce0f2fc7c1a.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/6c7c9490-d992-48ce-9ec3-cce0f2fc7c1a.pdf",
+        "pkPmsMain": "NzE0MjY1NTI=",
+        "noticeKind": "公開取得報價單或企劃書公告",
+        "tenderWay": "公開取得報價單或企劃書",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第一次公開取得",
+        "subject": "財物類 352 - 醫藥產品",
+        "amountLevel": "未達公告金額",
+        "legalBasis": "採購法第49條",
+        "agencyUnit": "檢驗及疫苗研製中心/秘書室",
+        "deadlineTime": "17:00",
+        "openingPlace": "本案須俟完成投標文件審查，另行通知合格廠商正式開標時間及地點辦理比、議價作業。",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓(秘書室採購組)",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "未達公告金額之採購，爭議屬政府採購法第31條規定不予發還或追繳押標金之爭議，始得提出申訴。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-14-yj115097",
+      "type": "tender",
+      "title": "116年度國家衛生指揮中心設備功能維護",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，公開招標，預算 322 萬元，2026 年 12 月 18 日 17:00 截止投標，12 月 21 日 10:30 開標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "YJ115097"
+      ],
+      "slug": "yj115097",
+      "requestingUnit": "unit.secretariat",
+      "tenderNo": "YJ115097",
+      "method": "公開招標",
+      "awardRule": "最低標",
+      "budgetNtd": 3220000,
+      "category": "勞務",
+      "announcedAt": "2026-12-14",
+      "deadlineAt": "2026-12-18",
+      "openingAt": "2026-12-21",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjM2MTY%3D",
+      "contractPeriod": "自116年1月1日起至116年12月31日止。",
+      "contact": "疾管署秘書室：(02)23959825#3613/3786",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/68b1ac1b-0f9a-4156-9fc0-2f0ef401f435.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/68b1ac1b-0f9a-4156-9fc0-2f0ef401f435.pdf",
+        "pkPmsMain": "NzE0MjM2MTY=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第二次及以後公開招標",
+        "subject": "勞務類 886 - 附帶於金屬產品、機械及設備維修之服務",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "10:30",
+        "openingPlace": "100008臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100008臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "對於本案如有疑問，如屬實質部分（有關採購標的），請洽本署資訊室，○先生，電話02-2395-9825#3613；如屬採購程序部分，請洽本署秘書室，○小姐，電話02-2395-9825 #3786。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-11-cy115046",
+      "type": "tender",
+      "title": "「116年度無特定病原小鼠」採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-11",
+      "reviewedAt": "2026-12-11",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "財物採購，公開招標，預算 173.4 萬元，2026 年 12 月 21 日 17:00 截止投標，12 月 22 日 09:00 開標。",
+      "keywords": [
+        "採購公告",
+        "財物採購",
+        "CY115046"
+      ],
+      "slug": "cy115046",
+      "requestingUnit": "unit.lab",
+      "tenderNo": "CY115046",
+      "method": "公開招標",
+      "awardRule": "最低標",
+      "budgetNtd": 1734100,
+      "category": "財物",
+      "announcedAt": "2026-12-11",
+      "deadlineAt": "2026-12-21",
+      "openingAt": "2026-12-22",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjIzMjI%3D",
+      "contractPeriod": "116年1月1日起至116年12月31日止。(若決標日逾116年1月1日則自決標日起算)。",
+      "contact": "疾管署秘書室：(02)23959825#3728",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/ba5c2750-ddaa-4f78-9e57-b79d0bd33867.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/ba5c2750-ddaa-4f78-9e57-b79d0bd33867.pdf",
+        "pkPmsMain": "NzE0MjIzMjI=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第一次公開招標",
+        "subject": "財物類 02 - 活的動物及動物產品",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "檢驗及疫苗研製中心/秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "09:00",
+        "openingPlace": "100臺北市中正區林森南路六號6樓地下1樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "是，且提供廠商線上繳納押標金",
+        "depositRequired": true,
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓(秘書室採購組)",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-08-la115041",
+      "type": "tender",
+      "title": "116年度「國家防疫一體聯合行動方案」專案辦公室採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-08",
+      "reviewedAt": "2026-12-08",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，經公開評選或公開徵求之限制性招標，預算 600 萬元，2026 年 12 月 18 日 17:00 截止投標，12 月 18 日 17:10 開標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "LA115041"
+      ],
+      "slug": "la115041",
+      "requestingUnit": "unit.planning",
+      "tenderNo": "LA115041",
+      "method": "限制性招標",
+      "awardRule": "準用最有利標",
+      "budgetNtd": 6000000,
+      "category": "勞務",
+      "announcedAt": "2026-12-08",
+      "deadlineAt": "2026-12-18",
+      "openingAt": "2026-12-18",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTUwNjk%3D",
+      "contractPeriod": "116年1月1日(若決標日逾116年1月1日，則以決標日起算)至116年12月31日。",
+      "contact": "疾管署秘書室：(02)23959825#3039/3711",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/09c9f260-6330-4229-81c1-6a7a55924458.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-17T12:10:09.901Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/09c9f260-6330-4229-81c1-6a7a55924458.pdf",
+        "pkPmsMain": "NzE0MTUwNjk=",
+        "noticeKind": "經公開評選或公開徵求之限制性招標公告",
+        "tenderWay": "經公開評選或公開徵求之限制性招標",
+        "awardRuleText": "準用最有利標",
+        "tenderStatus": "第一次限制性招標",
+        "subject": "勞務類 911 - 政府行政服務",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第22條第1項第9款",
+        "agencyUnit": "企劃組/秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "17:10",
+        "openingPlace": "100臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓秘書室管理科採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記"
+        ],
+        "notes": "一、廠商投標時應提供完整企劃書，以A4大小裝訂成冊（活頁式或固定式均可），服務建議書（或計畫書）內容至少包括：本案執行內容之規劃設計、評選項目之說明及詳細報價資料等，一式8份(其中1份勿裝訂)，餘詳本案公開評選需求說明書之規定。 二、請詳閱契約書及需求說明書之規定。 三、對本案招標規格如有疑問請聯絡請購單位承辦人及電話：本署企劃組○小姐02-23959825#3039；本案招標程序相關問題採購單位聯絡人及電話：秘書室○小姐02-23959825*3711。 四、115年12月19日下午5時10分整開標為資格審查。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    }
+  ]
+}

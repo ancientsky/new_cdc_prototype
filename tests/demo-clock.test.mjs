@@ -83,6 +83,8 @@ test('換日工具：同一天不需要處理；往後撥只列出狀態會改�
 test('示範日的資料沒有「未來才發生」的紀錄：審閱、核准、上線複核都不晚於示範日', () => {
   const late = [];
   for (const i of site.all) {
+    // 第一百零二輪：同步自政府電子採購網的標案是真實資料、依真實日期（docs/tender-sync.md §6），不屬示範資料，示範時鐘不搬它
+    if (i.type === 'tender' && i.pcc && !i.pcc.mergedWith) continue;
     for (const [k, v] of [['reviewedAt', i.reviewedAt], ['aiWhitelist.approvedAt', i.aiWhitelist?.approvedAt], ['postPublishReview.reviewedAt', i.postPublishReview?.reviewedAt]]) {
       if (v && String(v).slice(0, 10) > DEMO_TODAY) late.push(`${i.id} ${k}=${v}`);
     }
