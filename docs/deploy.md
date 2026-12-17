@@ -2616,7 +2616,7 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 本輪在雲端沙盒無法執行 GitHub Actions：工作流程結構由 `tests/round98-sec-ci.test.mjs` 驗（含用本機 git 實際跑一次回寫腳本：建置期間有人合併、artifact 被塞進 workflow 檔／符號連結／壞 JSON），但**真正的 artifact 上傳下載、部署金鑰經 SSH 推送只有在 GitHub 上跑才算數**。合併後請 Yulun：
 
 1. 當天手動 Actions → Build and deploy to GitHub Pages → Run workflow（`refresh` 保持 true），確認：`build` 綠、`snapshot-writeback` 印出「artifact 驗證通過」與「快照已以部署金鑰回寫 main」（或「快照無變更」）、`deploy` 綠。
-2. 隔天看 02 UTC（台灣 10:00）那次排程是否同樣成功。
+2. 隔天看 02 UTC（台灣 10:00）以後第一次排程是否同樣成功（排程常延遲或被跳過，見 §43）。
 3. 若 `Fetch PR previews` 印「previews 分支不存在」但其實有 PR 預覽：代表匿名 fetch 失敗（repo 改成私有時會這樣），要在那一步改用唯讀權杖。
 
 **換到機關 GitLab／Azure DevOps 時（#129、#133）**：同一原則寫進部署規格——跑相依套件的 job 只拿唯讀憑證；推回主幹的 job 不執行任何套件、只處理驗證過的 artifact；推回主幹用 project deploy key 或範圍最小的服務帳號權杖（§14.4）。
@@ -2673,3 +2673,29 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 ### 42.5 附帶：答案頁資料瘦身（同一輪）
 
 第一百輪補內容（通報備援流程、疫情分級欄位）會讓答案頁提問時下載的資料再變大，而 `ASK_DATA_BUDGET_KB`（480）已說過不再放寬。檢查後發現 `v1/answer/services.json` 是整筆服務資料（說明全文、常見問答、確認狀態…），但答案引擎（`src/client/answer/data.js`）只讀其中九個欄位。現在 `emit-api.mjs` 只輸出這九欄（`SERVICE_ANSWER_FIELDS`），英文答案頁從約 473 KB 降到約 460 KB，專業版 560 → 547 KB。完整資料仍在 `/v1/services.json`。`tests/round100-situation.test.mjs` 會擋「data.js 改讀了新欄位、這裡沒跟著加」。依主題分片仍是下一步（§17）。
+
+## 43. 第一百零一輪：每日重抓不能只認「排程剛好在 02 時」（2026-12-17）
+
+> 給誰看：資訊室、維護 CI 的同事。回歸測試：`tests/lanes.test.mjs`（pages.yml 那一則）。
+
+**發生了什麼**：第九十八輪把快照回寫拆成獨立的 `snapshot-writeback` job（§41），合併後要靠隔天 02 UTC 那次排程第一次驗證。12/17 11:00（台灣）去看，發現**根本沒有 02 時的排程**：pages.yml 寫的是每 2 小時（`0 */2 * * *`），但 Actions 紀錄顯示 12/8–12/17 每天只跑了 2–3 次排程，時間從 01:21 到 22:58 都有，沒有固定落在整點。原本的判斷是「排程且 `date -u +%H` 等於 02 才重抓」，所以大多數日子**官方資料完全沒有重抓**，快照停在舊日期；12/16 那次（02:08）剛好碰上，是運氣。
+
+**為什麼會這樣**：GitHub 文件本來就說排程在負載高時會延遲，整點更擁擠，嚴重時那一次會被丟掉。公開 repo 一段時間沒有活動還會停用排程。所以「排程在幾點跑」不能當成業務邏輯的條件。
+
+**改成什麼**：
+
+| 情況 | 重抓？ |
+| --- | --- |
+| 手動執行，`refresh` 為 true（預設） | 是 |
+| 手動執行，`refresh` 為 false（content-pr.yml 為預覽／合併觸發） | 否 |
+| 排程，UTC 00–01 時 | 否（台灣 10:00 以前不重抓，維持原本「每天一次、早上 10 點以後」的節奏） |
+| 排程，UTC 02 時以後，main 今天（UTC 日期）**還沒有**動到 `data/snapshots/` 的 commit | 是 |
+| 排程，UTC 02 時以後，今天已經回寫過 | 否 |
+| 查 commit 的 API 失敗 | 退回舊規則：只有剛好 02 時才重抓 |
+
+判斷「今天回寫過沒有」用的是 main 的 commit 紀錄（`commits?path=data/snapshots&since=今天 00:00Z`），而不是另外記一個狀態檔：回寫成功的唯一證據就是那個 commit，查它最直接，也不需要給 build job 任何寫入權限（它仍然只有 `contents: read`，§41）。
+
+**取捨**：如果官方資料當天完全沒變（回寫 job 印「快照無變更」，不會產生 commit），之後每次排程都會再抓一次。以目前一天 2–3 次排程，這只是對官方站多幾次讀取；抓失敗（`continue-on-error`）的日子反而因此會在下一次排程自動重試。若日後排程變得準時、一天真的跑 12 次，可再加「今天已試過」的快取標記。
+
+**教訓（換到機關 GitLab／Azure DevOps 也適用）**：任何 CI 排程都要當成「至少一次、時間不準」。每天要做一次的事，條件寫成「今天還沒做成功就做」，並以做成功留下的紀錄（commit、artifact、狀態 API）判斷，而不是比對執行當下的時鐘。合併當天也要手動跑一次只有排程才會走的路徑（§29.1、§41.4），不要等排程。
+

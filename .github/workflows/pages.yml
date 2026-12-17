@@ -5,7 +5,7 @@ on:
     branches: [main]
   schedule:
     # 每 2 小時重建一次（第九輪 17.2）：讓 publishAt 排程發布到點上線、逾期與白名單狀態跟著時間更新。
-    # 重抓官方資料（旅遊疫情、國家等級、CKAN 目錄）並回寫快照只在 02:00 UTC（台灣 10:00）那一次做，其餘只建置。
+    # 重抓官方資料（旅遊疫情、國家等級、CKAN 目錄）並回寫快照：02:00 UTC（台灣 10:00）以後、當天還沒回寫過的第一次排程做，其餘只建置（§43）。
     - cron: '0 */2 * * *'
   # 第七十三輪：手動執行只有一個布林輸入（不收任何字串，沒有指令注入的入口）；從 main 以外的分支手動執行時 build 不跑（見 build 的 if），
   # 而 build 用到的兩個秘密（SNAPSHOT_DEPLOY_KEY、INTL_FEED_TOKEN）放在只准 main 的環境 production（docs/deploy.md §9.2）。
@@ -129,17 +129,30 @@ jobs:
       - name: Content tests only (content-only push; full npm test runs in the verify job in parallel)
         if: env.CONTENT_ONLY == 'true'
         run: npm run test:content
-      - name: Decide whether to refresh official data (manual run, or the 02 UTC schedule)
+      # 第一百零一輪（docs/deploy.md §43）：排程不能只看「現在是不是 02 時」。GitHub 的排程會延遲、甚至整次跳過
+      # （2026-12 實測：每 2 小時的排程一天只跑 2–3 次、時間不定，12/17 02 時那次根本沒跑），只認 02 時等於大多數日子不重抓。
+      # 改成：02 UTC（台灣 10:00）以後的排程，只要 main 今天（UTC）還沒有快照回寫 commit 就重抓；查詢失敗才退回「只在 02 時」。
+      - name: Decide whether to refresh official data (manual run, or the first schedule after 02 UTC without today's snapshot)
         id: refresh
         env:
           EVENT: ${{ github.event_name }}
           INPUT_REFRESH: ${{ github.event.inputs.refresh }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           REFRESH=false
+          H="$(date -u +%H)"
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$INPUT_REFRESH" != "false" ]; then REFRESH=true; fi
-          if [ "$EVENT" = "schedule" ] && [ "$(date -u +%H)" = "02" ]; then REFRESH=true; fi
+          if [ "$EVENT" = "schedule" ] && [ $((10#$H)) -ge 2 ]; then
+            TODAY="$(date -u +%F)"
+            if N="$(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=main&path=data/snapshots&since=${TODAY}T00:00:00Z&per_page=1" --jq length 2>"$RUNNER_TEMP/snapq.err")"; then
+              if [ "$N" = "0" ]; then REFRESH=true; else echo "main 今天（$TODAY UTC）已有快照回寫，不重抓"; fi
+            else
+              echo "::warning::查不到今天的快照 commit，退回只在 02 時重抓：$(head -c 300 "$RUNNER_TEMP/snapq.err")"
+              if [ "$H" = "02" ]; then REFRESH=true; fi
+            fi
+          fi
           echo "refresh=$REFRESH" >> "$GITHUB_OUTPUT"
-          echo "event=$EVENT refresh=$REFRESH（UTC $(date -u +%H) 時）"
+          echo "event=$EVENT refresh=$REFRESH（UTC $H 時）"
       - name: Fetch live data from official sources (falls back to snapshots)
         if: steps.refresh.outputs.refresh == 'true'
         run: npm run fetch
