@@ -32,111 +32,19 @@
     "kind": "category",
     "name": "採購公告"
   },
-  "legacyRoot": "https://www.cdc.gov.tw/Category/List/{id}",
+  "legacyRoot": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
   "showLegacyUntil": "2027-12-31",
-  "sourceNote": "開發環境連不到 www.cdc.gov.tw，欄目子頁依舊站 URL 模式與既有認識重建；舊網址 ID 不確定者以 {id} 佔位、同一模式以 #片段區分。全部 verified:false，由權責單位在後台「移轉對照」逐筆確認後改 true。欄目首頁（legacyRoot）對應新站列表頁（/procurement/，由模板產生、不是內容檔），轉址由伺服器設定處理，不列為清單項目。",
+  "sourceNote": "2026-12-17 實際讀取舊站採購公告列表：每則是一份政府電子採購網招標公告的列印 PDF（/Uploads/files/{uuid}.pdf），等標期過後撤下。新站改為每日同步（docs/tender-sync.md），所以舊 PDF 不逐頁對照。「113 年度以前」列表仍依舊認識重建、未驗證。",
   "items": [
     {
-      "key": "tender-flu-vaccine",
-      "oldTitle": "「115 年度公費流感疫苗採購案」招標公告",
-      "oldPath": "採購公告／招標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#flu-vaccine-115",
-      "oldType": "page",
-      "verified": false,
-      "status": "migrated",
-      "target": "tender.2026-02-20-flu-vaccine-115",
-      "note": "招標公告改為結構化標案；決標資訊併入同頁",
-      "newRequirements": [
-        "owner",
-        "reviewedAt",
-        "structuredData",
-        "aiWhitelist",
-        "linkCheck"
-      ]
-    },
-    {
-      "key": "tender-lab-reagents",
-      "oldTitle": "「115 年度傳染病檢驗試劑及耗材採購案」招標公告",
-      "oldPath": "採購公告／招標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#lab-reagents-115",
-      "oldType": "page",
-      "verified": false,
-      "status": "migrated",
-      "target": "tender.2026-06-10-lab-reagents-115",
-      "newRequirements": [
-        "owner",
-        "reviewedAt",
-        "structuredData",
-        "aiWhitelist",
-        "linkCheck"
-      ]
-    },
-    {
-      "key": "tender-antiviral-115",
-      "oldTitle": "「115 年度公費流感抗病毒藥劑採購案」招標公告",
-      "oldPath": "採購公告／招標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#antiviral-115",
-      "oldType": "page",
-      "verified": false,
-      "status": "migrated",
-      "target": "tender.2026-09-15-antiviral-115",
-      "newRequirements": [
-        "owner",
-        "reviewedAt",
-        "structuredData",
-        "aiWhitelist",
-        "linkCheck"
-      ]
-    },
-    {
-      "key": "tender-campaign-video",
-      "oldTitle": "「115 年度防疫宣導影片製作暨多語字幕案」招標公告",
-      "oldPath": "採購公告／招標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#campaign-video",
-      "oldType": "page",
-      "verified": false,
-      "status": "migrated",
-      "target": "tender.2026-09-22-campaign-video",
-      "newRequirements": [
-        "owner",
-        "reviewedAt",
-        "structuredData",
-        "aiWhitelist",
-        "linkCheck"
-      ]
-    },
-    {
-      "key": "tender-datacenter-ops",
-      "oldTitle": "「資料中心機房維運暨資安監控服務案」招標公告",
-      "oldPath": "採購公告／招標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#datacenter-ops",
-      "oldType": "page",
-      "verified": false,
-      "status": "migrated",
-      "target": "tender.2026-09-29-datacenter-ops",
-      "newRequirements": [
-        "owner",
-        "reviewedAt",
-        "structuredData",
-        "aiWhitelist",
-        "linkCheck"
-      ]
-    },
-    {
-      "key": "award-flu-vaccine",
-      "oldTitle": "「115 年度公費流感疫苗採購案」決標公告",
-      "oldPath": "採購公告／決標公告",
-      "oldUrl": "https://www.cdc.gov.tw/Category/ListContent/{id}#flu-vaccine-115-award",
-      "oldType": "page",
-      "verified": false,
-      "status": "merged",
-      "target": "tender.2026-02-20-flu-vaccine-115",
-      "anchor": "award",
-      "note": "併入標案頁「決標資訊」區塊；決標逾開標 30 日未登錄自動開待辦",
-      "newRequirements": [
-        "owner",
-        "structuredData"
-      ]
+      "key": "tender-pdf-notices",
+      "oldTitle": "採購公告（各案招標公告 PDF）",
+      "oldPath": "採購公告",
+      "oldUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
+      "oldType": "news-list",
+      "verified": true,
+      "status": "dropped",
+      "note": "各案 PDF 不逐頁移轉：新站由同步程式從政府電子採購網招標公告（過渡期讀這些 PDF）產生結構化標案頁，PDF 網址保留為標案頁附件（docs/tender-sync.md）。第一百零三輪移除原本 5 筆示意標案與其決標公告對照。"
     },
     {
       "key": "archive-before-113",

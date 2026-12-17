@@ -486,20 +486,29 @@ test('端到端：四個編輯頁開啟每一筆既有內容、不改就匯出�
     assert.deepEqual((await page.getAttribute('#jf-changed', 'data-changed')).split(' '), ['languages', 'title']);
     assert.deepEqual(diffKeys(jf, await outOf('#jf-out')), ['languages', 'reviewedAt', 'title']);
 
-    // ② 採購：全部 content 檔（第一百零二輪：同步自政府電子採購網的標案不是 content 檔，不進表單）
-    for (const x of site.collections.tenders.filter((t) => !t.pcc)) {
+    // ② 採購：dist 表單裡有的每一筆 content 檔。第一百零二輪：同步自採購網的標案不進表單；第一百零三輪：示意標案只在測試載入（tests/fixtures/tenders-demo/），
+    // 正式建置的 dist 沒有它們——這時表單逐筆來回改由 round53 的端到端（直接渲染模板、不依賴 dist）涵蓋
+    const distTenderIds = new Set(
+      (
+        JSON.parse(/id="adm-tenders-data">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(DIST, 'admin/tenders/edit/index.html'), 'utf8'))?.[1] ?? '{}')
+          .tenders ?? []
+      ).map((x) => x.id),
+    );
+    for (const x of site.collections.tenders.filter((t) => !t.pcc && distTenderIds.has(t.id))) {
       await page.goto(`${base}/admin/tenders/edit/?id=${x.id}&gateway=off`);
       await waitOut('#tf-out');
       const file = fileOf(x);
       assert.equal(pretty(await outOf('#tf-out')), pretty(expectSaved(file)), x.id);
       assert.match(await page.textContent('#tf-changed'), /內容與現行版相同/);
     }
-    await page.goto(`${base}/admin/tenders/edit/?id=tender.2026-09-15-antiviral-115&gateway=off`);
-    await waitOut('#tf-out');
-    const tfile = fileOf(site.byId.get('tender.2026-09-15-antiviral-115'));
-    await page.fill('#tf-budget', String(tfile.budgetNtd + 1000));
-    await page.waitForFunction(() => document.querySelector('#tf-changed')?.dataset.changed === 'budgetNtd');
-    assert.deepEqual(diffKeys(tfile, await outOf('#tf-out')), ['budgetNtd', 'reviewedAt']);
+    if (distTenderIds.has('tender.2026-09-15-antiviral-115')) {
+      await page.goto(`${base}/admin/tenders/edit/?id=tender.2026-09-15-antiviral-115&gateway=off`);
+      await waitOut('#tf-out');
+      const tfile = fileOf(site.byId.get('tender.2026-09-15-antiviral-115'));
+      await page.fill('#tf-budget', String(tfile.budgetNtd + 1000));
+      await page.waitForFunction(() => document.querySelector('#tf-changed')?.dataset.changed === 'budgetNtd');
+      assert.deepEqual(diffKeys(tfile, await outOf('#tf-out')), ['budgetNtd', 'reviewedAt']);
+    }
 
     // ③ 疫情報導：全部
     for (const a of site.collections.articles) {

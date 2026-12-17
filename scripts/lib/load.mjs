@@ -78,7 +78,9 @@ export function loadSite(config) {
     // 第七輪（ARCHITECTURE 15.1）：人才招募（人事室）與採購公告（秘書室）
     jobs: readDirJSON(path.join(CONTENT, 'jobs')),
     // 第一百零二輪：＋ 政府電子採購網同步快照（data/snapshots/pcc-tenders.json），依案號與手動檔合併（scripts/lib/pcc-tenders.mjs、docs/tender-sync.md）
-    tenders: mergeSyncedTenders(readDirJSON(path.join(CONTENT, 'tenders')), readJSON(path.join(SNAPSHOTS, 'pcc-tenders.json'), { data: [] }).data ?? []),
+    // 第一百零三輪：示意標案移出 content/（只剩真實同步資料）；測試以 CDC_TEST_TENDERS_DIR（tests/pin-env.mjs 設定）載入 tests/fixtures/tenders-demo/，
+    // 保留決標、流標、異動、決標逾期等情境的測試覆蓋。正式建置不設這個變數。
+    tenders: mergeSyncedTenders([...readDirJSON(path.join(CONTENT, 'tenders')), ...(process.env.CDC_TEST_TENDERS_DIR ? readDirJSON(path.resolve(ROOT, process.env.CDC_TEST_TENDERS_DIR)) : [])], readJSON(path.join(SNAPSHOTS, 'pcc-tenders.json'), { data: [] }).data ?? []),
     // 第六十輪（Issue #127）：節慶主題（公關室；有生效區間的頁首裝飾，不是頁面：不進索引、sitemap、目錄。scripts/lib/theme.mjs）
     themes: readDirJSON(path.join(CONTENT, 'themes')),
     // 第六十二輪：互動模組（彩蛋、歷史上的今天、兒童測驗、決策模擬；有 enabled 開關與選填檔期。scripts/lib/interactives.mjs）
