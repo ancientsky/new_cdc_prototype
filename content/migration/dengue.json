@@ -6,7 +6,7 @@
   "owner": "unit.acute-infectious",
   "steward": "急性傳染病組承辦人",
   "publishedAt": "2026-10-02",
-  "reviewedAt": "2026-10-02",
+  "reviewedAt": "2026-10-04",
   "reviewPeriodMonths": 3,
   "status": "published",
   "audience": [
@@ -67,7 +67,7 @@
       "oldType": "list",
       "verified": false,
       "status": "pending",
-      "dueAt": "2026-12-15",
+      "dueAt": "2026-12-17",
       "note": "各縣市住宅指數、容器指數與布氏指數月報；新站尚未建立對應資料集，需先確認資料更新頻率與是否公開到區域別。　【匯入 2026-10-03】草稿 page.dengue-vector-density（信心 0.6）",
       "newRequirements": [
         "owner",
@@ -171,7 +171,7 @@
       "oldType": "media",
       "verified": false,
       "status": "pending",
-      "dueAt": "2026-12-15",
+      "dueAt": "2026-12-17",
       "note": "越、印、泰、菲語單張尚未逐一核對版本與授權，核對後併入專區「新住民與移工健康」。　【匯入 2026-10-03】草稿 page.dengue-migrant-worker-materials（信心 0.4；需人工檢視）",
       "newRequirements": [
         "owner",

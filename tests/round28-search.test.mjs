@@ -304,13 +304,14 @@ test('端到端：篩選（內容類型、對象、權責單位、年份）與�
       assert.ok(await page.$(sel), sel);
     // 類型：只看傳染病 ⇒ 全是疾病頁
     await page.check('input[name="type"][value="disease"]');
-    await page.waitForFunction(() => /找到 \d+ 筆/.test(document.querySelector('#search-status')?.textContent ?? '') && document.querySelectorAll('#search-results li').length <= 2, null, { timeout: 20000 });
+    // 2026-12-17：茲卡頁也提到登革熱，「登革熱」的疾病頁結果從 2 筆變 3 筆；改等「結果全是疾病頁」，不寫死筆數
+    await page.waitForFunction(() => { const p = [...document.querySelectorAll('#search-results li .c-pill')]; return /找到 \d+ 筆/.test(document.querySelector('#search-status')?.textContent ?? '') && p.length > 0 && p.every((x) => x.textContent === '傳染病'); }, null, { timeout: 20000 });
     const kinds = await page.$$eval('#search-results li .c-pill', (p) => p.map((x) => x.textContent));
     assert.ok(kinds.length > 0 && kinds.every((k) => k === '傳染病'), kinds.join());
     assert.match(page.url(), /type=disease/);
     // 類型多選 = 聯集
     await page.check('input[name="type"][value="faq"]');
-    await page.waitForFunction(() => document.querySelectorAll('#search-results li').length > 2, null, { timeout: 20000 });
+    await page.waitForFunction(() => [...document.querySelectorAll('#search-results li .c-pill')].some((x) => x.textContent === '問答'), null, { timeout: 20000 });
     const kinds2 = new Set(await page.$$eval('#search-results li .c-pill', (p) => p.map((x) => x.textContent)));
     assert.ok(kinds2.has('傳染病') && kinds2.has('問答'));
     await page.uncheck('input[name="type"][value="disease"]');

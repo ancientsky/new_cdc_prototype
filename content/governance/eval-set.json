@@ -8033,6 +8033,139 @@
         ]
       },
       "note": "第一百輪（#241：示意序列在數字旁標示）"
+    },
+    {
+      "id": "ZK-01",
+      "category": "fact",
+      "q": "茲卡病毒感染會有什麼症狀",
+      "expect": {
+        "refuse": false,
+        "disease": "disease.zika",
+        "mustCiteAny": [
+          "faq.zika-symptoms",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "紅疹",
+          "關節痛"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-02",
+      "category": "travel",
+      "q": "懷孕可以去有茲卡的國家嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.zika-pregnancy",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "暫緩"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-03",
+      "category": "travel",
+      "q": "從茲卡流行地區回來多久不能捐血",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.zika-after-travel",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "捐血"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-04",
+      "category": "fact",
+      "q": "茲卡會透過性行為傳染嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.zika-sexual-transmission",
+          "faq.zika-after-travel",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "保險套"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-05",
+      "category": "situation",
+      "q": "台中茲卡本土病例在哪裡",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "news.2026-12-17-zika-first-local-case",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "咬人狗坑"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-06",
+      "category": "vaccine",
+      "q": "茲卡有疫苗可以打嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.zika",
+          "faq.zika-pregnancy"
+        ],
+        "mustIncludeAny": [
+          "沒有疫苗",
+          "無疫苗"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-07",
+      "category": "fact",
+      "q": "茲卡潛伏期多久",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "disease.zika",
+          "faq.zika-symptoms"
+        ],
+        "mustIncludeAny": [
+          "14"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
+    },
+    {
+      "id": "ZK-08",
+      "category": "fact",
+      "q": "小頭症跟茲卡病毒有關係嗎",
+      "expect": {
+        "refuse": false,
+        "mustCiteAny": [
+          "faq.zika-pregnancy",
+          "faq.zika-symptoms",
+          "disease.zika"
+        ],
+        "mustIncludeAny": [
+          "小頭畸形"
+        ]
+      },
+      "note": "茲卡（2026-12-17 首例本土病例新聞稿、新增疾病頁與 4 則 FAQ）"
     }
   ]
 }

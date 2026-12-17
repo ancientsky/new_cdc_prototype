@@ -1,0 +1,111 @@
+{
+  "id": "news.2026-12-17-zika-first-local-case",
+  "type": "news",
+  "newsType": "press",
+  "title": "國內出現首例本土茲卡病毒感染症確定病例 請民眾落實孳生源清除 避免前往疫情風險區 如出現疑似症狀儘速就醫",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 0,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "situation",
+    "symptoms"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.zika"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "國內首例本土茲卡病毒感染症確定病例：臺中市 60 多歲本國籍男性，潛伏期無出國，主要活動地為臺中市居住地及太平區咬人狗坑步道，感染源待釐清。步道各入口設告示牌至 2027 年 1 月 17 日，非必要避免前往；社區監測至 1 月 16 日。2026 年截至 12 月 16 日累計 3 例（本土 1、境外移入 2）。出現發燒、紅疹、關節痛請儘速就醫並告知活動史。",
+  "keywords": [
+    "茲卡",
+    "茲卡病毒",
+    "本土病例",
+    "臺中",
+    "咬人狗坑步道",
+    "孕婦",
+    "小頭畸形",
+    "巡倒清刷",
+    "TOCC"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/HOlgj8OO50A99G3pEYXDJQ?typeid=9"
+  ],
+  "bodyMarkdown": "疾管署 2026 年 12 月 17 日公布**國內首例本土茲卡病毒感染症確定病例**，為臺中市本國籍 60 多歲男性，12 月 11 日發病，先到診所就醫，後因疼痛加劇轉至醫院，醫院以登革熱等傳染病通報採檢，經疾管署實驗室檢驗確診。個案目前住院治療中，同住者及密切接觸者均無症狀。\n\n個案潛伏期內無國外旅遊史，主要活動地點為臺中市居住地及**太平區咬人狗坑步道**，研判為本土病例，感染源待進一步釐清。衛生單位已在個案居住地及主要活動地周邊展開病媒蚊監測、孳生源清除、化學防治、接觸者健康監測及衛教，並於咬人狗坑步道（疫情風險區）各入口設立告示牌至 2027 年 1 月 17 日，提醒民眾**非必要避免前往**。疾管署已成立機動防疫隊，林副署長 12 月 18 日南下臺中協助防治工作協調與調度，並與環境部環境管理署合作強化環境清消。社區監測預計至 2027 年 1 月 16 日。\n\n疾管署實驗室自 2003 年起，對通報登革熱、屈公病等疑似個案的檢體同時檢驗茲卡病毒，每年約 6,000 例；本案是首次由通報疑似登革熱檢出本土茲卡病例。國內 2026 年截至 12 月 16 日累計 **3 例**確定病例（本土 1 例；境外移入 2 例，感染國家為泰國、馬爾地夫）；2016 年以來累計 33 例，僅本案為本土病例。國際上美洲為主要流行地區，2026 年截至 12 月 5 日有 11 國報告 19,340 例。\n\n茲卡病毒可經病媒蚊叮咬、性行為及母嬰垂直傳染。一般成人感染後症狀輕微，典型症狀為發燒、紅疹、關節炎及關節痛，和登革熱相似但較輕微；**孕婦感染可能導致胎兒小頭畸形或死亡**，孕婦及計畫懷孕婦女請暫緩前往流行地區。自流行地區返國後，無論是否出現症狀，男性 3 個月內、女性 2 個月內應使用保險套或避免性行為（男性的性伴侶懷孕則至分娩），落實防蚊至少 3 週，暫緩捐血至少 1 個月。\n\n請民眾落實「巡、倒、清、刷」清除孳生源；戶外活動穿淺色長袖衣褲，使用含敵避（DEET）、派卡瑞丁（Picaridin）或伊默克（IR3535）的防蚊液。出現疑似症狀請儘速就醫並告知旅遊活動史；醫療院所請加強詢問 TOCC（旅遊史、職業史、接觸史、群聚史）並及早通報。防疫專線 1922（0800-001922）。\n\n（本文摘述自疾管署 2026 年 12 月 17 日發布之新聞稿，完整內容以疾管署官網原文為準。）",
+  "i18n": {
+    "en": {
+      "title": "Taiwan confirms its first locally acquired Zika case; remove mosquito breeding sites, avoid the risk area, and see a doctor promptly for symptoms",
+      "summary": "Taiwan's first locally acquired Zika case: a man in his 60s in Taichung City with no travel abroad, who mainly spent time at home and on the Yaorengou Trail (咬人狗坑步道) in Taiping District. Signs at the trail entrances advise avoiding non-essential visits until 17 January 2027. As of 16 December 2026 there were 3 cases in 2026 (1 local, 2 imported). See a doctor promptly for fever, rash or joint pain.",
+      "bodyMarkdown": "On 17 December 2026 Taiwan CDC confirmed **the first locally acquired Zika virus infection in Taiwan**: a man in his 60s in Taichung City who fell ill on 11 December and was reported by a hospital for dengue testing. He is in hospital; household members and close contacts have no symptoms.\n\nHe had not travelled abroad during the incubation period and mainly spent time at home and on the **Yaorengou Trail (咬人狗坑步道) in Taiping District**; the source is under investigation. Health authorities are monitoring mosquitoes, removing breeding sites and spraying around these places. Signs at the trail entrances advise people to **avoid non-essential visits** until 17 January 2027; community monitoring continues until 16 January 2027.\n\nAs of 16 December 2026 there were **3 confirmed cases** in 2026 (1 local; 2 imported, from Thailand and the Maldives). Zika spreads through mosquito bites, sex and from mother to baby. **Infection during pregnancy can cause microcephaly**, so pregnant women and women planning a pregnancy should postpone travel to affected areas. After returning from an affected area, use condoms or avoid sex for 3 months (men) or 2 months (women), avoid mosquito bites for at least 3 weeks and postpone blood donation for at least 1 month. See a doctor promptly for fever, rash or joint pain and mention where you have been. Hotline 1922.\n\n(Summary of the Taiwan CDC press release of 17 December 2026; the original Chinese text prevails.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "title": "台湾で初のジカウイルス感染症の国内感染例を確認　発生源の除去を徹底し、リスク地域を避け、症状があれば早めに受診を",
+      "summary": "台湾初のジカウイルス感染症の国内感染例：台中市の60代男性で、海外渡航歴はなく、主に自宅と太平区の咬人狗坑歩道で過ごしていました。歩道入口には2027年1月17日まで不要不急の立ち入りを避けるよう掲示されています。2026年は12月16日までに3例（国内1、輸入2）。発熱・発疹・関節痛があれば早めに受診してください。",
+      "bodyMarkdown": "疾病管制署は2026年12月17日、**台湾で初めてのジカウイルス感染症の国内感染例**を発表しました。台中市の60代男性で、12月11日に発症しました。現在入院中で、同居者と濃厚接触者に症状はありません。\n\n潜伏期間中の海外渡航歴はなく、主に台中市の自宅と**太平区の咬人狗坑歩道**で過ごしており、感染源は調査中です。周辺で蚊の調査、発生源の除去、薬剤散布が行われ、歩道の入口には2027年1月17日まで**不要不急の立ち入りを避ける**よう掲示されています。\n\n2026年は12月16日までに**3例**（国内感染1例、輸入2例：タイ、モルディブ）。ジカウイルスは蚊、性行為、母子感染でうつります。**妊娠中の感染は胎児の小頭症の原因となる**ため、妊婦と妊娠を計画している女性は流行地域への渡航を延期してください。症状があれば早めに受診し、行動歴を伝えてください。相談窓口1922。\n\n（2026年12月17日付の疾病管制署プレスリリースの要約です。中国語の原文が優先します。）",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "title": "Kinumpirma ng Taiwan ang unang lokal na kaso ng Zika; alisin ang pinamumugaran ng lamok, iwasan ang risk area, at magpatingin agad kung may sintomas",
+      "summary": "Unang lokal na kaso ng Zika sa Taiwan: lalaking nasa edad 60 sa Taichung City na hindi bumiyahe sa ibang bansa, na madalas nasa bahay at sa Yaorengou Trail (咬人狗坑步道) sa Taiping District. May babala sa mga pasukan ng trail hanggang Enero 17, 2027. Hanggang Disyembre 16, 2026, 3 kaso ngayong taon (1 lokal, 2 galing sa ibang bansa). Magpatingin agad kung may lagnat, pantal o pananakit ng kasukasuan.",
+      "bodyMarkdown": "Noong Disyembre 17, 2026, kinumpirma ng Taiwan CDC ang **unang lokal na kaso ng Zika sa Taiwan**: isang lalaking nasa edad 60 sa Taichung City na nagkasakit noong Disyembre 11. Nasa ospital siya; walang sintomas ang mga kasama sa bahay at malapit na contact.\n\nHindi siya bumiyahe sa ibang bansa at madalas siyang nasa bahay at sa **Yaorengou Trail (咬人狗坑步道) sa Taiping District**. May babala sa mga pasukan ng trail na **iwasan ang hindi kailangang pagpunta** hanggang Enero 17, 2027.\n\nAng Zika ay naipapasa sa kagat ng lamok, pakikipagtalik at mula sa ina papunta sa sanggol. **Ang impeksiyon habang buntis ay maaaring magdulot ng microcephaly**, kaya ipagpaliban ng mga buntis ang biyahe sa apektadong lugar. Magpatingin agad kung may sintomas at sabihin kung saan ka nanggaling. Hotline 1922.\n\n(Buod ng press release ng Taiwan CDC noong Disyembre 17, 2026; ang orihinal na Chinese ang masusunod.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "title": "Đài Loan ghi nhận ca nhiễm Zika trong nước đầu tiên; hãy loại bỏ nơi muỗi sinh sản, tránh khu vực nguy cơ và đi khám sớm nếu có triệu chứng",
+      "summary": "Ca nhiễm Zika trong nước đầu tiên của Đài Loan: nam giới hơn 60 tuổi ở thành phố Đài Trung, không ra nước ngoài, chủ yếu ở nhà và đường mòn Yaorengou (咬人狗坑步道) quận Thái Bình. Biển cảnh báo tại lối vào đường mòn đến 17/01/2027. Tính đến 16/12/2026 năm nay có 3 ca (1 trong nước, 2 nhập cảnh). Hãy đi khám sớm nếu sốt, phát ban hoặc đau khớp.",
+      "bodyMarkdown": "Ngày 17/12/2026, CDC Đài Loan xác nhận **ca nhiễm vi-rút Zika trong nước đầu tiên**: nam giới hơn 60 tuổi ở thành phố Đài Trung, phát bệnh ngày 11/12. Người bệnh đang nằm viện; người sống cùng và người tiếp xúc gần không có triệu chứng.\n\nNgười bệnh không ra nước ngoài trong thời gian ủ bệnh, chủ yếu ở nhà và **đường mòn Yaorengou (咬人狗坑步道) quận Thái Bình**. Biển cảnh báo tại lối vào khuyên **tránh đến nếu không cần thiết** đến 17/01/2027.\n\nZika lây qua muỗi đốt, quan hệ tình dục và từ mẹ sang con. **Nhiễm khi mang thai có thể khiến thai nhi bị tật đầu nhỏ**, vì vậy phụ nữ mang thai nên hoãn đến vùng dịch. Nếu có triệu chứng, hãy đi khám sớm và cho biết nơi đã đến. Đường dây nóng 1922.\n\n(Tóm tắt thông cáo báo chí của CDC Đài Loan ngày 17/12/2026; bản gốc tiếng Trung là chuẩn.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "title": "Taiwan mengonfirmasi kasus Zika lokal pertama; bersihkan sarang nyamuk, hindari daerah berisiko, dan segera periksa bila bergejala",
+      "summary": "Kasus Zika lokal pertama di Taiwan: pria berusia 60-an di Kota Taichung yang tidak bepergian ke luar negeri, terutama berada di rumah dan di Jalur Pendakian Yaorengou (咬人狗坑步道), Distrik Taiping. Papan peringatan di pintu masuk jalur sampai 17 Januari 2027. Hingga 16 Desember 2026 ada 3 kasus tahun ini (1 lokal, 2 impor). Segera periksa bila demam, ruam atau nyeri sendi.",
+      "bodyMarkdown": "Pada 17 Desember 2026, CDC Taiwan mengonfirmasi **kasus infeksi virus Zika lokal pertama di Taiwan**: pria berusia 60-an di Kota Taichung yang jatuh sakit sejak 11 Desember. Ia dirawat di rumah sakit; anggota rumah dan kontak erat tidak bergejala.\n\nIa tidak bepergian ke luar negeri selama masa inkubasi dan terutama berada di rumah serta di **Jalur Pendakian Yaorengou (咬人狗坑步道), Distrik Taiping**. Papan peringatan di pintu masuk jalur meminta warga **menghindari kunjungan yang tidak penting** sampai 17 Januari 2027.\n\nZika menular lewat gigitan nyamuk, hubungan seksual dan dari ibu ke bayi. **Infeksi saat hamil dapat menyebabkan mikrosefali**, jadi ibu hamil sebaiknya menunda perjalanan ke daerah terjangkit. Jika bergejala, segera periksa dan sebutkan tempat yang dikunjungi. Hotline 1922.\n\n(Ringkasan siaran pers CDC Taiwan 17 Desember 2026; teks asli bahasa Mandarin yang berlaku.)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "title": "ไต้หวันยืนยันผู้ป่วยซิกาติดเชื้อภายในประเทศรายแรก ขอให้กำจัดแหล่งเพาะพันธุ์ยุง หลีกเลี่ยงพื้นที่เสี่ยง และรีบพบแพทย์หากมีอาการ",
+      "summary": "ผู้ป่วยซิกาติดเชื้อภายในประเทศรายแรกของไต้หวัน: ชายอายุ 60 กว่าปีในเมืองไถจง ไม่ได้เดินทางต่างประเทศ ส่วนใหญ่อยู่ที่บ้านและเส้นทางเดินป่า Yaorengou (咬人狗坑步道) เขตไท่ผิง มีป้ายเตือนที่ทางเข้าเส้นทางจนถึง 17 มกราคม 2027 ปี 2026 ถึง 16 ธันวาคม มี 3 ราย (ในประเทศ 1 นำเข้า 2) หากมีไข้ ผื่น หรือปวดข้อ ให้รีบพบแพทย์",
+      "bodyMarkdown": "เมื่อวันที่ 17 ธันวาคม 2026 กรมควบคุมโรคไต้หวันยืนยัน **ผู้ป่วยติดเชื้อไวรัสซิกาภายในประเทศรายแรก** เป็นชายอายุ 60 กว่าปีในเมืองไถจง เริ่มป่วยเมื่อวันที่ 11 ธันวาคม ขณะนี้รักษาตัวในโรงพยาบาล ผู้อยู่ร่วมบ้านและผู้สัมผัสใกล้ชิดไม่มีอาการ\n\nผู้ป่วยไม่ได้เดินทางต่างประเทศในช่วงระยะฟักตัว ส่วนใหญ่อยู่ที่บ้านและ **เส้นทางเดินป่า Yaorengou (咬人狗坑步道) เขตไท่ผิง** มีป้ายเตือนที่ทางเข้าให้ **หลีกเลี่ยงการไปโดยไม่จำเป็น** จนถึง 17 มกราคม 2027\n\nซิกาติดต่อทางยุงกัด เพศสัมพันธ์ และแม่สู่ลูก **การติดเชื้อขณะตั้งครรภ์อาจทำให้ทารกศีรษะเล็ก** หญิงตั้งครรภ์จึงควรเลื่อนการเดินทางไปพื้นที่ระบาด หากมีอาการให้รีบพบแพทย์และแจ้งสถานที่ที่ไปมา สายด่วน 1922\n\n(สรุปจากข่าวประชาสัมพันธ์ของกรมควบคุมโรคไต้หวัน วันที่ 17 ธันวาคม 2026 ต้นฉบับภาษาจีนเป็นหลัก)",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}

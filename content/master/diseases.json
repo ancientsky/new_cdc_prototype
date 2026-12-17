@@ -730,8 +730,13 @@
     "nameEn": "Zika virus infection",
     "aliases": [
       "茲卡",
+      "茲卡病毒",
+      "茲卡熱",
       "Zika",
-      "小頭症"
+      "Zika virus",
+      "ZIKV",
+      "小頭症",
+      "小頭畸形"
     ],
     "legalCategory": 2,
     "icd10": [
@@ -741,9 +746,10 @@
     "transmission": [
       "vector",
       "sexual",
-      "vertical"
+      "vertical",
+      "bloodborne"
     ],
-    "hasPage": false,
+    "hasPage": true,
     "owner": "unit.acute-infectious",
     "zhuyin": "ㄗ",
     "strokes": 10,
@@ -751,6 +757,37 @@
     "i18n": {
       "en": {
         "name": "Zika virus infection"
+      },
+      "ja": {
+        "name": "ジカウイルス感染症",
+        "aliases": [
+          "ジカ熱",
+          "ジカウイルス"
+        ]
+      },
+      "tl": {
+        "name": "Impeksiyon ng Zika virus"
+      },
+      "vi": {
+        "name": "Nhiễm vi-rút Zika",
+        "aliases": [
+          "Zika",
+          "vi-rút Zika"
+        ]
+      },
+      "id": {
+        "name": "Infeksi virus Zika",
+        "aliases": [
+          "Zika",
+          "virus Zika"
+        ]
+      },
+      "th": {
+        "name": "โรคติดเชื้อไวรัสซิกา",
+        "aliases": [
+          "ซิกา",
+          "ไวรัสซิกา"
+        ]
       }
     }
   },

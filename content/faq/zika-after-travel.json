@@ -1,0 +1,126 @@
+{
+  "id": "faq.zika-after-travel",
+  "type": "faq",
+  "title": "從茲卡病毒流行地區回來，要注意什麼？",
+  "question": "從茲卡病毒流行地區回來，要注意什麼？",
+  "owner": "unit.acute-infectious",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 6,
+  "status": "published",
+  "audience": [
+    "public"
+  ],
+  "tasks": [
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "basedOn": [
+    "disease.zika"
+  ],
+  "diseases": [
+    "disease.zika"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "無論有沒有症狀：自主健康監測至少 2 週、持續防蚊至少 3 週、男性 3 個月內女性 2 個月內使用保險套或避免性行為、1 個月內暫緩捐血；計畫懷孕先諮詢醫師；出現症狀儘速就醫告知旅遊史。",
+  "keywords": [
+    "茲卡",
+    "返國",
+    "捐血",
+    "防蚊",
+    "自主健康監測"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」與疾病介紹整理",
+    "pendingItems": [
+      "捐血暫緩期間：新聞稿與疾病介紹寫「1 個月」，Q&A 寫「28 天」，本題寫 1 個月，請確認統一說法"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「茲卡病毒感染症」疾病介紹",
+        "url": "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "answerMarkdown": "從茲卡病毒流行地區回來，**1 個月內請暫緩捐血**，並且防蚊至少 3 週、自主健康監測至少 2 週。有沒有症狀都要做到下面四件事：\n\n1. **自主健康監測至少 2 週**，出現發燒、紅疹、關節痛或結膜炎，儘速就醫並告知醫師旅遊史。\n2. **持續使用防蚊液至少 3 週**，避免被斑蚊叮咬後在社區傳播。\n3. **男性 3 個月內、女性 2 個月內**，請使用保險套或避免性行為；男性的伴侶如果懷孕，請持續到伴侶分娩。\n4. **1 個月內暫緩捐血**，避免經輸血傳染。\n\n女性如計畫懷孕，請先諮詢醫師做詳細評估。目前沒有茲卡病毒的快速檢驗試劑，旅遊期間及返國 2 週內都沒有疑似症狀，不需要檢驗。",
+  "i18n": {
+    "en": {
+      "question": "What should I do after returning from a Zika-affected area?",
+      "answerMarkdown": "After returning, **with or without symptoms**:\n\n1. **Monitor your health for at least 2 weeks**; if you develop fever, rash, joint pain or red eyes, see a doctor promptly and mention your travel.\n2. **Keep using mosquito repellent for at least 3 weeks** so local mosquitoes do not spread the virus.\n3. **Men for 3 months and women for 2 months**: use condoms or avoid sex; if a man's partner is pregnant, continue until delivery.\n4. **Postpone blood donation for 1 month.**\n\nWomen planning a pregnancy should talk to a doctor first. There is no rapid Zika test; if you have no symptoms during travel and for 2 weeks after returning, no test is needed.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "question": "ジカ熱の流行地域から帰国した後、何に注意すればよいですか？",
+      "answerMarkdown": "帰国後は**症状の有無にかかわらず**：\n\n1. **少なくとも2週間は健康観察**。発熱・発疹・関節痛・結膜炎が出たら早めに受診し、渡航歴を伝える。\n2. **少なくとも3週間は虫よけを使用**し、地域での感染拡大を防ぐ。\n3. **男性は3か月、女性は2か月**、コンドームを使用するか性行為を避ける。男性のパートナーが妊婦なら出産まで。\n4. **1か月は献血を控える。**\n\n妊娠を計画している女性は事前に医師に相談してください。",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "question": "Ano ang dapat gawin pagbalik mula sa lugar na may Zika?",
+      "answerMarkdown": "Pagbalik, **may sintomas man o wala**:\n\n1. **Bantayan ang kalusugan nang hindi bababa sa 2 linggo**; kung lagnatin, magkapantal, sumakit ang kasukasuan o mamula ang mata, magpatingin agad at sabihin ang biyahe.\n2. **Gumamit ng repellent nang hindi bababa sa 3 linggo.**\n3. **Lalaki 3 buwan, babae 2 buwan**: gumamit ng condom o iwasan ang pakikipagtalik; kung buntis ang kapareha ng lalaki, hanggang manganak.\n4. **Huwag munang mag-donate ng dugo nang 1 buwan.**\n\nKumonsulta sa doktor kung nagbabalak magbuntis.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "question": "Sau khi trở về từ vùng có dịch Zika cần chú ý gì?",
+      "answerMarkdown": "Sau khi về, **dù có hay không có triệu chứng**:\n\n1. **Tự theo dõi sức khỏe ít nhất 2 tuần**; nếu sốt, phát ban, đau khớp hoặc đỏ mắt, hãy đi khám sớm và cho biết nơi đã đến.\n2. **Dùng thuốc chống muỗi ít nhất 3 tuần.**\n3. **Nam giới 3 tháng, nữ giới 2 tháng**: dùng bao cao su hoặc tránh quan hệ; nếu bạn tình của nam giới mang thai thì đến khi sinh.\n4. **Hoãn hiến máu 1 tháng.**\n\nPhụ nữ dự định có thai nên hỏi ý kiến bác sĩ trước.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "question": "Apa yang harus diperhatikan setelah pulang dari daerah terjangkit Zika?",
+      "answerMarkdown": "Setelah pulang, **dengan atau tanpa gejala**:\n\n1. **Pantau kesehatan minimal 2 minggu**; jika demam, ruam, nyeri sendi atau mata merah, segera periksa dan sebutkan perjalanan Anda.\n2. **Pakai obat antinyamuk minimal 3 minggu.**\n3. **Pria 3 bulan, wanita 2 bulan**: gunakan kondom atau hindari seks; bila pasangan pria hamil, sampai melahirkan.\n4. **Tunda donor darah 1 bulan.**\n\nWanita yang merencanakan kehamilan sebaiknya berkonsultasi dengan dokter.",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "question": "กลับจากพื้นที่ระบาดซิกาแล้วต้องระวังอะไรบ้าง",
+      "answerMarkdown": "หลังกลับมา **ไม่ว่ามีอาการหรือไม่**:\n\n1. **เฝ้าระวังอาการอย่างน้อย 2 สัปดาห์** หากมีไข้ ผื่น ปวดข้อ หรือตาแดง ให้รีบพบแพทย์และแจ้งประวัติการเดินทาง\n2. **ใช้ยากันยุงต่อเนื่องอย่างน้อย 3 สัปดาห์**\n3. **ผู้ชาย 3 เดือน ผู้หญิง 2 เดือน** ใช้ถุงยางอนามัยหรืองดเพศสัมพันธ์ หากคู่ของผู้ชายตั้งครรภ์ ให้ทำจนคลอด\n4. **งดบริจาคเลือด 1 เดือน**\n\nผู้หญิงที่วางแผนตั้งครรภ์ควรปรึกษาแพทย์ก่อน",
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}

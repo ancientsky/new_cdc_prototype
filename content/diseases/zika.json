@@ -1,0 +1,648 @@
+{
+  "id": "disease.zika",
+  "type": "disease",
+  "slug": "zika",
+  "title": "茲卡病毒感染症",
+  "nameEn": "Zika virus infection",
+  "aliases": [
+    "茲卡",
+    "茲卡病毒",
+    "茲卡熱",
+    "Zika",
+    "Zika virus",
+    "ZIKV",
+    "小頭畸形",
+    "小頭症"
+  ],
+  "legalCategory": 2,
+  "icd10": [
+    "A92.5"
+  ],
+  "notifyWithinHours": 24,
+  "incubation": {
+    "min": 3,
+    "max": 14,
+    "unit": "day",
+    "text": "3–14 天"
+  },
+  "transmission": [
+    "vector",
+    "sexual",
+    "vertical",
+    "bloodborne"
+  ],
+  "owner": "unit.acute-infectious",
+  "steward": "急性傳染病組承辦人",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "reviewPeriodMonths": 3,
+  "status": "published",
+  "audience": [
+    "public",
+    "professional"
+  ],
+  "tasks": [
+    "symptoms",
+    "travel"
+  ],
+  "sensitivity": "public",
+  "license": "OGDL-1.0",
+  "diseases": [
+    "disease.zika"
+  ],
+  "countries": [
+    "TH",
+    "MV",
+    "BR",
+    "AR"
+  ],
+  "aiWhitelist": {
+    "requested": true,
+    "approvedBy": "unit.oasis",
+    "approvedAt": "2026-12-17"
+  },
+  "languages": {
+    "zh-TW": {
+      "status": "source"
+    },
+    "en": {
+      "status": "machine"
+    },
+    "ja": {
+      "status": "machine"
+    },
+    "tl": {
+      "status": "machine"
+    },
+    "vi": {
+      "status": "machine"
+    },
+    "id": {
+      "status": "machine"
+    },
+    "th": {
+      "status": "machine"
+    }
+  },
+  "summary": "茲卡病毒主要由斑蚊叮咬傳播，也會經性行為、母嬰垂直與輸血傳染。約 8 成感染者沒有症狀，有症狀多半是發燒、紅疹、關節痛或結膜炎，比登革熱輕微；但孕婦感染可能導致胎兒小頭畸形。2026 年 12 月 17 日國內出現首例本土病例（臺中市），請落實清除積水容器與防蚊。",
+  "keywords": [
+    "茲卡",
+    "斑蚊",
+    "孕婦",
+    "小頭畸形",
+    "本土病例",
+    "咬人狗坑步道",
+    "暫緩捐血",
+    "防蚊"
+  ],
+  "legacyUrls": [
+    "https://www.cdc.gov.tw/Disease/SubIndex/ZkG69TzhnvazzfwwMA4BgA",
+    "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+    "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA"
+  ],
+  "verification": {
+    "status": "pending",
+    "note": "依現行官網「茲卡病毒感染症」疾病介紹（最後更新 2025/1/2）、Q&A 與 2026-12-17 新聞稿整理（原文已逐字核對），文字經改寫，尚待權責單位確認",
+    "pendingItems": [
+      "確認改寫後的白話文字與原文意思一致",
+      "權責組室：疾病主檔列急性傳染病組，現行官網 Q&A 標示新興傳染病準備組，請確認",
+      "「目前疫情」段寫的是 12/17 新聞稿的數字，疫情變化時要更新（本頁審閱週期設 3 個月）",
+      "捐血暫緩：新聞稿與疾病介紹寫 1 個月，Q&A 寫 28 天，請統一",
+      "七種外語版本是機器翻譯初稿，疾病頁屬一級內容，母語審稿人改成 reviewed 後才會上線"
+    ],
+    "sources": [
+      {
+        "label": "現行官網「茲卡病毒感染症」疾病介紹（最後更新 2025/1/2）",
+        "url": "https://www.cdc.gov.tw/Category/Page/SWhI5uvKxHfnLTP0-24pbA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "現行官網「茲卡病毒感染症Q&A（含懷孕婦女注意事項）」",
+        "url": "https://www.cdc.gov.tw/Category/QAPage/Sdy9WeQ_CCnQw2MDIZYviA",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      },
+      {
+        "label": "疾管署新聞稿 2026-12-17「國內出現首例本土茲卡病毒感染症確定病例」",
+        "url": "https://www.cdc.gov.tw/Bulletin/Detail/HOlgj8OO50A99G3pEYXDJQ?typeid=9",
+        "accessedAt": "2026-12-17",
+        "official": true,
+        "verified": true
+      }
+    ]
+  },
+  "keyFacts": {
+    "incubation": "3–14 天",
+    "symptoms": "發燒（多為微燒）、紅疹、關節痛、結膜炎；約 8 成感染者沒有症狀",
+    "transmission": "斑蚊叮咬（埃及斑蚊、白線斑蚊）；也會經性行為、母嬰垂直、輸血傳染",
+    "prevention": "防蚊、清除積水容器；孕婦暫緩前往流行地區；返國後安全性行為與暫緩捐血",
+    "notify": "24 小時內"
+  },
+  "blocks": [
+    {
+      "key": "what-to-do",
+      "heading": "我該怎麼辦",
+      "cards": [
+        {
+          "if": "去過流行地區或國內疫情風險區後，出現發燒、紅疹、關節痛或結膜炎",
+          "title": "就醫並告知旅遊活動史",
+          "text": "請儘速就醫，主動告訴醫師去過哪裡；發病後 7 天內待在室內或蚊帳內，避免被蚊子叮咬再傳給別人。"
+        },
+        {
+          "if": "懷孕或計畫懷孕",
+          "title": "暫緩前往流行地區",
+          "text": "孕婦感染可能導致胎兒小頭畸形，非必要請暫緩前往。懷孕期間有暴露史、2 週內出現疑似症狀，請儘速就醫告知暴露史，醫師會通報採檢，必要時做胎兒超音波；沒有症狀但有疑慮，也可以請醫師評估是否需要檢驗。"
+        },
+        {
+          "if": "剛從流行地區返國（有沒有症狀都一樣）",
+          "title": "返國後的四件事",
+          "text": "自主健康監測至少 2 週；持續使用防蚊液至少 3 週；男性 3 個月內、女性 2 個月內性行為使用保險套或避免性行為（伴侶懷孕則持續到分娩）；1 個月內暫緩捐血。"
+        }
+      ]
+    },
+    {
+      "key": "symptoms",
+      "heading": "症狀與警示徵象",
+      "markdown": "約 **8 成感染者沒有明顯症狀**。有症狀的人，典型表現是**發燒（通常是微燒）、紅疹、關節痛（主要是手腳小關節）或結膜炎（紅眼）**，也可能有頭痛、後眼窩痛、肌肉痛、食慾不振、腹痛及噁心。\n\n症狀和登革熱相似但較輕微，通常在感染後 3–14 天出現、持續約 2–7 天，常被忽略或誤以為是登革熱。",
+      "warning": "懷孕期間感染茲卡病毒，可能產下小頭畸形等神經異常的新生兒。少數病例會出現急性多發性神經炎（GBS）或血小板低下性紫斑症（ITP）等併發症；出現肢體無力、麻木或不正常出血，請立即就醫。"
+    },
+    {
+      "key": "transmission",
+      "heading": "怎麼傳染",
+      "markdown": "- **斑蚊叮咬**：臺灣的病媒蚊是**埃及斑蚊與白線斑蚊**（和登革熱相同）。感染者發病第 1 天到第 7 天血液中有病毒，這時被蚊子叮咬，蚊子約 15 天後就能再傳給別人。\n- **性行為**：精液中可以找到茲卡病毒，已有經性行為傳染的案例。\n- **母嬰垂直傳染**：懷孕時可經胎盤傳給胎兒。\n- **輸血**：約 8 成感染者沒有症狀，可能在不知情下捐血，因此流行地區可能發生輸血感染。"
+    },
+    {
+      "key": "prevention",
+      "heading": "如何預防",
+      "markdown": "目前**沒有疫苗**，避免被斑蚊叮咬是最重要的預防方法。\n\n- 戶外活動穿淺色長袖衣褲，皮膚裸露處使用政府核可含敵避（DEET）、派卡瑞丁（Picaridin）或伊默克（IR3535）的防蚊液；防曬乳先擦、防蚊液後擦。\n- 住宿選擇有紗窗、紗門或空調的房間。\n- 家裡內外落實「巡、倒、清、刷」，清除積水容器。\n- 孕婦及計畫懷孕的女性，非必要暫緩前往流行地區。\n- 自流行地區返國後：自主健康監測至少 2 週、防蚊至少 3 週；無論有沒有症狀，男性 3 個月內、女性 2 個月內使用保險套或避免性行為，男性的伴侶懷孕則持續到分娩；1 個月內暫緩捐血；女性如計畫懷孕，請先諮詢醫師。"
+    },
+    {
+      "key": "treatment",
+      "heading": "診斷與治療",
+      "markdown": "目前**沒有抗病毒藥物**，以支持性治療為主：充分休息、補充水分，可用乙醯胺酚（如普拿疼）退燒止痛，搔癢可用抗組織胺，通常一週左右會自行痊癒。\n\n需要退燒時，請勿使用阿斯匹靈或非類固醇消炎止痛藥（如布洛芬）；茲卡症狀和登革熱相似，在排除登革熱之前尤其不要自行服用。\n\n確診後：發病後 7 天內（或血液病毒核酸檢驗陰性前）要防蚊隔離；痊癒無症狀滿 28 天或血液核酸檢驗陰性後才能捐血；懷孕婦女應告知醫師暴露史，並每 4 週做胎兒超音波追蹤。"
+    },
+    {
+      "key": "vaccine",
+      "heading": "疫苗",
+      "markdown": "茲卡病毒**目前沒有疫苗**可預防，避免被斑蚊叮咬是最重要的預防方法；返國後採取安全性行為與暫緩捐血，則是避免經性行為或輸血傳給別人。"
+    },
+    {
+      "key": "situation",
+      "heading": "目前疫情與統計",
+      "markdown": "**2026 年 12 月 17 日，國內出現首例本土茲卡病毒感染症確定病例**：臺中市 60 多歲男性，潛伏期內沒有出國，主要活動地點為臺中市居住地及太平區咬人狗坑步道，感染源仍在調查。衛生單位已在周邊進行病媒蚊監測、孳生源清除與化學防治，並在咬人狗坑步道各入口設置告示牌至 2027 年 1 月 17 日，提醒民眾非必要避免前往；社區監測預計至 2027 年 1 月 16 日。住在或去過這一帶的民眾，出現發燒、紅疹、關節痛請儘速就醫並告知活動史。\n\n2026 年截至 12 月 16 日累計 **3 例**確定病例（本土 1 例；境外移入 2 例，感染國家為泰國、馬爾地夫）。2016 年以來國內累計 33 例，只有 1 例是本土病例（即本案），境外移入多來自東南亞。\n\n國際上，美洲為主要流行地區，2026 年截至 12 月 5 日有 11 國報告 19,340 例，以巴西、阿根廷最多；東南亞與南亞近年低度流行，曾有旅客自印尼峇里島、馬爾地夫返國後確診。數字會持續更新，請以最新新聞稿與統計查詢為準。"
+    },
+    {
+      "key": "faq",
+      "heading": "常見問題"
+    }
+  ],
+  "professional": {
+    "specimen": "疑似病例採集血清及尿液檢體送疾管署實驗室檢驗。確診後以間隔 7 日為原則追蹤採血，分子生物學核酸檢測陰性即停止追蹤。",
+    "notifyNote": "第二類法定傳染病，應於 24 小時內通報。疾管署實驗室自 2003 年起，對通報登革熱、屈公病等疑似個案的檢體同時檢驗茲卡病毒（每年約 6,000 例），2026 年首例本土病例即由通報疑似登革熱檢出。請加強詢問 TOCC（旅遊史、職業史、接觸史、群聚史）；懷孕婦女依「懷孕婦女之茲卡病毒感染症通報與檢驗流程」辦理，母親懷孕期間有流行地區旅遊史且新生兒有小頭畸形或顱內鈣化，母親與新生兒都應於 24 小時內通報。"
+  },
+  "materials": [
+    {
+      "label": "前往茲卡病毒感染症流行地區旅遊注意事項（現行官網）",
+      "url": "https://www.cdc.gov.tw/Category/Page/lNAC3oAsp9S9xMIQtIL5OQ"
+    },
+    {
+      "label": "茲卡本土疫情國家／屬地（現行官網）",
+      "url": "https://www.cdc.gov.tw/Category/Page/x9S6_WpRs9HHxBa_e4q5NQ"
+    },
+    {
+      "label": "茲卡病毒感染症統計資料查詢（傳染病統計資料查詢系統）",
+      "url": "https://nidss.cdc.gov.tw/ch/SingleDisease.aspx?dc=1&dt=2&disease=ZIKAV"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Zika virus infection",
+      "summary": "Zika virus is spread mainly by Aedes mosquito bites, and also through sex, from mother to baby during pregnancy, and by blood transfusion. About 8 in 10 infected people have no symptoms; those who do usually have fever, rash, joint pain or conjunctivitis, milder than dengue. Infection during pregnancy can cause microcephaly in the baby. On 17 December 2026 Taiwan reported its first locally acquired case (Taichung City). Remove standing water and avoid mosquito bites.",
+      "keyFacts": {
+        "incubation": "3–14 days",
+        "symptoms": "Fever (usually mild), rash, joint pain, conjunctivitis; about 8 in 10 infected people have no symptoms",
+        "transmission": "Bite of infected Aedes mosquitoes (Aedes aegypti, Aedes albopictus); also sex, mother-to-baby and blood transfusion",
+        "prevention": "Avoid mosquito bites and remove standing water; pregnant women should postpone travel to affected areas; after returning, practise safer sex and postpone blood donation",
+        "notify": "Within 24 hours"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "What to do",
+          "cards": [
+            {
+              "if": "have fever, rash, joint pain or red eyes after visiting an affected area or a local risk area",
+              "title": "See a doctor and mention where you have been",
+              "text": "See a doctor promptly and tell them where you have been. For 7 days after symptoms start, stay indoors or under a mosquito net so mosquitoes do not pass the virus to others."
+            },
+            {
+              "if": "are pregnant or planning a pregnancy",
+              "title": "Postpone travel to affected areas",
+              "text": "Infection during pregnancy can cause microcephaly in the baby, so postpone non-essential travel. If you were exposed while pregnant and develop symptoms within 2 weeks, see a doctor promptly and mention the exposure; the doctor will report and test, with a fetal ultrasound if needed. If you have no symptoms but are worried, ask your doctor whether testing is needed."
+            },
+            {
+              "if": "have just returned from an affected area (with or without symptoms)",
+              "title": "Four things to do after returning",
+              "text": "Monitor your health for at least 2 weeks; keep using repellent for at least 3 weeks; use condoms or avoid sex for 3 months (men) or 2 months (women), or until delivery if a man's partner is pregnant; postpone blood donation for 1 month."
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "Symptoms and warning signs",
+          "markdown": "About **8 in 10 infected people have no obvious symptoms**. Typical symptoms are **fever (usually mild), rash, joint pain (mainly small joints of the hands and feet) or conjunctivitis (red eyes)**, sometimes with headache, pain behind the eyes, muscle pain, loss of appetite, abdominal pain and nausea.\n\nThe symptoms resemble dengue but are milder. They appear 3–14 days after infection and last about 2–7 days, so they are often missed or mistaken for dengue.",
+          "warning": "Infection during pregnancy can cause microcephaly and other brain abnormalities in the newborn. A few cases develop Guillain-Barré syndrome (GBS) or immune thrombocytopenic purpura (ITP). Seek care immediately for limb weakness, numbness or unusual bleeding."
+        },
+        {
+          "key": "transmission",
+          "heading": "How it spreads",
+          "markdown": "- **Aedes mosquito bites**: in Taiwan the vectors are **Aedes aegypti and Aedes albopictus** (the same as dengue). The virus is in the blood from day 1 to day 7 of illness; a mosquito that bites then can infect others about 15 days later.\n- **Sex**: Zika virus has been found in semen, and sexual transmission has been reported.\n- **Mother to baby**: the virus can pass through the placenta during pregnancy.\n- **Blood transfusion**: about 8 in 10 infected people have no symptoms and may donate blood without knowing."
+        },
+        {
+          "key": "prevention",
+          "heading": "Prevention",
+          "markdown": "There is **no vaccine**. Avoiding mosquito bites is the most important protection.\n\n- Outdoors, wear light-coloured long sleeves and trousers and use approved repellent containing DEET, picaridin or IR3535 on exposed skin; apply sunscreen first, then repellent.\n- Stay in rooms with window screens or air conditioning.\n- At home, inspect, empty, clean and scrub to remove standing water.\n- Pregnant women and women planning a pregnancy should postpone non-essential travel to affected areas.\n- After returning from an affected area: monitor your health for at least 2 weeks and avoid mosquito bites for at least 3 weeks; with or without symptoms, use condoms or avoid sex for 3 months (men) or 2 months (women), or until delivery if a man's partner is pregnant; postpone blood donation for 1 month; women planning a pregnancy should talk to a doctor first."
+        },
+        {
+          "key": "treatment",
+          "heading": "Diagnosis and treatment",
+          "markdown": "There is **no antiviral medicine**. Treatment is supportive: rest, fluids, paracetamol (acetaminophen) for fever and pain, and antihistamines for itching. Most people recover in about a week.\n\nDo not take aspirin or non-steroidal anti-inflammatory drugs (such as ibuprofen) for fever; Zika looks like dengue, so avoid them especially until dengue has been ruled out.\n\nAfter diagnosis: avoid mosquito bites for 7 days after onset (or until a blood nucleic-acid test is negative); donate blood only 28 days after recovery or after a negative blood test; pregnant women should tell their doctor about the exposure and have a fetal ultrasound every 4 weeks."
+        },
+        {
+          "key": "vaccine",
+          "heading": "Vaccine",
+          "markdown": "There is **currently no vaccine** against Zika. Avoiding mosquito bites is the most important protection; condoms and postponing blood donation after returning keep you from passing the virus to others through sex or transfusion."
+        },
+        {
+          "key": "situation",
+          "heading": "Current situation and statistics",
+          "markdown": "**On 17 December 2026 Taiwan reported its first locally acquired Zika case**: a man in his 60s in Taichung City who had not travelled abroad during the incubation period. He mainly spent time at home in Taichung and on the Yaorengou Trail (咬人狗坑步道) in Taiping District; the source is still under investigation. Health authorities are monitoring mosquitoes, removing breeding sites and spraying nearby, and have put up signs at the trail entrances until 17 January 2027 advising people to avoid non-essential visits. Community monitoring is planned until 16 January 2027. If you live in or have visited the area and develop fever, rash or joint pain, see a doctor promptly and say where you have been.\n\nAs of 16 December 2026 there were **3 confirmed cases** in 2026 (1 local; 2 imported, from Thailand and the Maldives). Since 2016 Taiwan has recorded 33 cases, only 1 of them local.\n\nInternationally, the Americas are the main affected region: as of 5 December 2026, 11 countries had reported 19,340 cases, mostly Brazil and Argentina. Figures are updated regularly; check the latest press releases and statistics."
+        },
+        {
+          "key": "faq",
+          "heading": "Frequently asked questions"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "ja": {
+      "title": "ジカウイルス感染症",
+      "summary": "ジカウイルスは主にヤブカ属の蚊に刺されて感染し、性行為、母子感染、輸血でも感染します。感染者の約8割は無症状で、症状があっても発熱、発疹、関節痛、結膜炎などデング熱より軽いことが多いですが、妊娠中の感染は胎児の小頭症の原因となることがあります。2026年12月17日、台湾で初の国内感染例（台中市）が確認されました。たまり水の除去と防蚊を徹底してください。",
+      "keyFacts": {
+        "incubation": "3〜14日",
+        "symptoms": "発熱（多くは微熱）、発疹、関節痛、結膜炎。感染者の約8割は無症状",
+        "transmission": "ネッタイシマカ・ヒトスジシマカによる刺咬。性行為、母子感染、輸血でも感染",
+        "prevention": "防蚊、たまり水の除去。妊婦は流行地域への渡航を延期。帰国後は安全な性行為と献血の延期",
+        "notify": "24時間以内"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "どうすればよいか",
+          "cards": [
+            {
+              "if": "流行地域や国内のリスク地域を訪れた後、発熱・発疹・関節痛・結膜炎が出た",
+              "title": "受診し、渡航・行動歴を伝える",
+              "text": "早めに受診し、どこへ行ったかを医師に伝えてください。発症後7日間は屋内か蚊帳の中で過ごし、蚊を介して他の人にうつさないようにしてください。"
+            },
+            {
+              "if": "妊娠中、または妊娠を計画している",
+              "title": "流行地域への渡航を延期する",
+              "text": "妊娠中の感染は胎児の小頭症の原因となることがあるため、不要不急の渡航は延期してください。妊娠中に曝露があり2週間以内に症状が出た場合は早めに受診し、曝露歴を伝えてください。医師が届出・検査を行い、必要に応じて胎児の超音波検査を行います。"
+            },
+            {
+              "if": "流行地域から帰国したばかり（症状の有無にかかわらず）",
+              "title": "帰国後の4つのこと",
+              "text": "少なくとも2週間は健康観察、少なくとも3週間は虫よけを使用。男性は3か月、女性は2か月はコンドームを使用するか性行為を避ける（男性のパートナーが妊婦なら出産まで）。1か月は献血を控える。"
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "症状と注意すべきサイン",
+          "markdown": "感染者の**約8割は目立った症状がありません**。典型的な症状は**発熱（多くは微熱）、発疹、関節痛（主に手足の小関節）、結膜炎（目の充血）**で、頭痛、眼の奥の痛み、筋肉痛、食欲不振、腹痛、吐き気を伴うこともあります。\n\nデング熱に似ていますがより軽く、感染後3〜14日で現れ、2〜7日ほど続きます。",
+          "warning": "妊娠中の感染で、小頭症など神経の異常を持つ新生児が生まれることがあります。まれにギラン・バレー症候群（GBS）や特発性血小板減少性紫斑病（ITP）を起こします。手足の脱力やしびれ、異常な出血があればすぐに受診してください。"
+        },
+        {
+          "key": "transmission",
+          "heading": "感染経路",
+          "markdown": "- **蚊の刺咬**：台湾ではネッタイシマカとヒトスジシマカが媒介します（デング熱と同じ）。発症1日目から7日目は血液中にウイルスがあり、この間に刺した蚊は約15日後に他の人へうつせるようになります。\n- **性行為**：精液からウイルスが見つかっており、性行為による感染例があります。\n- **母子感染**：妊娠中に胎盤を通じて胎児に感染することがあります。\n- **輸血**：約8割が無症状のため、知らずに献血する可能性があります。"
+        },
+        {
+          "key": "prevention",
+          "heading": "予防",
+          "markdown": "**ワクチンはありません**。蚊に刺されないことが最も重要です。\n\n- 屋外では明るい色の長袖・長ズボンを着用し、DEET、イカリジン（Picaridin）、IR3535を含む承認済みの虫よけを使用。日焼け止めを先に、虫よけを後に塗ります。\n- 網戸やエアコンのある部屋に泊まる。\n- 自宅内外のたまり水をなくす。\n- 妊婦と妊娠を計画している女性は、不要不急の流行地域への渡航を延期。\n- 流行地域から帰国後：2週間以上の健康観察、3週間以上の防蚊。症状の有無にかかわらず男性は3か月、女性は2か月コンドームを使用するか性行為を避ける（男性のパートナーが妊婦なら出産まで）。1か月は献血を控える。妊娠を計画している女性は事前に医師に相談。"
+        },
+        {
+          "key": "treatment",
+          "heading": "診断と治療",
+          "markdown": "**抗ウイルス薬はありません**。安静、水分補給、解熱鎮痛にはアセトアミノフェン、かゆみには抗ヒスタミン薬を使う対症療法が中心で、通常1週間ほどで回復します。\n\n解熱にアスピリンや非ステロイド性抗炎症薬（イブプロフェンなど）は使わないでください。デング熱と症状が似ているため、デング熱が否定されるまでは特に避けてください。\n\n確定後：発症後7日間（または血液の核酸検査が陰性になるまで）は蚊に刺されないようにし、献血は回復後28日または血液検査陰性の後から。妊婦は曝露歴を医師に伝え、4週ごとに胎児の超音波検査を受けます。"
+        },
+        {
+          "key": "vaccine",
+          "heading": "ワクチン",
+          "markdown": "ジカウイルスの**ワクチンは現在ありません**。蚊に刺されないことが最も重要で、帰国後のコンドーム使用と献血の延期は、性行為や輸血で他の人にうつさないためのものです。"
+        },
+        {
+          "key": "situation",
+          "heading": "現在の流行状況と統計",
+          "markdown": "**2026年12月17日、台湾で初めての国内感染例が確認されました**。台中市の60代男性で、潜伏期間中に海外渡航はなく、主な行動範囲は台中市の自宅と太平区の咬人狗坑歩道です。感染源は調査中です。周辺で蚊の調査、発生源の除去、薬剤散布が行われ、歩道の入口には2027年1月17日まで不要不急の立ち入りを避けるよう掲示されています。地域の監視は2027年1月16日まで続く予定です。この地域に住んでいる、または訪れた人で発熱・発疹・関節痛が出た場合は、早めに受診し行動歴を伝えてください。\n\n2026年は12月16日までに**3例**（国内感染1例、輸入2例：タイ、モルディブ）。2016年以降の累計は33例で、国内感染はこの1例のみです。\n\n世界では南北アメリカが主な流行地域で、2026年12月5日までに11か国から19,340例が報告されています（ブラジル、アルゼンチンが多い）。数字は随時更新されるため、最新のプレスリリースと統計をご確認ください。"
+        },
+        {
+          "key": "faq",
+          "heading": "よくある質問"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "tl": {
+      "title": "Impeksiyon ng Zika virus",
+      "summary": "Ang Zika virus ay pangunahing naipapasa sa kagat ng lamok na Aedes, at maaari ring maipasa sa pakikipagtalik, mula sa ina papunta sa sanggol habang buntis, at sa pagsasalin ng dugo. Mga 8 sa 10 nahawa ay walang sintomas; kung mayroon, kadalasan ay lagnat, pantal, pananakit ng kasukasuan o pamumula ng mata, mas magaan kaysa dengue. Ang impeksiyon habang buntis ay maaaring magdulot ng microcephaly sa sanggol. Noong Disyembre 17, 2026, iniulat ng Taiwan ang unang lokal na kaso (Taichung City). Alisin ang naipong tubig at umiwas sa kagat ng lamok.",
+      "keyFacts": {
+        "incubation": "3–14 araw",
+        "symptoms": "Lagnat (karaniwang mababa), pantal, pananakit ng kasukasuan, pamumula ng mata; mga 8 sa 10 ay walang sintomas",
+        "transmission": "Kagat ng lamok na Aedes (Aedes aegypti, Aedes albopictus); pakikipagtalik, ina sa sanggol, at pagsasalin ng dugo",
+        "prevention": "Umiwas sa kagat ng lamok at alisin ang naipong tubig; ipagpaliban ng buntis ang biyahe sa apektadong lugar; pagbalik, ligtas na pakikipagtalik at ipagpaliban ang pag-donate ng dugo",
+        "notify": "Sa loob ng 24 oras"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "Ano ang dapat kong gawin",
+          "cards": [
+            {
+              "if": "nilagnat, nagkapantal, sumakit ang kasukasuan o namula ang mata pagkagaling sa apektadong lugar o lokal na risk area",
+              "title": "Magpatingin at sabihin kung saan ka nanggaling",
+              "text": "Magpatingin agad sa doktor at sabihin kung saan ka pumunta. Sa loob ng 7 araw mula nang magkasintomas, manatili sa loob ng bahay o sa kulambo para hindi maipasa ng lamok ang virus sa iba."
+            },
+            {
+              "if": "buntis o nagbabalak magbuntis",
+              "title": "Ipagpaliban ang biyahe sa apektadong lugar",
+              "text": "Ang impeksiyon habang buntis ay maaaring magdulot ng microcephaly sa sanggol, kaya ipagpaliban ang hindi kailangang biyahe. Kung na-expose habang buntis at nagkasintomas sa loob ng 2 linggo, magpatingin agad; mag-uulat at magsusuri ang doktor, at mag-ultrasound kung kailangan."
+            },
+            {
+              "if": "kababalik lang mula sa apektadong lugar (may sintomas man o wala)",
+              "title": "Apat na dapat gawin pagbalik",
+              "text": "Bantayan ang kalusugan nang hindi bababa sa 2 linggo; gumamit ng mosquito repellent nang hindi bababa sa 3 linggo; gumamit ng condom o iwasan ang pakikipagtalik nang 3 buwan (lalaki) o 2 buwan (babae), o hanggang manganak kung buntis ang kapareha ng lalaki; huwag munang mag-donate ng dugo nang 1 buwan."
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "Mga sintomas at babalang senyales",
+          "markdown": "Mga **8 sa 10 nahawa ay walang halatang sintomas**. Ang karaniwang sintomas ay **lagnat (kadalasang mababa), pantal, pananakit ng kasukasuan (lalo na ang maliliit na kasukasuan ng kamay at paa) o pamumula ng mata**, minsan may sakit ng ulo, sakit sa likod ng mata, pananakit ng kalamnan, kawalan ng gana, sakit ng tiyan at pagduduwal.\n\nKahawig ng dengue pero mas magaan; lumalabas 3–14 araw matapos mahawa at tumatagal nang mga 2–7 araw.",
+          "warning": "Ang impeksiyon habang buntis ay maaaring magresulta sa sanggol na may microcephaly at iba pang problema sa utak. Iilang kaso ang nagkakaroon ng Guillain-Barré syndrome (GBS) o immune thrombocytopenic purpura (ITP). Magpatingin agad kung manghina o mamanhid ang braso o binti, o may di-pangkaraniwang pagdurugo."
+        },
+        {
+          "key": "transmission",
+          "heading": "Paano ito kumakalat",
+          "markdown": "- **Kagat ng lamok na Aedes**: sa Taiwan, ang **Aedes aegypti at Aedes albopictus** (pareho sa dengue). Nasa dugo ang virus mula ika-1 hanggang ika-7 araw ng sakit; ang lamok na kumagat sa panahong iyon ay makakahawa sa iba pagkalipas ng mga 15 araw.\n- **Pakikipagtalik**: natagpuan ang virus sa semilya at may naiulat na pagkahawa sa pakikipagtalik.\n- **Ina sa sanggol**: maaaring dumaan ang virus sa inunan habang buntis.\n- **Pagsasalin ng dugo**: mga 8 sa 10 ay walang sintomas kaya maaaring makapag-donate ng dugo nang hindi alam."
+        },
+        {
+          "key": "prevention",
+          "heading": "Pag-iwas",
+          "markdown": "**Walang bakuna**. Ang pag-iwas sa kagat ng lamok ang pinakamahalaga.\n\n- Sa labas, magsuot ng mapusyaw na mahabang manggas at pantalon, at gumamit ng aprubadong repellent na may DEET, picaridin o IR3535 (sunscreen muna, saka repellent).\n- Manatili sa kuwartong may screen o aircon.\n- Suriin, itapon, linisin at kuskusin ang mga lalagyang may naipong tubig sa loob at labas ng bahay.\n- Ang mga buntis at nagbabalak magbuntis ay dapat ipagpaliban ang hindi kailangang biyahe sa apektadong lugar.\n- Pagbalik mula sa apektadong lugar: bantayan ang kalusugan nang hindi bababa sa 2 linggo at umiwas sa kagat ng lamok nang hindi bababa sa 3 linggo; may sintomas man o wala, gumamit ng condom o iwasan ang pakikipagtalik nang 3 buwan (lalaki) o 2 buwan (babae), o hanggang manganak kung buntis ang kapareha ng lalaki; huwag munang mag-donate ng dugo nang 1 buwan; kumonsulta sa doktor kung nagbabalak magbuntis."
+        },
+        {
+          "key": "treatment",
+          "heading": "Pagsusuri at gamutan",
+          "markdown": "**Walang antiviral na gamot**. Supportive ang gamutan: pahinga, sapat na tubig, paracetamol (acetaminophen) para sa lagnat at sakit, at antihistamine para sa pangangati; karaniwang gumagaling sa loob ng isang linggo.\n\nHuwag uminom ng aspirin o non-steroidal anti-inflammatory drugs (tulad ng ibuprofen) para sa lagnat; kahawig ng dengue ang Zika, kaya lalo itong iwasan hangga't hindi pa natitiyak na hindi dengue.\n\nKapag nakumpirma: umiwas sa kagat ng lamok nang 7 araw mula nang magkasakit (o hanggang negatibo ang nucleic acid test ng dugo); mag-donate lang ng dugo 28 araw matapos gumaling o kapag negatibo ang pagsusuri; ang buntis ay dapat sabihin sa doktor at magpa-ultrasound tuwing 4 na linggo."
+        },
+        {
+          "key": "vaccine",
+          "heading": "Bakuna",
+          "markdown": "**Sa ngayon ay walang bakuna** laban sa Zika. Ang pag-iwas sa kagat ng lamok ang pinakamahalaga; ang condom at pagpapaliban ng pag-donate ng dugo pagbalik ay para hindi maipasa ang virus sa iba sa pakikipagtalik o pagsasalin ng dugo."
+        },
+        {
+          "key": "situation",
+          "heading": "Kasalukuyang sitwasyon at estadistika",
+          "markdown": "**Noong Disyembre 17, 2026, iniulat ng Taiwan ang unang lokal na kaso ng Zika**: isang lalaking nasa edad 60 sa Taichung City na hindi bumiyahe sa ibang bansa sa panahon ng incubation. Karaniwan siyang nasa bahay sa Taichung at sa Yaorengou Trail (咬人狗坑步道) sa Taiping District; iniimbestigahan pa ang pinagmulan. Nagmamanman ng lamok, nag-aalis ng pinamumugaran at nag-i-spray ang mga awtoridad; may babala sa mga pasukan ng trail hanggang Enero 17, 2027 na iwasan ang hindi kailangang pagpunta. Tatagal ang community monitoring hanggang Enero 16, 2027. Kung nakatira o nakapunta ka sa lugar at nilagnat, nagkapantal o sumakit ang kasukasuan, magpatingin agad.\n\nSa 2026 hanggang Disyembre 16 ay may **3 kumpirmadong kaso** (1 lokal; 2 galing sa Thailand at Maldives). Mula 2016, 33 kaso na sa Taiwan, 1 lamang ang lokal.\n\nSa buong mundo, ang Americas ang pangunahing apektado: hanggang Disyembre 5, 2026, 11 bansa ang nag-ulat ng 19,340 kaso, karamihan sa Brazil at Argentina. Regular na ina-update ang mga numero."
+        },
+        {
+          "key": "faq",
+          "heading": "Mga madalas itanong"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "vi": {
+      "title": "Nhiễm vi-rút Zika",
+      "summary": "Vi-rút Zika lây chủ yếu qua vết đốt của muỗi Aedes, ngoài ra còn lây qua quan hệ tình dục, từ mẹ sang con khi mang thai và qua truyền máu. Khoảng 8/10 người nhiễm không có triệu chứng; nếu có thường là sốt, phát ban, đau khớp hoặc viêm kết mạc, nhẹ hơn sốt xuất huyết. Nhiễm khi mang thai có thể khiến thai nhi bị tật đầu nhỏ. Ngày 17/12/2026 Đài Loan ghi nhận ca nhiễm trong nước đầu tiên (thành phố Đài Trung). Hãy loại bỏ nước đọng và phòng muỗi đốt.",
+      "keyFacts": {
+        "incubation": "3–14 ngày",
+        "symptoms": "Sốt (thường sốt nhẹ), phát ban, đau khớp, viêm kết mạc; khoảng 8/10 người nhiễm không có triệu chứng",
+        "transmission": "Muỗi Aedes (Aedes aegypti, Aedes albopictus) đốt; cũng lây qua quan hệ tình dục, mẹ sang con và truyền máu",
+        "prevention": "Phòng muỗi đốt, loại bỏ nước đọng; phụ nữ mang thai hoãn đến vùng dịch; sau khi về nước quan hệ tình dục an toàn và hoãn hiến máu",
+        "notify": "Trong vòng 24 giờ"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "Tôi nên làm gì",
+          "cards": [
+            {
+              "if": "bị sốt, phát ban, đau khớp hoặc đỏ mắt sau khi đến vùng dịch hoặc khu vực nguy cơ trong nước",
+              "title": "Đi khám và cho bác sĩ biết nơi đã đến",
+              "text": "Hãy đi khám sớm và nói với bác sĩ nơi bạn đã đến. Trong 7 ngày sau khi phát bệnh, ở trong nhà hoặc trong màn để muỗi không lây vi-rút sang người khác."
+            },
+            {
+              "if": "đang mang thai hoặc dự định mang thai",
+              "title": "Hoãn đến vùng dịch",
+              "text": "Nhiễm khi mang thai có thể khiến thai nhi bị tật đầu nhỏ, vì vậy hãy hoãn các chuyến đi không cần thiết. Nếu có phơi nhiễm khi mang thai và xuất hiện triệu chứng trong 2 tuần, hãy đi khám sớm; bác sĩ sẽ báo cáo, xét nghiệm và siêu âm thai nếu cần."
+            },
+            {
+              "if": "vừa trở về từ vùng dịch (dù có hay không có triệu chứng)",
+              "title": "Bốn việc cần làm sau khi về",
+              "text": "Tự theo dõi sức khỏe ít nhất 2 tuần; dùng thuốc chống muỗi ít nhất 3 tuần; nam giới 3 tháng, nữ giới 2 tháng dùng bao cao su hoặc tránh quan hệ (đến khi sinh nếu bạn tình của nam giới đang mang thai); hoãn hiến máu 1 tháng."
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "Triệu chứng và dấu hiệu cảnh báo",
+          "markdown": "Khoảng **8/10 người nhiễm không có triệu chứng rõ ràng**. Triệu chứng điển hình là **sốt (thường nhẹ), phát ban, đau khớp (chủ yếu các khớp nhỏ ở tay chân) hoặc viêm kết mạc (đỏ mắt)**, có thể kèm đau đầu, đau sau hốc mắt, đau cơ, chán ăn, đau bụng và buồn nôn.\n\nTriệu chứng giống sốt xuất huyết nhưng nhẹ hơn, xuất hiện 3–14 ngày sau khi nhiễm và kéo dài khoảng 2–7 ngày.",
+          "warning": "Nhiễm khi mang thai có thể khiến trẻ sinh ra bị tật đầu nhỏ và các bất thường thần kinh khác. Một số ít ca bị hội chứng Guillain-Barré (GBS) hoặc xuất huyết giảm tiểu cầu (ITP). Đi khám ngay nếu yếu hoặc tê tay chân, hoặc chảy máu bất thường."
+        },
+        {
+          "key": "transmission",
+          "heading": "Lây truyền như thế nào",
+          "markdown": "- **Muỗi Aedes đốt**: ở Đài Loan là **muỗi Aedes aegypti và Aedes albopictus** (giống sốt xuất huyết). Vi-rút có trong máu từ ngày 1 đến ngày 7 của bệnh; muỗi đốt lúc này khoảng 15 ngày sau có thể lây cho người khác.\n- **Quan hệ tình dục**: đã tìm thấy vi-rút trong tinh dịch và có ca lây qua đường tình dục.\n- **Mẹ sang con**: vi-rút có thể qua nhau thai khi mang thai.\n- **Truyền máu**: khoảng 8/10 người nhiễm không có triệu chứng nên có thể hiến máu mà không biết."
+        },
+        {
+          "key": "prevention",
+          "heading": "Phòng ngừa",
+          "markdown": "**Chưa có vắc-xin**. Phòng muỗi đốt là biện pháp quan trọng nhất.\n\n- Khi ra ngoài mặc áo dài tay, quần dài sáng màu, bôi thuốc chống muỗi được phê duyệt có DEET, picaridin hoặc IR3535; bôi kem chống nắng trước, thuốc chống muỗi sau.\n- Ở phòng có lưới chống muỗi hoặc điều hòa.\n- Kiểm tra, đổ bỏ, làm sạch các vật chứa nước đọng trong và ngoài nhà.\n- Phụ nữ mang thai và phụ nữ dự định mang thai nên hoãn đến vùng dịch nếu không cần thiết.\n- Sau khi về từ vùng dịch: theo dõi sức khỏe ít nhất 2 tuần, phòng muỗi ít nhất 3 tuần; dù có triệu chứng hay không, nam giới 3 tháng, nữ giới 2 tháng dùng bao cao su hoặc tránh quan hệ (đến khi sinh nếu bạn tình của nam giới mang thai); hoãn hiến máu 1 tháng; phụ nữ dự định có thai nên hỏi ý kiến bác sĩ."
+        },
+        {
+          "key": "treatment",
+          "heading": "Chẩn đoán và điều trị",
+          "markdown": "**Không có thuốc kháng vi-rút**. Điều trị hỗ trợ: nghỉ ngơi, uống đủ nước, dùng paracetamol (acetaminophen) để hạ sốt giảm đau, thuốc kháng histamin khi ngứa; thường tự khỏi sau khoảng một tuần.\n\nKhông dùng aspirin hoặc thuốc chống viêm không steroid (như ibuprofen) để hạ sốt; Zika giống sốt xuất huyết nên càng cần tránh khi chưa loại trừ sốt xuất huyết.\n\nSau khi được chẩn đoán: tránh muỗi đốt trong 7 ngày sau khi phát bệnh (hoặc đến khi xét nghiệm axit nucleic trong máu âm tính); chỉ hiến máu sau 28 ngày khỏi bệnh hoặc khi xét nghiệm âm tính; phụ nữ mang thai cần báo bác sĩ và siêu âm thai mỗi 4 tuần."
+        },
+        {
+          "key": "vaccine",
+          "heading": "Vắc-xin",
+          "markdown": "**Hiện chưa có vắc-xin** phòng Zika. Phòng muỗi đốt là quan trọng nhất; dùng bao cao su và hoãn hiến máu sau khi về nước giúp không lây cho người khác qua đường tình dục hoặc truyền máu."
+        },
+        {
+          "key": "situation",
+          "heading": "Tình hình dịch và thống kê",
+          "markdown": "**Ngày 17/12/2026 Đài Loan ghi nhận ca nhiễm Zika trong nước đầu tiên**: nam giới hơn 60 tuổi ở thành phố Đài Trung, không ra nước ngoài trong thời gian ủ bệnh, chủ yếu ở nhà tại Đài Trung và đường mòn Yaorengou (咬人狗坑步道) quận Thái Bình; nguồn lây đang được điều tra. Cơ quan y tế đang giám sát muỗi, loại bỏ nơi sinh sản và phun hóa chất; biển cảnh báo đặt tại lối vào đường mòn đến 17/01/2027, khuyên tránh đến nếu không cần thiết. Giám sát cộng đồng dự kiến đến 16/01/2027. Nếu bạn sống hoặc đã đến khu vực này và bị sốt, phát ban, đau khớp, hãy đi khám sớm.\n\nNăm 2026, tính đến 16/12 có **3 ca** xác nhận (1 ca trong nước; 2 ca nhập cảnh từ Thái Lan và Maldives). Từ năm 2016 Đài Loan có tổng cộng 33 ca, chỉ 1 ca trong nước.\n\nTrên thế giới, châu Mỹ là khu vực dịch chính: tính đến 05/12/2026 có 11 nước báo cáo 19.340 ca, nhiều nhất là Brazil và Argentina. Số liệu được cập nhật thường xuyên."
+        },
+        {
+          "key": "faq",
+          "heading": "Câu hỏi thường gặp"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "id": {
+      "title": "Infeksi virus Zika",
+      "summary": "Virus Zika terutama menular lewat gigitan nyamuk Aedes, juga lewat hubungan seksual, dari ibu ke bayi saat hamil, dan transfusi darah. Sekitar 8 dari 10 orang yang terinfeksi tidak bergejala; bila ada gejala biasanya demam, ruam, nyeri sendi atau konjungtivitis, lebih ringan dari demam berdarah. Infeksi saat hamil dapat menyebabkan mikrosefali pada bayi. Pada 17 Desember 2026 Taiwan melaporkan kasus lokal pertama (Kota Taichung). Buang genangan air dan cegah gigitan nyamuk.",
+      "keyFacts": {
+        "incubation": "3–14 hari",
+        "symptoms": "Demam (biasanya ringan), ruam, nyeri sendi, konjungtivitis; sekitar 8 dari 10 orang tidak bergejala",
+        "transmission": "Gigitan nyamuk Aedes (Aedes aegypti, Aedes albopictus); juga hubungan seksual, ibu ke bayi dan transfusi darah",
+        "prevention": "Cegah gigitan nyamuk, buang genangan air; ibu hamil menunda perjalanan ke daerah terjangkit; setelah pulang lakukan seks aman dan tunda donor darah",
+        "notify": "Dalam 24 jam"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "Apa yang harus saya lakukan",
+          "cards": [
+            {
+              "if": "demam, ruam, nyeri sendi atau mata merah setelah dari daerah terjangkit atau daerah berisiko di dalam negeri",
+              "title": "Periksa ke dokter dan sebutkan tempat yang dikunjungi",
+              "text": "Segera periksa ke dokter dan beri tahu tempat yang Anda kunjungi. Selama 7 hari setelah gejala muncul, tetap di dalam ruangan atau di bawah kelambu agar nyamuk tidak menularkan virus ke orang lain."
+            },
+            {
+              "if": "sedang hamil atau merencanakan kehamilan",
+              "title": "Tunda perjalanan ke daerah terjangkit",
+              "text": "Infeksi saat hamil dapat menyebabkan mikrosefali pada bayi, jadi tunda perjalanan yang tidak penting. Jika terpapar saat hamil dan muncul gejala dalam 2 minggu, segera periksa; dokter akan melapor, memeriksa, dan bila perlu melakukan USG janin."
+            },
+            {
+              "if": "baru pulang dari daerah terjangkit (dengan atau tanpa gejala)",
+              "title": "Empat hal setelah pulang",
+              "text": "Pantau kesehatan minimal 2 minggu; pakai obat antinyamuk minimal 3 minggu; gunakan kondom atau hindari seks selama 3 bulan (pria) atau 2 bulan (wanita), atau sampai melahirkan bila pasangan pria sedang hamil; tunda donor darah 1 bulan."
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "Gejala dan tanda bahaya",
+          "markdown": "Sekitar **8 dari 10 orang yang terinfeksi tidak bergejala jelas**. Gejala khas adalah **demam (biasanya ringan), ruam, nyeri sendi (terutama sendi kecil tangan dan kaki) atau konjungtivitis (mata merah)**, kadang disertai sakit kepala, nyeri di belakang mata, nyeri otot, hilang nafsu makan, sakit perut dan mual.\n\nGejalanya mirip demam berdarah tetapi lebih ringan, muncul 3–14 hari setelah infeksi dan berlangsung sekitar 2–7 hari.",
+          "warning": "Infeksi saat hamil dapat menyebabkan bayi lahir dengan mikrosefali dan kelainan saraf lain. Sebagian kecil kasus mengalami sindrom Guillain-Barré (GBS) atau purpura trombositopenia (ITP). Segera ke dokter bila tangan atau kaki lemah, kesemutan, atau terjadi perdarahan tidak biasa."
+        },
+        {
+          "key": "transmission",
+          "heading": "Cara penularan",
+          "markdown": "- **Gigitan nyamuk Aedes**: di Taiwan vektornya **Aedes aegypti dan Aedes albopictus** (sama dengan demam berdarah). Virus ada di darah dari hari ke-1 sampai ke-7 sakit; nyamuk yang menggigit saat itu dapat menularkan ke orang lain sekitar 15 hari kemudian.\n- **Hubungan seksual**: virus ditemukan dalam air mani dan penularan seksual pernah dilaporkan.\n- **Ibu ke bayi**: virus dapat melewati plasenta selama kehamilan.\n- **Transfusi darah**: sekitar 8 dari 10 orang tidak bergejala dan bisa mendonorkan darah tanpa tahu."
+        },
+        {
+          "key": "prevention",
+          "heading": "Pencegahan",
+          "markdown": "**Belum ada vaksin**. Mencegah gigitan nyamuk adalah perlindungan terpenting.\n\n- Di luar ruangan pakai baju lengan panjang dan celana panjang berwarna terang, oleskan obat antinyamuk resmi yang mengandung DEET, picaridin atau IR3535; tabir surya dulu, lalu obat antinyamuk.\n- Menginap di kamar berkasa nyamuk atau ber-AC.\n- Periksa, buang, bersihkan dan sikat wadah berisi genangan air di dalam dan luar rumah.\n- Ibu hamil dan wanita yang merencanakan kehamilan sebaiknya menunda perjalanan yang tidak penting ke daerah terjangkit.\n- Setelah pulang dari daerah terjangkit: pantau kesehatan minimal 2 minggu dan cegah gigitan nyamuk minimal 3 minggu; dengan atau tanpa gejala, gunakan kondom atau hindari seks selama 3 bulan (pria) atau 2 bulan (wanita), atau sampai melahirkan bila pasangan pria hamil; tunda donor darah 1 bulan; wanita yang merencanakan kehamilan sebaiknya berkonsultasi dengan dokter."
+        },
+        {
+          "key": "treatment",
+          "heading": "Diagnosis dan pengobatan",
+          "markdown": "**Tidak ada obat antivirus**. Pengobatan bersifat suportif: istirahat, cukup minum, parasetamol (asetaminofen) untuk demam dan nyeri, antihistamin untuk gatal; biasanya sembuh dalam sekitar seminggu.\n\nJangan minum aspirin atau obat antiinflamasi nonsteroid (seperti ibuprofen) untuk demam; Zika mirip demam berdarah, jadi terutama hindari sebelum demam berdarah disingkirkan.\n\nSetelah didiagnosis: hindari gigitan nyamuk selama 7 hari setelah gejala muncul (atau sampai tes asam nukleat darah negatif); donor darah hanya setelah 28 hari sembuh atau tes darah negatif; ibu hamil perlu memberi tahu dokter dan menjalani USG janin setiap 4 minggu."
+        },
+        {
+          "key": "vaccine",
+          "heading": "Vaksin",
+          "markdown": "**Saat ini belum ada vaksin** Zika. Mencegah gigitan nyamuk adalah yang terpenting; kondom dan menunda donor darah setelah pulang mencegah penularan ke orang lain lewat seks atau transfusi."
+        },
+        {
+          "key": "situation",
+          "heading": "Situasi terkini dan statistik",
+          "markdown": "**Pada 17 Desember 2026 Taiwan melaporkan kasus Zika lokal pertama**: pria berusia 60-an di Kota Taichung yang tidak bepergian ke luar negeri selama masa inkubasi. Ia terutama berada di rumah di Taichung dan di Jalur Pendakian Yaorengou (咬人狗坑步道), Distrik Taiping; sumber penularan masih diselidiki. Petugas kesehatan memantau nyamuk, membersihkan sarang nyamuk dan melakukan pengasapan; papan peringatan dipasang di pintu masuk jalur sampai 17 Januari 2027 agar warga menghindari kunjungan yang tidak penting. Pemantauan komunitas direncanakan sampai 16 Januari 2027. Jika Anda tinggal di atau pernah ke daerah ini lalu demam, ruam atau nyeri sendi, segera periksa ke dokter.\n\nPada 2026 hingga 16 Desember ada **3 kasus** terkonfirmasi (1 lokal; 2 impor dari Thailand dan Maladewa). Sejak 2016 Taiwan mencatat 33 kasus, hanya 1 kasus lokal.\n\nDi dunia, Amerika adalah wilayah utama: hingga 5 Desember 2026, 11 negara melaporkan 19.340 kasus, terbanyak Brasil dan Argentina. Angka diperbarui secara berkala."
+        },
+        {
+          "key": "faq",
+          "heading": "Pertanyaan umum"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    },
+    "th": {
+      "title": "โรคติดเชื้อไวรัสซิกา",
+      "summary": "ไวรัสซิกาติดต่อส่วนใหญ่จากการถูกยุงลายกัด และยังติดต่อทางเพศสัมพันธ์ จากแม่สู่ลูกขณะตั้งครรภ์ และการรับเลือด ผู้ติดเชื้อราว 8 ใน 10 คนไม่มีอาการ ผู้ที่มีอาการมักมีไข้ ผื่น ปวดข้อ หรือตาแดง ซึ่งเบากว่าไข้เลือดออก แต่การติดเชื้อขณะตั้งครรภ์อาจทำให้ทารกศีรษะเล็ก เมื่อวันที่ 17 ธันวาคม 2026 ไต้หวันพบผู้ป่วยติดเชื้อภายในประเทศรายแรก (เมืองไถจง) โปรดกำจัดแหล่งน้ำขังและป้องกันยุงกัด",
+      "keyFacts": {
+        "incubation": "3–14 วัน",
+        "symptoms": "ไข้ (มักเป็นไข้ต่ำ) ผื่น ปวดข้อ ตาแดง; ผู้ติดเชื้อราว 8 ใน 10 คนไม่มีอาการ",
+        "transmission": "ยุงลายบ้านและยุงลายสวนกัด; ทางเพศสัมพันธ์ แม่สู่ลูก และการรับเลือด",
+        "prevention": "ป้องกันยุงกัด กำจัดแหล่งน้ำขัง; หญิงตั้งครรภ์เลื่อนการเดินทางไปพื้นที่ระบาด; หลังกลับมามีเพศสัมพันธ์อย่างปลอดภัยและงดบริจาคเลือด",
+        "notify": "ภายใน 24 ชั่วโมง"
+      },
+      "blocks": [
+        {
+          "key": "what-to-do",
+          "heading": "ควรทำอย่างไร",
+          "cards": [
+            {
+              "if": "มีไข้ ผื่น ปวดข้อ หรือตาแดง หลังไปพื้นที่ระบาดหรือพื้นที่เสี่ยงในประเทศ",
+              "title": "ไปพบแพทย์และแจ้งสถานที่ที่ไปมา",
+              "text": "รีบไปพบแพทย์และแจ้งว่าไปที่ไหนมา ใน 7 วันหลังเริ่มมีอาการ ให้อยู่ในบ้านหรือในมุ้งเพื่อไม่ให้ยุงนำเชื้อไปสู่ผู้อื่น"
+            },
+            {
+              "if": "ตั้งครรภ์หรือวางแผนตั้งครรภ์",
+              "title": "เลื่อนการเดินทางไปพื้นที่ระบาด",
+              "text": "การติดเชื้อขณะตั้งครรภ์อาจทำให้ทารกศีรษะเล็ก จึงควรเลื่อนการเดินทางที่ไม่จำเป็น หากได้รับเชื้อขณะตั้งครรภ์และมีอาการภายใน 2 สัปดาห์ ให้รีบพบแพทย์ แพทย์จะรายงาน ตรวจ และอัลตราซาวนด์ทารกหากจำเป็น"
+            },
+            {
+              "if": "เพิ่งกลับจากพื้นที่ระบาด (มีหรือไม่มีอาการก็ตาม)",
+              "title": "สี่สิ่งที่ต้องทำหลังกลับมา",
+              "text": "เฝ้าระวังอาการอย่างน้อย 2 สัปดาห์; ใช้ยาทากันยุงอย่างน้อย 3 สัปดาห์; ผู้ชาย 3 เดือน ผู้หญิง 2 เดือน ใช้ถุงยางอนามัยหรืองดเพศสัมพันธ์ (หากคู่ของผู้ชายตั้งครรภ์ ให้ทำจนคลอด); งดบริจาคเลือด 1 เดือน"
+            }
+          ]
+        },
+        {
+          "key": "symptoms",
+          "heading": "อาการและสัญญาณอันตราย",
+          "markdown": "ผู้ติดเชื้อราว **8 ใน 10 คนไม่มีอาการชัดเจน** อาการที่พบบ่อยคือ **ไข้ (มักเป็นไข้ต่ำ) ผื่น ปวดข้อ (ส่วนใหญ่ข้อเล็กของมือและเท้า) หรือตาแดง** อาจมีปวดศีรษะ ปวดหลังเบ้าตา ปวดกล้ามเนื้อ เบื่ออาหาร ปวดท้อง และคลื่นไส้\n\nอาการคล้ายไข้เลือดออกแต่เบากว่า เกิดหลังติดเชื้อ 3–14 วัน และเป็นอยู่ราว 2–7 วัน",
+          "warning": "การติดเชื้อขณะตั้งครรภ์อาจทำให้ทารกเกิดมามีศีรษะเล็กและความผิดปกติทางระบบประสาท ผู้ป่วยส่วนน้อยเกิดกลุ่มอาการกิลแลง-บาร์เร (GBS) หรือภาวะเกล็ดเลือดต่ำ (ITP) หากแขนขาอ่อนแรง ชา หรือมีเลือดออกผิดปกติ ให้ไปพบแพทย์ทันที"
+        },
+        {
+          "key": "transmission",
+          "heading": "ติดต่ออย่างไร",
+          "markdown": "- **ยุงลายกัด**: ในไต้หวันคือ **ยุงลายบ้านและยุงลายสวน** (เหมือนไข้เลือดออก) เชื้ออยู่ในเลือดตั้งแต่วันที่ 1 ถึงวันที่ 7 ของการป่วย ยุงที่กัดในช่วงนี้จะแพร่เชื้อต่อได้ราว 15 วันต่อมา\n- **เพศสัมพันธ์**: พบเชื้อในน้ำอสุจิ และมีรายงานการติดต่อทางเพศสัมพันธ์\n- **แม่สู่ลูก**: เชื้อผ่านรกไปสู่ทารกได้ขณะตั้งครรภ์\n- **การรับเลือด**: ผู้ติดเชื้อราว 8 ใน 10 คนไม่มีอาการ จึงอาจบริจาคเลือดโดยไม่รู้ตัว"
+        },
+        {
+          "key": "prevention",
+          "heading": "การป้องกัน",
+          "markdown": "**ยังไม่มีวัคซีน** การป้องกันยุงกัดสำคัญที่สุด\n\n- เมื่ออยู่กลางแจ้ง สวมเสื้อแขนยาวกางเกงขายาวสีอ่อน ทายากันยุงที่ได้รับอนุญาตซึ่งมี DEET, picaridin หรือ IR3535 (ทาครีมกันแดดก่อน แล้วจึงทายากันยุง)\n- พักในห้องที่มีมุ้งลวดหรือเครื่องปรับอากาศ\n- สำรวจ เท ทำความสะอาด และขัดภาชนะที่มีน้ำขังทั้งในและนอกบ้าน\n- หญิงตั้งครรภ์และผู้ที่วางแผนตั้งครรภ์ควรเลื่อนการเดินทางที่ไม่จำเป็นไปพื้นที่ระบาด\n- หลังกลับจากพื้นที่ระบาด: เฝ้าระวังอาการอย่างน้อย 2 สัปดาห์ ป้องกันยุงกัดอย่างน้อย 3 สัปดาห์; ไม่ว่ามีอาการหรือไม่ ผู้ชาย 3 เดือน ผู้หญิง 2 เดือน ใช้ถุงยางอนามัยหรืองดเพศสัมพันธ์ (หากคู่ของผู้ชายตั้งครรภ์ ให้ทำจนคลอด); งดบริจาคเลือด 1 เดือน; ผู้หญิงที่วางแผนตั้งครรภ์ควรปรึกษาแพทย์ก่อน"
+        },
+        {
+          "key": "treatment",
+          "heading": "การวินิจฉัยและการรักษา",
+          "markdown": "**ไม่มียาต้านไวรัส** การรักษาเป็นแบบประคับประคอง: พักผ่อน ดื่มน้ำให้เพียงพอ ใช้พาราเซตามอล (อะเซตามิโนเฟน) ลดไข้และแก้ปวด ใช้ยาแก้แพ้เมื่อคัน มักหายเองในราวหนึ่งสัปดาห์\n\nห้ามใช้แอสไพรินหรือยาต้านการอักเสบที่ไม่ใช่สเตียรอยด์ (เช่น ไอบูโพรเฟน) เพื่อลดไข้ เพราะซิกามีอาการคล้ายไข้เลือดออก โดยเฉพาะก่อนตัดโรคไข้เลือดออกออกไป\n\nหลังได้รับการวินิจฉัย: ป้องกันยุงกัด 7 วันหลังเริ่มป่วย (หรือจนตรวจกรดนิวคลีอิกในเลือดเป็นลบ); บริจาคเลือดได้หลังหาย 28 วันหรือผลตรวจเลือดเป็นลบ; หญิงตั้งครรภ์ควรแจ้งแพทย์และอัลตราซาวนด์ทารกทุก 4 สัปดาห์"
+        },
+        {
+          "key": "vaccine",
+          "heading": "วัคซีน",
+          "markdown": "**ขณะนี้ยังไม่มีวัคซีน**ป้องกันซิกา การป้องกันยุงกัดสำคัญที่สุด ส่วนการใช้ถุงยางอนามัยและงดบริจาคเลือดหลังกลับมา ช่วยไม่ให้แพร่เชื้อสู่ผู้อื่นทางเพศสัมพันธ์หรือการรับเลือด"
+        },
+        {
+          "key": "situation",
+          "heading": "สถานการณ์และสถิติ",
+          "markdown": "**วันที่ 17 ธันวาคม 2026 ไต้หวันพบผู้ป่วยซิกาติดเชื้อภายในประเทศรายแรก**: ชายอายุ 60 กว่าปีในเมืองไถจง ไม่ได้เดินทางต่างประเทศในช่วงระยะฟักตัว ส่วนใหญ่อยู่ที่บ้านในไถจงและเส้นทางเดินป่า Yaorengou (咬人狗坑步道) เขตไท่ผิง แหล่งติดเชื้ออยู่ระหว่างสอบสวน หน่วยงานสาธารณสุขเฝ้าระวังยุง กำจัดแหล่งเพาะพันธุ์ และพ่นสารเคมี มีป้ายเตือนที่ทางเข้าเส้นทางจนถึง 17 มกราคม 2027 ให้หลีกเลี่ยงการไปโดยไม่จำเป็น การเฝ้าระวังในชุมชนจะดำเนินถึง 16 มกราคม 2027 หากอาศัยหรือเคยไปพื้นที่นี้แล้วมีไข้ ผื่น หรือปวดข้อ ให้รีบไปพบแพทย์\n\nปี 2026 ถึงวันที่ 16 ธันวาคม มีผู้ป่วยยืนยัน **3 ราย** (ภายในประเทศ 1 ราย; นำเข้า 2 รายจากไทยและมัลดีฟส์) ตั้งแต่ปี 2016 ไต้หวันมีผู้ป่วยรวม 33 ราย มีเพียง 1 รายที่ติดเชื้อภายในประเทศ\n\nทั่วโลก ทวีปอเมริกาเป็นพื้นที่ระบาดหลัก ถึงวันที่ 5 ธันวาคม 2026 มี 11 ประเทศรายงานผู้ป่วย 19,340 ราย ส่วนใหญ่ในบราซิลและอาร์เจนตินา ตัวเลขมีการปรับปรุงเป็นระยะ"
+        },
+        {
+          "key": "faq",
+          "heading": "คำถามที่พบบ่อย"
+        }
+      ],
+      "machineTranslated": true,
+      "machineTranslatedAt": "2026-12-17"
+    }
+  }
+}
