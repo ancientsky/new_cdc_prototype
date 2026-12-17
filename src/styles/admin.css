@@ -694,3 +694,5 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-audit__detail { max-width: 36em; overflow-wrap: anywhere; font-size: var(--fs-xs); }
 /* 第九十四輪：稽核查詢的期間欄位分組（臺灣檢測碼 HM1130105C 延伸），不改版面 */
 .adm-range{display:contents;border:0;margin:0;padding:0}
+/* 第一百零七輪：電子報名單（/admin/newsletter/）的遮罩信箱與「停寄」按鈕不折行 */
+.nl-nowrap { white-space: nowrap; }

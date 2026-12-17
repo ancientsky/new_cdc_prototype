@@ -9,6 +9,8 @@ export const TOPIC_IDS = ['news', 'documents', 'situation', 'publications', 'not
 export const FREQUENCIES = ['instant', 'weekly'];
 export const MAIL_LANGS = ['zh-TW', 'en'];
 export const EMAIL_MAX = 254; // RFC 5321
+/** 瀏覽器模擬後端的 localStorage 鍵（/subscribe/ 與後台 /admin/newsletter/ 的示範模式共用，第一百零七輪移到這裡） */
+export const SUBSCRIBE_STORE_KEY = 'cdc.subscribe.mock.v1';
 /** 確認連結有效期（毫秒）：48 小時。逾期要重新訂閱。 */
 export const CONFIRM_TTL_MS = 48 * 60 * 60 * 1000;
 

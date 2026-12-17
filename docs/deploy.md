@@ -448,6 +448,24 @@ GitHub Pages 不能自訂回應標頭，所以原型站只有 `<meta name="robot
 3. 跑 `node scripts/newsletter-digest.mjs --today=<日期>`，把範本交給寄信服務，確認 `{{manage_url}}`、`{{unsubscribe_url}}` 被替換、沒有殘留的雙大括號。
 4. 在 `/subscribe/` 走完：訂閱 → 收信 → 確認 → 管理 → 退訂 → 再訂閱，且 `npm run a11y` 對 `/subscribe/` 0 違規。
 
+### 11.6 後台名單管理（第一百零七輪）
+
+同事在 `/admin/newsletter/` 看訂閱人數、遮罩名單、查單一信箱、代為停寄、匯出。端點在**寫入閘道**（要 SSO 身分、CSRF、集中稽核），不在 §11.1 的公開訂閱端點：
+
+| 端點 | 誰能用 | 回應 | 稽核 |
+| --- | --- | --- | --- |
+| `GET /api/gateway/newsletter/summary` | 內容總編輯、平台管理 | 各狀態、主題、頻率、語言人數＋`canExport` | 不記（只有數字） |
+| `GET /api/gateway/newsletter/list?status=&topic=&offset=&limit=` | 同上 | 遮罩名單，一頁最多 200 | `newsletter-view`（條件、筆數） |
+| `POST /api/gateway/newsletter/lookup` `{email}` | 同上 | `{found, row?}`，row 是遮罩 | `newsletter-lookup`（遮罩信箱、有無） |
+| `POST /api/gateway/newsletter/suppress` `{id, reason, note?}` | 同上 | `{ok, already?, row}`；不寄信 | `newsletter-suppress`（訂閱者 id、遮罩信箱、原因代碼） |
+| `POST /api/gateway/newsletter/export` `{topic?, reason}` | **只有平台管理** | `{rows}`，含完整信箱，只有已確認的人 | `newsletter-export`（主題、筆數、原因）；被拒也記 |
+
+- 停寄原因只有四種代碼：`owner-request`（信箱主人要求）、`bounce`（硬退信）、`complaint`（檢舉）、`other`（附註必填）。附註與匯出原因**不能含信箱或電話**，否則回 400 `pii`：它們會進稽核紀錄，稽核紀錄要能交給資安人員，不能變成另一份名單。
+- 帶 `X-CDC-Agent` 的請求（AI 代理人，docs/mcp.md、ARCHITECTURE §78）一律 403。
+- 本機：閘道與訂閱模擬後端讀寫同一個 `.local/subscriptions.json`（`SUBSCRIPTIONS_FILE` 可改）。正式：把 `scripts/lib/gateway/index.mjs` 傳給 `createNewsletterAdmin` 的 `load`／`save` 換成機關資料庫；規則在 `src/client/newsletter-admin-rules.js`，不必改。
+- 寄信服務回報硬退信、檢舉的 webhook，正式版請呼叫同一個 `suppressSubscriber()`（原因 `bounce`／`complaint`、`by` 寫寄信服務名稱），後台看到的就和人工停寄一致。
+- 驗收：`node --test tests/round107-newsletter-admin.test.mjs`；以平台管理匯出一次，到 `/admin/audit/` 確認有「匯出電子報名單」一筆，而且稽核檔裡找不到完整信箱。
+
 ## 12. 全文搜尋索引（Pagefind，第二十八輪）
 
 `/search/`（七種語言各一頁）用 [Pagefind](https://pagefind.app/) 在瀏覽器端搜尋建置時產生的靜態索引。**沒有後端、沒有搜尋服務要維運**；索引就是 `dist/pagefind/` 底下的一堆靜態檔。設計理由見 ARCHITECTURE.md 第 31 節與 docs/architecture-decisions.md 第 20 節，這裡只講部署。

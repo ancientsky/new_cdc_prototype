@@ -19,10 +19,10 @@
 //   瀏覽器會把 404 記成主控台錯誤，干擾監控與 WAF 紀錄；正式站則由建置時的 forms.newsletter.endpoint（data-endpoint）決定，不探測。
 // 安全：所有顯示一律用 textContent 與 DOM API 組畫面（不拼 HTML 字串）；token 只出現在信件連結與記憶體，讀完立刻從網址列移除。
 import { t as i18nT } from './i18n.runtime.js';
-import { TOPIC_IDS, composeMail, validateSubscription, validatePreferences, emailProblem, normalizeEmail } from './subscribe-rules.js';
+import { TOPIC_IDS, composeMail, validateSubscription, validatePreferences, emailProblem, normalizeEmail, SUBSCRIBE_STORE_KEY } from './subscribe-rules.js';
 import { createService, DEFAULT_LIMITS } from './subscribe-service.js';
 
-const STORE_KEY = 'cdc.subscribe.mock.v1';
+const STORE_KEY = SUBSCRIBE_STORE_KEY;
 const HEALTH_SERVICE = 'cdc-prototype-subscriptions';
 const INBOX_MAX = 20;
 /** 只有這些主機名稱才可能有 scripts/serve.mjs 的模擬後端（同 answer/log.js 的判斷） */

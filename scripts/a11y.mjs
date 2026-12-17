@@ -46,7 +46,7 @@ export const PAGES = [
   '/reports/', '/reports/surveillance-express/', '/reports/ev-weekly/?d=2025-03-12', '/reports/vaccine-fund-travel/', '/admin/periodic-reports/', // 第八十九輪：定期報告（週格子、日期查詢結果）、公開揭露清單、後台加期
   '/foreign-workers/health-check/', '/foreign-workers/health-check/?cat=second-class&d=2025-11-20', '/vi/foreign-workers/health-check/?cat=skilled-abroad&d=2024-01-31', '/foreign-workers/health-check/?cat=skilled-domestic', // 第九十輪：外國人健檢日期查詢（空白、有結果、越南文、境內聘僱）
   '/admin/travel-levels/', // 第九十一輪：旅遊等級矩陣批次編輯（國家格子、等級 radio 群組、預覽）
-  '/admin/audit/', '/admin/due/', '/admin/login/', // 第九十二輪：稽核查詢、審閱到期批次列、登入（同意規範對話框平常關著）
+  '/admin/audit/', '/admin/due/', '/admin/login/', '/admin/newsletter/', // 第九十二輪：稽核查詢、審閱到期批次列、登入（同意規範對話框平常關著）；第一百零七輪：電子報名單
   '/developers/', '/transparency/', // 第九十八輪（#207）：寬表格的捲動容器要能用鍵盤聚焦（scrollable-region-focusable）；/developers/ 320 px 曾橫向溢出 5 px
   '/policy/privacy/', // 第九十九輪（#206 驗收回歸）：「本機儲存一覽」5 欄表格在 320 px 溢出 47 px；Markdown 表格一律包可捲動容器（markdown.mjs tableWrap）
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）

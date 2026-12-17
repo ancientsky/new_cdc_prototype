@@ -52,7 +52,7 @@ export function readSubscriptions(dataFile = DEFAULT_DATA_FILE) {
     return Array.isArray(d?.subscriptions) ? d : { version: 1, subscriptions: [] };
   } catch { return { version: 1, subscriptions: [] }; }
 }
-function writeSubscriptions(dataFile, data) {
+export function writeSubscriptions(dataFile, data) {
   fs.mkdirSync(path.dirname(dataFile), { recursive: true });
   const tmp = `${dataFile}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`);
