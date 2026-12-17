@@ -25,6 +25,7 @@
 | [guide-staff.md](guide-staff.md) | 同事操作手冊與各項 SOP：上架、送審、重新審閱、交接，每一輪新功能的操作都在這裡 |
 | [assets-policy.md](assets-policy.md) | 附件、圖片、資料檔放哪裡、怎麼命名、建置時檢查什麼，PDF 可及性與下架 |
 | [pdf-ingest.md](pdf-ingest.md) | PDF 怎麼轉成分章、帶頁碼的機讀版，讓智慧問答查得到也引用得到 |
+| [news-and-notices.md](news-and-notices.md) | 首頁最新消息怎麼排（頁籤、記住選擇）、新聞稿／通函／澄清各自的 RSS 與舊網址、舊站「其他訊息」184 則逐類搬到哪 |
 | [tender-sync.md](tender-sync.md) | 採購公告每天自動從政府電子採購網（過渡期讀官網 PDF）同步、排成好讀的標案頁 |
 | [media-ai-assist.md](media-ai-assist.md) | 影音上架自動取得逐字稿（字幕檔、YouTube、影片聽寫）與摘要；上傳圖片的模型建議替代文字；資訊室要設定的服務 |
 | [bulletin.md](bulletin.md) | 《疫情報導》改成 MMWR 式全文閱讀：資料模型、卷期目錄、上傳 PDF 自動帶入 |
@@ -101,7 +102,7 @@
 | 主題 | 文件 |
 | --- | --- |
 | 治理與內容模型 | governance-model.md、assets-policy.md、architecture-decisions.md、plan-supplement.md |
-| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、admin-governance.md、bulletin.md、pdf-ingest.md、media-ai-assist.md、shortlinks.md、facilities.md、reports.md、travel-levels-admin.md、tender-sync.md |
+| 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、admin-governance.md、bulletin.md、pdf-ingest.md、media-ai-assist.md、shortlinks.md、facilities.md、reports.md、travel-levels-admin.md、tender-sync.md、news-and-notices.md |
 | 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md、webmcp.md |
 | 多語 | i18n.md、guide-public.md |
 | 介面、導覽與無障礙 | architecture-ux-review.md、navigation.md、a11y.md、interactives.md |

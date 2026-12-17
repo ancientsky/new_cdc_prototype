@@ -3,6 +3,7 @@
 // 兩階段：
 //   1. 逐頁分析（URL 模式、類別→owner、疾病、移轉清單比對）＋抽內容＋轉 Markdown＋宣告資產 ⇒ 「單元」（一頁可產生多個單元：Q&A 每題一筆、疾病子頁併成區塊）
 //   2. 組草稿 ⇒ schema 驗證 ⇒ 寫檔 ⇒ report.json／report.md／migration-patch.json（--apply-migration 才寫回清單）
+import { routeOtherNotice } from '../notice-routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -675,6 +676,12 @@ export function runImport(opts) {
       const isLetter = bt?.newsType === 'letter' || letterNo != null;
       if (isLetter && bt?.newsType !== 'letter') issue('news-type-hint', 'info', '標題是致醫界通函，草稿建成 letter（typeid 不是通函類別）');
       if (isLetter && letterNo == null) issue('field-guessed', 'info', '通函標題看不出號次，letterNo 待補');
+      // 第一百零五輪：其他訊息（typeid 11）依標題給建議去處（scripts/lib/notice-routes.mjs）。舊站把徵才結果、年度作業手冊、補助申請說明都塞在這一欄，
+      // 新站讀者會去徵才、文件庫、申請專區找；留在 /notices/ 的只有民調、服務異動、法定公告、結果名單與分不出來的
+      if (!isLetter && (bt?.newsType ?? 'other') === 'other') {
+        const route = routeOtherNotice(title);
+        issue('other-route', route.stay ? 'info' : 'warn', route.stay ? `其他訊息依標題判為「${route.id}」，留在 ${route.path}（其他公告）` : `其他訊息依標題判為「${route.id}」，建議改放 ${route.path}，不要建成 news（承辦人確認後改型別；舊網址照樣 301 到新位置）`);
+      }
       units.push({ pageKey: page.name, kind, type: 'news', draftId: id, title: stripTitlePrefix(rules, title), markdown, newsType: isLetter ? 'letter' : bt?.newsType ?? 'other', letter: isLetter, letterNo, lang: bt?.lang, diseaseId: primary, publishedAt: publishedAt ?? exportedAt });
       pr.outputs.push({ id, type: 'news', role: 'draft' });
     } else if (kind === 'document') {

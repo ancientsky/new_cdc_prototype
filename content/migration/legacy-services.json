@@ -119,9 +119,9 @@
       "oldType": "list",
       "verified": false,
       "status": "migrated",
-      "newPath": "/feeds/news.xml",
+      "newPath": "/feeds/press.xml",
       "owner": "unit.it",
-      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。舊站新聞稿與致醫界通函是兩個頻道，新站 feeds/news.xml 兩者都收（category 區分 press／letter）。",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。第一百零五輪更正：舊站新聞稿與致醫界通函是兩個獨立頻道，原本兩個舊網址都轉到合併的 feeds/news.xml，只訂通函的訂戶會突然收到新聞稿；改為新站 feeds/press.xml 只收新聞稿（格式同舊站，description 放全文），合併頻道 feeds/news.xml 仍在。",
       "newRequirements": [
         "machineReadable"
       ]
@@ -134,9 +134,9 @@
       "oldType": "list",
       "verified": false,
       "status": "migrated",
-      "newPath": "/feeds/news.xml",
+      "newPath": "/feeds/letters.xml",
       "owner": "unit.it",
-      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。舊站新聞稿與致醫界通函是兩個頻道，新站 feeds/news.xml 兩者都收（category 區分 press／letter）。",
+      "note": "第八十七輪：舊網址於 2026-12-15 從現行官網 RSS 說明頁直接讀到（非推測），待資訊室確認舊站沒有其他 RSS 網址後改 verified: true。第一百零五輪更正：舊站新聞稿與致醫界通函是兩個獨立頻道，原本兩個舊網址都轉到合併的 feeds/news.xml，只訂通函的訂戶會突然收到新聞稿；改為新站 feeds/letters.xml 只收致醫界通函（格式同舊站，description 放全文），合併頻道 feeds/news.xml 仍在。",
       "newRequirements": [
         "machineReadable"
       ]

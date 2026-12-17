@@ -5,6 +5,7 @@
 //   - 若整合者傳入實際頁面清單（renderAllPages 收集的 [{path, lang, noindex, file}]），以實際清單為準：
 //       emitSeo(site, writeOut, { pages: await collectPages(site) })
 // 失效版本：不進 sitemap、頁面 noindex，但 robots.txt 不擋（要讓爬蟲讀得到 noindex，見 7.7(3)）。
+import { kindOf } from '../../src/client/news-kinds.js';
 import { config } from '../../site.config.mjs';
 import { makeUrl } from './render.mjs';
 import { toRfc822 } from './dates.mjs';
@@ -293,12 +294,13 @@ export function buildFeeds(fullSite) {
   const now = nowOf(site);
   const live = (i) => isPublic(i, now);
   const c = site.collections;
-  const news = (c.news ?? []).filter(live).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 50);
+  // 第一百零五輪：只收新聞稿／致醫界通函／澄清稿（頻道說明本來就這麼寫）；其他訊息原本也混進來，現在只在 feeds/notices.xml
+  const news = (c.news ?? []).filter((n) => live(n) && kindOf(n) !== 'other').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 50);
   const newsXml = rss({
     title: `${config.name} 新聞稿與通函`, link: absUrl('/news/'), self: apiUrl('/feeds/news.xml'), description: '新聞稿、致醫界通函、澄清稿；所依據正本修訂時自動加註。',
     lastBuild: maxDate(news.map((n) => n.reviewedAt)) ?? site.today,
     items: news.map((n) => ({
-      title: n.title, link: absUrl(pathOf(n)), guid: n.id, date: n.publishedAt, categories: [n.newsType ?? n.type, ...(n.diseases ?? []).map((d) => site.diseaseMasterById.get(d)?.name ?? d)],
+      title: n.title, link: absUrl(pathOf(n)), guid: n.id, date: n.publishedAt, categories: [kindOf(n), ...(n.diseases ?? []).map((d) => site.diseaseMasterById.get(d)?.name ?? d)],
       description: [n.summary, ...(n.gov?.annotations ?? []).filter((a) => a.kind === 'based-on-revised').map((a) => `【加註】${a.text}`)].join(' '),
     })),
   });

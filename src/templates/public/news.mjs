@@ -4,14 +4,10 @@ import { md } from '../../../scripts/lib/markdown.mjs';
 import { langAvailable } from '../../../scripts/lib/pages.mjs';
 import { ldFor, breadcrumb, pageHead, sectionHead, provenance, alerts, pageData, scopeTags, feedback, translationBadge, statusTag, hrefFor, isFallbackLink, L, unitName, publishedOf, byDateDesc, slugOf, diseasePage, diseaseName, sitField, itemPath, pill, alertBox, isNotice, isClosed, isClosingSoon, deadlinePill, extLink, titleLink, localText, langSpan, localized } from './_partials.mjs';
 import { pick, langAttr, shownNote, zhText } from './_listing.mjs';
+import { kindOf, dedupeClarifications, KIND_FEED, KIND_PARAM } from '../../client/news-kinds.js';
 
-export function kindOf(n) {
-  if (n.type === 'clarification') return 'clarification';
-  if (n.type === 'letter' || n.newsType === 'letter') return 'letter';
-  if (n.newsType === 'press') return 'press';
-  if (n.newsType === 'clarification') return 'clarification';
-  return 'other';
-}
+// 第一百零五輪：分類規則搬到 src/client/news-kinds.js（首頁頁籤、RSS、這裡共用）
+export { kindOf };
 const KINDS = ['press', 'letter', 'clarification', 'other'];
 
 export function meta(ctx, props = {}) {
@@ -21,13 +17,16 @@ export function meta(ctx, props = {}) {
 
 function listPage(ctx) {
   const { site, t, fmtDate } = ctx;
-  const items = [...publishedOf(site, 'news').filter((n) => !isNotice(n)), ...publishedOf(site, 'clarifications')].sort(byDateDesc);
+  // 第一百零五輪：新聞型澄清稿與澄清專區同一件事時只列一次（以前「澄清 (11)」其中 2 則是重複）
+  const items = dedupeClarifications([...publishedOf(site, 'news').filter((n) => !isNotice(n)), ...publishedOf(site, 'clarifications')]).sort(byDateDesc);
   const years = [...new Set(items.map((n) => n.publishedAt.slice(0, 4)))].sort().reverse();
   const count = (k) => items.filter((n) => kindOf(n) === k).length;
-  return html`${pageHead(ctx, { trail: [{ label: t('nav.news') }], h1: t('nav.news'), lead: t('news.lead'), actions: html`<a class="c-btn c-btn--ghost c-btn--sm" href="${ctx.url('/feeds/news.xml', { noLang: true })}">RSS</a> <a class="c-btn c-btn--ghost c-btn--sm" href="${ctx.url('/v1/news.json', { noLang: true })}">JSON API</a>` })}
+  // 第一百零五輪：每一類都有自己的 RSS（對應舊站三個獨立頻道）；類型篩選同步到網址 ?type=，可分享、加書籤、從首頁頁籤直接帶過來
+  const feed = (k) => ctx.url(KIND_FEED[k], { noLang: true });
+  return html`${pageHead(ctx, { trail: [{ label: t('nav.news') }], h1: t('nav.news'), lead: t('news.lead'), actions: html`<a class="c-btn c-btn--ghost c-btn--sm" href="${feed('all')}">RSS</a> <a class="c-btn c-btn--ghost c-btn--sm" href="${ctx.url('/v1/news.json', { noLang: true })}">JSON API</a>` })}
 <p class="c-note c-note--inline">${t('news.notices.hint')} <a href="${ctx.url('/notices/')}">${t('notices.title')} →</a></p>
 <div class="c-filterbars">
-  <div class="c-filterbar" role="group" aria-label="${t('news.filter.type')}" data-filterbar="news-list" data-key="kind">
+  <div class="c-filterbar" role="group" aria-label="${t('news.filter.type')}" data-filterbar="news-list" data-key="kind" data-param="${KIND_PARAM}">
     <button type="button" data-v="" aria-pressed="true">${t('all')} (${items.length})</button>
     ${KINDS.filter((k) => count(k)).map((k) => html`<button type="button" data-v="${k}" aria-pressed="false">${t(`news.type.${k}`)} (${count(k)})</button>`)}
   </div>
@@ -36,7 +35,9 @@ function listPage(ctx) {
     ${years.map((y) => html`<button type="button" data-v="${y}" aria-pressed="false">${y}</button>`)}
   </div>
 </div>
-<ul class="c-newsfull" id="news-list" aria-live="polite">${items.map((n) => {
+<p class="c-newsfeeds muted">${t('news.feeds')} <a href="${feed('all')}" type="application/rss+xml">${t('all')}</a> · ${KINDS.filter((k) => KIND_FEED[k]).map((k, i) => html`${i ? ' · ' : ''}<a href="${feed(k)}" type="application/rss+xml">${t(`news.type.${k}`)}</a>`)} · <a href="${ctx.url('/subscribe/')}">${t('news.feeds.more')}</a></p>
+<p class="muted" data-filter-count="news-list" aria-live="polite"></p>
+<ul class="c-newsfull" id="news-list">${items.map((n) => {
     const fb = isFallbackLink(ctx, n);
     return html`<li data-kind="${kindOf(n)}" data-year="${n.publishedAt.slice(0, 4)}"><time datetime="${n.publishedAt}">${fmtDate(n.publishedAt)}</time><div><p class="c-newsfull__t">${pill(t(`news.type.${kindOf(n)}`), kindOf(n) === 'clarification' ? 'warn' : kindOf(n) === 'letter' ? 'info' : 'neutral')} ${titleLink(ctx, n)}${n.letterNo ? html` <span class="muted">${t('news.letterNo', { n: n.letterNo })}</span>` : ''}</p>${(() => { const s = localText(ctx, n, 'summary'); return fb && s.zhOnly ? '' : html`<p class="muted">${langSpan(ctx, s)}</p>`; })()}</div></li>`;
   })}</ul>

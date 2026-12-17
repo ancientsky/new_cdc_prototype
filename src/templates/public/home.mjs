@@ -5,7 +5,9 @@ import { sitClassification } from '../../../scripts/lib/situation-provenance.mjs
 import { travelStats } from './travel.mjs';
 import { interactivesAt, pickOnThisDay, interactivePath, interactiveSlug, EGG_DEFAULTS } from '../../../scripts/lib/interactives.mjs';
 import { playCard, moduleLangOk } from './play.mjs';
-import { Lx, langOf, ldFor, pill, askBox, sitCard, statusTag, taskCard, dated, unitName, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, HOME_NEWS_TYPES, titleLink, localText, langSpan, itemPath, fmtDur, diseasePage, hrefFor } from './_partials.mjs';
+import { jobsOf, tendersOf, jobStage, tenderStage } from './_careers.mjs';
+import { kindOf, dedupeClarifications, KIND_FEED } from '../../client/news-kinds.js';
+import { Lx, langOf, ldFor, pill, askBox, sitCard, statusTag, taskCard, unitName, isClosed, diseaseName, sitField, publishedOf, byDateDesc, verdictPill, isExternal, link, langOk, imgSrc, mediaCard, topicCard, isMediaOutdated, isTopicEnded, titleLink, localText, langSpan, itemPath, fmtDur, diseasePage, hrefFor } from './_partials.mjs';
 
 export function meta(ctx) {
   // 第六十二輪：首頁只在有「歷史上的今天」小卡或彩蛋時多載一支小腳本（依瀏覽器日期換條目、彩蛋觸發）；都關著時 HTML 與以前相同
@@ -260,6 +262,58 @@ export function foreignCard(ctx, topic) {
  * 在首頁扣分（正式模式首頁 92 分的唯一原因），而且 <a> 沒有 href 不算連結（鍵盤 Tab 不到、輔助科技也不唸成連結）。
  * 預設值選「該語言首頁」：即使前端沒跑（或 from 不合法被擋），點下去也是有意義的目的地；ui.js 驗證 from 後照舊覆寫成該語言的同一頁。
  */
+/* ───── 第一百零五輪：最新消息（docs/news-and-notices.md） ─────
+ * 以前：新聞稿＋致醫界通函＋澄清稿混成 4 則，只有通函有類型標籤；「全部新聞稿」其實連到三類合併的列表；右側澄清專區又列一次澄清。
+ * 現在：頁籤「全部／新聞稿／致醫界通函」，各 6 則（同舊站每類 6 則），每則都有類型標籤；每個頁籤底下是「看全部這一類」與這一類的 RSS。
+ * 澄清只在右側澄清專區（不再出現在「全部」，同一則不會在首頁出現兩次）。專業版視角預設通函頁籤，選過的頁籤會被記住。
+ * 舊站首頁另外三個頁籤（採購公告、人才招募、其他訊息）在頁籤下方一列直達，附進行中件數。 */
+export const HOME_NEWS_PER_TAB = 6;
+const HOME_TABS = [['all', ['press', 'letter']], ['press', ['press']], ['letter', ['letter']]];
+
+function newsRow(ctx, n, { type }) {
+  const k = kindOf(n);
+  return html`<li><time datetime="${n.publishedAt}">${ctx.fmtDate(n.publishedAt)}</time> ${type ? html`${pill(ctx.t(`news.type.${k}`), k === 'letter' ? 'info' : 'neutral')} ` : ''}${titleLink(ctx, n)}${n.letterNo && !String(n.title).includes(String(n.letterNo)) ? html` <span class="muted">${ctx.t('news.letterNo', { n: n.letterNo })}</span>` : ''}</li>`;
+}
+
+function homeNews(ctx) {
+  const { site, t, url } = ctx;
+  const all = publishedOf(site, 'news').filter((n) => ['press', 'letter'].includes(kindOf(n))).sort(byDateDesc);
+  const feed = (k) => url(KIND_FEED[k], { noLang: true });
+  const tabs = HOME_TABS.map(([id, kinds]) => {
+    const list = all.filter((n) => kinds.includes(kindOf(n)));
+    return { id, list: list.slice(0, HOME_NEWS_PER_TAB), total: list.length };
+  });
+  const nJobs = jobsOf(site).filter((j) => jobStage(site, j) === 'open').length;
+  const nTenders = tendersOf(site).filter((x) => tenderStage(site, x) === 'open').length;
+  const nOther = publishedOf(site, 'news').filter((n) => n.newsType === 'other' && !isClosed(site, n)).length;
+  // 件數為 0 時只寫名稱（「其他公告（0 則進行中）」讀起來像壞掉）
+  const strip = [['/careers/', 'news.home.jobs', nJobs, 'careers.title'], ['/procurement/', 'news.home.tenders', nTenders, 'proc.title'], ['/notices/', 'news.home.other', nOther, 'news.home.other.none']];
+  return html`<section class="c-news" aria-labelledby="news-h">
+        <div class="c-sechead"><h2 id="news-h">${t('home.news')}</h2><a class="c-sechead__more" href="${url('/subscribe/')}">${t('news.home.subscribe')}</a></div>
+        <div class="c-tabs" data-tabs data-tabs-pro="ntab-letter" data-tabs-remember="home-news">
+          <div class="c-tabs__list" role="tablist" aria-label="${t('home.news')}">${tabs.map((tb, i) => html`<button type="button" role="tab" id="ntab-${tb.id}" aria-controls="npanel-${tb.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}">${t(`news.home.tab.${tb.id}`)}</button>`)}</div>
+          ${tabs.map((tb, i) => html`<div class="c-tabs__panel" role="tabpanel" id="npanel-${tb.id}" aria-labelledby="ntab-${tb.id}" tabindex="0" ${i ? raw('hidden') : ''}>
+            <h3 class="c-tabs__print">${t(`news.home.tab.${tb.id}`)}</h3>
+            <ul class="c-newslist">${tb.list.map((n) => newsRow(ctx, n, { type: tb.id === 'all' }))}</ul>
+            <p class="c-newsmore"><a href="${url('/news/')}${tb.id === 'all' ? '' : `?type=${tb.id}`}"><strong>${t(`news.home.more.${tb.id}`, { n: tb.total })} →</strong></a> · <a href="${feed(tb.id)}" type="application/rss+xml">RSS<span class="sr-only"> ${t(`news.home.tab.${tb.id}`)}</span></a></p>
+          </div>`)}
+        </div>
+        <p class="c-newsmore muted">${t('news.home.also')} ${strip.map(([href, key, n, plain], i) => html`${i ? ' · ' : ''}<a href="${url(href)}">${n ? t(key, { n }) : t(plain)}</a>`)}</p>
+      </section>`;
+}
+
+/** 右側澄清專區：澄清專區內容＋新聞型澄清稿，同一件事只留一筆（dedupeClarifications） */
+function homeClar(ctx) {
+  const { site, t, url } = ctx;
+  const all = dedupeClarifications([...publishedOf(site, 'clarifications'), ...publishedOf(site, 'news').filter((n) => kindOf(n) === 'clarification')]).sort(byDateDesc);
+  const pillOf = (c) => (c.type === 'clarification' ? verdictPill(ctx, c.verdict, { outdated: c.gov?.stale?.length > 0 }) : pill(t('news.type.clarification'), 'warn'));
+  return html`<section class="c-clar" aria-labelledby="clar-h"><h2 id="clar-h">${t('home.clar')}</h2>
+        <ul class="c-clar__list">${all.slice(0, 3).map((c) => html`<li>${pillOf(c)}${titleLink(ctx, c)}</li>`)}</ul>
+        <a class="c-btn c-btn--ghost c-btn--block" href="${url('/factcheck/')}">${t('home.clar.cta')} →</a>
+        <p class="c-newsmore"><a href="${url('/news/')}?type=clarification">${t('news.home.more.clarification', { n: all.length })} →</a> · <a href="${url(KIND_FEED.clarification, { noLang: true })}" type="application/rss+xml">RSS<span class="sr-only"> ${t('home.clar')}</span></a></p>
+      </section>`;
+}
+
 function fromHint(ctx) {
   const { t, lang } = ctx;
   const order = ['en', 'zh-TW', ...config.langs.map((l) => l.code).filter((c) => c !== 'en' && c !== 'zh-TW')].filter((c) => c !== lang);
@@ -275,8 +329,6 @@ export function render(ctx) {
   const pinned = sit.items.filter((i) => i.pinned);
   const peak = pinned.find((i) => i.status === 'peak');
   const banners = activeBanners(site);
-  const news = publishedOf(site, 'news').filter((n) => HOME_NEWS_TYPES.includes(n.newsType)).sort(byDateDesc).slice(0, 4);
-  const clars = publishedOf(site, 'clarifications').sort(byDateDesc).slice(0, 2);
   const migrant = MIGRANT_LANGS.includes(lang);
   // 「出國與入境」任務卡副標：針對性統計（資料算得出來才換；缺資料退回原副標）
   const ts = travelStats(site, ctx.today);
@@ -332,16 +384,10 @@ ${bSubject ? ver('B', heroB(ctx, bSubject, { eager: auto === 'B', isMain: auto =
   <div class="c-home__cols">
     <div class="c-home__main">
       <section class="c-prozone" aria-labelledby="pro-h"><div><h2 id="pro-h">${t('home.pro')}</h2><p>${t('home.pro.sub')}</p></div><a class="c-btn c-btn--navy" href="${url('/pro/')}?view=pro" data-view-set="pro">${t('home.enter')}</a></section>
-      <section class="c-news" aria-labelledby="news-h">
-        <div class="c-sechead"><h2 id="news-h">${t('home.news')}</h2><a class="c-sechead__more" href="${url('/news/')}">${t('home.news.all')} →</a> <a class="c-sechead__more" href="${url('/feeds/news.xml', { noLang: true })}">RSS</a></div>
-        <ul class="c-newslist">${news.map((n) => dated(ctx, n, { type: n.newsType === 'letter' }))}</ul>
-      </section>
+      ${homeNews(ctx)}
     </div>
     <aside class="c-home__side">
-      <section class="c-clar" aria-labelledby="clar-h"><h2 id="clar-h">${t('home.clar')}</h2>
-        <ul class="c-clar__list">${clars.map((c) => html`<li>${verdictPill(ctx, c.verdict, { outdated: c.gov?.stale?.length > 0 })}${titleLink(ctx, c)}</li>`)}</ul>
-        <a class="c-btn c-btn--ghost c-btn--block" href="${url('/factcheck/')}">${t('home.clar.cta')} →</a>
-      </section>
+      ${homeClar(ctx)}
       ${otd ? otdCard(ctx, otd) : ''}
     </aside>
   </div>
