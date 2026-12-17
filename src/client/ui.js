@@ -283,8 +283,15 @@ qsa('[data-tabs]').forEach((box) => {
   // 第七十一輪（4.4）：容器帶 data-tabs-pro="<tab id>" 時，專業版視角（html[data-view="pro"]）預設選那個 tab（疾病索引：法定類別）；
   // 依 id 找、不寫死順序，tab 增減不必改這裡。找不到就退回第一個。無 JS 時 CSS 讓全部 panel 展開，不受影響。
   const proId = root.dataset.view === 'pro' ? box.dataset.tabsPro : '';
-  const initial = proId ? tabs.findIndex((t) => t.id === proId) : -1;
-  select(initial >= 0 ? initial : 0);
+  // 第一百零五輪：容器帶 data-tabs-remember="<key>" 時記住上次選的 tab（localStorage，只存 tab id，不含個資）。
+  // 首頁「最新消息」：記者回來直接看到新聞稿、醫師直接看到通函；沒選過才用專業版預設，再沒有就第一個。
+  const memKey = box.dataset.tabsRemember ? `cdc.tab.${box.dataset.tabsRemember}` : '';
+  let remembered = '';
+  try { remembered = memKey ? localStorage.getItem(memKey) ?? '' : ''; } catch { /* 無痕模式：不記 */ }
+  const byId = (id) => (id ? tabs.findIndex((t) => t.id === id) : -1);
+  const initial = [byId(remembered), byId(proId)].find((n) => n >= 0) ?? 0;
+  select(initial);
+  if (memKey) tabs.forEach((t) => t.addEventListener('click', () => { try { localStorage.setItem(memKey, t.id); } catch { /* 同上 */ } }));
 });
 
 /* ───────── 篩選列（新聞、資料目錄）與文字篩選（疾病索引） ───────── */
@@ -312,6 +319,18 @@ document.addEventListener('click', (e) => {
   filterState.set(id, st);
   qsa('button[data-v]', bar).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   applyFilter(id);
+  // 第一百零五輪：篩選列帶 data-param 時同步到網址（/news/?type=letter），重新整理、分享、上一頁都停在同一類
+  if (bar.dataset.param) {
+    const u = new URL(location.href);
+    if (b.dataset.v) u.searchParams.set(bar.dataset.param, b.dataset.v); else u.searchParams.delete(bar.dataset.param);
+    history.replaceState(history.state, '', u);
+  }
+});
+// 進頁時依網址參數選好篩選（?type=press）；值不在按鈕裡就維持「全部」
+qsa('[data-filterbar][data-param]').forEach((bar) => {
+  const v = new URLSearchParams(location.search).get(bar.dataset.param);
+  const btn = v ? qsa('button[data-v]', bar).find((x) => x.dataset.v === v) : null;
+  btn?.click();
 });
 document.addEventListener('change', (e) => {
   const sel = e.target.closest('select[data-filter-select]');

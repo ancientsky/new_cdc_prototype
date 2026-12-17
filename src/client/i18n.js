@@ -2580,6 +2580,37 @@ const ROWS_R102 = {
 };
 for (const [key, vals] of Object.entries(ROWS_R102)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 
+/* ───── 第一百零五輪：首頁最新消息頁籤、分類 RSS、舊站「其他訊息」去處（docs/news-and-notices.md）。七語；非中文為機器翻譯，待審。 ───── */
+const ROWS_R103 = {
+  'news.home.tab.all': ['全部', 'All', 'すべて', 'Lahat', 'Tất cả', 'Semua', 'ทั้งหมด'],
+  'news.home.tab.press': ['新聞稿', 'Press releases', 'プレスリリース', 'Mga press release', 'Thông cáo báo chí', 'Siaran pers', 'ข่าวประชาสัมพันธ์'],
+  'news.home.tab.letter': ['致醫界通函', 'Letters to physicians', '医療界向け通達', 'Mga liham sa doktor', 'Công văn gửi giới y khoa', 'Surat edaran untuk dokter', 'หนังสือเวียนถึงแพทย์'],
+  'news.home.more.all': ['看全部新聞稿與通函（{n}）', 'All press releases and letters ({n})', 'プレスリリースと通達をすべて見る（{n}）', 'Lahat ng press release at liham ({n})', 'Xem tất cả thông cáo và công văn ({n})', 'Semua siaran pers dan surat edaran ({n})', 'ข่าวและหนังสือเวียนทั้งหมด ({n})'],
+  'news.home.more.press': ['看全部新聞稿（{n}）', 'All press releases ({n})', 'プレスリリースをすべて見る（{n}）', 'Lahat ng press release ({n})', 'Xem tất cả thông cáo ({n})', 'Semua siaran pers ({n})', 'ข่าวประชาสัมพันธ์ทั้งหมด ({n})'],
+  'news.home.more.letter': ['看全部致醫界通函（{n}）', 'All letters to physicians ({n})', '医療界向け通達をすべて見る（{n}）', 'Lahat ng liham sa doktor ({n})', 'Xem tất cả công văn ({n})', 'Semua surat edaran ({n})', 'หนังสือเวียนทั้งหมด ({n})'],
+  'news.home.more.clarification': ['看全部澄清（{n}）', 'All clarifications ({n})', '訂正をすべて見る（{n}）', 'Lahat ng paglilinaw ({n})', 'Xem tất cả đính chính ({n})', 'Semua klarifikasi ({n})', 'คำชี้แจงทั้งหมด ({n})'],
+  'news.home.also': ['也在找：', 'Also looking for:', 'こちらもどうぞ：', 'Hinahanap din:', 'Bạn cũng có thể tìm:', 'Juga mencari:', 'กำลังหา:'],
+  'news.home.jobs': ['人才招募（{n} 個職缺開放中）', 'Jobs ({n} open)', '採用（募集中 {n} 件）', 'Trabaho ({n} bukas)', 'Tuyển dụng ({n} đang mở)', 'Lowongan ({n} dibuka)', 'รับสมัครงาน (เปิด {n} ตำแหน่ง)'],
+  'news.home.tenders': ['採購公告（{n} 案招標中）', 'Procurement ({n} open)', '調達公告（入札受付中 {n} 件）', 'Procurement ({n} bukas)', 'Mua sắm ({n} đang mở thầu)', 'Pengadaan ({n} dibuka)', 'ประกาศจัดซื้อ (เปิด {n} รายการ)'],
+  'news.home.other': ['其他公告（{n} 則進行中）', 'Other notices ({n} active)', 'その他のお知らせ（{n} 件）', 'Iba pang abiso ({n} aktibo)', 'Thông báo khác ({n} còn hiệu lực)', 'Pengumuman lain ({n} aktif)', 'ประกาศอื่น ๆ ({n} รายการ)'],
+  'news.home.other.none': ['其他公告', 'Other notices', 'その他のお知らせ', 'Iba pang abiso', 'Thông báo khác', 'Pengumuman lain', 'ประกาศอื่น ๆ'],
+  'news.home.subscribe': ['訂閱', 'Subscribe', '購読', 'Mag-subscribe', 'Đăng ký nhận tin', 'Berlangganan', 'ติดตาม'],
+  'news.feeds': ['依類型訂閱 RSS：', 'RSS by type:', '種類別 RSS：', 'RSS ayon sa uri:', 'RSS theo loại:', 'RSS per jenis:', 'RSS ตามประเภท:'],
+  'news.feeds.more': ['更多訂閱方式', 'More ways to subscribe', 'その他の購読方法', 'Iba pang paraan ng pag-subscribe', 'Cách đăng ký khác', 'Cara berlangganan lain', 'วิธีติดตามอื่น ๆ'],
+  'subscribe.more.press': ['新聞稿（對應舊站「新聞稿」頻道）', 'Press releases (replaces the old site\u2019s press release feed)', 'プレスリリース（旧サイトのフィードの後継）', 'Mga press release (kapalit ng lumang feed)', 'Thông cáo báo chí (thay kênh cũ)', 'Siaran pers (pengganti feed lama)', 'ข่าวประชาสัมพันธ์ (แทนฟีดเดิม)'],
+  'subscribe.more.letters': ['致醫界通函（對應舊站「致醫界通函」頻道）', 'Letters to physicians (replaces the old site\u2019s feed)', '医療界向け通達（旧サイトのフィードの後継）', 'Mga liham sa doktor (kapalit ng lumang feed)', 'Công văn gửi giới y khoa (thay kênh cũ)', 'Surat edaran untuk dokter (pengganti feed lama)', 'หนังสือเวียนถึงแพทย์ (แทนฟีดเดิม)'],
+  'notices.moved.h': ['找舊網站的「其他訊息」？', 'Looking for the old site\u2019s \u201cOther notices\u201d?', '旧サイトの「その他のお知らせ」をお探しですか？', 'Hinahanap ang \u201cIba pang abiso\u201d ng lumang site?', 'Tìm mục \u201cThông tin khác\u201d của trang cũ?', 'Mencari \u201cInformasi lain\u201d di situs lama?', 'กำลังหา \u201cข้อมูลอื่น ๆ\u201d ของเว็บไซต์เดิม?'],
+  'notices.moved.lead': ['舊網站把徵才結果、年度作業手冊、補助申請說明、研習與活動都放在「其他訊息」。新網站把它們放到讀者會去找的地方；這一頁只留民意調查、服務異動、法定公告與得獎名單。', 'The old site filed recruitment results, yearly manuals, grant instructions, training and events under \u201cOther notices\u201d. The new site puts each where readers look for it; this page keeps only surveys, service changes, legal notices and award lists.'],
+  'notices.route.recruit': ['徵才的初審名單、甄試通知與錄取結果：在人才招募，接在每個職缺頁的「甄選階段」裡', 'Recruitment shortlists, exam notices and results: under Jobs, on each vacancy\u2019s page'],
+  'notices.route.manual': ['補助地方衛生局作業手冊、防疫業務考評手冊：在文件庫，每年新版生效時舊版自動標「已失效」', 'Local health bureau grant and evaluation manuals: in the document library, where older editions are marked superseded'],
+  'notices.route.grant': ['補助、獎補助與申請作業說明：在申請專區', 'Grants and application instructions: under Applications'],
+  'notices.route.procurement': ['廠商意見徵求、合作開發、技術移轉：在採購公告', 'Requests for vendor input, co-development and technology transfer: under Procurement'],
+  'notices.route.training': ['教育訓練、研討會、講習與講義：在專業人員專區', 'Training, seminars and handouts: in the professional zone'],
+  'notices.route.campaign': ['宣導活動、抽獎與徵選：在宣導專區', 'Campaigns, prize draws and contests: under Campaigns'],
+  'notices.route.publication': ['戰報、專文與出版品勘誤：在出版品', 'Bulletins, articles and errata: under Publications'],
+};
+for (const [key, vals] of Object.entries(ROWS_R103)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
+
 // translation.bar.reviewed 的 {lang} 佔位：zh 版用語言名稱
 STRINGS['zh-TW']['translation.bar.reviewed'] = STRINGS['zh-TW']['translation.bar.reviewed'].replace('{lang}', '翻譯');
 

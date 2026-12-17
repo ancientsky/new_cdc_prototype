@@ -72,7 +72,7 @@ function moreFeedsSection(ctx) {
   const rows = diseaseFeedRows(site);
   const feedUrl = (p) => url(p, { absolute: true, noLang: true });
   const name = (m) => (lang === 'zh-TW' ? m.name : m.i18n?.[lang]?.name ?? m.nameEn ?? m.name);
-  const other = [['/feeds/diseases.xml', 'subscribe.more.diseases'], ['/feeds/clarifications.xml', 'subscribe.more.clar'], ['/feeds/en/news.xml', 'subscribe.more.enNews'], ['/feeds/en/diseases.xml', 'subscribe.more.enDiseases']];
+  const other = [['/feeds/press.xml', 'subscribe.more.press'], ['/feeds/letters.xml', 'subscribe.more.letters'], ['/feeds/diseases.xml', 'subscribe.more.diseases'], ['/feeds/clarifications.xml', 'subscribe.more.clar'], ['/feeds/en/news.xml', 'subscribe.more.enNews'], ['/feeds/en/diseases.xml', 'subscribe.more.enDiseases']];
   return html`<section class="c-sub__sec" id="rss-more" aria-labelledby="h-rss-more">
   ${sectionHead(ctx, { id: 'h-rss-more', title: t('subscribe.more.h') })}
   <p>${t('subscribe.more.lead')}</p>
