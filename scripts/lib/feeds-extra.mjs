@@ -8,7 +8,7 @@
 //    機器翻譯的另加 category「Machine translation」，讀者與轉載者分得出來。
 // 4. feeds/clarifications.xml：澄清專區，最新 20 則。結構比照現行官網公開的澄清專區 RSS（RSS 2.0、generator、docs、
 //    description 為 HTML 放 CDATA），讓衛福部等轉載端改網址就能接；不同的是 link 指到每一則澄清的實際頁面（舊站一律指首頁）。
-// 5. 第一百零四輪：feeds/press.xml（新聞稿）、feeds/letters.xml（致醫界通函）。舊站這兩個是獨立頻道，第八十七輪卻把兩個舊網址
+// 5. 第一百零五輪：feeds/press.xml（新聞稿）、feeds/letters.xml（致醫界通函）。舊站這兩個是獨立頻道，第八十七輪卻把兩個舊網址
 //    都 301 到合併的 feeds/news.xml——只訂通函的醫院資訊室會在搬遷當天突然收到一倍以上的新聞稿。現在各自 301 到自己的頻道，
 //    格式同澄清專區（舊站形狀：description 放全文 HTML），合併頻道 news.xml 仍保留給想一次收三類的人。
 //
@@ -68,7 +68,7 @@ export function clarificationRows(fullSite) {
   const site = publicView(fullSite);
   const now = nowOf(site);
   const c = site.collections;
-  // 第一百零四輪：新聞型澄清稿與澄清專區同一件事時只留一筆（dedupeClarifications），訂閱者不會同一則收兩次
+  // 第一百零五輪：新聞型澄清稿與澄清專區同一件事時只留一筆（dedupeClarifications），訂閱者不會同一則收兩次
   return dedupeClarifications([...(c.clarifications ?? []), ...(c.news ?? []).filter((n) => n.newsType === 'clarification')].filter((i) => isPublic(i, now)))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id))
     .slice(0, CLARIFICATION_FEED_LIMIT);
@@ -113,7 +113,7 @@ export function clarificationFeed(fullSite) {
   });
 }
 
-/** 第一百零四輪：新聞稿或致醫界通函一類的公開內容，新到舊 */
+/** 第一百零五輪：新聞稿或致醫界通函一類的公開內容，新到舊 */
 export function kindRows(fullSite, kind, limit = KIND_FEED_LIMIT) {
   const site = publicView(fullSite);
   const now = nowOf(site);
@@ -122,7 +122,7 @@ export function kindRows(fullSite, kind, limit = KIND_FEED_LIMIT) {
     .slice(0, limit);
 }
 
-/** 第一百零四輪：新聞稿、致醫界通函各自的頻道（舊站形狀）。link 指到 /news/?type=…，點頻道名稱就落在同一類的列表 */
+/** 第一百零五輪：新聞稿、致醫界通函各自的頻道（舊站形狀）。link 指到 /news/?type=…，點頻道名稱就落在同一類的列表 */
 export function kindFeed(fullSite, kind) {
   const label = { press: '新聞稿', letter: '致醫界通函' }[kind];
   return legacyShapedFeed(fullSite, {
@@ -175,7 +175,7 @@ export function buildExtraFeeds(fullSite) {
   });
   // 4. 澄清專區
   out['feeds/clarifications.xml'] = clarificationFeed(fullSite);
-  // 4b. 第一百零四輪：新聞稿、致醫界通函各自一個頻道（對應舊站兩個獨立頻道）
+  // 4b. 第一百零五輪：新聞稿、致醫界通函各自一個頻道（對應舊站兩個獨立頻道）
   out['feeds/press.xml'] = kindFeed(fullSite, 'press');
   out['feeds/letters.xml'] = kindFeed(fullSite, 'letter');
   // 5. 第八十九輪：每個定期報告／公開揭露系列一個頻道（最新 20 期）。link 直接指向該期檔案，guid＝系列 id#期別；

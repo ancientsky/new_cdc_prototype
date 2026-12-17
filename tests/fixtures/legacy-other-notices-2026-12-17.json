@@ -1,7 +1,7 @@
 {
  "source": "https://www.cdc.gov.tw/Bulletin/List/OZTyKl2eXvfD_YjYbfBT7w",
  "fetchedAt": "2026-12-17",
- "note": "現行官網「其他訊息」全部 21 頁的標題、日期與舊網址（公開資訊）；第一百零四輪用來驗證 scripts/lib/notice-routes.mjs 的分流規則。",
+ "note": "現行官網「其他訊息」全部 21 頁的標題、日期與舊網址（公開資訊）；第一百零五輪用來驗證 scripts/lib/notice-routes.mjs 的分流規則。",
  "items": [
   {
    "date": "2026-11-12",

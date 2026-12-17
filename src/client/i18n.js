@@ -2580,7 +2580,7 @@ const ROWS_R102 = {
 };
 for (const [key, vals] of Object.entries(ROWS_R102)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 
-/* ───── 第一百零四輪：首頁最新消息頁籤、分類 RSS、舊站「其他訊息」去處（docs/news-and-notices.md）。七語；非中文為機器翻譯，待審。 ───── */
+/* ───── 第一百零五輪：首頁最新消息頁籤、分類 RSS、舊站「其他訊息」去處（docs/news-and-notices.md）。七語；非中文為機器翻譯，待審。 ───── */
 const ROWS_R103 = {
   'news.home.tab.all': ['全部', 'All', 'すべて', 'Lahat', 'Tất cả', 'Semua', 'ทั้งหมด'],
   'news.home.tab.press': ['新聞稿', 'Press releases', 'プレスリリース', 'Mga press release', 'Thông cáo báo chí', 'Siaran pers', 'ข่าวประชาสัมพันธ์'],

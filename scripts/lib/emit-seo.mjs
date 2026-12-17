@@ -294,7 +294,7 @@ export function buildFeeds(fullSite) {
   const now = nowOf(site);
   const live = (i) => isPublic(i, now);
   const c = site.collections;
-  // 第一百零四輪：只收新聞稿／致醫界通函／澄清稿（頻道說明本來就這麼寫）；其他訊息原本也混進來，現在只在 feeds/notices.xml
+  // 第一百零五輪：只收新聞稿／致醫界通函／澄清稿（頻道說明本來就這麼寫）；其他訊息原本也混進來，現在只在 feeds/notices.xml
   const news = (c.news ?? []).filter((n) => live(n) && kindOf(n) !== 'other').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id)).slice(0, 50);
   const newsXml = rss({
     title: `${config.name} 新聞稿與通函`, link: absUrl('/news/'), self: apiUrl('/feeds/news.xml'), description: '新聞稿、致醫界通函、澄清稿；所依據正本修訂時自動加註。',

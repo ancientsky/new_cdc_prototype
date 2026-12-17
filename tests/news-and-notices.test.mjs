@@ -1,4 +1,4 @@
-// 第一百零四輪（docs/news-and-notices.md）：首頁最新消息頁籤、新聞稿／致醫界通函各自的 RSS、澄清不重複、舊站「其他訊息」分流。
+// 第一百零五輪（docs/news-and-notices.md）：首頁最新消息頁籤、新聞稿／致醫界通函各自的 RSS、澄清不重複、舊站「其他訊息」分流。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
