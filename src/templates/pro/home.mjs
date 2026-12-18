@@ -1,5 +1,6 @@
 // 專業人員專區 /pro/（wireframe 第 4 頁）
-// 登入只加個人化，公開指引不設門檻；原型的「登入」只是示意，角色與訂閱都存在瀏覽器 localStorage。
+// 第一百一十輪：不設登入。公開指引沒有門檻、也沒有限醫事人員的內容，所以拿掉原本「已登入（示意）」的頁首；
+// 角色與訂閱偏好存在瀏覽器 localStorage，Email 通知由訂閱系統以信箱確認寄送，不需要帳號。見 ARCHITECTURE §110。
 import { html, raw } from '../../../scripts/lib/render.mjs';
 import { proStyles } from './_styles.mjs';
 import { servicesGrid, hrefFor, L, sitField } from '../public/_partials.mjs';
@@ -24,7 +25,6 @@ const SUBS = [
 const TXT = {
   'zh-TW': {
     title: '專業人員專區', lead: '指引、手冊與通函的現行版本、異動對照與訂閱，都在這裡；公開指引不需登入。',
-    login: '○○醫院 感染管制室 · 已登入（示意）', loginNote: '登入只加個人化，公開指引不設門檻',
     role: '您的角色', roleHint: '選擇後，下方文件與常用作業會依角色重新排序（只存在這台瀏覽器）。',
     ask: '專業問題', askLabel: '輸入專業問題', askPh: '登革熱檢體送驗的容器與時限', askMode: '專業模式：引用手冊條次與生效日，不做白話化', askBtn: '問',
     letter: '致醫界通函', letterGo: '全文與附件（含機讀版）→', letterDemo: '示意：目前語料庫尚無通函，此卡為版面示範',
@@ -39,7 +39,6 @@ const TXT = {
   },
   en: {
     title: 'Health professionals', lead: 'Current versions, change comparisons and subscriptions for guidelines, manuals and letters. Public guidance needs no login.',
-    login: 'Example Hospital · Infection Control Office · signed in (demo)', loginNote: 'Signing in only personalises the page; public guidance is never gated',
     role: 'Your role', roleHint: 'Items below are re-ordered for your role (stored in this browser only).',
     ask: 'Professional question', askLabel: 'Ask a professional question', askPh: 'Specimen container and time limit for dengue testing', askMode: 'Professional mode: cites manual sections and effective dates, no plain-language rewriting', askBtn: 'Ask',
     letter: 'Letter to physicians', letterGo: 'Full text and attachments (machine-readable) →', letterDemo: 'Demo: no letter in the corpus yet; layout example only',
@@ -120,7 +119,6 @@ export function render(ctx) {
 <div class="pf" data-pro-home>
   <div class="pf-bar">
     <div><strong>${en ? 'Taiwan CDC · Health professionals' : '疾管署 · 專業人員專區'}</strong></div>
-    <div class="pf-login" data-pro-login>${T.login}<small>${T.loginNote}</small></div>
   </div>
   <h1 style="margin-top:var(--sp-5)">${T.title}</h1>
   <p class="lead">${T.lead}</p>
