@@ -1,4 +1,4 @@
-// /volunteer/（七語）母語志工翻譯校閱（第一百一十二輪；docs/volunteer-translation.md）。
+// /volunteer/（七語）母語志工翻譯校閱（第一百一十三輪；docs/volunteer-translation.md）。
 //
 // 頁首說明在建置時產生、七語齊備（沒有 JS 也看得到「這是什麼、怎麼運作、怎麼記錄貢獻」）；
 // 操作區由 src/client/volunteer.js 驅動，任務清單與段落讀建置產生的 v1/volunteer/*.json。

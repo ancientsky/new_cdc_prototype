@@ -139,7 +139,7 @@ async function main() {
   if (site.theme.active) writeOut(themeCssPath(site.theme.active).slice(1), themeCss(site.theme.active));
   // 第六十二輪：顯示中的「歷史上的今天」條目 → v1/interactives/<slug>.json（首頁小卡依瀏覽器日期換條目）
   emitInteractives(site, writeOut);
-  // 第一百一十二輪：母語志工校閱任務（docs/volunteer-translation.md §5）——還是機器翻譯的內容 × 語言 → v1/volunteer/
+  // 第一百一十三輪：母語志工校閱任務（docs/volunteer-translation.md §5）——還是機器翻譯的內容 × 語言 → v1/volunteer/
   const vol = emitVolunteerTasks(site, writeOut);
   log(`志工校閱任務 → v1/volunteer/：${Object.entries(vol).map(([l, n]) => `${l} ${n}`).join('、')}`);
   // 介面字串依語言拆檔（issue #34）：i18n.<lang>.js 取代完整 i18n.js

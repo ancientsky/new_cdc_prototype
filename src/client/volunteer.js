@@ -1,4 +1,4 @@
-// /volunteer/ 母語志工校閱（第一百一十二輪；docs/volunteer-translation.md）。
+// /volunteer/ 母語志工校閱（第一百一十三輪；docs/volunteer-translation.md）。
 // 示範後端：狀態存在這個瀏覽器的 localStorage（STORE_KEY），規則在 volunteer-service.js（與日後伺服器端共用）。
 // 任務與段落讀建置產生的 v1/volunteer/*.json。畫面一律用 textContent，不用 innerHTML（譯文是使用者輸入）。
 import { createVolunteerService, demoSeed, STORE_KEY } from './volunteer-service.js';

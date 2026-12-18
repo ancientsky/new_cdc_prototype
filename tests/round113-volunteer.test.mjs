@@ -1,4 +1,4 @@
-// 第一百一十二輪：母語志工翻譯校閱（docs/volunteer-translation.md）。
+// 第一百一十三輪：母語志工翻譯校閱（docs/volunteer-translation.md）。
 // 規則（切段、機器檢查、注意力檢查、共識、貢獻度、寫回內容、同事權限）、狀態機的整個流程、AI 回譯端點與建置產物。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

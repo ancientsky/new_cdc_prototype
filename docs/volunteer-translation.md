@@ -1,4 +1,4 @@
-# 母語志工翻譯校閱（第一百一十二輪，2026-12-18）
+# 母語志工翻譯校閱（第一百一十三輪，2026-12-18）
 
 > 給誰看：公關室、各權責單位、資訊室，以及之後要把它做成正式系統的廠商。
 > 一句話：網站外語版多半是 AI 先翻的，請母語志工一段一段校閱，兩位志工獨立看過、醫療重點內容再由權責單位確認，才把「機器翻譯」改成「已審核」；每個人的貢獻都記錄下來，之後依紀錄決定怎麼回饋。
@@ -156,7 +156,7 @@
 | `src/templates/public/volunteer.mjs`、`src/client/volunteer.js`、`src/client/i18n.volunteer.js`、`src/styles/volunteer.css` | 志工頁 |
 | `src/templates/admin/volunteers.mjs`、`src/client/admin/volunteers.js` | 後台 |
 | `scripts/lib/gateway/ai-assist.mjs` | `POST /api/gateway/ai/back-translate` |
-| `tests/round112-volunteer.test.mjs` | 14 項 |
+| `tests/round113-volunteer.test.mjs` | 14 項 |
 
 ## 11. 已知限制
 

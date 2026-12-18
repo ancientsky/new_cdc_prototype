@@ -1,4 +1,4 @@
-// 母語志工校閱的任務清單（第一百一十二輪；docs/volunteer-translation.md §5）。
+// 母語志工校閱的任務清單（第一百一十三輪；docs/volunteer-translation.md §5）。
 //
 // 建置時把「還是機器翻譯」的內容 × 語言列成任務，輸出：
 //   v1/volunteer/index.json                 各語言的任務清單（標題、型別、一級／二級、段落數、字數、權責單位）

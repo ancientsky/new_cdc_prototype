@@ -1,4 +1,4 @@
-// 志工校閱頁（/volunteer/）的介面字串（第一百一十二輪）。不放進 i18n.js：那份會拆成每頁都載的 i18n.<lang>.js，
+// 志工校閱頁（/volunteer/）的介面字串（第一百一十三輪）。不放進 i18n.js：那份會拆成每頁都載的 i18n.<lang>.js，
 // 志工頁的字串只有這一頁用，放這裡由模板在建置時取用、再以 JSON 交給 src/client/volunteer.js，其他頁一個位元組都不多付。
 //
 // 欄位順序同 i18n.js：zh-TW, en, ja, tl, vi, id, th。

@@ -564,7 +564,7 @@ test(
       '| 變更範圍 | 純內容（content/、data/snapshots/）',
       '| 測試（npm test） | ⏭ 略過（純內容變更） |',
       '| Lint（eslint） | ⏭ 略過（純內容變更） |',
-      '| 無障礙檢測（axe） | ⏭ 略過（純內容變更） |',
+      '| 無障礙檢測（axe＋瀏覽器回歸） | ⏭ 略過（純內容變更） |',
       '| 內容測試（npm run test:content） | ✅ 通過 |',
     ])
       assert.ok(md.includes(row), row);

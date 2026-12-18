@@ -1,4 +1,4 @@
-// /admin/volunteers/ 母語志工校閱（第一百一十二輪；docs/volunteer-translation.md §6、guide-staff §68）。
+// /admin/volunteers/ 母語志工校閱（第一百一十三輪；docs/volunteer-translation.md §6、guide-staff §68）。
 // 志工狀態：示範站讀這個瀏覽器在 /volunteer/ 的 localStorage（同一個 volunteer-service.js）；正式版改讀志工服務的 API（§7）。
 // 核可：有寫入閘道 ⇒ 讀網站上的現行內容（/current）、寫回譯文（applyFinal）、送審（/submit，四眼原則照舊）；
 //      沒有閘道 ⇒ 只在畫面上示範「會送出什麼」，並把任務標成已上線（示範）。

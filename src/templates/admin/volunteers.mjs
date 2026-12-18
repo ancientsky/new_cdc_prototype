@@ -1,4 +1,4 @@
-// /admin/volunteers/ 母語志工校閱（第一百一十二輪；docs/volunteer-translation.md、guide-staff §68）。
+// /admin/volunteers/ 母語志工校閱（第一百一十三輪；docs/volunteer-translation.md、guide-staff §68）。
 //
 // 同事在這頁做三件事：
 //   1. 確認志工共識的譯文：一級內容（疾病、疫苗、澄清、疫情）由權責單位的複核者看「中文原文／機器翻譯／志工版本／AI 回譯」後核可；

@@ -1,4 +1,4 @@
-// 母語志工校閱的狀態機（第一百一十二輪；docs/volunteer-translation.md §4）。瀏覽器示範後端與日後的伺服器端共用同一份。
+// 母語志工校閱的狀態機（第一百一十三輪；docs/volunteer-translation.md §4）。瀏覽器示範後端與日後的伺服器端共用同一份。
 //
 // 和電子報（subscribe-service.js）同一個做法：這裡只放規則，儲存由呼叫端注入——
 //   瀏覽器示範（GitHub Pages）：load／save＝localStorage，志工頁與後台 /admin/volunteers/ 讀同一份，一個瀏覽器就能走完整個流程；

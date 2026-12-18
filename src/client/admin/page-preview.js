@@ -126,7 +126,8 @@ export function initPagePreview(opts) {
     const el = target ?? wrap; if (!el) return;
     let d = el.closest('details'); while (d) { d.open = true; d = d.parentElement?.closest('details'); }
     if (field === 'f-body') form.querySelector('[role="tab"][aria-selected="true"]')?.click?.(); // 讓目前頁籤重新計算高度
-    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    // 第一百一十二輪（#268）：焦點跟著移過去，畫面要立即到位（不用平滑捲動：鍵盤使用者會先看不到焦點、要等動畫跑完）
+    el.scrollIntoView({ block: 'center', behavior: 'auto' });
     try { target?.focus({ preventScroll: true }); } catch { /* ignore */ }
     const box = (target ?? el).closest('.adm-field, .adm-fieldset, .adm-assets, .adm-editor, details') ?? el;
     box.classList.remove('adm-field--hit'); void box.offsetWidth; box.classList.add('adm-field--hit');

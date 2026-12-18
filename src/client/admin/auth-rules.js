@@ -94,7 +94,7 @@ export const roleLabels = (s) => (s?.roles ?? []).map((r) => ROLES[r]?.label ?? 
 
 /** 稽核事件（append-only；正式環境寫到集中式日誌，不可被使用者自己刪） */
 export const AUDIT_EVENTS = ['login', 'logout', 'denied', 'unit-switch', 'expired', 'consent', 'newsletter-view', 'newsletter-lookup', 'newsletter-suppress', 'newsletter-export',
-  // 第一百一十二輪：母語志工校閱（docs/volunteer-translation.md）
+  // 第一百一十三輪：母語志工校閱（docs/volunteer-translation.md）
   'volunteer-publish', 'volunteer-return', 'volunteer-resolve', 'volunteer-appoint', 'volunteer-suspend', 'volunteer-export'];
 
 /* ───────── 第九十二輪（BE-05）：首次登入同意使用規範 ─────────
