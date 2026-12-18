@@ -58,6 +58,7 @@
 | [security-testing.md](security-testing.md) | 滲透測試、動態弱點掃描、AI 輔助自我檢測與修補時限（示意稿） |
 | [a11y.md](a11y.md) | 無障礙基準與自我評量：WCAG 2.2 AA、axe 結果、CI 閘門、人工走查腳本；新版網站無障礙規範 28 個檢測碼對照與 `a11y:tw` 預檢（第 12 節） |
 | [i18n.md](i18n.md) | 多語工程筆記：詞彙退回、外語頁中文比例檢查、機器翻譯初稿怎麼審 |
+| [volunteer-translation.md](volunteer-translation.md) | 母語志工翻譯校閱：流程、品質把關、貢獻度、回饋選項、正式版要補的 |
 | [ask-log.md](ask-log.md) | 智慧問答查詢紀錄：記什麼不記什麼、k-匿名報表、正式收件端契約 |
 | [denguemap-integration.md](denguemap-integration.md) | 與登革熱地圖整合：深連結、疫情小卡、專區嵌入、CSP 與排程 |
 | [vaxmap-integration.md](vaxmap-integration.md) | 與疫苗及流感藥劑地圖（vaxmap-next）整合的四層做法與時程 |
@@ -104,7 +105,7 @@
 | 治理與內容模型 | governance-model.md、assets-policy.md、architecture-decisions.md、plan-supplement.md |
 | 上架與發布流程 | guide-staff.md、publishing-lanes.md、git-as-cms.md、admin-auth.md、admin-governance.md、bulletin.md、pdf-ingest.md、media-ai-assist.md、shortlinks.md、facilities.md、reports.md、travel-levels-admin.md、tender-sync.md、news-and-notices.md |
 | 智慧問答與全文搜尋 | ask-engine-explainer.md、ask-search-llm.md、eval-challenge.md、ask-log.md、pageindex-evaluation.md、line-chatbot.md、webmcp.md |
-| 多語 | i18n.md、guide-public.md |
+| 多語 | i18n.md、volunteer-translation.md、guide-public.md |
 | 介面、導覽與無障礙 | architecture-ux-review.md、navigation.md、a11y.md、interactives.md |
 | 部署與 CI | deploy.md、ci-cd-overview.md、ci-scaling.md、performance-lighthouse.md、git-platform-choice.md、node-upgrade.md |
 | 資安與個資 | security-audit.md、content-html-safety.md、attack-surface.md、abuse-protection.md、security-testing.md、careers-privacy.md、online-apply.md（§3）、deploy.md（§9、§10、§30–§32） |

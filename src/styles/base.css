@@ -215,7 +215,7 @@ html[data-theme] .brand::after{content:"";flex:none;width:36px;height:36px;backg
   :where(button,summary,select,textarea,input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file]),[role=button],[tabindex="0"],a[href]:not([title])){min-height:2.75rem;min-width:2.75rem}
   :where(a[href]:only-child:not([title]):not(:has(:not(span,abbr,time,strong,em,b,i,small,bdi,code))),summary,[role=button]){display:inline-flex;align-items:center}
   html :is(.c-btn,.c-chip,.pf-btn,.pf-pill,.pf-chip,.langmenu__btn,.c-carousel__btn,.c-carousel__play){min-height:2.75rem}
-  .c-sechead__more,.c-proto-banner__cta,.site-footer__hot a,.c-ldch__top,.c-translation-bar__orig,.c-media-card__t a,.c-toplink__t a,.c-statusline a{display:inline-flex;align-items:center;min-height:2.75rem;min-width:2.75rem}
+  .c-sechead__more,.c-proto-banner__cta,.site-footer__hot a,.c-ldch__top,.c-translation-bar__orig,.c-translation-bar__help,.c-media-card__t a,.c-toplink__t a,.c-statusline a{display:inline-flex;align-items:center;min-height:2.75rem;min-width:2.75rem}
   :where(summary){display:flex}
   html :is(.c-unitlink,.topbar__links a,.c-sit-card__dmlink,.c-v1list a,.c-currcard__obj summary,.c-source-card__body .c-deflist dd a,.c-linkrow a,.c-verdict+a,.is-current>a){min-height:2.75rem}
   html :is(.c-verdict+a,.is-current>a,dd>.c-unitlink:only-child){display:inline-flex;align-items:center}

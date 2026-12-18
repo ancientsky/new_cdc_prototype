@@ -11,6 +11,7 @@ export const ACTION_LABEL = {
   'agent-denied': 'AI 代理人被拒', 'intl-epidemic-import': '國際疫情匯入', 'intl-epidemic-agent': '國際疫情（AI 代理人）',
   'travel-level-change': '旅遊等級調整', 'travel-level-schedule': '旅遊等級預約', 'notify-failed': '通知送出失敗', 'audit-query': '查詢稽核紀錄', 'batch-action': '批次操作',
   'newsletter-view': '查看電子報名單', 'newsletter-lookup': '查詢訂閱信箱', 'newsletter-suppress': '電子報停寄', 'newsletter-export': '匯出電子報名單',
+  'volunteer-publish': '核可志工譯文', 'volunteer-return': '退回志工譯文', 'volunteer-resolve': '代為裁決志工譯文', 'volunteer-appoint': '指派語言召集人', 'volunteer-suspend': '志工停權', 'volunteer-export': '匯出志工貢獻紀錄',
 };
 export const RESULT_LABEL = { ok: '成功', denied: '拒絕', error: '錯誤', scheduled: '已預約', cancelled: '已取消', rejected: '退回' };
 /** 正式環境稽核紀錄至少保存一年（契約與資安規範）；保留天數寫在回應裡，查詢頁顯示給管理者看 */

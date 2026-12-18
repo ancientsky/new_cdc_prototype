@@ -93,7 +93,9 @@ export function canActAsUnit(s, unitId) {
 export const roleLabels = (s) => (s?.roles ?? []).map((r) => ROLES[r]?.label ?? r);
 
 /** 稽核事件（append-only；正式環境寫到集中式日誌，不可被使用者自己刪） */
-export const AUDIT_EVENTS = ['login', 'logout', 'denied', 'unit-switch', 'expired', 'consent', 'newsletter-view', 'newsletter-lookup', 'newsletter-suppress', 'newsletter-export'];
+export const AUDIT_EVENTS = ['login', 'logout', 'denied', 'unit-switch', 'expired', 'consent', 'newsletter-view', 'newsletter-lookup', 'newsletter-suppress', 'newsletter-export',
+  // 第一百一十二輪：母語志工校閱（docs/volunteer-translation.md）
+  'volunteer-publish', 'volunteer-return', 'volunteer-resolve', 'volunteer-appoint', 'volunteer-suspend', 'volunteer-export'];
 
 /* ───────── 第九十二輪（BE-05）：首次登入同意使用規範 ─────────
  * 規範改版就把 CONSENT_VERSION 往前推，所有人下次登入都要重新同意。同意紀錄寫稽核（閘道 POST /consent；示範站寫本機稽核）。 */

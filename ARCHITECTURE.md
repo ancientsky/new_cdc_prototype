@@ -3434,3 +3434,21 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
   - Email 通知不需要帳號：訂閱系統以「輸入信箱 → 點確認信」（double opt-in）即可，與電子報名單同一套保管方式（見 docs/architecture-decisions.md 電子報一節與 PII 規則）。
 - **若日後需要登入**：先分兩層想。(1) 只為個人化：任何人可登入，用 Email 一次性驗證碼即可，不設密碼。(2) 必須確認醫事身分（例如限醫事人員閱覽、教育訓練學分）：才需要 HCA 醫事人員憑證（含行動憑證），介接方式要請資訊室向醫事憑證管理中心確認。傳染病通報、疫苗申領等既有系統維持各自登入，官網只放連結，不合併。
 
+
+## 112. 第一百一十二輪：母語志工翻譯校閱（2026-12-18）
+
+- **問題**（Yulun 2026-12-18）：外語版多半是 AI 先翻；請翻譯公司貴、也不一定對。想用群眾外包讓母語志工校閱，記錄貢獻度，回饋方式之後再決定。建置時盤點，529 個「內容 × 語言」仍是 `machine`，其中一級內容因為只顯示 reviewed 譯文，前台其實還是中文。
+- **決定**（Yulun 2026-12-18，決策卡）：一級內容（疾病、疫苗、澄清、疫情）兩位志工共識後，還要權責單位確認（看 AI 回譯的中文差異）；二級內容志工共識即可由同事上架。
+- **做法**：
+  - 純規則 `src/client/volunteer-rules.js`（切段 `segmentsFor`、機器檢查 `qaCheck`、注意力檢查 `makeGold`、共識 `combine`／`resolveDisputes`、貢獻度 `contribution`／`levelFor`、寫回 `applyFinal`、同事權限 `canStaffDecide`）與狀態機 `src/client/volunteer-service.js`（儲存注入；瀏覽器示範用 localStorage，正式版換資料庫）。
+  - 建置 `scripts/lib/volunteer-tasks.mjs` → `v1/volunteer/`（任務清單、逐任務段落、詞彙子集）。
+  - 志工頁 `/volunteer/`（七語頁首、中英操作區；字串在 `i18n.volunteer.js`，不進每頁都載的 i18n bundle）；機器翻譯頁的翻譯列加「幫忙校閱」入口。
+  - 後台 `/admin/volunteers/`：逐段比對、AI 回譯、核可＝`/current` 讀現行內容 → `applyFinal` → `/submit`（四眼原則不變）、名冊、匯出貢獻 CSV。
+  - 閘道 `POST /api/gateway/ai/back-translate`（ai-assist.mjs，示範模式不呼叫模型）。
+- **為什麼這樣比較好**：
+  - 存「事件」不存「分數」：回饋方式未定，日後改公式（`SCORE_VERSION`）就能把過去全部重算。
+  - 切段與寫回共用 `segmentsFor`，原樣寫回＝不變（測試逐一驗證），同事核可時不會意外改到沒校閱的欄位。
+  - 寫回時記 `languages.<lang>.sourceHash`，中文之後再改，既有治理規則 R5 自動把譯文標成待複核；不另造一套過期機制。
+  - 志工不碰 Git、不用 AD；譯文進網站一律經同事核可與寫入閘道送審，單一惡意志工無法讓內容上線。
+- **限制**：志工帳號與志工服務 API 只有契約草案（docs/volunteer-translation.md §7）；示範站的注意力檢查在瀏覽器產生，正式版必須放伺服器。
+- 文件：docs/volunteer-translation.md、guide-staff §68。測試：`tests/round112-volunteer.test.mjs`。

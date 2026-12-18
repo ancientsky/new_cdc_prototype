@@ -67,6 +67,7 @@ export const NAV = [
   { key: 'ai-status', href: '/admin/ai-status/', label: 'AI 開關' },
   { key: 'reports', href: '/admin/reports/', label: '回報' },
   { key: 'newsletter', href: '/admin/newsletter/', label: '電子報名單' }, // 第一百零七輪（docs/deploy.md §11.6）
+  { key: 'volunteers', href: '/admin/volunteers/', label: '志工校閱' }, // 第一百一十二輪（docs/volunteer-translation.md）
   { key: 'audit', href: '/admin/audit/', label: '稽核紀錄' }, // 第九十二輪（SEC-20，docs/admin-governance.md）
   { key: 'ask-log', href: '/admin/ask-log/', label: '查詢紀錄' }, // 第四十一輪：智慧問答哪些問題答不出來（docs/ask-log.md）
   { key: 'eval', href: '/admin/eval/', label: '評估' },
