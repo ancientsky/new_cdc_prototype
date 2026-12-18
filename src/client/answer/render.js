@@ -310,7 +310,7 @@ export function traditionalList(list, title = L('listH')) {
 
 /** 共用互動：引用編號浮層（一次一張）、複製、引用本頁、回報表單 */
 export function wireInteractions(container, getResult) {
-  container.addEventListener('click', async (e) => {
+  container.addEventListener('click', (e) => {
     const btn = e.target.closest('.c-cite');
     if (btn) {
       const pop = document.getElementById(btn.getAttribute('aria-controls'));
@@ -320,11 +320,13 @@ export function wireInteractions(container, getResult) {
       return;
     }
     const cp = e.target.closest('[data-copy-text]');
-    if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copyText); } catch { /* ignore */ } flash(cp, L('copied')); return; }
+    // 第一百零九輪（#254）：[data-copy-text] 由 ui.js 的 CDC.copy 處理（成功才說已複製、失敗給可選取的文字、role=status）；這裡不再重複複製
+    if (cp) return;
     const ci = e.target.closest('[data-answer-cite]');
     if (ci) {
       const src = getResult()?.sources?.find((s) => s.id === ci.dataset.answerCite);
-      if (src) { try { await navigator.clipboard.writeText(apaCitation(src)); } catch { /* ignore */ } flash(ci, L('cited')); }
+      // 第一百零九輪（#254）：CDC.copy（ui.js → copy.js）成功才說已複製，失敗給可選取的文字，結果寫在 role=status
+      if (src) window.CDC?.copy?.(ci, apaCitation(src), { ok: L('cited') });
     }
   });
   container.addEventListener('keydown', (e) => {
@@ -360,7 +362,6 @@ export function wireInteractions(container, getResult) {
   }
 }
 
-function flash(el, text) { const old = el.textContent; el.textContent = text; setTimeout(() => { el.textContent = old; }, 1600); }
 
 /** answer.css 若尚未被頁面引入就補上 */
 export function ensureStyles() {

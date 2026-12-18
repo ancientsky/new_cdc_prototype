@@ -36,6 +36,7 @@ export function render(ctx) {
     <fieldset class="adm-fieldset"><legend>角色（可複選）</legend><div class="adm-pills">${ROLE_ORDER.map((r) => html`<label class="adm-pill"><input type="checkbox" name="role" value="${r}" ${r === 'editor' ? 'checked' : ''}><span>${ROLES[r].label}</span></label>`)}</div>
     <ul class="adm-login__roledesc">${ROLE_ORDER.map((r) => html`<li><strong>${ROLES[r].label}</strong>：${ROLES[r].desc}</li>`)}</ul></fieldset>
     <p class="adm-login__actions"><button type="submit" class="adm-btn adm-btn--ghost">以此身分進入（模擬）</button></p>
+    <p class="adm-red" id="lg-manual-err" role="alert" hidden>至少勾選一個角色。</p>
   </form>
 </section>
 <section class="adm-card" aria-labelledby="lg-rules"><h2 id="lg-rules">誰能進哪些頁</h2>

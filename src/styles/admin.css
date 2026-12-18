@@ -16,7 +16,7 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-nav a[aria-current="page"] { background: var(--green-900); border-bottom-color: #ffbf47; font-weight: 700; }
 .adm-nav .adm-count { display: inline-block; min-width: 1.4em; padding: 0 6px; margin-left: 4px; border-radius: var(--radius-pill); background: #ffbf47; color: var(--green-900); font-size: var(--fs-xs); font-weight: 700; text-align: center; }
 .adm-demo { background: var(--alert-overdue-bg); color: var(--alert-overdue); font-size: var(--fs-xs); text-align: center; padding: 3px var(--sp-4); border-bottom: 1px solid var(--line); }
-.adm-main { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-7); }
+.adm-main { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-7); overflow-wrap: break-word; } /* 第一百零九輪：content/interactives/<slug>.json 這類不能斷的長字在 200% 字級撐出橫向捲動 */
 .adm-foot { background: var(--white); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-sm); padding: var(--sp-4) var(--sp-5); }
 .adm-foot a { color: var(--ink-2); margin-right: var(--sp-4); }
 
@@ -70,6 +70,8 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 
 /* 表單 */
 .adm-form { display: grid; gap: var(--sp-4); }
+/* 第一百零九輪：grid 子項預設 min-width:auto，裡面有寬表格、長選項的下拉選單時整張卡片被撐寬，320 px 整頁橫向捲動（院所名單、定期報告、旅遊等級）；設 0 讓寬內容在自己的捲動框內捲 */
+.adm-form > * { min-width: 0; }
 .adm-field { display: grid; gap: 4px; min-width: 0; }
 .adm-field > label, .adm-field > .adm-label, .adm-fieldset > legend { font-weight: 700; font-size: var(--fs-sm); color: var(--ink); }
 .adm-field .adm-hint { font-size: var(--fs-xs); color: var(--ink-3); }
@@ -455,7 +457,14 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 右欄黏在畫面上：表單再長，預覽與結果永遠看得到（桌機） */
 @media (min-width: 1101px) { .adm-result--sticky { position: sticky; top: var(--sp-3); max-height: calc(100vh - 2 * var(--sp-3)); overflow: auto; } }
-.adm-tabs--pane { position: sticky; top: 0; z-index: 3; background: #fff; margin: 0; padding: var(--sp-2) var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.adm-tabs--pane { margin: 0; padding: var(--sp-2) var(--sp-3) 0; border-bottom: 1px solid var(--line); background: #fff; }
+/* 第一百零九輪（ChatGPT Dot #261，WCAG 2.4.11）：右側分頁列只在「右欄自己是捲動容器」（桌機 ≥1101 px）時黏在右欄頂端，
+   並用 scroll-padding-top 讓 Tab 到的元件捲到分頁列下面（--pane-tabs-h 由 publish.js 依實際高度更新，200% 字級時分頁列會變高）。
+   窄畫面右欄排在表單下方、跟整頁一起捲：分頁列黏在視窗頂端會整個蓋住預覽裡取得焦點的「編輯型別」等按鈕，所以不黏。 */
+@media (min-width: 1101px) {
+  .adm-tabs--pane { position: sticky; top: 0; z-index: 3; }
+  .adm-result--sticky { scroll-padding-top: calc(var(--pane-tabs-h, 3.2rem) + 8px); }
+}
 .adm-tabbadge { display: inline-block; min-width: 1.4em; padding: 0 7px; margin-left: 4px; border-radius: var(--radius-pill); background: var(--green-100, #dcefe4); color: var(--green-900); font-size: var(--fs-xs); font-weight: 700; }
 .adm-tabbadge--warn { background: #ffbf47; color: #3a2a00; }
 .adm-stale { margin: var(--sp-3) var(--sp-4) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
@@ -487,8 +496,10 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-pv__ph { color: var(--ink-3); font-style: italic; }
 /* 可點的區塊：hover／鍵盤焦點顯示「可編輯」外框；左側欄位有焦點時亮起 */
 .adm-pv__blk { position: relative; border-radius: var(--radius-sm); cursor: pointer; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .12s, background .12s; }
-.adm-pv__blk:hover, .adm-pv__blk:focus-visible { outline-color: var(--green-600); background: rgba(31, 122, 85, .04); }
-.adm-pv__blk:hover::after, .adm-pv__blk:focus-visible::after { content: '✎ 編輯'; position: absolute; right: -4px; top: -14px; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--green-700); color: #fff; font-size: var(--fs-xs); font-weight: 700; line-height: 1.6; pointer-events: none; }
+.adm-pv__blk:hover, .adm-pv__blk:focus-within { outline-color: var(--green-600); background: rgba(31, 122, 85, .04); }
+/* 第一百零九輪（#260）：「編輯 X」是看得到字的原生按鈕（取代 hover 才出現的 ::after「✎ 編輯」與整塊 role=button），語音控制唸得到、鍵盤 Tab 得到 */
+.adm-pv__edit { float: right; margin: 0 0 4px var(--sp-2); min-height: 24px; padding: 0 8px; border: 1px solid var(--green-700); border-radius: var(--radius-sm); background: #fff; color: var(--green-900); font: inherit; font-size: var(--fs-xs); font-weight: 700; line-height: 1.6; cursor: pointer; }
+.adm-pv__edit:hover, .adm-pv__edit:focus-visible { background: var(--green-700); color: #fff; }
 .adm-pv__blk.is-active { outline-color: #ffbf47; background: rgba(255, 191, 71, .12); }
 .adm-pv__blk--body { padding: 2px 0; }
 /* 左側欄位被預覽點中時閃一下 */
@@ -507,6 +518,9 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 .adm-fieldset--ingroup { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: var(--sp-3); margin: 0; }
 /* 黏住的動作列：按鈕與儲存狀態永遠看得到 */
 .adm-actions--sticky { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--sp-5)); padding: var(--sp-3) var(--sp-5); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); backdrop-filter: blur(2px); align-items: center; }
+/* 第一百零九輪（#255 讓 CI 真的登入掃後台後才量到）：黏在底部的「儲存／送審」列在桌機蓋住 Tab 到的權責單位、審閱週期欄位（2.4.11）。
+   整頁捲動容器的 scroll-padding-bottom 跟著按鈕列實際高度（common.js 依 ResizeObserver 寫入 --adm-sticky-bottom）；窄畫面按鈕列不黏，變數是 0。 */
+html { scroll-padding-bottom: calc(var(--adm-sticky-bottom, 0px) + 8px); }
 .adm-actions__spacer { flex: 1 1 auto; }
 .adm-savestate { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--ink-3); }
 .adm-savestate__dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa9a2; }

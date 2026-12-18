@@ -802,6 +802,11 @@ form.addEventListener('change', (e) => {
   if (A) paintResultKeepFocus();
 });
 // 右側頁籤、重跑、Ctrl+S（TinaCMS 的 ⌘S 存檔）
+// 第一百零九輪（#261）：右欄捲動容器的 scroll-padding-top 跟著分頁列實際高度（字級放大 200% 時分頁列變高），Tab 到的元件才不會被黏性分頁列蓋住
+{
+  const tabs = $('.adm-tabs--pane'); const pane = tabs?.closest('.adm-result');
+  if (tabs && pane && typeof ResizeObserver === 'function') new ResizeObserver(() => pane.style.setProperty('--pane-tabs-h', `${tabs.offsetHeight}px`)).observe(tabs);
+}
 $('#pt-prev')?.addEventListener('click', () => paneTab('prev'));
 $('#pt-res')?.addEventListener('click', () => paneTab('res'));
 $$('.adm-tabs--pane [role="tab"]').forEach((t) => t.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const other = t.id === 'pt-prev' ? 'res' : 'prev'; paneTab(other); $(`#pt-${other}`).focus(); } }));

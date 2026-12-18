@@ -187,7 +187,10 @@ const SCRIPT = `(function(){
       });
       var b=d.querySelector('[data-copy]');
       if(b)b.addEventListener('click',function(){
-        load(d).then(function(t){return navigator.clipboard.writeText(t);}).then(function(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o;},1500);}).catch(function(){b.textContent='請改用下載';});
+        /* 第一百零九輪（#254）：按鈕名稱不變；結果寫在旁邊的 role=status（成功才說已複製） */
+        var st=b.nextElementSibling; if(!st||!st.classList.contains('c-copystatus')){st=document.createElement('span');st.className='c-copystatus';st.setAttribute('role','status');b.after(st);}
+        st.textContent='';
+        load(d).then(function(t){return navigator.clipboard.writeText(t);}).then(function(){st.textContent='已複製。';}).catch(function(){st.textContent='無法複製（瀏覽器不允許使用剪貼簿），請改用「下載 JSON」。';});
       });
     });
   });

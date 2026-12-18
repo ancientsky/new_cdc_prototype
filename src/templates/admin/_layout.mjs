@@ -38,7 +38,7 @@ ${styles.map((h) => html`<link rel="stylesheet" href="${url(h, { noLang: true })
 ${isLogin ? '' : html`<nav class="adm-nav" aria-label="後台導覽"><ul>${NAV.map((n) => html`<li><a href="${url(n.href, { noLang: true })}" ${n.key === adminKey ? raw('aria-current="page"') : ''}>${n.label}${n.count && (c[n.count] > 0 || ['review', 'due', 'todos'].includes(n.count)) ? html`<span class="adm-count" data-count="${n.count}" aria-label="${c[n.count]} 項">${c[n.count]}</span>` : ''}</a></li>`)}</ul></nav>`}
 <aside class="adm-demo" aria-label="示範說明">示範原型：此後台不連接任何正式系統；登入與所有操作只存在你的瀏覽器（localStorage），正式環境以機關 SSO 登入、一律走 Git Pull Request。</aside>
 <main id="main" class="adm-main" tabindex="-1">${raw(String(body))}</main>
-<footer class="adm-foot"><a href="${url('/', { noLang: true })}">回前台首頁</a><a href="${url('/v1/catalog.json', { noLang: true })}">目錄 API（/v1/catalog.json）</a><a href="${url('/guide/', { noLang: true })}">使用說明</a><span>建置日 ${site.today}</span></footer>
+<footer class="adm-foot"><a href="${url('/', { noLang: true })}">回前台首頁</a><a href="${url('/v1/catalog.json', { noLang: true })}">目錄 API（/v1/catalog.json）</a><a href="${url('/guide/', { noLang: true })}">使用說明</a><a href="${url('/admin/help/', { noLang: true })}">後台輔具操作說明</a><span>建置日 ${site.today}</span></footer>
 <script type="module" src="${url('/assets/js/admin/common.js', { noLang: true })}"></script>
 ${scripts.map((s) => html`<script type="module" src="${url(s, { noLang: true })}"></script>`)}
 </body>

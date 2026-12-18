@@ -417,7 +417,8 @@ export const TE_FIELD_MAP = {
   'te-pdf': { focus: '#te-pdf', within: '#te-pdf, #te-pdfurl', label: 'PDF' },
   'te-meta': { focus: '#te-owner', within: '#te-owner, #te-type, #te-dis-q, #te-dis-chips, #te-keywords, #te-keywordsen, #te-summary', label: '分類、權責單位、傳染病與關鍵字' },
 };
-const blk = (field, inner, cls = '') => `<div class="adm-pv__blk ${cls}" data-field="${field}" tabindex="0" role="button" aria-label="編輯${esc(TE_FIELD_MAP[field]?.label ?? field)}（跳到左側欄位）" title="點一下跳到「${esc(TE_FIELD_MAP[field]?.label ?? field)}」">${inner}</div>`;
+// 第一百零九輪（#260）：同 page-preview.js——區塊只是容器，鍵盤與語音控制用看得到字的原生「編輯 X」按鈕（2.5.3）
+const blk = (field, inner, cls = '') => `<div class="adm-pv__blk ${cls}" data-field="${field}"><button type="button" class="adm-pv__edit" title="跳到左側「${esc(TE_FIELD_MAP[field]?.label ?? field)}」欄位">編輯${esc(TE_FIELD_MAP[field]?.label ?? field)}</button>${inner}</div>`;
 /** 作者列預覽（與前台 authorsHtml 同一份 authorNotes 規則：上標編號、*、單位清單、通訊作者信箱） */
 export function renderAuthorsPreview(a) {
   const n = authorNotes(a);
