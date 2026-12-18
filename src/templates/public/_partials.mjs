@@ -194,9 +194,12 @@ export const isExternal = (u) => /^https?:\/\//.test(u ?? '');
 export function breadcrumb(ctx, trail) {
   const { t, url } = ctx;
   const all = [{ label: t('nav.home'), href: '/' }, ...trail];
+  // 第一百一十輪：麵包屑的「首頁」和站名 logo 一樣標 data-home-link，專業模式由 ui.js 改連專業首頁；
+  // 路徑本身已經在 /pro/ 底下（下一層就是「專業」）時不標，免得兩格連到同一頁
+  const homeMark = trail.some((c) => (c.href || '').startsWith('/pro/')) ? '' : raw(' data-home-link');
   return html`<nav class="c-breadcrumb" aria-label="${t('nav.breadcrumb')}"><ol>${all.map((c, i) => (i === all.length - 1 || !c.href
     ? html`<li aria-current="page">${c.label}</li>`
-    : html`<li><a href="${url(c.href)}">${c.label}</a></li>`))}</ol></nav>`;
+    : html`<li><a href="${url(c.href)}"${i === 0 ? homeMark : ''}>${c.label}</a></li>`))}</ol></nav>`;
 }
 export function breadcrumbLd(ctx, trail) {
   const all = [{ label: ctx.t('nav.home'), href: '/' }, ...trail];

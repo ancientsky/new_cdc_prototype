@@ -125,7 +125,7 @@ test('2.4.8：沒有麵包屑的三個內容頁（使用指南、開發者入口
     const mod = await import(`../src/templates/public/${name}.mjs`);
     const ctx = makeCtx(site, 'zh-TW', { path: p });
     const body = String(mod.render(ctx, {}));
-    assert.match(body, /<nav class="c-breadcrumb" aria-label="麵包屑"><ol><li><a href="[^"]*\/">首頁<\/a><\/li>[\s\S]*?<li aria-current="page">/, name);
+    assert.match(body, /<nav class="c-breadcrumb" aria-label="麵包屑"><ol><li><a href="[^"]*\/"[^>]*>首頁<\/a><\/li>[\s\S]*?<li aria-current="page">/, name);
     const ld = [].concat(mod.meta(ctx).jsonLd ?? []);
     assert.ok(
       ld.some((x) => x['@type'] === 'BreadcrumbList'),

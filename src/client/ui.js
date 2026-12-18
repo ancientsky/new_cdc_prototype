@@ -52,6 +52,13 @@ function applyView(v) {
   // 第六十一輪：在「研究與媒體」入口頁（第三顆鈕、無 data-view-set、伺服器已標 aria-current）時，民眾／專業鈕都不標，同一組只有一個 current
   const onOther = !!document.querySelector('a.audience__btn[aria-current="page"]:not([data-view-set])');
   qsa('a.audience__btn[data-view-set]').forEach((a) => { if (a.dataset.viewSet === v && !onOther) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  // 第一百一十輪：「回首頁」跟著目前身分走。專業模式下站名 logo 與麵包屑「首頁」改連專業首頁（同頁首「醫事與防疫人員」鈕的路徑），
+  // 否則使用者回到民眾首頁、頁籤卻仍標專業，看起來像壞掉；切回民眾就還原伺服器輸出的原連結
+  const proHome = (document.querySelector('a.audience__btn[data-view-set="pro"]')?.getAttribute('href') || '').split('?')[0];
+  qsa('a[data-home-link]').forEach((a) => {
+    if (!a.dataset.homeHref) a.dataset.homeHref = a.getAttribute('href');
+    a.setAttribute('href', v === 'pro' && proHome ? proHome : a.dataset.homeHref);
+  });
   // 專業層：來源卡預設展開
   qsa('.c-source-card').forEach((d) => { if (v === 'pro') d.open = true; else if (d.dataset.autoOpened) { d.open = false; } if (v === 'pro') d.dataset.autoOpened = '1'; else delete d.dataset.autoOpened; });
 }
