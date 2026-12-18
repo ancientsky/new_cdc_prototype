@@ -19,18 +19,6 @@ const next = safeNext();
 const note = $('#lg-next-note');
 if (note && params.get('next')) note.textContent = `登入後回到 ${next}`;
 
-// 已登入就直接進去（避免重複登入）
-const cur = getSession();
-if (cur && !sessionProblem(cur)) {
-  const name = $('#adm-who-name'); if (name) name.textContent = `${cur.name} · 已登入`;
-  const role = $('#adm-who-role'); if (role) role.textContent = `${uName(cur.unit)} · ${roleLabels(cur).join('、')}`;
-  const box = document.createElement('p'); box.className = 'adm-login__already';
-  box.innerHTML = `你已以 <strong>${esc(cur.name)}</strong> 登入。<a class="adm-btn adm-btn--ghost" href="${url(next)}">繼續到後台</a> <button type="button" class="adm-btn adm-btn--ghost" id="lg-switch">改用其他身分（先登出）</button>`;
-  $('.adm-pagehead')?.after(box);
-  $('#lg-switch')?.addEventListener('click', () => { import('./common.js').then((m) => m.logout('改用其他身分')); });
-  if (needConsent(cur)) go(cur);
-}
-
 /* 第九十二輪（BE-05）：第一次登入（或規範改版後）先同意使用規範才進後台。
  * 原生 <dialog> showModal：焦點自動留在對話框內、Esc 等同不同意；同意紀錄存本機並寫稽核，有閘道時同時送 POST /consent 寫進正式稽核。 */
 const CONSENT_KEY = 'cdc.admin.consent';
@@ -84,7 +72,10 @@ $('#lg-manual-form')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const roles = $$('input[name="role"]:checked', e.target).map((i) => i.value);
   const s = login({ name: $('#lg-name').value, unit: $('#lg-unit').value, roles, title: '示範' }, 'manual-demo');
-  if (!s) { alert('至少選一個角色'); return; }
+  // 第一百零九輪（#258）：原本用 alert()；改成表單內的錯誤訊息（role=alert）並把焦點放回第一個角色勾選框
+  const err = $('#lg-manual-err');
+  if (!s) { if (err) err.hidden = false; $('input[name="role"]', e.target)?.focus(); return; }
+  if (err) err.hidden = true;
   go(s);
 });
 
@@ -101,3 +92,18 @@ function paintAudit() {
 paintAudit();
 document.addEventListener('adm:audit', paintAudit);
 $('#lg-audit-clear')?.addEventListener('click', () => { if (confirm('清除本機稽核紀錄？（正式環境不允許使用者刪稽核）')) { store.del('cdc.admin.audit'); paintAudit(); } });
+
+// 已登入就直接進去（避免重複登入）
+// 第一百零九輪（#258）：這段原本放在檔案前面，比 needConsent／CONSENT_KEY 的宣告早執行（const 的暫時死區），
+// 已登入再開登入頁會丟「Cannot access … before initialization」，後面的表單與稽核處理器都沒註冊。
+// 現在放在所有宣告與事件註冊之後：表單、改用其他身分、稽核表都先可用，再處理既有工作階段。
+const cur = getSession();
+if (cur && !sessionProblem(cur)) {
+  const name = $('#adm-who-name'); if (name) name.textContent = `${cur.name} · 已登入`;
+  const role = $('#adm-who-role'); if (role) role.textContent = `${uName(cur.unit)} · ${roleLabels(cur).join('、')}`;
+  const box = document.createElement('p'); box.className = 'adm-login__already';
+  box.innerHTML = `你已以 <strong>${esc(cur.name)}</strong> 登入。<a class="adm-btn adm-btn--ghost" href="${url(next)}">繼續到後台</a> <button type="button" class="adm-btn adm-btn--ghost" id="lg-switch">改用其他身分（先登出）</button>`;
+  $('.adm-pagehead')?.after(box);
+  $('#lg-switch')?.addEventListener('click', () => { import('./common.js').then((m) => m.logout('改用其他身分')); });
+  if (needConsent(cur)) go(cur);
+}

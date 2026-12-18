@@ -232,3 +232,7 @@ html:not(.js) .c-tabs__panel[hidden]{display:block!important}
 /* 同輪：首頁主欄是 grid 子項，預設 min-width:auto 會被頁籤列（不換行、自己橫向捲動）的寬度撐開，320 px 與文字 200% 時整頁橫向捲動；
    設 0 讓頁籤列在欄內自己捲。放這裡而不是 components.css：後者只剩幾十位元組預算（tests/css-budget.test.mjs）。 */
 .c-home__main{min-width:0}
+/* 第一百零九輪（#254）：複製結果。按鈕名稱不變，結果寫在旁邊的 role=status 文字；失敗時多一個唯讀欄位讓人手動複製。放 base.css：後台也載、components.css 沒預算 */
+.c-copystatus{margin-left:.5em;font-size:var(--fs-sm);color:var(--ink-2)}
+.c-copystatus:empty{margin:0}
+.c-copyfield{display:block;width:100%;max-width:40em;margin-top:6px;font:inherit;font-size:var(--fs-sm);padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink)}

@@ -339,10 +339,11 @@ function init() {
     input.focus();
   });
   // 明確的分享動作：使用者按了才把（遮蔽後的）查詢放進連結並複製；網址列與瀏覽紀錄仍不含它
-  share?.addEventListener('click', async () => {
+  share?.addEventListener('click', () => {
     const q = maskPII(share.dataset.q ?? '');
     const qs = withQ(filterParams(readForm()), q);
-    try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`); share.textContent = share.dataset.done ?? share.textContent; } catch { /* 不支援剪貼簿：不做事 */ }
+    // 第一百零九輪（#254）：原本複製失敗時什麼都不說；改用 CDC.copy（成功才說已複製，失敗給可選取的網址，結果寫在 role=status，按鈕名稱不變）
+    window.CDC?.copy?.(share, `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`, { ok: share.dataset.done });
   });
   moreBtn.addEventListener('click', () => { renderMore(true).catch((e) => console.error('[search]', e)); });
   window.addEventListener('popstate', () => { const st = readUrl(); applyToForm(st); run(st); });

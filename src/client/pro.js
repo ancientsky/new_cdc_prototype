@@ -68,26 +68,17 @@ if (chips.length) {
 }
 
 // ── 複製按鈕（RSS 網址、API 網址、程式碼） ───────────────────────────
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch {
-    const ta = Object.assign(document.createElement('textarea'), { value: text });
-    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
-    ta.remove(); return ok;
-  }
-}
-function flash(btn, msg) {
-  const old = btn.dataset.label || btn.textContent;
-  btn.dataset.label = old; btn.textContent = msg;
-  clearTimeout(btn.__t); btn.__t = setTimeout(() => { btn.textContent = old; }, 1800);
-}
-document.addEventListener('click', async (e) => {
-  const copy = e.target.closest('[data-copy]');
-  if (copy) { const ok = await copyText(copy.dataset.copy); flash(copy, ok ? (copy.dataset.copied || '已複製') : '複製失敗，請手動選取'); return; }
-  const copyFrom = e.target.closest('[data-copy-from]');
-  if (copyFrom) { const src = document.querySelector(copyFrom.dataset.copyFrom); const ok = src && await copyText(src.textContent); flash(copyFrom, ok ? '已複製' : '複製失敗'); return; }
-  const cite = e.target.closest('[data-cite]');
-  if (cite) { const ok = await copyText(window.CDC.citation(cite)); flash(cite, ok ? '已複製引用格式' : '複製失敗'); }
+// 第一百零九輪（#254）：改用共用的 copy.js——成功才說已複製；失敗時說無法複製並給可選取的欄位；結果寫在 role=status，按鈕名稱不變。
+// 原本這裡的 execCommand 後備有判斷成敗，但結果只靠按鈕短暫改名（讀屏不一定念）。
+const copy = (btn, text, o) => import('./copy.js').then((m) => m.copyWithFeedback(btn, text ?? '', o));
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { copy(c, c.dataset.copy, { ok: c.dataset.copied }); return; }
+  const cf = e.target.closest('[data-copy-from]');
+  if (cf) { copy(cf, document.querySelector(cf.dataset.copyFrom)?.textContent); return; }
+  // 帶 data-cite-title 的是一般頁的「引用」按鈕，由 ui.js 處理；這裡只處理專業區自己推算欄位的引用
+  const cite = e.target.closest('[data-cite]:not([data-cite-title])');
+  if (cite) copy(cite, window.CDC.citation(cite), { ok: '已複製引用格式。' });
 });
 
 // ── 引用本頁 ─────────────────────────────────────────────────────────

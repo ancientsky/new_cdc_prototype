@@ -89,6 +89,7 @@
 .c-rep-find__row .c-btn { margin-top: 1.6rem; min-height: 44px; }
 .c-rep-find__out { margin: var(--sp-2) 0 0; font-weight: 600; }
 .c-rep-find__out:empty { display: none; }
+.c-rep-find__jump { background: none; border: 0; padding: 0; font: inherit; color: var(--green-700); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 /* 年份跳轉列 */
 .c-rep-years { padding: var(--sp-2) 0; margin: var(--sp-4) 0 var(--sp-2); border-bottom: 1px solid var(--line); }
 .c-rep-years ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }

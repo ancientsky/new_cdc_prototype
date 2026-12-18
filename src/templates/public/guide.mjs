@@ -131,7 +131,8 @@ export function render(ctx) {
     ${shot('後台儀表板：KPI 與待辦')}
     <p>後台入口：<a href="${url('/admin/', { noLang: true })}">/admin/</a> ·
       ${A('/admin/publish/', '上架')} · ${A('/admin/review/', '複核')} · ${A('/admin/due/', '審閱到期')} · ${A('/admin/todos/', '待辦')} · ${A('/admin/situation/', '疫情發布')} · ${A('/admin/ai-status/', 'AI 開關')} · ${A('/admin/reports/', '錯答回報')} · ${A('/admin/ask-log/', '查詢紀錄')} · ${A('/admin/eval/', '評估')}。
-      完整 SOP：<code>docs/guide-staff.md</code>、<code>docs/governance-model.md</code>。</p>
+      完整 SOP：<a href="https://github.com/ancientsky/new_cdc_prototype/blob/main/docs/guide-staff.md">同仁操作手冊（docs/guide-staff.md）</a>、<a href="https://github.com/ancientsky/new_cdc_prototype/blob/main/docs/governance-model.md">治理模式（docs/governance-model.md）</a>。
+      用鍵盤、放大文字、讀屏操作後台，以及登入與代表任務的逐步說明：<a href="${url('/admin/help/', { noLang: true })}">後台輔具操作說明</a>。</p>
   </section>
   </div>
 </div>`;

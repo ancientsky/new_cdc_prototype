@@ -21,9 +21,13 @@ export const FIELD_MAP = {
   'f-id': { focus: '#f-id', within: '#f-id', label: '內容 ID' },
 };
 
+/** 預覽區塊上的原生「編輯 X」按鈕（第一百零九輪，ChatGPT Dot #260、#261；ARCHITECTURE §109）。
+ *  原本整個區塊是 role=button＋aria-label「編輯型別（跳到左側欄位）」：看得到的字（首頁 › 常見問答…）不在名稱裡（2.5.3，語音控制叫不到），
+ *  內文區塊裡還有連結（按鈕裡不能有互動元件）。現在區塊只是容器（滑鼠點哪裡都照樣跳），鍵盤與語音控制用這顆看得到字的按鈕。 */
+export const editBtn = (label) => `<button type="button" class="adm-pv__edit" title="跳到左側「${esc(label)}」欄位">編輯${esc(label)}</button>`;
 const blk = (field, inner, { cls = '', tag = 'div' } = {}) => {
   const label = FIELD_MAP[field]?.label ?? field;
-  return `<${tag} class="adm-pv__blk ${cls}" data-field="${esc(field)}" tabindex="0" role="button" aria-label="編輯${esc(label)}（跳到左側欄位）" title="點一下跳到「${esc(label)}」">${inner}</${tag}>`;
+  return `<${tag} class="adm-pv__blk ${cls}" data-field="${esc(field)}">${editBtn(label)}${inner}</${tag}>`;
 };
 const ph = (t) => `<span class="adm-pv__ph">${esc(t)}</span>`;
 const lines = (s) => String(s ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -131,7 +135,6 @@ export function initPagePreview(opts) {
   }
 
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-field]'); if (!b || e.target.closest('a')) return; e.preventDefault(); focusField(b.dataset.field); });
-  root.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-field]')) { e.preventDefault(); focusField(e.target.dataset.field); } });
 
   // 反向：游標在哪個欄位，預覽對應區塊亮起
   function fieldOf(el) {

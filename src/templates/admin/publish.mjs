@@ -12,9 +12,11 @@ const WHO = ['民眾', '醫療院所', '研究者', '地方衛生局', '學校�
 const LABS = [['cdc-lab', '疾管署實驗室'], ['certified-lab', '認可檢驗機構'], ['hospital-lab', '醫院檢驗室'], ['regional-lab', '區管中心實驗室']];
 const TASKS = [['symptoms', '有症狀怎麼辦'], ['vaccines', '疫苗與預防接種'], ['travel', '出國與入境'], ['situation', '現在的疫情'], ['rumor', '謠言查證'], ['data', '開放資料與統計']];
 
+// 第一百零九輪（ChatGPT Dot #260，WCAG 2.5.3）：可存取名稱要「以看得到的字開頭」，語音控制使用者說「按 H2」「按 1. 清單」才叫得到；
+// 原本名稱是「標題 2」「編號清單」，與按鈕上的 H2、1. 清單 不相符（axe label-content-name-mismatch）。說明放在可見字後面。
 const TOOLS = [
-  ['h2', 'H2', '標題 2'], ['h3', 'H3', '標題 3'], ['bold', '<b>B</b>', '粗體（Ctrl+B）'], ['italic', '<i>I</i>', '斜體（Ctrl+I）'],
-  ['ul', '• 清單', '項目清單'], ['ol', '1. 清單', '編號清單'], ['link', '連結', '連結（Ctrl+K）'], ['table', '表格', '插入表格 3×3'],
+  ['h2', 'H2', 'H2 標題 2'], ['h3', 'H3', 'H3 標題 3'], ['bold', '<b>B</b>', '粗體（Ctrl+B）'], ['italic', '<i>I</i>', '斜體（Ctrl+I）'],
+  ['ul', '• 清單', '• 清單（項目符號）'], ['ol', '1. 清單', '1. 清單（編號）'], ['link', '連結', '連結（Ctrl+K）'], ['table', '表格', '插入表格 3×3'],
   ['image', '圖片', '插入圖片'], ['quote', '引用', '引用'], ['hr', '—', '分隔線'], ['undo', '復原', '復原'],
 ];
 // 檔案資產上限：優先用 site.config.assets（Y1 擁有），沒有就用 §16.1 預設。client 端另可被 window.CDC_ASSETS_LIMITS 覆寫。

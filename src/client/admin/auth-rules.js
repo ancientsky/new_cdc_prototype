@@ -33,8 +33,8 @@ export const PAGE_RULES = {
   // 第一百零七輪：電子報名單（個資）只給公關室總編輯與資訊室平台管理；匯出完整信箱只有平台管理（newsletter-admin-rules.js）
   newsletter: ['chief-editor', 'platform'],
 };
-/** 不需登入的後台頁 */
-export const PUBLIC_ADMIN_PAGES = ['login'];
+/** 不需登入的後台頁（第一百零九輪 #262：輔具操作說明 help 也不用登入，登入頁就連得到） */
+export const PUBLIC_ADMIN_PAGES = ['login', 'help'];
 
 /** 示範帳號（姓名一律遮罩，依 docs/careers-privacy.md 的慣例；正式環境由 SSO 帶入真名與員工編號） */
 export const DEMO_ACCOUNTS = [

@@ -18,7 +18,7 @@
 //   cdc.reports             前台回報（唯讀）
 //   （sessionStorage）cdc.llmKey  BYOK（唯讀；有才會呼叫 LLM 多語初稿；第二十三輪起只在本分頁，關閉即清除）
 
-import { sessionProblem, canAccess, canCrossUnit, roleLabels, auditEntry, makeSession } from './auth-rules.js';
+import { sessionProblem, canAccess, canCrossUnit, roleLabels, auditEntry, makeSession, PUBLIC_ADMIN_PAGES } from './auth-rules.js';
 
 const root = document.documentElement;
 export const base = (window.CDC && window.CDC.base) ?? root.dataset.base ?? '';
@@ -93,7 +93,7 @@ export function logout(reason = '使用者登出') {
 }
 /** 進頁檢查：回傳 true 表示可以繼續載入這頁的腳本 */
 function gate() {
-  if (PAGE_KEY === 'login') return true;
+  if (PUBLIC_ADMIN_PAGES.includes(PAGE_KEY)) return true;
   const s = getSession();
   const problem = sessionProblem(s);
   if (problem) {
@@ -138,7 +138,7 @@ export const gateOk = gate();
 restrictUnits();
 function paintWho() {
   const s = getSession();
-  if (whoName) whoName.textContent = s ? `${s.name}${s.title ? ` · ${s.title}` : ''}` : (PAGE_KEY === 'login' ? '尚未登入' : (getUnit() === 'all' ? '全部單位 · 資料治理幕僚' : `${unitLabel()} · 承辦人`));
+  if (whoName) whoName.textContent = s ? `${s.name}${s.title ? ` · ${s.title}` : ''}` : (PUBLIC_ADMIN_PAGES.includes(PAGE_KEY) ? '尚未登入' : (getUnit() === 'all' ? '全部單位 · 資料治理幕僚' : `${unitLabel()} · 承辦人`));
   if (whoRole) whoRole.textContent = s ? `${unitLabel(s.unit)} · ${roleLabels(s).join('、')}${getUnit() !== s.unit ? `（視角：${unitLabel()}）` : ''}` : '';
 }
 paintWho();
@@ -160,6 +160,37 @@ export function followUnit(select, cb) {
   select.addEventListener('change', () => cb?.());
 }
 
+// 第一百零九輪（#255 後量到的 2.4.11）：底部黏性按鈕列的實際高度 → html 的 scroll-padding-bottom（admin.css），Tab 到的欄位不會被它蓋住。
+// 按鈕列在窄畫面不黏（position: static），那時寫 0。
+{
+  const bar = document.querySelector('.adm-actions--sticky');
+  const set = () => document.documentElement.style.setProperty('--adm-sticky-bottom', bar && getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px');
+  if (bar && typeof ResizeObserver === 'function') { new ResizeObserver(set).observe(bar); addEventListener('resize', set); }
+}
+
+// 第一百零九輪（#259、#255）：後台的寬表格捲動框。
+//  1. JS 畫出來、沒帶 role/tabindex 的 .adm-tablewrap（評估、徵才差異、上架多語表…）補成「具名、可用 Tab 聚焦、方向鍵捲動」的區域（2.1.1）；
+//  2. 模板裡一律寫「表格，可捲動」的同名區域（同頁多個 ⇒ axe landmark-unique）改用表格標題或所在區塊的標題命名，讀屏的地標清單分得出來。
+const TW_GENERIC = '表格，可捲動';
+function nameTableWraps(root = document) {
+  const used = new Map();
+  for (const w of /** @type {HTMLElement[]} */ ([...root.querySelectorAll('.adm-tablewrap')])) {
+    if (!w.hasAttribute('tabindex')) w.tabIndex = 0;
+    if (!w.getAttribute('role')) w.setAttribute('role', 'region');
+    let label = w.getAttribute('aria-label') || '';
+    if (!label || label === TW_GENERIC) {
+      const cap = w.querySelector('caption')?.textContent?.trim();
+      const head = w.closest('section, [data-group], .adm-card')?.querySelector('h2, h3')?.textContent?.trim();
+      label = `${(cap || head || '表格').replace(/\s+/g, ' ').slice(0, 40)}（表格，可捲動）`;
+    }
+    const n = (used.get(label) ?? 0) + 1; used.set(label, n);
+    w.setAttribute('aria-label', n > 1 ? `${label} ${n}` : label);
+  }
+}
+nameTableWraps();
+new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n instanceof Element && (n.matches('.adm-tablewrap') || n.querySelector('.adm-tablewrap'))))) nameTableWraps(); })
+  .observe(document.body, { childList: true, subtree: true });
+
 // ---------- 小工具 ----------
 export function downloadText(filename, text, mime = 'application/json') {
   const blob = new Blob([text], { type: `${mime};charset=utf-8` });
@@ -167,14 +198,11 @@ export function downloadText(filename, text, mime = 'application/json') {
   a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 }
+/** 第一百零九輪（#254）：改用共用 copy.js——有按鈕時結果寫在按鈕旁的 role=status（看得到、讀屏會念），按鈕名稱不變；
+ *  失敗時給可選取的欄位。沒有按鈕（程式內部呼叫）就只回傳成敗。 */
 export async function copyText(text, btn) {
-  let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch {
-    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-    try { ok = document.execCommand('copy'); } catch { ok = false; } ta.remove();
-  }
-  if (btn) { const old = btn.dataset.label ?? btn.textContent; btn.dataset.label = old; btn.textContent = ok ? '已複製' : '複製失敗，請手動選取'; setTimeout(() => { btn.textContent = old; }, 1600); }
-  return ok;
+  const m = await import('../copy.js');
+  return btn ? m.copyWithFeedback(btn, text) : m.writeClipboard(text);
 }
 /** 第七十三輪：CSV 公式注入防護（OWASP）——文字儲存格以 = + - @ 或 tab、CR 開頭時前面加單引號，Excel 才不會當公式執行（數字不動） */
 export const csvSafe = (v) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v);

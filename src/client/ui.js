@@ -154,19 +154,14 @@ document.addEventListener('click', (e) => {
   store.set('cdc.subscriptions', s);
   refreshSubs();
 });
-document.addEventListener('click', async (e) => {
+/* 第一百零九輪（#254）：複製一律走 copy.js（成功才說已複製、失敗給可選取的文字、結果用 role=status 念出、按鈕名稱不變）。
+ * 動態 import：只有按下複製才下載，不計入各頁立即載入的 JS 預算。答案頁、全文搜尋也用 CDC.copy。 */
+CDC.copy = async (btn, text, o) => (await import('./copy.js')).copyWithFeedback(btn, text, o);
+document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-cite]');
-  if (!b) return;
-  const text = `${b.dataset.citeTitle}. ${b.dataset.citeOwner}. ${T('prov.reviewed')} ${b.dataset.citeReviewed}. ${location.origin}${location.pathname}`;
-  try { await navigator.clipboard.writeText(text); } catch { /* 無剪貼簿權限時略過 */ }
-  const old = b.textContent; b.textContent = T('pro.cited'); setTimeout(() => { b.textContent = old; }, 1800);
-});
-document.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-copy-target]');
-  if (!b) return;
-  const el = document.getElementById(b.dataset.copyTarget);
-  try { await navigator.clipboard.writeText(el?.innerText ?? ''); } catch { /* ignore */ }
-  const old = b.textContent; b.textContent = b.dataset.done || T('copied'); setTimeout(() => { b.textContent = old; }, 1800);
+  if (b) { CDC.copy(b, `${b.dataset.citeTitle}. ${b.dataset.citeOwner}. ${T('prov.reviewed')} ${b.dataset.citeReviewed}. ${location.origin}${location.pathname}`, { ok: T('pro.cited') }); return; }
+  const c = e.target.closest('[data-copy-target]');
+  if (c) CDC.copy(c, document.getElementById(c.dataset.copyTarget)?.innerText ?? '', { ok: c.dataset.done || T('copied') });
 });
 
 /* ───────── 語言切換保留目前路徑（含 ?q= 與 #hash）；填入 ?q= ───────── */
@@ -441,16 +436,10 @@ CDC.refresh = () => { refreshHelpful(); refreshSubs(); applyView(root.dataset.vi
 
 /* ═════════ 第二輪：影音播放器、逐字稿、複製、勾選清單、署長信箱 ═════════ */
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-async function copyText(text, btn) {
-  try { await navigator.clipboard.writeText(text); } catch {
-    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
-    try { document.execCommand('copy'); } catch { /* ignore */ } ta.remove();
-  }
-  if (btn) { const old = btn.textContent; btn.textContent = btn.dataset.done || T('copied'); setTimeout(() => { btn.textContent = old; }, 1800); }
-}
+// 第一百零九輪（#254）：[data-copy-text]（答案頁「複製」等）也走 CDC.copy；答案頁 render.js 原本另外處理同一個按鈕（按一下複製兩次），已移除
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-copy-text]');
-  if (b) copyText(b.dataset.copyText, b);
+  if (b) CDC.copy(b, b.dataset.copyText, { ok: b.dataset.done || T('copied') });
 });
 /* 第二十九輪：疫情報導文章頁「列印／另存 PDF」——沒有單篇 PDF 時，列印樣式就是乾淨的文章版面，瀏覽器「另存為 PDF」即可 */
 document.addEventListener('click', (e) => { if (e.target.closest('[data-print]')) window.print(); });

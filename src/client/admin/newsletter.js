@@ -127,8 +127,10 @@ async function loadList() {
   }
 }
 
-function openSuppress(r) {
-  selected = r;
+/** 第一百零九輪（#259）：記住是哪一列的「停寄」開的，取消後焦點回那顆按鈕（不在了就回名單標題） */
+let opener = /** @type {HTMLElement|null} */ (null);
+function openSuppress(r, from = null) {
+  selected = r; opener = from;
   /** @type {HTMLInputElement} */ ($('#nl-sup-id')).value = r.id;
   $('#nl-sup-who').textContent = r.email;
   $('#nl-sup-msg').textContent = '';
@@ -137,6 +139,12 @@ function openSuppress(r) {
   $('#nl-sup-h').focus();
 }
 function closeSuppress() { selected = null; $('#nl-suppress').hidden = true; }
+function cancelSuppress() {
+  closeSuppress();
+  const back = opener?.isConnected ? opener : $('#nl-list-h');
+  opener = null;
+  back?.focus();
+}
 
 function setExport(can) {
   for (const b of document.querySelectorAll('#nl-exp-form button')) /** @type {HTMLButtonElement} */ (b).disabled = !can;
@@ -155,9 +163,10 @@ $('#nl-pager').addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => {
   const b = /** @type {HTMLElement} */ (e.target).closest('[data-suppress]');
-  if (b) openSuppress(JSON.parse(b.getAttribute('data-suppress') ?? '{}'));
+  if (b) openSuppress(JSON.parse(b.getAttribute('data-suppress') ?? '{}'), b);
 });
-$('#nl-sup-cancel').addEventListener('click', closeSuppress);
+$('#nl-sup-cancel').addEventListener('click', cancelSuppress);
+$('#nl-suppress').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); cancelSuppress(); } });
 
 $('#nl-lookup-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -166,7 +175,8 @@ $('#nl-lookup-form').addEventListener('submit', async (e) => {
   if (!r.ok) { out.append(el('p', { class: 'adm-box adm-box--err', text: errorText(r) })); return; }
   if (!r.data.found) { out.append(el('p', { class: 'adm-box adm-box--note', text: '查無這個信箱的訂閱或申請紀錄。若對方說有訂閱卻查不到，可能是 7 天內沒點確認信（申請已自動刪除），請對方重新訂閱。' })); return; }
   const row = r.data.row;
-  out.append(el('div', { class: 'adm-tablewrap' }, el('table', { class: 'adm-table' },
+  // 第一百零九輪（ChatGPT Dot #259）：寬表格在 390 px 會橫向捲動；容器比照下方名單表——具名區域、可用 Tab 聚焦後以左右鍵捲動
+  out.append(el('div', { class: 'adm-tablewrap', role: 'region', tabindex: '0', 'aria-label': '查詢結果，可左右捲動' }, el('table', { class: 'adm-table' },
     el('caption', { class: 'sr-only', text: '查詢結果' }),
     el('thead', {}, el('tr', {}, ...['信箱（遮罩）', '狀態', '主題', '頻率／語言', '時間', '處理'].map((h) => el('th', { scope: 'col', text: h })))),
     el('tbody', {}, el('tr', {}, ...rowCells(row))))));
@@ -183,7 +193,7 @@ $('#nl-sup-form').addEventListener('submit', async (e) => {
   const r = await be.suppress({ id: selected.id, reason, note });
   if (!r.ok) { $('#nl-sup-msg').textContent = errorText(r); return; }
   const who = selected.email;
-  closeSuppress();
+  closeSuppress(); opener = null;
   await loadSummary();
   await loadList();
   $('#nl-count').textContent = `${r.data.already ? `${who} 原本就已退訂，沒有變更。` : `已停寄 ${who}。`}${$('#nl-count').textContent}`;
