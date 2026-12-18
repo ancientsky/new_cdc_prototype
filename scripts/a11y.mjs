@@ -50,6 +50,7 @@ export const PAGES = [
   '/admin/audit/', '/admin/due/', '/admin/login/', '/admin/newsletter/', // 第九十二輪：稽核查詢、審閱到期批次列、登入（同意規範對話框平常關著）；第一百零七輪：電子報名單
   '/developers/', '/transparency/', // 第九十八輪（#207）：寬表格的捲動容器要能用鍵盤聚焦（scrollable-region-focusable）；/developers/ 320 px 曾橫向溢出 5 px
   '/policy/privacy/', // 第九十九輪（#206 驗收回歸）：「本機儲存一覽」5 欄表格在 320 px 溢出 47 px；Markdown 表格一律包可捲動容器（markdown.mjs tableWrap）
+  '/volunteer/', '/vi/volunteer/', '/admin/volunteers/', // 第一百一十三輪：母語志工校閱（任務清單是動態產生的；越南文頁的操作區標 lang="en"）、後台確認頁
   '/about/leadership/', // 第七十五輪：焦點走查在這頁量到手機 tabbar 完全蓋住「署長信箱」連結（docs/a11y.md 第 12 節）
 ];
 /**
@@ -72,6 +73,7 @@ export const ADMIN_TASKS = {
   '/admin/audit/': { as: 'demo-006', ready: '#au-reset', task: '稽核查詢（近 30 天全部）', act: 'audit', deny: 'demo-001' },
   '/admin/due/': { as: 'demo-001', ready: '[data-group]', task: '審閱到期' },
   '/admin/newsletter/': { as: 'demo-004', ready: '#nl-lookup-form', task: '電子報（合成訂閱、查詢單一信箱，出現寬表）', act: 'newsletter', deny: 'demo-001' },
+  '/admin/volunteers/': { as: 'demo-002', ready: '#vol-queue', task: '志工校閱（待確認清單、志工名冊）' }, // 第一百一十三輪
   '/admin/help/': { public: true, ready: '#hp-tasks', task: '後台輔具操作說明（不用登入）' },
 };
 /** 走查報表要分開列：登入頁、已確認進入的功能頁、還沒有自動化的部分 */

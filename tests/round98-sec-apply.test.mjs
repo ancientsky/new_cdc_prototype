@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const rnd = (n) => crypto.randomBytes(n);
 
-// 第一百一十三輪（ARCHITECTURE §113）：下一條測試用亂數案號，偶爾抽到 0、Z 相鄰而失敗（Luhn mod 32 抓不到 0↔Z 對調）。
+// 第一百一十四輪（ARCHITECTURE §114）：下一條測試用亂數案號，偶爾抽到 0、Z 相鄰而失敗（Luhn mod 32 抓不到 0↔Z 對調）。
 // 這裡用固定案號窮舉所有字對，確定盲點「只有」0↔Z，不靠亂數運氣。
 test('#196 案號檢查碼：相鄰對調只有 0↔Z 抓不到（Luhn mod N 已知盲點），其他 32×31 種字對全部抓到', () => {
   const missed = new Set();

@@ -12,6 +12,7 @@
 //   POST /api/gateway/ai/youtube-captions  { youtubeId }                         → { format:'vtt', text, track:{ language, kind, name } }
 //   POST /api/gateway/ai/transcribe        { audio(base64 WAV), offsetSec?, title?, terms?[] } → { segments:[{start,end,text}], provider }
 //   POST /api/gateway/ai/summarize         { title, transcript }                  → { summary, keyPoints[], provider, model }
+//   POST /api/gateway/ai/back-translate    { lang, segments:[{key,source,text}] } → { items:[{key, backTranslation, differences[]}], provider, model }（第一百一十三輪：志工譯文回譯給權責單位看）
 //   POST /api/gateway/ai/alt-text          { image(base64), mime, title?, caption?, fileName?, bodyExcerpt? } → { kind, alt, textInImage, longDescription, provider, model }
 //
 // 服務（環境變數；沒設＝off，本機開發身分 dev 時預設 mock，讓整條流程不接外部服務也能示範）：
@@ -23,6 +24,7 @@ import {
   ALT_SYSTEM_PROMPT, ALT_SCHEMA, altContextText, cleanAltText, SUMMARY_SYSTEM_PROMPT, SUMMARY_SCHEMA, summaryUserText,
   guardSummary, summarizeTranscript, asrPrompt,
 } from '../../../src/client/admin/media-assist-core.js';
+import { BACK_SYSTEM_PROMPT, BACK_SCHEMA, BACK_MAX_SEGMENTS, VOL_LANGS, backUserText, cleanBack } from '../../../src/client/volunteer-rules.js';
 
 export const AI_MAX_BODY = 16 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 12 * 1024 * 1024; // 5 分鐘 16 kHz 單聲道 WAV ≈ 9.6 MB
@@ -207,6 +209,18 @@ export function createAiAssist(cfg, deps = {}) {
     return { kind: ['informative', 'complex', 'decorative'].includes(json?.kind) ? json.kind : 'informative', alt: c.alt, warnings: c.warnings, textInImage: String(json?.textInImage ?? '').slice(0, 300), longDescription: String(json?.longDescription ?? '').slice(0, 1500), provider: 'llm', model };
   }
 
+  // 第一百一十三輪：志工譯文回譯成中文並列出意思差異（docs/volunteer-translation.md §6）
+  async function backTranslate(body) {
+    const lang = str(body.lang, 5);
+    if (!VOL_LANGS.includes(lang)) throw new AiAssistError(400, 'bad_lang', '語言不對');
+    const segs = Array.isArray(body.segments) ? body.segments.slice(0, BACK_MAX_SEGMENTS).map((s) => ({ key: str(s?.key, 120), source: typeof s?.source === 'string' ? s.source.slice(0, 4000) : null, text: str(s?.text, 4000) })).filter((s) => s.key && s.text) : [];
+    if (!segs.length) throw new AiAssistError(400, 'no_segments', '沒有要回譯的段落');
+    if (cfg.llm.mode === 'mock') return { items: segs.map((s) => ({ key: s.key, backTranslation: '', differences: [] })), provider: 'mock', model: '', note: '示範模式：未接模型，沒有回譯（正式環境由機關的模型服務產生）' };
+    need('llm', '譯文回譯');
+    const { json, model } = await callLlm({ system: BACK_SYSTEM_PROMPT, user: backUserText({ lang, segments: segs }), schema: BACK_SCHEMA, maxTokens: 4000 });
+    return { items: cleanBack(json, segs.map((s) => s.key)), provider: 'llm', model };
+  }
+
   /**
    * 路由：sub 是 /ai/ 之後的路徑。回傳 null ＝ 不是 AI 端點。
    * @returns {Promise<any> | null}
@@ -230,6 +244,7 @@ export function createAiAssist(cfg, deps = {}) {
     if (sub === '/ai/transcribe') return go('transcribe', transcribe, size(body?.audio));
     if (sub === '/ai/summarize') return go('summarize', summarize, typeof body?.transcript === 'string' ? body.transcript.length : 0);
     if (sub === '/ai/alt-text') return go('alt-text', altText, size(body?.image));
+    if (sub === '/ai/back-translate') return go('back-translate', backTranslate, Array.isArray(body?.segments) ? body.segments.length : 0);
     return null;
   }
 
