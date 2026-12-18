@@ -4,22 +4,18 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-17T12:10:09.901Z",
-    "count": 6,
-    "listed": 6,
+    "fetchedAt": "2026-12-18T04:58:45.440Z",
+    "count": 8,
+    "listed": 8,
     "lastLiveAttempt": {
-      "at": "2026-12-17T12:10:09.901Z",
+      "at": "2026-12-18T04:58:45.440Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
       "added": [
-        "LA115032",
-        "HP115057",
-        "CY115047",
-        "YJ115097",
-        "CY115046",
-        "LA115041"
+        "YJ115090",
+        "YJ115084"
       ],
       "updated": [],
       "pruned": []
@@ -28,6 +24,175 @@
     "note": "每日由 scripts/fetch-data.mjs 重抓；建置時與 content/tenders/ 依案號合併（docs/tender-sync.md）。"
   },
   "data": [
+    {
+      "id": "tender.2026-12-18-yj115084",
+      "type": "tender",
+      "title": "116年資訊設備原廠維護暨虛擬化軟體授權",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-18",
+      "reviewedAt": "2026-12-18",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "財物採購，公開招標，預算 1,603 萬元，2026 年 12 月 22 日 17:00 截止投標，12 月 23 日 11:30 開標。",
+      "keywords": [
+        "採購公告",
+        "財物採購",
+        "YJ115084"
+      ],
+      "slug": "yj115084",
+      "requestingUnit": "unit.secretariat",
+      "tenderNo": "YJ115084",
+      "method": "公開招標",
+      "awardRule": "最低標",
+      "budgetNtd": 16030000,
+      "category": "財物",
+      "announcedAt": "2026-12-18",
+      "deadlineAt": "2026-12-22",
+      "openingAt": "2026-12-23",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzI0MTA%3D",
+      "contractPeriod": "完成交貨之期限：116年1月31日；另廠商應於需求說明書標示之期間內履行各採購標的之供應。",
+      "contact": "疾管署秘書室：(02)23959825#3612/3786",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/a5bab9c6-5163-40fc-8a74-1d9129f99ecd.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-18T04:58:45.440Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/a5bab9c6-5163-40fc-8a74-1d9129f99ecd.pdf",
+        "pkPmsMain": "NzE0MzI0MTA=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第二次及以後公開招標",
+        "subject": "財物類 452 - 計算機及其零件與配件",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "11:30",
+        "openingPlace": "100008臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "是，且提供廠商線上繳納押標金",
+        "depositRequired": true,
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100008臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "對於本案如有疑問，如屬實質部分（有關採購標的），請洽本署資訊室，○小姐，電話02-2395-9825#3612；如屬採購程序部分，請洽本署秘書室，○小姐，電話02-2395-9825 #3786。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-18-yj115090",
+      "type": "tender",
+      "title": "116年度傳染病通報與資料倉儲資料庫系統主機軟體版本更新及線上資訊專業服務",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-18",
+      "reviewedAt": "2026-12-18",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，公開招標，預算 775.4 萬元，2026 年 12 月 22 日 17:00 截止投標，12 月 23 日 11:00 開標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "YJ115090"
+      ],
+      "slug": "yj115090",
+      "requestingUnit": "unit.secretariat",
+      "tenderNo": "YJ115090",
+      "method": "公開招標",
+      "awardRule": "最低標",
+      "budgetNtd": 7753892,
+      "category": "勞務",
+      "announcedAt": "2026-12-18",
+      "deadlineAt": "2026-12-22",
+      "openingAt": "2026-12-23",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzI0NjI%3D",
+      "contractPeriod": "廠商應於116年1月1日至116年12月31日之期間內履行採購標的之供應（如決標日逾115年12月31日，以決標日起算履約期限）。",
+      "contact": "疾管署秘書室：(02)23959825#3612/3786",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/5ad1c0dc-dde9-4fe5-89a1-9c243eb2a1c0.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-18T04:58:45.440Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/5ad1c0dc-dde9-4fe5-89a1-9c243eb2a1c0.pdf",
+        "pkPmsMain": "NzE0MzI0NjI=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第二次及以後公開招標",
+        "subject": "勞務類 844 - 資料庫服務",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "11:00",
+        "openingPlace": "100008臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "是",
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100008臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "對於本案如有疑問，如屬實質部分（有關採購標的），請洽本署資訊室，○小姐，電話02-2395-9825#3612；如屬採購程序部分，請洽本署秘書室，○小姐，電話02-2395-9825 #3786。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
     {
       "id": "tender.2026-12-17-la115032",
       "type": "tender",

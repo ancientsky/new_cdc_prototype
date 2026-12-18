@@ -1,7 +1,7 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2026-12-17T05:31:21.570Z",
+    "at": "2026-12-18T04:58:57.117Z",
     "source": "official-export",
     "by": "ci",
     "shape": "legacy",
@@ -11,10 +11,10 @@
     "received": 75,
     "accepted": 75,
     "counts": {
-      "new": 4,
+      "new": 3,
       "updated": 0,
-      "withdrawn": 4,
-      "unchanged": 71,
+      "withdrawn": 3,
+      "unchanged": 72,
       "rejected": 0,
       "upgraded": 0
     },
@@ -26,6 +26,7 @@
         "kind": "disease",
         "value": "沙門氏菌感染症",
         "ids": [
+          "85f1khcpivI1E-LhJlUVMA",
           "gKoLrmqaiQmJ6bvRkjxQbQ"
         ]
       },
@@ -60,19 +61,15 @@
     ],
     "withdrawn": [
       {
-        "id": "TZetRfKvJEnGCtctwrxt_Q",
+        "id": "ooaDXHvOqMegT-phD0sOuw",
         "reason": "missing"
       },
       {
-        "id": "Mm_4o47nYFIVHcibM_zj6A",
+        "id": "izoQQts3FH96CxC0dXsHtg",
         "reason": "missing"
       },
       {
-        "id": "tceunE4eeGCf83llk2AmDw",
-        "reason": "missing"
-      },
-      {
-        "id": "P_WEThPqO0LF-bbf9TRNFg",
+        "id": "0AAhZDbf3XFQZFJzbaCMjQ",
         "reason": "missing"
       }
     ],
@@ -80,6 +77,27 @@
     "wroteSnapshot": true
   },
   "history": [
+    {
+      "at": "2026-12-18T04:58:57.117Z",
+      "source": "official-export",
+      "producer": "現行官網 TravelEpidemic/ExportJSON",
+      "by": "ci",
+      "mode": "full",
+      "received": 75,
+      "accepted": 75,
+      "total": 75,
+      "counts": {
+        "new": 3,
+        "updated": 0,
+        "withdrawn": 3,
+        "unchanged": 72,
+        "rejected": 0,
+        "upgraded": 0
+      },
+      "unmapped": 5,
+      "held": null,
+      "wroteSnapshot": true
+    },
     {
       "at": "2026-12-17T05:31:21.570Z",
       "source": "official-export",

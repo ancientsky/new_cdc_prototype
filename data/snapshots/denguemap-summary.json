@@ -2,58 +2,58 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-17T05:31:21.341Z",
+  "fetchedAt": "2026-12-18T04:58:45.198Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-17T00:58:33Z",
+    "generatedAt": "2026-12-17T19:48:46Z",
     "latestOnset": "2026-12-14",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-17T00:58:33Z"
+        "fetchedAt": "2026-12-17T19:48:46Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-17",
+    "asOf": "2026-12-18",
     "latestOnset": "2026-12-14",
     "year": 2026,
     "ytd": {
       "local": 32,
-      "imported": 253
+      "imported": 254
     },
     "last7": {
       "local": 0,
@@ -61,10 +61,10 @@
     },
     "last14": {
       "local": 1,
-      "imported": 10
+      "imported": 11
     },
     "last30": {
-      "local": 13,
+      "local": 12,
       "imported": 24
     },
     "prevYtd": {
@@ -138,7 +138,7 @@
       },
       "67000": {
         "local": 0,
-        "imported": 19
+        "imported": 20
       },
       "68000": {
         "local": 0,
@@ -183,6 +183,11 @@
       ],
       [
         "66000140",
+        0,
+        1
+      ],
+      [
+        "67000290",
         0,
         1
       ],
@@ -253,6 +258,13 @@
         "countyEn": "Taichung City",
         "zh": "梧棲區",
         "en": "Wuqi District"
+      },
+      "67000290": {
+        "county": "67000",
+        "countyZh": "臺南市",
+        "countyEn": "Tainan City",
+        "zh": "關廟區",
+        "en": "Guanmiao District"
       },
       "68000030": {
         "county": "68000",

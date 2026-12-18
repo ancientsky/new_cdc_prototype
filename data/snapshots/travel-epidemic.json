@@ -1,19 +1,220 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-17T05:31:21.570Z",
-    "dataDate": "2026-12-16",
+    "fetchedAt": "2026-12-18T04:58:57.117Z",
+    "dataDate": "2026-12-17",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
     "count": 75,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-17T05:31:21.570Z",
+    "importedAt": "2026-12-18T04:58:57.117Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-17T08:16:55+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-17T08:16:55+08:00",
+      "expires": "2027-03-17T08:16:55+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-⼩兒⿇痺症",
+      "description": " \r\r全球⼩兒⿇痺根除倡議組織(GPEI)公布於12/2-12/8期間，WPV1 新增巴基斯坦2例；cVDPV2新增2國共3例，分別為南蘇丹2例、索⾺利亞1例；cVDPV3新增奈及利亞1例；環境樣本部分，WPV1新增巴基斯坦12件。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=6URffDcE6DxTXOe12eQFsQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "小兒麻痺症/急性無力肢體麻痺",
+      "areaDesc": "奈及利亞,巴基斯坦,索馬利亞,南蘇丹共和國",
+      "areaDesc_EN": "Nigeria,Pakistan,Somalia,South Sudan,Republic of",
+      "circle": "9.49,7.91",
+      "ISO3166": "NG,PK,SO,SS",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "小兒麻痺症/急性無力肢體麻痺",
+      "Country": "奈及利亞,巴基斯坦,索馬利亞,南蘇丹共和國",
+      "CountryEn": "Nigeria,Pakistan,Somalia,South Sudan,Republic of",
+      "ISO2": "NG",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-17",
+      "Summary": " \r\r全球⼩兒⿇痺根除倡議組織(GPEI)公布於12/2-12/8期間，WPV1 新增巴基斯坦2例；cVDPV2新增2國共3例，分別為南蘇丹2例、索⾺利亞1例；cVDPV3新增奈及利亞1例；環境樣本部分，WPV1新增巴基斯坦12件。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=6URffDcE6DxTXOe12eQFsQ",
+      "id": "6URffDcE6DxTXOe12eQFsQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "奈及利亞",
+          "countryEn": "Nigeria",
+          "iso2": "NG"
+        },
+        {
+          "country": "巴基斯坦",
+          "countryEn": "Pakistan",
+          "iso2": "PK"
+        },
+        {
+          "country": "索馬利亞",
+          "countryEn": "Somalia",
+          "iso2": "SO"
+        },
+        {
+          "country": "南蘇丹共和國",
+          "countryEn": "South Sudan",
+          "iso2": "SS"
+        }
+      ],
+      "iso2s": [
+        "NG",
+        "PK",
+        "SO",
+        "SS"
+      ],
+      "body": "全球⼩兒⿇痺根除倡議組織(GPEI)公布於12/2-12/8期間，WPV1 新增巴基斯坦2例；cVDPV2新增2國共3例，分別為南蘇丹2例、索⾺利亞1例；cVDPV3新增奈及利亞1例；環境樣本部分，WPV1新增巴基斯坦12件。",
+      "diseaseId": "disease.polio-afp",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-18T04:58:57.117Z",
+        "by": "ci",
+        "hash": "1sq00yv2j0l"
+      }
+    },
+    {
+      "sent": "2026-12-17T08:14:26+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-17T08:14:26+08:00",
+      "expires": "2027-03-17T08:14:26+08:00",
+      "senderName": "疾病管制署",
+      "headline": "波蘭-急性病毒性A型肝炎",
+      "description": "波蘭今年截⾄11/30，報告2,131確定病例(發病率每10萬⼈5.7例) ，為去年同期874例(2.34例/每10萬⼈)的2.4倍。該國於2017年曾發⽣⼀波顯著疫情，病例超過3,000例。另奧地利、捷克、匈⽛利和斯洛伐克於2025年曾報告IB亞基因型病例增加，主要集中在街友及吸毒族群，尚無法確定波蘭此次病例增加是否與奧國等疫情存在基因或流⾏病學關聯。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=hgDekwQd30lvAgOPhNRw0Q",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "急性病毒性A型肝炎",
+      "areaDesc": "奧地利,捷克,匈牙利,波蘭,斯洛伐克",
+      "areaDesc_EN": "Austria,Czech,Hungary,Poland,Slovakia",
+      "circle": "47.32,14.17",
+      "ISO3166": "AT,CZ,HU,PL,SK",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "急性病毒性A型肝炎",
+      "Country": "奧地利,捷克,匈牙利,波蘭,斯洛伐克",
+      "CountryEn": "Austria,Czech,Hungary,Poland,Slovakia",
+      "ISO2": "AT",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-17",
+      "Summary": "波蘭今年截⾄11/30，報告2,131確定病例(發病率每10萬⼈5.7例) ，為去年同期874例(2.34例/每10萬⼈)的2.4倍。該國於2017年曾發⽣⼀波顯著疫情，病例超過3,000例。另奧地利、捷克、匈⽛利和斯洛伐克於2025年曾報告IB亞基因型病例增加，主要集中在街友及吸毒族群，尚無法確定波蘭此次病例增加是否與奧國等疫情存在基因或流⾏病學關聯。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=hgDekwQd30lvAgOPhNRw0Q",
+      "id": "hgDekwQd30lvAgOPhNRw0Q",
+      "status": "published",
+      "areas": [
+        {
+          "country": "奧地利",
+          "countryEn": "Austria",
+          "iso2": "AT"
+        },
+        {
+          "country": "捷克",
+          "countryEn": "Czech",
+          "iso2": "CZ"
+        },
+        {
+          "country": "匈牙利",
+          "countryEn": "Hungary",
+          "iso2": "HU"
+        },
+        {
+          "country": "波蘭",
+          "countryEn": "Poland",
+          "iso2": "PL"
+        },
+        {
+          "country": "斯洛伐克",
+          "countryEn": "Slovakia",
+          "iso2": "SK"
+        }
+      ],
+      "iso2s": [
+        "AT",
+        "CZ",
+        "HU",
+        "PL",
+        "SK"
+      ],
+      "body": "波蘭今年截⾄11/30，報告2,131確定病例(發病率每10萬⼈5.7例) ，為去年同期874例(2.34例/每10萬⼈)的2.4倍。該國於2017年曾發⽣⼀波顯著疫情，病例超過3,000例。另奧地利、捷克、匈⽛利和斯洛伐克於2025年曾報告IB亞基因型病例增加，主要集中在街友及吸毒族群，尚無法確定波蘭此次病例增加是否與奧國等疫情存在基因或流⾏病學關聯。",
+      "diseaseId": "disease.hepatitis-a",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-18T04:58:57.117Z",
+        "by": "ci",
+        "hash": "shh2o7iy8g"
+      }
+    },
+    {
+      "sent": "2026-12-17T08:11:56+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-17T08:11:56+08:00",
+      "expires": "2027-03-17T08:11:56+08:00",
+      "senderName": "疾病管制署",
+      "headline": "美國/⽴陶宛-沙⾨⽒菌感染症",
+      "description": "  \r美國牡蠣相關之群聚事件，今年迄今累計報告37例確定病例、9 例住院，分布於16個⾏政區，其中以賓州8例為多，當局已關閉採收區。 \r⽴陶宛⾃今年7⽉下旬以來，截⾄12/7，累計報告18例確定病例，年齡介於3⾄73歲之間，其中10⼈住院，佔總病例數約60%，尚未確定感染來源。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=85f1khcpivI1E-LhJlUVMA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "沙門氏菌感染症",
+      "areaDesc": "立陶宛,美國",
+      "areaDesc_EN": "Lithuania,USA",
+      "circle": "55.17,23.77",
+      "ISO3166": "LT,US",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "沙門氏菌感染症",
+      "Country": "立陶宛,美國",
+      "CountryEn": "Lithuania,USA",
+      "ISO2": "LT",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-17",
+      "Summary": "  \r美國牡蠣相關之群聚事件，今年迄今累計報告37例確定病例、9 例住院，分布於16個⾏政區，其中以賓州8例為多，當局已關閉採收區。 \r⽴陶宛⾃今年7⽉下旬以來，截⾄12/7，累計報告18例確定病例，年齡介於3⾄73歲之間，其中10⼈住院，佔總病例數約60%，尚未確定感染來源。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=85f1khcpivI1E-LhJlUVMA",
+      "id": "85f1khcpivI1E-LhJlUVMA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "立陶宛",
+          "countryEn": "Lithuania",
+          "iso2": "LT"
+        },
+        {
+          "country": "美國",
+          "countryEn": "USA",
+          "iso2": "US"
+        }
+      ],
+      "iso2s": [
+        "LT",
+        "US"
+      ],
+      "body": "美國牡蠣相關之群聚事件，今年迄今累計報告37例確定病例、9 例住院，分布於16個⾏政區，其中以賓州8例為多，當局已關閉採收區。\n⽴陶宛⾃今年7⽉下旬以來，截⾄12/7，累計報告18例確定病例，年齡介於3⾄73歲之間，其中10⼈住院，佔總病例數約60%，尚未確定感染來源。",
+      "diseaseId": null,
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-18T04:58:57.117Z",
+        "by": "ci",
+        "hash": "200cgwrwl92"
+      }
+    },
     {
       "sent": "2026-12-16T08:02:50+08:00",
       "Source": "CDC",
@@ -4334,177 +4535,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "ugh70qecti"
-      }
-    },
-    {
-      "sent": "2026-11-17T08:27:06+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-17T08:27:06+08:00",
-      "expires": "2027-02-17T08:27:06+08:00",
-      "senderName": "疾病管制署",
-      "headline": "南蘇丹-⿈熱病",
-      "description": "南蘇丹報告1例死亡病例，為48歲男性農⺠，發病前約兩週曾前往剛果⺠主共和國(DRC)，10/24出現發燒、頭痛、疲倦、胸痛及關節痛等症狀後，29⽇於隔離病房接受治療期間出現全⾝⽪疹，並於11/1去世。個案檢體經2次伊波拉檢驗均為陰性，後經RT-PCR 確診⿈熱病。當局已偕同WHO及⾮洲CDC啟動緊急應變措施，進⾏主動病例監測、接觸者追蹤、病歷回溯及病媒蚊採樣等，同時強化與DRC跨境監測及合作。",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=ooaDXHvOqMegT-phD0sOuw",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "黃熱病",
-      "areaDesc": "剛果民主共和國,南蘇丹共和國",
-      "areaDesc_EN": "Congo,Democratic Republic of the,South Sudan,Republic of",
-      "circle": "-3.07,24.52",
-      "ISO3166": "CD,SS",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "黃熱病",
-      "Country": "剛果民主共和國,南蘇丹共和國",
-      "CountryEn": "Congo,Democratic Republic of the,South Sudan,Republic of",
-      "ISO2": "CD",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-17",
-      "Summary": "南蘇丹報告1例死亡病例，為48歲男性農⺠，發病前約兩週曾前往剛果⺠主共和國(DRC)，10/24出現發燒、頭痛、疲倦、胸痛及關節痛等症狀後，29⽇於隔離病房接受治療期間出現全⾝⽪疹，並於11/1去世。個案檢體經2次伊波拉檢驗均為陰性，後經RT-PCR 確診⿈熱病。當局已偕同WHO及⾮洲CDC啟動緊急應變措施，進⾏主動病例監測、接觸者追蹤、病歷回溯及病媒蚊採樣等，同時強化與DRC跨境監測及合作。",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=ooaDXHvOqMegT-phD0sOuw",
-      "id": "ooaDXHvOqMegT-phD0sOuw",
-      "status": "published",
-      "areas": [
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        },
-        {
-          "country": "南蘇丹共和國",
-          "countryEn": "Democratic Republic of the",
-          "iso2": "SS"
-        }
-      ],
-      "iso2s": [
-        "CD",
-        "SS"
-      ],
-      "body": "南蘇丹報告1例死亡病例，為48歲男性農⺠，發病前約兩週曾前往剛果⺠主共和國(DRC)，10/24出現發燒、頭痛、疲倦、胸痛及關節痛等症狀後，29⽇於隔離病房接受治療期間出現全⾝⽪疹，並於11/1去世。個案檢體經2次伊波拉檢驗均為陰性，後經RT-PCR 確診⿈熱病。當局已偕同WHO及⾮洲CDC啟動緊急應變措施，進⾏主動病例監測、接觸者追蹤、病歷回溯及病媒蚊採樣等，同時強化與DRC跨境監測及合作。",
-      "diseaseId": "disease.yellow-fever",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1crexb1z0qu"
-      }
-    },
-    {
-      "sent": "2026-11-17T08:22:09+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-17T08:22:09+08:00",
-      "expires": "2027-02-17T08:22:09+08:00",
-      "senderName": "疾病管制署",
-      "headline": "菲律賓/尼加拉瓜-屈公病",
-      "description": "  \r菲律賓疫情持續，⾃今年1/4⾄10/24累計報告1,553例，其中301例住院治療，較去年同期809例增加89%，迄無死亡病例(去年1例)。病例以東維薩亞斯區(Eastern Visayas)755例最多，其次為伊羅⼽斯區(Ilocos)286例及卡拉巴松區(Calbarzon)203 例。 \r加拉瓜今年截⾄11/9累計報告5,342例，⾃5/17-23出現⾸批12例病例後，疫情持續上升，10⽉份為單⽉新增病例數最⾼峰，且今年疫情為⾃2015年以來之最⾼紀錄。當局評估⾬季和氣候變遷導致疫情上升，刻正加強病媒蚊孳清等防治⼯作。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=izoQQts3FH96CxC0dXsHtg",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "屈公病",
-      "areaDesc": "尼加拉瓜,菲律賓",
-      "areaDesc_EN": "Nicaragua,Philippines",
-      "circle": "12.94,-85.01",
-      "ISO3166": "NI,PH",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "屈公病",
-      "Country": "尼加拉瓜,菲律賓",
-      "CountryEn": "Nicaragua,Philippines",
-      "ISO2": "NI",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-17",
-      "Summary": "  \r菲律賓疫情持續，⾃今年1/4⾄10/24累計報告1,553例，其中301例住院治療，較去年同期809例增加89%，迄無死亡病例(去年1例)。病例以東維薩亞斯區(Eastern Visayas)755例最多，其次為伊羅⼽斯區(Ilocos)286例及卡拉巴松區(Calbarzon)203 例。 \r加拉瓜今年截⾄11/9累計報告5,342例，⾃5/17-23出現⾸批12例病例後，疫情持續上升，10⽉份為單⽉新增病例數最⾼峰，且今年疫情為⾃2015年以來之最⾼紀錄。當局評估⾬季和氣候變遷導致疫情上升，刻正加強病媒蚊孳清等防治⼯作。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=izoQQts3FH96CxC0dXsHtg",
-      "id": "izoQQts3FH96CxC0dXsHtg",
-      "status": "published",
-      "areas": [
-        {
-          "country": "尼加拉瓜",
-          "countryEn": "Nicaragua",
-          "iso2": "NI"
-        },
-        {
-          "country": "菲律賓",
-          "countryEn": "Philippines",
-          "iso2": "PH"
-        }
-      ],
-      "iso2s": [
-        "NI",
-        "PH"
-      ],
-      "body": "菲律賓疫情持續，⾃今年1/4⾄10/24累計報告1,553例，其中301例住院治療，較去年同期809例增加89%，迄無死亡病例(去年1例)。病例以東維薩亞斯區(Eastern Visayas)755例最多，其次為伊羅⼽斯區(Ilocos)286例及卡拉巴松區(Calbarzon)203 例。\n加拉瓜今年截⾄11/9累計報告5,342例，⾃5/17-23出現⾸批12例病例後，疫情持續上升，10⽉份為單⽉新增病例數最⾼峰，且今年疫情為⾃2015年以來之最⾼紀錄。當局評估⾬季和氣候變遷導致疫情上升，刻正加強病媒蚊孳清等防治⼯作。",
-      "diseaseId": "disease.chikungunya",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1qd6i3sp3nu"
-      }
-    },
-    {
-      "sent": "2026-11-17T08:20:15+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-17T08:20:15+08:00",
-      "expires": "2027-02-17T08:20:15+08:00",
-      "senderName": "疾病管制署",
-      "headline": "哥倫⽐亞/古巴-登⾰熱",
-      "description": "  \r哥倫⽐亞今年截⾄11/10累計報告9萬8,096例及73例死亡，疫情以梅塔省(Meta)、玻利⽡爾省(Bolívar)及桑坦德省(Santander) 最為嚴峻，4種⾎清型在全國流⾏。當局已將疫苗接種範圍擴⼤⾄23個優先市鎮之9-10歲兒童，預計於2027年4⽉將接種範圍擴⼤⾄76個市鎮，並加強病媒控制及孳⽣源清除⼯作。 \r古巴今年截⾄10/31估計累計1萬5,859例，相當於推估(累計)病例數的10.6倍，4種⾎清型共同於當地流⾏，其中第2型為主要流⾏型別，近期病例增加與歷年季節性規律相符。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0AAhZDbf3XFQZFJzbaCMjQ",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "登革熱",
-      "areaDesc": "哥倫比亞,古巴",
-      "areaDesc_EN": "Colombia,Cuba",
-      "circle": "3.42,-73.16",
-      "ISO3166": "CO,CU",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "登革熱",
-      "Country": "哥倫比亞,古巴",
-      "CountryEn": "Colombia,Cuba",
-      "ISO2": "CO",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-17",
-      "Summary": "  \r哥倫⽐亞今年截⾄11/10累計報告9萬8,096例及73例死亡，疫情以梅塔省(Meta)、玻利⽡爾省(Bolívar)及桑坦德省(Santander) 最為嚴峻，4種⾎清型在全國流⾏。當局已將疫苗接種範圍擴⼤⾄23個優先市鎮之9-10歲兒童，預計於2027年4⽉將接種範圍擴⼤⾄76個市鎮，並加強病媒控制及孳⽣源清除⼯作。 \r古巴今年截⾄10/31估計累計1萬5,859例，相當於推估(累計)病例數的10.6倍，4種⾎清型共同於當地流⾏，其中第2型為主要流⾏型別，近期病例增加與歷年季節性規律相符。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0AAhZDbf3XFQZFJzbaCMjQ",
-      "id": "0AAhZDbf3XFQZFJzbaCMjQ",
-      "status": "published",
-      "areas": [
-        {
-          "country": "哥倫比亞",
-          "countryEn": "Colombia",
-          "iso2": "CO"
-        },
-        {
-          "country": "古巴",
-          "countryEn": "Cuba",
-          "iso2": "CU"
-        }
-      ],
-      "iso2s": [
-        "CO",
-        "CU"
-      ],
-      "body": "哥倫⽐亞今年截⾄11/10累計報告9萬8,096例及73例死亡，疫情以梅塔省(Meta)、玻利⽡爾省(Bolívar)及桑坦德省(Santander) 最為嚴峻，4種⾎清型在全國流⾏。當局已將疫苗接種範圍擴⼤⾄23個優先市鎮之9-10歲兒童，預計於2027年4⽉將接種範圍擴⼤⾄76個市鎮，並加強病媒控制及孳⽣源清除⼯作。\n古巴今年截⾄10/31估計累計1萬5,859例，相當於推估(累計)病例數的10.6倍，4種⾎清型共同於當地流⾏，其中第2型為主要流⾏型別，近期病例增加與歷年季節性規律相符。",
-      "diseaseId": "disease.dengue",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "mu0l0w1z5l"
       }
     }
   ]
