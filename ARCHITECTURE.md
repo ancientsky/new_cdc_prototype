@@ -3423,7 +3423,7 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **為什麼這樣比較好**：另一個做法是「回到民眾首頁就清掉專業模式」，但那會讓醫師每換一頁都要重新切換，失去記住模式的意義；只在首頁加提示列則只是說明現狀。讓「首頁」跟著身分走，模式與畫面一致，改動只有幾行。
 - **測試**：`tests/pro-home-link.test.mjs`（結構斷言＋端到端點 logo、就地切回民眾）。細節見 docs/navigation.md §8。
 
-## 111. 第一百一十一輪：瀏覽器回歸測試不准略過、後台不用平滑捲動（2026-12-18）
+## 112. 第一百一十二輪：瀏覽器回歸測試不准略過、後台不用平滑捲動（2026-12-18）
 
 - **#267**：`content-pr.yml` 新增「Browser regression tests」步驟，在預覽建置與 Chromium 之後以 `E2E_REQUIRED=1` 跑 `tests/round109-a11y-dot.test.mjs`；缺前提即失敗，結果併入「無障礙檢測（axe＋瀏覽器回歸）」並擋合併。背景 `npm test` 的平行化不變。
 - **#268**：`admin.css` `html { scroll-behavior: auto }`；`page-preview.js` 跳欄位改立即捲動。端到端測試覆蓋 320／390 px × 100／200% 的 Tab／Shift+Tab 走查。

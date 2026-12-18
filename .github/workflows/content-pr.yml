@@ -258,7 +258,7 @@ jobs:
           A11Y_JSON: ${{ runner.temp }}/a11y-summary.json
         run: npm run a11y
 
-      # 第一百一十一輪（ChatGPT Dot #267）：瀏覽器回歸測試要在「預覽 dist 與 Chromium 都就緒之後」跑。
+      # 第一百一十二輪（ChatGPT Dot #267）：瀏覽器回歸測試要在「預覽 dist 與 Chromium 都就緒之後」跑。
       # 背景的 npm test 在建置之前就啟動，這類需要 dist 的端到端測試會以「dist 尚未建置」略過——略過在報表上看起來像通過，
       # #266 的三個情境（剪貼簿被拒、已登入重開登入頁、週報查詢）就這樣沒被 CI 保護到。這裡對同一份預覽 dist 單獨再跑，
       # 並設 E2E_REQUIRED=1：缺 dist、Chromium、要測的按鈕或頁面都直接判失敗，不准略過。結果併入「無障礙檢測」一列（擋合併）。
@@ -297,7 +297,7 @@ jobs:
           O_TEST: ${{ steps.test.outcome }}
           O_CONTENT_TEST: ${{ steps.content_test.outcome }}
           O_CHECK: ${{ steps.check.outcome }}
-          # 第一百一十一輪（#267）：axe 與瀏覽器回歸測試合成一列；axe 過了但回歸測試沒過（或被略過）＝ failure
+          # 第一百一十二輪（#267）：axe 與瀏覽器回歸測試合成一列；axe 過了但回歸測試沒過（或被略過）＝ failure
           O_A11Y: ${{ (steps.a11y.outcome == 'success' && steps.e2e.outcome != 'success') && 'failure' || steps.a11y.outcome }}
           O_PREVIEW_BUILD: ${{ steps.preview_build.outcome }}
           O_LANE: ${{ steps.lane.outcome }}
