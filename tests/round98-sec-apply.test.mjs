@@ -15,6 +15,22 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const rnd = (n) => crypto.randomBytes(n);
 
+// 第一百一十四輪（ARCHITECTURE §114）：下一條測試用亂數案號，偶爾抽到 0、Z 相鄰而失敗（Luhn mod 32 抓不到 0↔Z 對調）。
+// 這裡用固定案號窮舉所有字對，確定盲點「只有」0↔Z，不靠亂數運氣。
+test('#196 案號檢查碼：相鄰對調只有 0↔Z 抓不到（Luhn mod N 已知盲點），其他 32×31 種字對全部抓到', () => {
+  const missed = new Set();
+  for (const pre of ['1150000', '115ABCD', '115Z9X']) {
+    for (const a of CROCKFORD) {
+      for (const b of CROCKFORD) {
+        if (a === b) continue;
+        if (vicpCheckChar(`${pre}${a}${b}K`) === vicpCheckChar(`${pre}${b}${a}K`)) missed.add([a, b].sort().join(''));
+      }
+    }
+  }
+  assert.deepEqual([...missed], ['0Z']);
+  assert.match(read('docs/online-apply.md'), /`0` 與 `Z` 對調/);
+});
+
 test('#196 案號：亂數 8 碼＋檢查碼；不可依序推算；打錯一碼或相鄰對調都被檢查碼抓到', () => {
   const seen = new Set();
   for (let i = 0; i < 500; i++) {
@@ -34,9 +50,11 @@ test('#196 案號：亂數 8 碼＋檢查碼；不可依序推算；打錯一碼
       assert.notEqual(vicpCheckChar(b), no.slice(-1), `第 ${i} 碼 ${body[i]}→${ch} 應被抓到`);
     }
   }
-  // 相鄰兩字對調（不同字時）⇒ 檢查碼不符
+  // 相鄰兩字對調（不同字時）⇒ 檢查碼不符。唯一例外是 0 與 Z 對調：Luhn mod N 的已知盲點（同十進位 Luhn 的 09↔90），
+  // 亂數案號約 1.4% 會碰到，#271 合併後的 main 建置曾因此失敗；下面另有一條測試把盲點釘住並窮舉其他所有字對。
   for (let i = 3; i < body.length - 1; i++) {
     if (body[i] === body[i + 1]) continue;
+    if (body[i] + body[i + 1] === '0Z' || body[i] + body[i + 1] === 'Z0') continue;
     const b = body.slice(0, i) + body[i + 1] + body[i] + body.slice(i + 2);
     assert.notEqual(vicpCheckChar(b), no.slice(-1), `第 ${i}、${i + 1} 碼對調`);
   }
