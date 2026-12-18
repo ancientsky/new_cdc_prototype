@@ -155,6 +155,7 @@
 | `round48-ui.test.mjs` | 第四十八輪：倒數由瀏覽器重算、窄螢幕與放大文字不橫向捲動、頁籤標題層級 |
 | `round47-nav-panels.test.mjs` | 第四十七輪：主選單小型面板 |
 | `round61-research-media.test.mjs` | 第六十一輪：「研究與媒體」身分入口 |
+| `pro-home-link.test.mjs` | 第一百一十輪：專業模式下 logo 與麵包屑「首頁」連專業首頁 |
 | `round6-ui.test.mjs` | 第六輪：國際合作入口、英文主選單與頁尾、16 個疾病頁無空區塊 |
 | `round25-pages.test.mjs` | 第二十五輪：制度性頁面（法令規章、政府資訊公開、資安政策、著作權）與頁尾連結 |
 | `longdoc.test.mjs` | 長文件分章摺疊閱讀版面（第二十一輪） |

@@ -12,7 +12,7 @@
 2. 在任何頁面網址後面加上 `?view=pro`。
 3. 直接開啟 [/pro/](https://ancientsky.github.io/new_cdc_prototype/pro/)。
 
-專業模式會記在這台瀏覽器（localStorage `cdc.view`）。切回民眾模式請點頁首的「民眾」，或加 `?view=public`。
+專業模式會記在這台瀏覽器（localStorage `cdc.view`）。切回民眾模式請點頁首的「民眾」，或加 `?view=public`。專業模式下，左上站名 logo 與麵包屑的「首頁」會帶你回專業首頁（/pro/），不是民眾首頁。
 
 專業模式與民眾模式讀的是**同一份內容**，差別只在呈現方式：
 
