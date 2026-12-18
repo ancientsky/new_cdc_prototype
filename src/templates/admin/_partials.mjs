@@ -118,7 +118,7 @@ export function catalogRows(site) {
     return {
       id: i.id, type: i.type, title: i.title, owner: i.owner, ownerName: site.unitById.get(i.owner)?.name ?? i.owner, steward: i.steward ?? '',
       status: i.status, publishedAt: i.publishedAt, reviewedAt: i.reviewedAt, reviewPeriodMonths: i.reviewPeriodMonths,
-      nextReviewAt: g.nextReviewAt ?? null, daysToReview: g.daysToReview ?? null, overdue: !!g.overdue,
+      nextReviewAt: g.nextReviewAt ?? null, reviewMode: g.reviewMode ?? null, daysToReview: g.daysToReview ?? null, overdue: !!g.overdue,
       superseded: !!g.superseded, supersededBy: g.supersededBy ?? null, stale: (g.stale ?? []).length, audit: (g.reverseAuditHits ?? []).length,
       wl: !!g.whitelist?.effective, wlReasons: g.whitelist?.reasons ?? [],
       wlReasonText: (g.whitelist?.reasons ?? []).map((x) => site.gov?.reasonLabels?.[x] ?? WL_REASON_LABEL[x] ?? x),

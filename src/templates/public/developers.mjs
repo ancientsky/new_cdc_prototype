@@ -42,7 +42,7 @@ const VOCAB = [
   ['cdc:id', 'string', '內容的穩定識別碼，全站唯一，例如 disease.dengue、doc.mmr-recommendation.2025-04-16。引用時以它為準，不要用會變動的網址或加密 ID。'],
   ['cdc:owner', 'string', '權責單位名稱（對應 content/master/units.json）。這個單位對內容正確性負責，錯誤回報會轉給它。'],
   ['cdc:reviewedAt', 'date (YYYY-MM-DD)', '最後審閱日。由權責單位確認內容仍然正確的日期，不是編輯日。引用時應一併附上。'],
-  ['cdc:nextReviewAt', 'date | null', '下次審閱日，系統以 reviewedAt ＋ 審閱週期計算。事件觸發型內容（新聞稿、通函）為 null。'],
+  ['cdc:nextReviewAt', 'date | null', '下次審閱日，系統以 reviewedAt ＋ 審閱週期計算。事件觸發型內容（新聞稿、通函）與紀錄型內容（出版品、疫情報導文章：依出版時內容，不再更新）為 null。'],
   ['cdc:version', 'string | null', '文件版次（例如 114.04.16 或 v17）。非文件類內容為 null。'],
   ['cdc:isCurrent', 'boolean', '是否為現行版。文件家族內生效日最新且已發布者為 true；false 代表已被取代，AI 不得引用。'],
   ['cdc:supersededBy', 'string | null', '取代本版的新版 id；現行版為 null。由系統依 effectiveAt 計算，不手填。'],

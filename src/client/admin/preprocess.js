@@ -731,7 +731,7 @@ export function buildExport(st) {
       break;
     case 'publication':
       out.pubType = ex.pubType || 'bulletin'; out.series = ex.series ?? '';
-      put('volume', numOrStr(ex.volume)); put('issue', numOrStr(ex.issue)); put('edition', ex.edition);
+      put('volume', numOrStr(ex.volume)); put('issue', numOrStr(ex.issue)); put('edition', ex.edition); put('family', ex.pubFamily);
       put('isbn', ex.isbn); put('issn', ex.issn); put('gpn', ex.gpn); put('abstractMarkdown', st.body);
       put('articles', parseArticles(ex.articles).items);
       break;
@@ -1277,7 +1277,7 @@ export function itemToForm(item) {
     topicKind: s(item.kind), startAt: s(item.startAt), endAt: s(item.endAt), links: pipeJoin(item.links, [(l) => l.label, (l) => l.href, (l) => l.note]), contentIds: item.contentIds ?? [],
     serviceType: s(item.serviceType), who: item.whoCanApply ?? [], steps: pipeJoin(item.steps, [(x) => x.title, (x) => x.text, (x) => x.who, (x) => x.days]), docs: (item.requiredDocuments ?? []).join('\n'), slaDays: s(item.slaDays), fee: s(item.fee), legal: (item.legalBasis ?? []).join('\n'),
     forms: pipeJoin(item.forms, [(f) => f.label, (f) => f.href, (f) => f.format]), applyUrl: type === 'service' ? s(item.applyUrl) : '', contact: s(item.contact),
-    pubType: s(item.pubType), series: s(item.series), volume: s(item.volume), issue: s(item.issue), edition: s(item.edition), isbn: s(item.isbn), issn: s(item.issn), gpn: s(item.gpn), articles: pipeJoin(item.articles, [(a) => a.title, (a) => (a.authors ?? []).join('、'), (a) => a.pages]),
+    pubType: s(item.pubType), series: s(item.series), volume: s(item.volume), issue: s(item.issue), edition: s(item.edition), pubFamily: s(item.family), isbn: s(item.isbn), issn: s(item.issn), gpn: s(item.gpn), articles: pipeJoin(item.articles, [(a) => a.title, (a) => (a.authors ?? []).join('、'), (a) => a.pages]),
     labDisease: type === 'labtest' ? s(item.disease) : '', sendHours: s(item.sendWithinHours), labs: item.labs ?? [], specimens: pipeJoin(item.specimens, [(x) => x.name, (x) => x.container, (x) => x.volume, (x) => x.storage, (x) => x.transport, (x) => x.timing, (x) => (x.tests ?? []).join('、')]),
     year: s(item.year), projectStatus: s(item.projectStatus), fundingType: s(item.fundingType), projectNo: s(item.projectNo), piUnit: s(item.piUnit), datasets: item.datasets ?? [],
     pageSlug: type === 'page' ? s(item.slug) : '', profileRole: s(item.profile?.role), profileRoleTitle: s(item.profile?.roleTitle), profileRoleTitleEn: s(item.profile?.roleTitleEn), profileName: s(item.profile?.name), profileNameEn: s(item.profile?.nameEn), profileTermNo: s(item.profile?.termNo), profileSince: s(item.profile?.since), profileOrder: s(item.profile?.order), profilePhotoAlt: s(item.profile?.photoAlt),

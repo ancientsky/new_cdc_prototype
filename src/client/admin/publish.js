@@ -9,6 +9,7 @@ import { mdToHtml } from './md-convert.js';
 import { initPublishGateway } from './publish-gateway.js';
 import { fieldLabel } from './field-labels.js';
 import { contentVersion, NEW_VERSION } from './content-version.js';
+import { RECORD_TYPES } from '../record-rules.js';
 import { initMediaAssist, modelSummary, suggestAlt, altAvailability } from './media-assist.js';
 import { summarizeTranscript } from './media-assist-core.js';
 
@@ -78,7 +79,7 @@ function readForm() {
       serviceType: val('#x-servicetype'), who: $$('input[name="who"]:checked').map((x) => x.value), steps: val('#x-steps'), docs: val('#x-docs'), slaDays: val('#x-sla'), fee: val('#x-fee').trim(),
       legal: val('#x-legal'), forms: val('#x-forms'), applyUrl: val('#x-applyurl').trim(), contact: val('#x-contact').trim(),
       // 出版品
-      pubType: val('#x-pubtype'), series: val('#x-series').trim(), volume: val('#x-volume').trim(), issue: val('#x-issue').trim(), edition: val('#x-edition').trim(),
+      pubType: val('#x-pubtype'), series: val('#x-series').trim(), volume: val('#x-volume').trim(), issue: val('#x-issue').trim(), edition: val('#x-edition').trim(), pubFamily: val('#x-pubfamily').trim(),
       isbn: val('#x-isbn').trim(), issn: val('#x-issn').trim(), gpn: val('#x-gpn').trim(), articles: val('#x-articles'),
       // 檢驗項目
       labDisease: val('#x-labdisease'), sendHours: val('#x-sendhours'), labs: $$('input[name="labs"]:checked').map((x) => x.value), specimens: val('#x-specimens'),
@@ -123,7 +124,7 @@ function writeForm(s) {
   $('#x-servicetype').value = ex.serviceType || 'data-request'; $$('input[name="who"]').forEach((x) => { x.checked = (ex.who ?? []).includes(x.value); });
   $('#x-steps').value = ex.steps ?? ''; $('#x-docs').value = ex.docs ?? ''; $('#x-sla').value = ex.slaDays ?? ''; $('#x-fee').value = ex.fee ?? ''; $('#x-legal').value = ex.legal ?? '';
   $('#x-forms').value = ex.forms ?? ''; $('#x-applyurl').value = ex.applyUrl ?? ''; $('#x-contact').value = ex.contact ?? '';
-  $('#x-pubtype').value = ex.pubType || 'bulletin'; $('#x-series').value = ex.series ?? ''; $('#x-volume').value = ex.volume ?? ''; $('#x-issue').value = ex.issue ?? ''; $('#x-edition').value = ex.edition ?? '';
+  $('#x-pubtype').value = ex.pubType || 'bulletin'; $('#x-series').value = ex.series ?? ''; $('#x-volume').value = ex.volume ?? ''; $('#x-issue').value = ex.issue ?? ''; $('#x-edition').value = ex.edition ?? ''; $('#x-pubfamily').value = ex.pubFamily ?? '';
   $('#x-isbn').value = ex.isbn ?? ''; $('#x-issn').value = ex.issn ?? ''; $('#x-gpn').value = ex.gpn ?? ''; $('#x-articles').value = ex.articles ?? '';
   $('#x-labdisease').value = ex.labDisease ?? ''; $('#x-sendhours').value = ex.sendHours ?? ''; $$('input[name="labs"]').forEach((x) => { x.checked = (ex.labs ?? []).includes(x.value); }); $('#x-specimens').value = ex.specimens ?? '';
   $('#x-year').value = ex.year ?? ''; $('#x-projstatus').value = ex.projectStatus || 'ongoing'; $('#x-funding').value = ex.fundingType ?? ''; $('#x-projno').value = ex.projectNo ?? ''; $('#x-piunit').value = ex.piUnit ?? '';
@@ -146,7 +147,7 @@ function applyTypeUI(resetDefaults = true) {
     for (const l of P.LANGS) if (l.code !== 'zh-TW') { $(`input[name="lang"][value="${l.code}"]`).checked = def.langs.includes(l.code); const r = $(`input[data-reason="${l.code}"]`); if (r) r.value = ''; }
     paintLangReasons();
   }
-  $('#f-period-hint').textContent = `「${typeLabel(type)}」預設 ${def.reviewPeriodMonths === 0 ? '0（事件觸發，不定期）' : `${def.reviewPeriodMonths} 個月`}`;
+  $('#f-period-hint').textContent = `「${typeLabel(type)}」預設 ${def.reviewPeriodMonths === 0 ? (RECORD_TYPES.includes(type) ? '0（紀錄型：依出版時內容，不再更新）' : '0（事件觸發，不定期）') : `${def.reviewPeriodMonths} 個月`}`;
   $('#f-langs-hint').textContent = `「${typeLabel(type)}」預設：${def.langs.length >= 7 ? '七語' : def.langs.map((c) => P.LANGS.find((l) => l.code === c).label).join('＋')}；取消預設勾選的語言須填理由。`;
   const extra = $('#f-extra');
   let any = false;

@@ -64,7 +64,7 @@ export function govSummary(item) {
   const g = item.gov;
   return {
     owner: item.owner, ownerName: g.ownerName, steward: item.steward ?? null,
-    reviewedAt: item.reviewedAt, reviewPeriodMonths: item.reviewPeriodMonths, nextReviewAt: g.nextReviewAt, daysToReview: g.daysToReview, overdue: g.overdue, dueSoon: g.dueSoon,
+    reviewedAt: item.reviewedAt, reviewPeriodMonths: item.reviewPeriodMonths, reviewMode: g.reviewMode, nextReviewAt: g.nextReviewAt, daysToReview: g.daysToReview, overdue: g.overdue, dueSoon: g.dueSoon,
     status: item.status, lifecycle: g.lifecycle, lifecycleLabel: g.lifecycleLabel,
     whitelist: g.whitelist.effective, whitelistTier: g.whitelist.tier, whitelistPublic: g.whitelist.public, whitelistReasons: g.whitelist.reasons, whitelistReasonLabels: g.whitelist.reasonLabels,
     isCurrent: g.isCurrent, superseded: g.superseded, supersededBy: g.supersededBy, currentId: g.currentId, noindex: g.noindex,

@@ -119,7 +119,7 @@ ${pageHead({
       </section>
       <div class="adm-row">
         <div class="adm-field" style="flex:1 1 200px"><label for="f-owner">權責單位</label><select id="f-owner" name="owner">${unitOptions(site, { all: false, selected: DEFAULT_UNIT })}</select></div>
-        <div class="adm-field" style="flex:0 1 150px"><label for="f-period">審閱週期（月）</label><input type="number" id="f-period" name="period" min="0" max="60" value="6"><span class="adm-hint" id="f-period-hint">依型別預設；0＝事件觸發</span></div>
+        <div class="adm-field" style="flex:0 1 150px"><label for="f-period">審閱週期（月）</label><input type="number" id="f-period" name="period" min="0" max="60" value="6"><span class="adm-hint" id="f-period-hint">依型別預設；0＝事件觸發（出版品為紀錄型：不再更新）</span></div>
       </div>
       <fieldset class="adm-fieldset"><legend>對象</legend>
         <div class="adm-pills" id="f-audience"><label class="adm-pill"><input type="checkbox" name="audience" value="public" checked><span>民眾</span></label><label class="adm-pill"><input type="checkbox" name="audience" value="professional"><span>專業人員</span></label></div></fieldset>
@@ -229,6 +229,7 @@ ${pageHead({
           <div class="adm-field" data-for="publication"><label for="x-volume">卷</label><input type="text" id="x-volume"></div>
           <div class="adm-field" data-for="publication"><label for="x-issue">期</label><input type="text" id="x-issue"></div>
           <div class="adm-field" data-for="publication"><label for="x-edition">版次</label><input type="text" id="x-edition" placeholder="例：初版"></div>
+          <div class="adm-field" data-for="publication"><label for="x-pubfamily">版本家族（會改版的手冊才填）</label><input type="text" id="x-pubfamily" placeholder="pub.manual-communicable-disease-control" pattern="pub\.[a-z0-9-]+"><span class="adm-hint">同一份手冊每一版填相同的值；新版上架後，舊版頁首自動顯示「已有新版」並連到新版。年報、疫情報導各期不要填。</span></div>
           <div class="adm-field" data-for="publication"><label for="x-isbn">ISBN</label><input type="text" id="x-isbn"></div>
           <div class="adm-field" data-for="publication"><label for="x-issn">ISSN</label><input type="text" id="x-issn" placeholder="NNNN-NNNN"></div>
           <div class="adm-field" data-for="publication"><label for="x-gpn">GPN</label><input type="text" id="x-gpn" placeholder="10 碼"></div>

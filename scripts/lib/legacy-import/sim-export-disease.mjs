@@ -120,7 +120,7 @@ function specFor(item, dm, src) {
       return { pub: v?.publishedAt ?? pub, upd, tab: frag, body: () => [P(v?.summary ?? `${dm.name}宣導影片。`), `<iframe width="560" height="315" src="https://www.youtube.com/embed/${esc(v?.youtubeId ?? 'xxxxxxxxxxx')}" frameborder="0" allowfullscreen></iframe>`, ...(v?.transcriptMarkdown ? [H(3, '影片文字稿'), mdHtml(stripHeadings(v.transcriptMarkdown).slice(0, 600))] : [])].join('\n') };
     }
     case 'manual': {
-      const d = latest(src.docs.filter((x) => x.docType === 'manual')) ?? src.publications.find((x) => x.pubType === 'manual') ?? null;
+      const d = latest(src.docs.filter((x) => x.docType === 'manual')) ?? latest(src.publications.filter((x) => x.pubType === 'manual')) ?? null; // 第一百零八輪：手冊有多個版次（family）時取最新版
       if (!d) return { pub, upd, body: () => generic('工作手冊'), attachments: [{ name: `${dm.slug}-manual.pdf`, label: `${dm.name}防治工作手冊`, url: null, buf: pdfText(`${dm.slug} manual`, ['Simulated manual']) }] };
       return { pub: d.publishedAt ?? pub, upd: d.reviewedAt ?? upd, title: d.title, body: () => (d.type === 'document' ? docBody(d) : [P(d.summary), mdHtml(stripHeadings(d.abstractMarkdown ?? '')), P(`下載：${A('__FILE__', `${d.title}（PDF）`)}`)].join('\n')), attachments: [{ name: pdfName(d.id), label: d.title, url: null, buf: d.type === 'document' ? docPdf(d) : pdfText(d.id, [d.title]) }] };
     }

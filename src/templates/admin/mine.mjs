@@ -33,7 +33,7 @@ ${pageHead({ title: '我的內容', what: '右上切換單位後，這裡列出�
     <td><code>${r.id}</code></td><td>${TYPE_LABEL[r.type] ?? r.type}</td>
     <td>${r.front ? html`<a href="${url(r.front)}">${r.title}</a>` : r.title}</td>
     <td>${lifecycleBadges(r)}</td>
-    <td>${r.nextReviewAt ? html`${r.nextReviewAt}<div class="${r.overdue ? 'adm-red' : r.daysToReview != null && r.daysToReview <= 30 ? 'adm-yellow' : 'adm-muted'}">${daysText(r.daysToReview)}</div>` : html`<span class="adm-muted">事件觸發</span>`}</td>
+    <td>${r.nextReviewAt ? html`${r.nextReviewAt}<div class="${r.overdue ? 'adm-red' : r.daysToReview != null && r.daysToReview <= 30 ? 'adm-yellow' : 'adm-muted'}">${daysText(r.daysToReview)}</div>` : html`<span class="adm-muted">${r.reviewMode === 'record' ? '不再更新（出版紀錄）' : '事件觸發'}</span>`}</td>
     <td>${wlCell(r)}</td></tr>`)}</tbody></table></div>
   <p class="adm-empty" id="m-empty" hidden>此單位目前沒有符合條件的內容。</p>
 </section>`;

@@ -218,22 +218,24 @@ export function ldFor(ctx, item, trail) {
 export function provenance(ctx, item, { showAi = true, extra = null } = {}) {
   const { t, fmtDate } = ctx;
   const g = item.gov ?? {};
-  const ver = item.version;
-  const sup = item.supersedes ? ctx.site.byId.get(item.supersedes) : null;
+  const ver = item.version ?? (g.family ? item.edition : null);
+  const supId = item.supersedes ?? g.supersedes;
+  const sup = supId ? ctx.site.byId.get(supId) : null;
+  const record = g.reviewMode === 'record';
   const supBy = g.supersededBy ? ctx.site.byId.get(g.supersededBy) : null;
   return html`<div class="c-provenance">
   <p class="c-provenance__line">
     <span><span class="c-provenance__k">${t('prov.owner')}</span> ${unitLink(ctx, item.owner)}</span>
     <span><span class="c-provenance__k">${t('prov.reviewed')}</span> <time datetime="${item.reviewedAt}">${fmtDate(item.reviewedAt)}</time></span>
-    ${g.nextReviewAt ? html`<span><span class="c-provenance__k">${t('prov.next')}</span> <time datetime="${g.nextReviewAt}">${fmtDate(g.nextReviewAt)}</time></span>` : ''}
+    ${g.nextReviewAt ? html`<span><span class="c-provenance__k">${t('prov.next')}</span> <time datetime="${g.nextReviewAt}">${fmtDate(g.nextReviewAt)}</time></span>` : record ? html`<span>${t('prov.record')}</span>` : ''}
     ${showAi && g.whitelist?.effective ? html`<span class="c-provenance__ai">${t('prov.ai')}</span>` : ''}
   </p>
   <dl class="c-provenance__pro c-pro-only">
-    ${ver ? html`<div><dt>${t('prov.version')}</dt><dd>${ver}${g.isCurrent === false ? ` · ${t('prov.superseded')}` : item.type === 'document' ? ` · ${t('prov.current')}` : ''}</dd></div>` : ''}
+    ${ver ? html`<div><dt>${t('prov.version')}</dt><dd>${ver}${g.isCurrent === false ? ` · ${t('prov.superseded')}` : item.type === 'document' || g.family ? ` · ${t('prov.current')}` : ''}</dd></div>` : ''}
     ${item.effectiveAt ? html`<div><dt>${t('prov.effective')}</dt><dd>${fmtDate(item.effectiveAt)}</dd></div>` : ''}
     ${sup ? html`<div><dt>${t('prov.supersedes')}</dt><dd><a href="${hrefFor(ctx, sup)}">${sup.version ?? sup.title}</a></dd></div>` : ''}
     ${supBy ? html`<div><dt>${t('prov.supersededBy')}</dt><dd><a href="${hrefFor(ctx, supBy)}">${supBy.version ?? supBy.title}</a></dd></div>` : ''}
-    <div><dt>${t('prov.next')}</dt><dd>${g.nextReviewAt ? fmtDate(g.nextReviewAt) : t('prov.event')}</dd></div>
+    <div><dt>${t('prov.next')}</dt><dd>${g.nextReviewAt ? fmtDate(g.nextReviewAt) : t(record ? 'prov.record' : 'prov.event')}</dd></div>
     <div><dt>${t('prov.id')}</dt><dd><code>${item.id}</code></dd></div>
     <div><dt>${t('prov.license')}</dt><dd>${licenseLabel(ctx, item.license)}</dd></div>
     ${extra ?? ''}
@@ -258,8 +260,8 @@ export function alerts(ctx, item, { skip = [] } = {}) {
   const zh = ctx.lang === 'zh-TW';
   const out = [];
   for (const a of g.annotations ?? []) {
-    if (!['superseded', 'overdue', 'based-on-revised', 'scheduled', 'archived', 'closed', 'ended', 'unverified', 'historical'].includes(a.kind) || skip.includes(a.kind)) continue;
-    const cls = a.kind === 'scheduled' || a.kind === 'archived' || a.kind === 'historical' ? 'info' : a.kind;
+    if (!['superseded', 'new-edition', 'overdue', 'based-on-revised', 'scheduled', 'archived', 'closed', 'ended', 'unverified', 'historical'].includes(a.kind) || skip.includes(a.kind)) continue;
+    const cls = a.kind === 'scheduled' || a.kind === 'archived' || a.kind === 'historical' ? 'info' : a.kind === 'new-edition' ? 'overdue' : a.kind;
     let href = null;
     if (a.path) href = ctx.url(a.path);
     else if (a.targetId || a.href) { const tg = site.byId.get(a.targetId ?? a.href); if (tg) href = hrefFor(ctx, tg); }
@@ -272,8 +274,9 @@ export function alerts(ctx, item, { skip = [] } = {}) {
       if (a.kind === 'ended') text = t('topic.ended', { date: fmtDate(a.endAt ?? item.endAt) });
       if (a.kind === 'unverified') text = t('alert.unverified');
       if (a.kind === 'historical') text = t('alert.historical', { date: fmtDate(a.publishedAt ?? item.publishedAt) });
+      if (a.kind === 'new-edition') text = t('alert.newEdition', { date: fmtDate(a.publishedAt) });
     }
-    out.push(alertBox(cls, html`<strong class="c-alert__t">${t(`alert.${cls}.t`)}</strong> ${text} ${href ? html`<a class="c-alert__go" href="${href}">${t('alert.go')} →</a>` : ''}`));
+    out.push(alertBox(cls, html`<strong class="c-alert__t">${t(a.kind === 'new-edition' ? 'alert.newEdition.t' : `alert.${cls}.t`)}</strong> ${text} ${href ? html`<a class="c-alert__go" href="${href}">${t('alert.go')} →</a>` : ''}`));
   }
   return out.length ? html`<div class="c-alerts">${out}</div>` : '';
 }

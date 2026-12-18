@@ -13,6 +13,7 @@
     "volume": { "type": ["integer", "string"] },
     "issue": { "type": ["integer", "string"] },
     "edition": { "type": "string", "description": "版次" },
+    "family": { "type": "string", "pattern": "^pub\\.[a-z0-9-]+$", "description": "版本家族（第一百零八輪）：會改版的出版品（手冊）每一版填相同的值；最新一版為現行版，舊版頁首自動顯示「已有新版」。年報、疫情報導各期不填" },
     "isbn": { "type": "string" },
     "issn": { "type": "string" },
     "gpn": { "type": "string", "description": "政府出版品統一編號" },
