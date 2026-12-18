@@ -91,10 +91,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node 只寫大版號＋check-latest：每次拿當時最新的 26.x（安全修補不必等人開 PR；Dependabot 不會更新 node-version）。取捨見 docs/deploy.md §41.3
+      # Node 寫「>=26.15.1 <27」＋check-latest：下限擋掉 CVE-2026-143945（JSON.parse RCE），runner 清單落後時改從 nodejs.org 下載；其餘仍自動跟最新 26.x。取捨見 docs/deploy.md §41.3
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: '>=26.15.1 <27'
           check-latest: true
           cache: npm
       # --ignore-scripts：不執行任何套件的 install／postinstall（目前只有 esbuild 有，它的 postinstall 只是驗證平台二進位檔，
@@ -339,7 +339,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: '>=26.15.1 <27'
           check-latest: true
           cache: npm
       - run: npm ci --ignore-scripts
