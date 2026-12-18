@@ -1,6 +1,6 @@
 // 專業人員專區 /pro/（wireframe 第 4 頁）
-// 第一百一十輪：不設登入。公開指引沒有門檻、也沒有限醫事人員的內容，所以拿掉原本「已登入（示意）」的頁首；
-// 角色與訂閱偏好存在瀏覽器 localStorage，Email 通知由訂閱系統以信箱確認寄送，不需要帳號。見 ARCHITECTURE §110。
+// 第一百一十一輪：不設登入。公開指引沒有門檻、也沒有限醫事人員的內容，所以拿掉原本「已登入（示意）」的頁首；
+// 角色與訂閱偏好存在瀏覽器 localStorage，Email 通知由訂閱系統以信箱確認寄送，不需要帳號。見 ARCHITECTURE §111。
 import { html, raw } from '../../../scripts/lib/render.mjs';
 import { proStyles } from './_styles.mjs';
 import { servicesGrid, hrefFor, L, sitField } from '../public/_partials.mjs';
