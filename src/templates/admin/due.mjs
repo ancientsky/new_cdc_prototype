@@ -18,12 +18,14 @@ const GROUPS = [
 export function render(ctx) {
   const { site, url } = ctx;
   const rows = catalogRows(site).filter((r) => r.status === 'published' && r.nextReviewAt && !r.superseded).sort((a, b) => a.daysToReview - b.daysToReview);
-  const eventN = site.all.filter((i) => i.status === 'published' && !i.gov?.nextReviewAt).length;
+  const noCycle = site.all.filter((i) => i.status === 'published' && !i.gov?.nextReviewAt);
+  const recordN = noCycle.filter((i) => i.gov?.reviewMode === 'record').length;
+  const eventN = noCycle.length - recordN;
   return html`
 ${pageHead({ title: '審閱到期', what: '依「最後審閱日 + 審閱週期」算出的到期清單，分為已逾期、30 日內、90 日內與其他。這裡是待辦，不是監控。', flow: '承辦人確認內容仍正確後按「送出重新審閱」（要改內容就到上架頁修改後送審），審核人核准後最後審閱日更新為核准當天；網站下次更新時，到期與警示自動消失，內容回到 AI 引用範圍。' })}
 <div class="adm-box adm-box--warn" id="d-demo" data-gw-hide><strong>這裡是示範站，按鈕不會讓內容回到 AI 白名單</strong>「標記已審閱（示範）」只記在這台電腦的瀏覽器，不會改變內容的最後審閱日，同事與 AI 都看不到。真正的重新審閱要在後台服務上做：本機用 <code>npm run dev</code> 開啟（會自動啟動後台服務），正式環境用機關的後台網址；同一頁的按鈕會變成「送出重新審閱」，經審核人核准後才生效。步驟見同仁操作手冊 §51（docs/guide-staff.md）。</div>
 <p class="adm-count-note" id="d-gw" role="status" aria-live="polite" hidden></p>
-<div class="adm-box adm-box--note"><strong>逾期不需要人工處理前台</strong>逾期內容已自動退出 AI 白名單並在前台顯示警示，不需人工處理；此頁是待辦，不是監控。另有 ${eventN} 筆事件觸發型內容（如新聞稿，審閱週期 0）不會出現在這裡，它們由「所依據正本修訂」自動產生待辦。</div>
+<div class="adm-box adm-box--note"><strong>逾期不需要人工處理前台</strong>逾期內容已自動退出 AI 白名單並在前台顯示警示，不需人工處理；此頁是待辦，不是監控。另有 ${eventN} 筆事件觸發型內容（如新聞稿，審閱週期 0）不會出現在這裡，它們由「所依據正本修訂」自動產生待辦；${recordN} 筆出版紀錄（年報、手冊、疫情報導，依出版時內容、不再更新）也不審閱，有錯用勘誤或新版處理，出版滿 12 個月自動標「歷史資料」。</div>
 <section class="adm-card"><div class="adm-filters">
   <div class="adm-field"><label for="d-unit">單位</label><select id="d-unit">${unitOptions(site, { all: true, selected: 'all' })}</select></div>
   <div class="adm-field adm-field--grow"><label for="d-q">搜尋</label><input type="search" id="d-q" placeholder="標題或識別碼"></div>

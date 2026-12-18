@@ -38,7 +38,7 @@ ${pageHead({ title: '資料目錄', what: '全站資產一張表（含新聞稿�
     <tbody>${rows.map((r) => {
       const isDs = r.type === 'dataset';
       const late = isDs ? r.datasetOverdue : r.overdue;
-      const freq = isDs ? `${FREQ_LABEL[r.updateFrequency] ?? r.updateFrequency ?? '—'}` : (r.reviewPeriodMonths ? `每 ${r.reviewPeriodMonths} 個月審閱` : '事件觸發');
+      const freq = isDs ? `${FREQ_LABEL[r.updateFrequency] ?? r.updateFrequency ?? '—'}` : (r.reviewPeriodMonths ? `每 ${r.reviewPeriodMonths} 個月審閱` : r.reviewMode === 'record' ? '不再更新（出版紀錄）' : '事件觸發');
       const last = isDs ? r.lastUpdated : r.reviewedAt;
       const canon = r.canonicalUrl ?? r.front;
       return html`<tr data-q="${`${r.id} ${r.title} ${canon ?? ''}`.toLowerCase()}" data-cat="${r.category}" data-owner="${r.owner}" data-wl="${r.wl ? 1 : 0}" data-late="${late ? 1 : 0}" data-lic="${r.licenseOk ? 0 : 1}">

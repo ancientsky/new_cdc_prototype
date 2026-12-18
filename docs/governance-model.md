@@ -14,7 +14,7 @@
 | `type` | 承辦 | `disease` `faq` `news` `letter` `clarification` `document` `vaccine` `dataset` `banner` `page`，以及第二輪起的 `media` `topic` `service` `publication` `labtest` `research`，第七輪的 `job` `tender`，第六十輪的 `theme`（節慶主題） |
 | `owner` | 承辦 | 權責單位 id，必須存在於 `content/master/units.json`；對內容正確性負責 |
 | `publishedAt` / `reviewedAt` | 承辦 | 首次發布日／最後審閱日。**審閱日不是編輯日**，代表權責單位重新確認過內容仍正確 |
-| `reviewPeriodMonths` | 承辦 | 審閱週期（月）。預設見 `master/review-periods.json`；0 代表事件觸發 |
+| `reviewPeriodMonths` | 承辦 | 審閱週期（月）。預設見 `master/review-periods.json`；0 代表不定期：新聞稿等是**事件觸發**，出版品與疫情報導文章是**紀錄型**（依出版時內容，不再更新；規則 32） |
 | `status` | 承辦 | `draft` `review` `published` `archived` |
 | `manualStatus` | 承辦（僅 `job`、`tender`） | 人工覆蓋階段：`job` 為 `cancelled`、`filled`；`tender` 為 `cancelled`、`failed`（流標）。**平常不填**；其餘階段一律由日期與 `result`／`award` 推導。與 `status`（發布狀態）無關 |
 | `audience` | 承辦 | `public` `professional` 可複選 |
@@ -145,6 +145,14 @@
 30. **公開欄位不寫人名：`postPublishReview.reviewedBy` 只能是單位或職稱**（第六十七輪）：把值裡的單位 id（`unit.pr`）、單位名稱（公關室）、單位的 `stewardTitle` 與職稱詞（承辦人、承辦、科長、組長、副組長、主任、副主任、處長、副處長、審核人、複核人、內容總編輯、總編輯、治理幕僚、平台管理、值班、值班人員、專員、技正、科員）拿掉後，**剩下的只能是空白與標點**；還剩中文或英數字（多半是姓名或帳號）⇒ 建置失敗（`scripts/lib/validate.mjs` 的 `reviewedByProblem`）。例：「公關室承辦人」「unit.pr」「公關室 內容總編輯」可以；「王小明」「公關室王小明」「wang.an」不行。為什麼不直接用個資掃描（`pii-scan.mjs`）的姓名規則：那套規則要有「錄取」「姓名」等語境詞才判斷，單獨一個欄位抓不到；反過來只允許已知的單位與職稱，簡單、不會漏。誰複核的記在機關 GitLab 的提交訊息（`Edited-by:`、`Approved-by:`）與寫入服務的稽核紀錄，不在公開 JSON。
 31. **裁撤單位不能再當權責單位**（第六十七輪）：`units.json` 的單位有 `retiredAt` 且已到（≤ 建置的 today）⇒ 內容的 `owner`、移轉清單的 `owner` 與 `items[].owner`、疾病主檔的 `owner` 指到它都是建置錯誤，訊息指向 `successor` 與 `npm run reassign-owner`。單位主檔本身：有 `successor` 就要有 `retiredAt`、有 `retiredAt` 就要有 `successor`、`successor` 要存在且未裁撤。為什麼是錯誤不是警告：改組只做一半時，沒搬到的內容的到期提醒與待辦會寄到已不存在的單位，沒有人會發現。
 
+第一百零八輪新增規則（出版品是紀錄，ARCHITECTURE §108）：
+
+32. **出版品是「紀錄」，不是「永久有效」**：`publication`、`article` 審閱週期 0 時 `gov.reviewMode = 'record'`（`src/client/record-rules.js`），前台出處框寫「依出版時內容，不再更新」，不寫新聞稿用的「事件觸發」；不逾期、不進審閱到期清單。三條延伸：
+    - **歷史資料**：出版超過 `consistency.recordHistoricalMonths`（`site.config.mjs`，預設 12 個月）⇒ `gov.historical`，頁首藍色「本出版品發行於…，內容依出版時資訊、不再更新」，智慧問答降權（問題帶年份或「去年」「歷史」時不降），來源卡標「歷史資料 · 發布日」，全文搜尋標「歷史資料」。**不退出白名單**：「2024 年報寫了什麼」仍是合理問題。
+    - **版本鏈 R2b**：會改版的出版品（手冊）每一版填同一個 `family`（`pub.…`）。同 family 已發布、出版日已到的最新一版是現行版；舊版 `gov.superseded`（退出白名單、短網址指向現行版、不進 sitemap），頁首黃色「已有新版」連到新版，出處框列「被取代為／取代」。已有新版的舊版不再另標歷史資料。
+    - **不填 family 的**：年報、疫情報導各期是不同時間的紀錄，不是同一份東西的新舊版，不串版本鏈。
+    - 有錯字或數字錯誤：不改原件，出勘誤或新版次（新版填同一 family）。週報、月報（`reportseries`）每 6 個月審的是「系列」（權責單位、出刊頻率、是否停刊），已出刊的各期本來就不審。
+
 ## 3. 白名單政策
 
 「白名單」＝ AI 問答允許引用的內容集合。它不是人工清單，而是**同時滿足**以下條件的內容：
@@ -202,7 +210,7 @@ KPI 目標值是原型設定，正式數字由委員會核定。
 下列是原型為了能運作而**採用的假設**，並非已通過的決議。上線前應由資料治理委員會逐項確認，確認後將核准人與日期寫入 `content/governance/whitelist.json` 或本文件：
 
 1. 內容必填欄位清單，以及「缺欄位不得發布」的原則。
-2. 各型別預設審閱週期（疾病 12、疫苗 6、Q&A 6、文件 12、新聞稿與通函事件觸發）。
+2. 各型別預設審閱週期（疾病 12、疫苗 6、Q&A 6、文件 12、新聞稿與通函事件觸發、出版品與疫情報導文章為紀錄型不審閱）。
 3. 白名單分兩批，第二批僅供專業版。
 4. 預設授權為 OGDL-1.0，例外須登記。
 5. 態勢四級狀態由疫情中心人工發布，模型不得產生。

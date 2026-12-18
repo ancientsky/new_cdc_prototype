@@ -17,6 +17,7 @@
 | `sourcelang.test.mjs` | 內容來源語言 `sourceLang`（第六輪） |
 | `round25-dates.test.mjs` | 第二十五輪：新聞稿相對日期規則（驗證警告／錯誤、答案單元加發布日） |
 | `round33-consistency.test.mjs` | 第三十三輪：跨內容說法不一致、歷史新聞稿 |
+| `publication-records.test.mjs` | 出版品是紀錄：「依出版時內容，不再更新」、出版滿 12 個月標歷史資料、手冊改版「已有新版」（第一百零八輪） |
 | `round50-rereview.test.mjs` | 第五十輪：重新審閱（到期內容經確認後更新最後審閱日、回到白名單） |
 | `round67-handover.test.mjs` | 第六十七輪：同事離職或調動時的交接、單位改組與裁撤（規則 30、31） |
 

@@ -62,6 +62,10 @@
 //      （owner 公關室〔lanes.json postPublishReviewer〕、cc 原 owner，期限＝上線時間（publishAt 或 publishedAt 00:00 台灣時間）+ 24h，
 //      中優先；已過期限 ⇒ high、overdue）。車道上線前（lanes.json rules.postPublishReviewSince）發布且未宣告 postPublishReview 的舊內容不追溯。
 //      PR 的 SLA 逾期（lane-sla-breach）是 CI 在 PR 上標籤與留言（.github/workflows/lane-sla.yml），不是建置待辦。
+// 第一百零八輪（ARCHITECTURE §108）：紀錄型內容（src/client/record-rules.js）
+//  R2b 出版品版本鏈：publication.family（pub.…）相同者最新一版為現行版；舊版 superseded＋annotation new-edition「已有新版」（黃色、連新版）。
+//  gov.reviewMode：record（出版品、文章，審閱週期 0：依出版時內容、不再更新）／event（新聞稿等）／cycle。
+//  R33 延伸：紀錄型內容出版超過 consistency.recordHistoricalMonths（預設 12 個月）⇒ gov.historical（頁首加註、答案降權、搜尋標歷史資料）。
 // annotations[]：{ kind, level, text, href（目標內容 id，沿用骨架語意）, targetId, path（目標前台路徑） }
 //  另：白名單型別政策（allowedTypes 民眾＋專業、allowedTypesPro 只進專業）、失效版仍被引用、態勢層逾期。
 import { createHash } from 'node:crypto';
@@ -70,6 +74,7 @@ import { jobPiiErrors, diseaseCoverageOf } from './validate.mjs';
 import { jobStageOf, tenderStageOf, resultTakenDown, resultHasList, RESULT_UNPUBLISH_NOTICE_DAYS } from '../../src/client/careers-rules.js';
 import { setAssetRegistry } from './markdown.mjs';
 import { articlePath } from '../../src/client/bulletin-rules.js';
+import { reviewModeOf } from '../../src/client/record-rules.js';
 import { assetRegistryOf, assetUrl, imageLicenseProblems, needsAccessibleVersion } from './assets.mjs';
 import { siteOrigin } from '../../site.config.mjs';
 import { loadLanes, laneOfItem, isScheduled, isPublic, nowOf, publishAtMs, taipeiDate, taipeiTime } from './lanes.mjs';
@@ -401,6 +406,27 @@ export function applyGovernance(site) {
     return { doc: null, family: null, item: item ?? null };
   };
 
+  // ── R2b 出版品版本鏈（第一百零八輪，ARCHITECTURE §108）：會改版的出版品（手冊）在 JSON 填同一個 family（pub.…）。
+  //   同 family 中已發布、publishedAt ≤ today、非排程的最新一版是現行版；較舊的版本 gov.superseded（noindex、退出白名單、
+  //   短網址指向現行版），頁首加註「已有新版」並連到新版。年報、疫情報導各期是不同的紀錄，不填 family。
+  const pubFamilies = new Map();
+  for (const p of site.collections.publications ?? []) {
+    if (!p.family) continue;
+    if (!pubFamilies.has(p.family)) pubFamilies.set(p.family, []);
+    pubFamilies.get(p.family).push(p);
+  }
+  const byPub = (a, b) => String(a.publishedAt ?? '').localeCompare(String(b.publishedAt ?? '')) || a.id.localeCompare(b.id);
+  const pubEdition = new Map(); // id → { family, current, prev, next }
+  for (const [family, eds] of pubFamilies) {
+    eds.sort(byPub);
+    const live = eds.filter((p) => p.status === 'published' && String(p.publishedAt ?? '').slice(0, 10) <= today && !isScheduled(p, now));
+    const current = live.at(-1) ?? null;
+    for (const p of eds) {
+      const i = live.indexOf(p);
+      pubEdition.set(p.id, { family, current, prev: i > 0 ? live[i - 1] : null, next: i >= 0 && i < live.length - 1 ? live[i + 1] : null });
+    }
+  }
+
   // ── 每筆內容 ──
   let whitelistCount = 0, totalPublished = 0;
   for (const item of site.all) {
@@ -411,6 +437,8 @@ export function applyGovernance(site) {
     const gov = {
       ownerName: unitName(item.owner),
       reviewPeriodMonths: item.reviewPeriodMonths,
+      // 第一百零八輪：record＝紀錄型（出版品，依出版時內容、不再更新）／event＝事件觸發（新聞稿）／cycle＝定期審閱
+      reviewMode: reviewModeOf(item.type, item.reviewPeriodMonths),
       nextReviewAt: null, daysToReview: null, overdue: false, dueSoon: false,
       isCurrent: isDoc ? !!item.isCurrent : true,
       superseded: false, supersededBy: null, currentId: isDoc ? current?.id ?? null : item.id, scheduled: false,
@@ -487,6 +515,26 @@ export function applyGovernance(site) {
         gov.annotations.push({ kind: 'superseded', level: 'danger', text: `此為 ${item.version ?? ''} 版，已由 ${next.version ?? ''} 版取代（${next.effectiveAt} 生效）；本頁保留供查閱，現行版請見「${current.title}」。`, href: current.id, targetId: current.id, path: pathOf(current) });
       } else if (gov.scheduled) {
         gov.annotations.push({ kind: 'scheduled', level: 'info', text: `本版將於 ${item.effectiveAt} 生效${current ? `；生效前請以「${current.title}」為準` : ''}。`, href: current?.id ?? null, targetId: current?.id ?? null, path: current ? pathOf(current) : null });
+      }
+    }
+
+    // R2b 出版品版本鏈（手冊改版）
+    const ed = item.type === 'publication' ? pubEdition.get(item.id) : null;
+    if (ed) {
+      gov.family = ed.family;
+      gov.supersedes = ed.prev?.id ?? null;
+      const cur = ed.current;
+      const old = !!cur && cur !== item && (item.status === 'published' || item.status === 'archived') && byPub(item, cur) < 0;
+      gov.isCurrent = cur === item;
+      gov.currentId = cur?.id ?? item.id;
+      if (old) {
+        const next = ed.next ?? cur;
+        gov.superseded = true;
+        gov.supersededBy = next.id;
+        gov.newEdition = { id: cur.id, title: cur.title, edition: cur.edition ?? null, publishedAt: cur.publishedAt };
+        gov.noindex = true;
+        gov.mdNotice = `已有新版：${cur.title}${cur.edition ? `（${cur.edition}）` : ''}，${pathOf(cur)}`;
+        gov.annotations.push({ kind: 'new-edition', level: 'warning', text: `此為${item.edition ? ` ${item.edition}` : '舊版'}，已有新版「${cur.title}」（${String(cur.publishedAt).slice(0, 10)} 出版）。本頁保留供查閱，內容依當時版本、不再更新，請改用新版。`, href: cur.id, targetId: cur.id, path: pathOf(cur), publishedAt: cur.publishedAt, edition: cur.edition ?? null });
       }
     }
 
@@ -597,6 +645,17 @@ export function applyGovernance(site) {
       if (gov.historical && !gov.predatesBasis) {
         const dz = (item.diseases ?? []).map((id) => (site.collections.diseases ?? []).find((d) => d.status === 'published' && (d.diseases ?? []).includes(id))).find(Boolean);
         gov.annotations.push({ kind: 'historical', level: 'info', publishedAt: item.publishedAt, text: `本${item.type === 'letter' ? '通函' : '新聞稿'}發布於 ${String(item.publishedAt).slice(0, 10)}，內容是當時的資訊；現行建議請以${dz ? `「${dz.title}」頁與` : ''}現行文件為準。`, href: null, path: dz ? pathOf(dz) : null });
+      }
+    } else if (gov.reviewMode === 'record' && item.status === 'published' && item.publishedAt && !gov.superseded) {
+      // 第一百零八輪：紀錄型內容（出版品、疫情報導文章）出版超過 recordHistoricalMonths（預設 12 個月）也是「歷史資料」：
+      //   內容是出版當時的資訊、不會更新，頁首同樣藍色加註、答案降權、搜尋標「歷史資料」。已有新版的舊版手冊用更強的「已有新版」，不重複加註。
+      const months = cfg.consistency?.recordHistoricalMonths ?? 12;
+      const until = addMonths(String(item.publishedAt).slice(0, 10), months);
+      gov.historical = until <= today;
+      gov.historicalSince = gov.historical ? until : null;
+      if (gov.historical) {
+        const what = item.type === 'article' ? '本文刊登於' : '本出版品發行於';
+        gov.annotations.push({ kind: 'historical', level: 'info', publishedAt: item.publishedAt, text: `${what} ${String(item.publishedAt).slice(0, 10)}，內容依出版時資訊、不再更新；現行建議請以相關疾病頁與現行文件為準。`, href: null, path: null });
       }
     } else gov.historical = false;
 

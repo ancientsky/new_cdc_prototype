@@ -121,7 +121,7 @@ export function judge(q, res, g = groundingOf(res)) {
   // 第三十三輪：說法不一致加註（conflict）與歷史新聞稿（noHistoricalFirst：第一個來源不得是歷史新聞稿）
   if (e.conflict === true && !(res.conflicts ?? []).length) reasons.push('站內說法不一致未加註');
   if (e.conflict === false && (res.conflicts ?? []).length) reasons.push('不該有說法不一致加註');
-  if (e.noHistoricalFirst === true && (res.sources ?? [])[0]?.historical) reasons.push('第一個來源是歷史新聞稿');
+  if (e.noHistoricalFirst === true && (res.sources ?? [])[0]?.historical) reasons.push('第一個來源是歷史資料（舊新聞稿或舊出版品）');
   // 第九十八輪（#194／#199）：facet＝問句類型（cost／symptom／contagious／disinfect）。有回答時，答案句要真的有這一面的資訊，或明說站內沒有（res.facetGap）
   if (e.facet && !res.refused && !res.facetGap) { const f = ASK_FACETS.find((x) => x.key === e.facet); if (f && !(res.sentences ?? []).some((s) => f.a.test(s.text) && (!f.n || f.n.test(s.text)))) reasons.push(`答案沒有「${f.zh}」資訊也沒說站內沒有`); }
   if (e.lowRelevance != null && isLowRelevance(res) !== e.lowRelevance) reasons.push(e.lowRelevance ? '應標「相關程度較低」卻沒有' : `被標「相關程度較低」（相關度 ${res.relevance}）`);

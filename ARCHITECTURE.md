@@ -3388,3 +3388,17 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **資料**：閘道與訂閱模擬後端讀寫同一個 `.local/subscriptions.json`；示範站讀 `cdc.subscribe.mock.v1`（鍵名移到 `subscribe-rules.js` 的 `SUBSCRIBE_STORE_KEY`）。正式版只換 `load`／`save`。
 - **檢查**：`tests/round107-newsletter-admin.test.mjs`；`/admin/newsletter/` 加入 axe 掃描清單。
 - 理由見 docs/architecture-decisions.md §19.1，規格 docs/deploy.md §11.6，同仁手冊 §65。
+
+## 108. 第一百零八輪：出版品是「紀錄」，不是「永久有效」（2026-12-18）
+
+- **問題**（Yulun 2026-12-18）：出版品、年報、月報上架後不會再異動，能不能標「永久有效」？原型其實已經不讓它們逾期（審閱週期 0），但有三個缺口：(1) 出處框對出版品寫「下次審閱：事件觸發」，和新聞稿混在一起，讀者看不懂；(2) 舊出版品沒有「歷史資料」標示，智慧問答把 2024 年報和 2025 年報同等看待；(3) 手冊會改版，但舊版沒有「已有新版」的提示與連結（只有 `document` 有版本鏈）。
+- **為什麼不叫「永久有效」**：這些資料是「出版當時正確」，不代表現在仍適用。十年前年報裡的建議可能早就改了。「永久有效」會讓讀者和 AI 都以為可以拿來當現行建議；「依出版時內容，不再更新」同時說清楚兩件事：不會變，也不保證現在還對。
+- **做法**：
+  - `src/client/record-rules.js`：`RECORD_TYPES = ['publication', 'article']`、`reviewModeOf()`；治理引擎與後台上架頁共用，兩邊說法一致。
+  - 治理引擎 `gov.reviewMode`（record／event／cycle），寫進 `/v1/` 每筆內容的治理摘要（`reviewMode`）。前台出處框（`_partials.mjs provenance`）record 顯示「依出版時內容，不再更新」（七語 `prov.record`）。後台「我的內容」「資料目錄」「審閱到期」分開算事件觸發與出版紀錄。
+  - 歷史資料：R33 延伸到紀錄型，門檻 `consistency.recordHistoricalMonths`（預設 12）。沿用 `gov.historical`，所以答案降權（`HISTORICAL_WEIGHT`）、LLM 提示的 `historical="true"`、全文搜尋的「歷史資料」、跨內容一致性的權威順序都自動生效，**答案引擎 JS 沒有新增邏輯**；只把來源卡文字從「歷史新聞稿」改成通用的「歷史資料」（七語，字數變少）。
+  - 版本鏈 R2b：`publication.family`（schema `^pub\.[a-z0-9-]+$`），後台上架頁「版本家族」欄位。舊版沿用 `gov.superseded`，所以 noindex、退出白名單、sitemap 排除、短網址轉現行版都自動生效；頁首 annotation `new-edition` 用黃色（`c-alert--overdue` 既有樣式，components.css 沒有新增）。
+  - 示範資料：新增 `publication.manual-communicable-disease-control-2025`（示範用舊版，GPN、頁數為示意），與 2026 年版同 family；`annual-report-2024`（2025-06-30 出版）在示範日已滿 12 個月，顯示歷史資料。
+- **為什麼這樣比較好**：不新增狀態欄位讓同事填（「永久有效」勾選框很快會被誤用在會改版的手冊上），而是由型別與日期推導；「歷史資料」「已有新版」都沿用既有的機制（R33、R2 的 superseded），答案引擎、搜尋、SEO、短網址一次到位，不必各自再寫一套。
+- **預算**：引擎頁 239.4／240 KB（沒變大）；答案資料 en 469／480 KB（多一個 `historical` 旗標）。
+- **檢查**：`tests/publication-records.test.mjs`（進 `test:content`）。規則見 docs/governance-model.md 規則 32，同仁手冊 §66。

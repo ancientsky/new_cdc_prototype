@@ -21,7 +21,7 @@ const DIFF_LABELS = {
   publicFunded: '公費對象', whoCanApply: '申請對象', requiredDocuments: '應備文件', forms: '表單下載', legalBasis: '法規依據', slaDays: '處理天數', fee: '費用',
   applyUrl: '線上申請網址', contact: '聯絡窗口', specimens: '檢體', labs: '檢驗單位', sendWithinHours: '送驗時限', disease: '疾病', profile: '首長簡介',
   kind: '專區類型', startAt: '開始日', endAt: '結束日', contentIds: '相關內容', image: '圖片', priority: '排序', serviceType: '服務類型', captions: '字幕',
-  basedOnVersionLabel: '依據版本', pubType: '出版品類型', series: '系列', volume: '卷', issue: '期', edition: '版次', isbn: 'ISBN', issn: 'ISSN', gpn: 'GPN',
+  basedOnVersionLabel: '依據版本', pubType: '出版品類型', series: '系列', volume: '卷', issue: '期', edition: '版次', pubFamily: '版本家族', isbn: 'ISBN', issn: 'ISSN', gpn: 'GPN',
   articles: '篇目', year: '年度', projectStatus: '計畫狀態', fundingType: '經費來源', projectNo: '計畫編號', piUnit: '主持單位', datasets: '資料集',
   refNo: '公告字號', positions: '名額', budgetNtd: '預算金額', licenseNote: '授權備註', linkChecks: '連結檢查紀錄',
   // 第五十三輪：職缺、採購、疫情報導編輯頁的欄位（第五十二輪放在 edit-merge.js）。職缺、採購經閘道送審後，審核人的差異也要叫得出這些名字，所以移到這裡共用
