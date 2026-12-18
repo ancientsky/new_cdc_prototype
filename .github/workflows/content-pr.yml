@@ -258,6 +258,20 @@ jobs:
           A11Y_JSON: ${{ runner.temp }}/a11y-summary.json
         run: npm run a11y
 
+      # 第一百一十二輪（ChatGPT Dot #267）：瀏覽器回歸測試要在「預覽 dist 與 Chromium 都就緒之後」跑。
+      # 背景的 npm test 在建置之前就啟動，這類需要 dist 的端到端測試會以「dist 尚未建置」略過——略過在報表上看起來像通過，
+      # #266 的三個情境（剪貼簿被拒、已登入重開登入頁、週報查詢）就這樣沒被 CI 保護到。這裡對同一份預覽 dist 單獨再跑，
+      # 並設 E2E_REQUIRED=1：缺 dist、Chromium、要測的按鈕或頁面都直接判失敗，不准略過。結果併入「無障礙檢測」一列（擋合併）。
+      # 前提步驟（預覽建置、Chromium）沒成功時這步是 skipped，下面一樣當失敗處理。
+      - name: Browser regression tests (on the preview build, no skipping)
+        id: e2e
+        if: steps.scope.outputs.content_only != 'true' && steps.preview_build.outcome == 'success' && steps.a11y_browser.outcome == 'success'
+        continue-on-error: true
+        env:
+          DIST_DIR: ${{ runner.temp }}/preview-dist
+          E2E_REQUIRED: '1'
+        run: node --test --import ./tests/pin-env.mjs --test-reporter=spec tests/round109-a11y-dot.test.mjs
+
       # 第九十七輪：等背景的 npm test 結束，印出完整輸出，以它的結束碼當這一步的結果（id 仍是 test，下游的 outcome 判斷不變）。
       # 上限 30 分鐘（npm test 目前約 4 分鐘）；逾時或背景行程沒留下結束碼都算失敗，不會被當成通過。
       - name: Tests (governance rules)
@@ -283,7 +297,8 @@ jobs:
           O_TEST: ${{ steps.test.outcome }}
           O_CONTENT_TEST: ${{ steps.content_test.outcome }}
           O_CHECK: ${{ steps.check.outcome }}
-          O_A11Y: ${{ steps.a11y.outcome }}
+          # 第一百一十二輪（#267）：axe 與瀏覽器回歸測試合成一列；axe 過了但回歸測試沒過（或被略過）＝ failure
+          O_A11Y: ${{ (steps.a11y.outcome == 'success' && steps.e2e.outcome != 'success') && 'failure' || steps.a11y.outcome }}
           O_PREVIEW_BUILD: ${{ steps.preview_build.outcome }}
           O_LANE: ${{ steps.lane.outcome }}
           # 只是 test job 的說法，lane job 不採信（會用 API 的檔案清單自己判定）
@@ -321,7 +336,7 @@ jobs:
       # 純內容 PR：程式檢查是 skipped，不算失敗，但 test:content 要過；程式 PR：照舊每一項都要 success。
       # （這裡只決定 test job 的紅綠；能不能合併由 lane job 依它自己判定的範圍決定。）
       - name: Fail when checks failed
-        if: steps.check.outcome != 'success' || (steps.scope.outputs.content_only == 'true' && steps.content_test.outcome != 'success') || (steps.scope.outputs.content_only != 'true' && (steps.test.outcome != 'success' || steps.lint.outcome != 'success' || steps.format.outcome != 'success' || steps.typecheck.outcome != 'success' || steps.a11y.outcome != 'success')) || steps.pii.outcome != 'success'
+        if: steps.check.outcome != 'success' || (steps.scope.outputs.content_only == 'true' && steps.content_test.outcome != 'success') || (steps.scope.outputs.content_only != 'true' && (steps.test.outcome != 'success' || steps.lint.outcome != 'success' || steps.format.outcome != 'success' || steps.typecheck.outcome != 'success' || steps.a11y.outcome != 'success' || steps.e2e.outcome != 'success')) || steps.pii.outcome != 'success'
         env:
           SCOPE: ${{ steps.scope.outputs.content_only == 'true' && '純內容' || '含程式／文件' }}
           O_CONTENT_TEST: ${{ steps.content_test.outcome }}
@@ -331,9 +346,10 @@ jobs:
           O_TYPECHECK: ${{ steps.typecheck.outcome }}
           O_CHECK: ${{ steps.check.outcome }}
           O_A11Y: ${{ steps.a11y.outcome }}
+          O_E2E: ${{ steps.e2e.outcome }}
           O_PII: ${{ steps.pii.outcome }}
         run: |
-          echo "範圍：$SCOPE；測試：$O_TEST；內容測試：$O_CONTENT_TEST；Lint：$O_LINT；格式：$O_FORMAT；型別：$O_TYPECHECK；治理閘門：$O_CHECK；無障礙檢測：$O_A11Y；個資掃描：$O_PII"
+          echo "範圍：$SCOPE；測試：$O_TEST；內容測試：$O_CONTENT_TEST；Lint：$O_LINT；格式：$O_FORMAT；型別：$O_TYPECHECK；治理閘門：$O_CHECK；無障礙檢測：$O_A11Y；瀏覽器回歸：$O_E2E；個資掃描：$O_PII"
           exit 1
 
   lane:
@@ -579,7 +595,7 @@ jobs:
               "| 格式（prettier，放行清單內的新檔） | " + icon($e.FORMAT) + " |",
               "| 型別檢查（tsc，檔首有 @ts-check 的檔） | " + icon($e.TYPECHECK) + " |",
               "| 治理閘門（schema、參照、評估集版本題） | " + icon($e.CHECK) + " |",
-              "| 無障礙檢測（axe） | " + icon($e.A11Y) + (if $warn > 0 then "（另有 " + ($warn | tostring) + " 項 moderate／minor 警告，不擋合併" + (if ($e.A11Y_RULES // "") != "" then "：" + $e.A11Y_RULES else "" end) + "）" else "" end) + " |",
+              "| 無障礙檢測（axe＋瀏覽器回歸） | " + icon($e.A11Y) + (if $warn > 0 then "（另有 " + ($warn | tostring) + " 項 moderate／minor 警告，不擋合併" + (if ($e.A11Y_RULES // "") != "" then "：" + $e.A11Y_RULES else "" end) + "）" else "" end) + " |",
               "| 個資掃描（身分證、居留證、手機、個人信箱、名單姓名） | " + icon($e.PII) + " |",
               "| 預覽建置 | " + icon($e.PREVIEW_BUILD) + " |",
               "| 預覽網址 | " + (if $previewOk then "[" + $e.PREVIEW_URL + "](" + $e.PREVIEW_URL + ")（主站重新部署後約 2–3 分鐘可開；含排程中內容）" else "未產生" end) + " |",
