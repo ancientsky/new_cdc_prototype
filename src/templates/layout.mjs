@@ -218,7 +218,7 @@ ${consentBanner(ctx)}
   <nav class="topbar__links" aria-label="${t('nav.tools')}"><a href="${url('/accessibility/')}">${t('a11y')}</a><a href="${url('/sitemap-page/')}">${t('sitemap')}</a><a href="${url('/search/')}">${t('search.title')}</a><a class="hotline" href="tel:1922">${t('hotline')}</a></nav>
 </div></div>
 <header class="site-header"><div class="wrap site-header__in">
-  <a class="brand" href="${url('/')}"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="40" height="40"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z" fill="#fff"/></svg></span><span class="brand__text"><span class="brand__name">${t('site.name')}</span>${lang === 'zh-TW' ? raw(`<span class="brand__sub" lang="en">${esc(config.nameEn)}</span>`) : html`<span class="brand__sub">${t('site.parent')}</span>`}</span></a>
+  <a class="brand" href="${url('/')}" data-home-link><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="40" height="40"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z" fill="#fff"/></svg></span><span class="brand__text"><span class="brand__name">${t('site.name')}</span>${lang === 'zh-TW' ? raw(`<span class="brand__sub" lang="en">${esc(config.nameEn)}</span>`) : html`<span class="brand__sub">${t('site.parent')}</span>`}</span></a>
   <div class="audience" role="group" aria-label="${t('nav.audience')}">
     <a class="audience__btn" href="${url('/')}?view=public" data-view-set="public" ${forcePro || onResearch ? '' : raw('aria-current="page"')}>${t('nav.public')}</a>
     <a class="audience__btn" href="${url('/pro/')}?view=pro" data-view-set="pro" ${forcePro ? raw('aria-current="page"') : ''}>${t('nav.pro')}</a>

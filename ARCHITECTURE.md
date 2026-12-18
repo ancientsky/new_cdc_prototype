@@ -1025,7 +1025,7 @@ manualStatus?: enum[cancelled, failed（流標）], award?: { date, winner, amou
 
 ### 27.2 版面契約
 
-- **身分切換**（`layout.mjs`）：`.audience` 內全是 `<a class="audience__btn" data-view-set>`，**不可**有 `aria-pressed`（ARIA 不允許用在連結）；目前身分用 `aria-current="page"`。`ui.js` `applyView()` 同步改寫 `aria-current`；「民眾」連結在非 `/pro/` 頁就地切換（`preventDefault`），在 `/pro/` 放行導覽回首頁。真正的 toggle button（`.c-viewtoggle`、篩選鈕等）仍用 `aria-pressed`。
+- **身分切換**（`layout.mjs`）：`.audience` 內全是 `<a class="audience__btn" data-view-set>`，**不可**有 `aria-pressed`（ARIA 不允許用在連結）；目前身分用 `aria-current="page"`。`ui.js` `applyView()` 同步改寫 `aria-current`；「民眾」連結在非 `/pro/` 頁就地切換（`preventDefault`），在 `/pro/` 放行導覽回首頁。站名 logo 與麵包屑第一格「首頁」標 `data-home-link`，`applyView()` 在專業模式把它們改連頁首專業鈕的路徑（第一百一十輪，§110）。真正的 toggle button（`.c-viewtoggle`、篩選鈕等）仍用 `aria-pressed`。
 - **手機語言選單**：`.topbar` 內三塊：`nav.langs.langs--inline`（桌機橫排）、`details.langmenu`（`summary.langmenu__btn` ＝ i18n `lang.menu`，內含 `nav.langmenu__list`）、`nav.topbar__links`（`aria-label` ＝ `nav.tools`）。≤720px 隱藏 `.langs--inline`、顯示 `.langmenu`；`#main-nav` 底部 `.c-nav__langs`（≤959px 顯示）重複同一組語言連結。語言連結一律 `a[data-lang-path]`，`ui.js` 以此選擇器補上 `location.search/hash`，不要改回 `.langs a`。
 - **目標尺寸**：任何自訂的小型可點元件（圓點、圖示鈕）點擊區至少 24×24 px，間距至少 8px；視覺縮小用 `::before`，不要縮 button 本身。輪播圓點：`.c-carousel__dot` 24×24、`::before` 12px。
 - **可捲動區塊**：`.c-code`、`.c-tablewrap`、`.adm-tablewrap` 一律輸出 `role="region" tabindex="0" aria-label`（i18n `a11y.scrollCode`／`a11y.scrollTable`；後台用中文固定字串）；Markdown 的 `<pre>` 由 `md()` 加 `tabindex="0"`。新增可橫向捲動的容器時同樣處理，否則 axe 的 `scrollable-region-focusable` 會擋。
@@ -3415,3 +3415,10 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **為什麼這樣比較好**：檢測覆蓋要以「最終畫面」為準，不是以「開了哪個網址」為準。第一次真的掃到後台就多量到 9 項阻擋（黏性按鈕列遮焦點、320 px 橫向捲動），這些是同仁每天用的畫面。
 - **預算**：引擎頁 238.6／240 KB（複製處理改為動態載入，比原本小）；components.css 少 85 位元組（拿掉主題卡截斷）。
 - **細節與教訓**：docs/a11y.md §17。
+
+## 110. 第一百一十輪：專業模式下「回首頁」回專業首頁（2026-12-18）
+
+- **問題**：在醫事與防疫人員版（/pro/）點左上 logo，回到民眾首頁 `/`，頁首身分鈕卻仍標「醫事與防疫人員」。頁籤代表的是記在瀏覽器的模式（`cdc.view`，見 §「專業層」），這本來就是設計；但首頁沒有專業版內容，使用者看到「頁籤說專業、畫面是民眾」，以為是 bug。
+- **做法**：`layout.mjs` 的站名 logo、`breadcrumb()` 的第一格「首頁」標 `data-home-link`（路徑已在 `/pro/` 底下的頁不標，避免兩格連同一頁）。`ui.js` `applyView()` 在專業模式把這些連結改成頁首專業鈕的路徑（去掉 `?view=`），切回民眾就還原伺服器輸出的 href。伺服器輸出與 JSON-LD 麵包屑仍是 `/`，搜尋引擎與無 JS 的人不受影響。
+- **為什麼這樣比較好**：另一個做法是「回到民眾首頁就清掉專業模式」，但那會讓醫師每換一頁都要重新切換，失去記住模式的意義；只在首頁加提示列則只是說明現狀。讓「首頁」跟著身分走，模式與畫面一致，改動只有幾行。
+- **測試**：`tests/pro-home-link.test.mjs`（結構斷言＋端到端點 logo、就地切回民眾）。細節見 docs/navigation.md §8。
