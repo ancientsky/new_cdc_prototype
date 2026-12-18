@@ -2628,6 +2628,7 @@ Issue 建議鎖定 Node 版本、交給 Dependabot 更新。評估後**不採用
 - **Dependabot 不會更新 `setup-node` 的 `node-version`**（它只管 action 的 SHA 與 npm 依賴），也不讀 `.nvmrc`。鎖到 `26.x.y` 等於每次 Node 安全修補都要有人記得手動開 PR；Node 的安全版本通常一個月內就有，延遲的風險比「每次建置版本略有不同」大。
 - `check-latest: true` 是向 `actions/node-versions` 的官方清單查當時最新的 26.x、從同一個來源下載，不是任意來源。關掉它反而是用 runner 映像內建、可能落後一兩週的版本。
 - 可重現性：`setup-node` 會在紀錄印出實際版本；要追查「某次建置用哪一版」看那次執行的紀錄即可。
+- **2026-12-18 修正：`check-latest` 只查 `actions/node-versions` 清單，清單會落後 nodejs.org。** Node 26.15.1（修 CVE-2026-143945，JSON.parse 記憶體毀損，可 RCE，Critical）已發布，但清單最新仍是 26.15.0，各 workflow 紀錄都是 `Resolved as '26.15.0'`。所以 `node-version` 改成範圍 `'>=26.15.1 <27'`：清單裡沒有符合的版本時，`setup-node` 改從 nodejs.org/dist 取當時最新的 26.x；清單跟上後照常從清單取。仍是大版號內自動跟新，只多了「安全下限」；之後再有 Node 26 安全修補而清單落後時，把下限提高到該修補版即可（`tests/lanes.test.mjs` 同步改）。
 - 若機關資安規範要求鎖小版號：把 `node-version` 改成 `node-version-file: .nvmrc`、`.nvmrc` 寫完整版號，並把「每月檢查 Node 安全公告、更新 `.nvmrc`」排進維運排程（docs/node-upgrade.md §5）。這是機關政策決定，原型不替機關選。
 
 ### 41.4 沙盒驗不到、要在 GitHub 上看的
