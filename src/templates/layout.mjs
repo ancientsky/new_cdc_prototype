@@ -5,6 +5,7 @@ import { t as i18nT } from '../client/i18n.js';
 import { config } from '../../site.config.mjs';
 import * as JL from '../../scripts/lib/jsonld.mjs';
 import { pausedBanner, translationBadge, unitName, countiesIsland } from './public/_partials.mjs';
+import { needsVolunteer } from '../../scripts/lib/volunteer-tasks.mjs';
 import { pagefindFor, pagefindMarks } from './public/_pagefind.mjs';
 import { intlTopic } from './public/_international.mjs';
 import { PANEL_OF, navPanelHtml } from './public/_nav-panels.mjs';
@@ -68,6 +69,7 @@ function translationBar(ctx, item, hide) {
   ${translationBadge(ctx, kind)}
   <span class="c-translation-bar__text">${text}${stale ? html` <b>${t('translation.stale')}</b>` : ''}</span>
   <a href="${zhHref}" hreflang="${origCode}" lang="${origCode}" class="c-translation-bar__orig">${origLabel}</a>
+  ${kind === 'machine' && item?.id && needsVolunteer(item, lang) ? html`<a href="${ctx.url('/volunteer/')}?item=${encodeURIComponent(item.id)}&amp;lang=${lang}" class="c-translation-bar__help">${t('translation.bar.help')}</a>` : ''}
 </div></aside>`;
 }
 
