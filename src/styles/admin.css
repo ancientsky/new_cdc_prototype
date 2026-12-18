@@ -521,7 +521,7 @@ body.adm { background: var(--paper); color: var(--ink); min-height: 100vh; displ
 /* 第一百零九輪（#255 讓 CI 真的登入掃後台後才量到）：黏在底部的「儲存／送審」列在桌機蓋住 Tab 到的權責單位、審閱週期欄位（2.4.11）。
    整頁捲動容器的 scroll-padding-bottom 跟著按鈕列實際高度（common.js 依 ResizeObserver 寫入 --adm-sticky-bottom）；窄畫面按鈕列不黏，變數是 0。 */
 html { scroll-padding-bottom: calc(var(--adm-sticky-bottom, 0px) + 8px); }
-/* 第一百一十輪（ChatGPT Dot #268）：後台不用平滑捲動。base.css 的 html{scroll-behavior:smooth} 讓 Tab 造成的長距離捲動也跑動畫——
+/* 第一百一十一輪（ChatGPT Dot #268）：後台不用平滑捲動。base.css 的 html{scroll-behavior:smooth} 讓 Tab 造成的長距離捲動也跑動畫——
    320 px、200% 字級時從表單 Tab 到預覽的「編輯型別」，焦點已經在按鈕上，按鈕卻要等約半秒的動畫才捲進畫面（2.4.7 焦點可見的體驗）。
    後台是工作畫面，表單與預覽之間常有長距離跳動，動畫沒有好處；admin.css 只在後台載入，前台維持原樣（前台另有「減少動態效果」設定）。 */
 html { scroll-behavior: auto; }
