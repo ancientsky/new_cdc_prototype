@@ -1,8 +1,8 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-18T04:59:03.208Z",
-    "dataDate": "2026-12-18",
+    "fetchedAt": "2026-12-19T04:50:23.975Z",
+    "dataDate": "2026-12-19",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際旅遊疫情建議等級表",
@@ -12,7 +12,7 @@
       "level2": 31,
       "level1": 213,
       "none": 1,
-      "entries": 495,
+      "entries": 496,
       "targeted": {
         "level3": 1,
         "level2": 31,
@@ -52,7 +52,7 @@
         "color": "warning"
       }
     ],
-    "rawCount": 2591,
+    "rawCount": 2592,
     "rawFields": [
       "source",
       "effective",
@@ -70,6 +70,22 @@
       "ISO3166_2"
     ],
     "rawSample": [
+      {
+        "source": "CDC",
+        "effective": "2026-12-19T10:00:00+08:00",
+        "senderName": "疾病管制署",
+        "instruction": "提醒遵守當地的一般預防措施",
+        "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+        "alert_title": "國際間旅遊疫情建議",
+        "severity_level": "第一級:注意(Watch)",
+        "alert_disease": "中東呼吸症候群冠狀病毒感染症",
+        "areaDesc": "中國大陸",
+        "areaDesc_EN": "China",
+        "circle": "103.974609,34.307144",
+        "ISO3166": "CN",
+        "areaDetail": "新疆維吾爾自治區",
+        "ISO3166_2": "CN-65"
+      },
       {
         "source": "CDC",
         "effective": "2026-12-04T00:00:00+08:00",
@@ -101,22 +117,6 @@
         "ISO3166": "MY",
         "areaDetail": "",
         "ISO3166_2": ""
-      },
-      {
-        "source": "CDC",
-        "effective": "2026-12-04T00:00:00+08:00",
-        "senderName": "疾病管制署",
-        "instruction": "對當地採取加強防護",
-        "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-        "alert_title": "國際間旅遊疫情建議",
-        "severity_level": "第二級:警示(Alert)",
-        "alert_disease": "登革熱",
-        "areaDesc": "孟加拉",
-        "areaDesc_EN": "Bangladesh",
-        "circle": "90.24,24.14",
-        "ISO3166": "BD",
-        "areaDetail": "",
-        "ISO3166_2": ""
       }
     ],
     "filterNote": "已排除歷史紀錄：有結束日／已解除者、2023-05-01 前的 COVID-19 建議、第三級逾 365 天未更新者",
@@ -138,16 +138,16 @@
       "note": "同一疾病同一等級涵蓋 50% 以上國家／地區者視為全球背景提醒（遵守一般預防措施），不逐國列出；各國排序、卡片、地圖與等級表改用排除背景提醒後的針對性等級（Targeted*）。"
     },
     "changeSummary30": {
-      "new": 22,
+      "new": 23,
       "raised": 12,
       "lowered": 12,
       "lifted": 39,
       "renewed": 0
     },
-    "changeSummaryAsOf": "2026-12-18",
+    "changeSummaryAsOf": "2026-12-19",
     "changeSummaryMode": "live",
     "lastLiveAttempt": {
-      "at": "2026-12-18T04:59:03.208Z",
+      "at": "2026-12-19T04:50:23.975Z",
       "ok": true
     }
   },
@@ -239,13 +239,13 @@
       "Region": "東亞",
       "Level": "第二級：警示(Alert)",
       "LevelCode": 2,
-      "Disease": "新型A型流感、M痘、新冠併發重症",
-      "StartDate": "2026-12-04",
+      "Disease": "新型A型流感、中東呼吸症候群冠狀病毒感染症、M痘、新冠併發重症",
+      "StartDate": "2026-12-19",
       "TargetedLevelCode": 2,
       "TargetedLevel": "第二級：警示(Alert)",
-      "TargetedDisease": "新型A型流感、M痘",
-      "TargetedStartDate": "2026-12-04",
-      "Summary": "新型A型流感為第二級：警示；M痘、新冠併發重症為第一級：注意。對當地採取加強防護",
+      "TargetedDisease": "新型A型流感、中東呼吸症候群冠狀病毒感染症、M痘",
+      "TargetedStartDate": "2026-12-19",
+      "Summary": "新型A型流感為第二級：警示；中東呼吸症候群冠狀病毒感染症、M痘、新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "新型A型流感",
@@ -254,6 +254,15 @@
           "StartDate": "2026-12-04",
           "Area": "內蒙古自治區",
           "Summary": "對當地採取加強防護",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+        },
+        {
+          "Disease": "中東呼吸症候群冠狀病毒感染症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2026-12-19",
+          "Area": "新疆維吾爾自治區",
+          "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
@@ -276,6 +285,14 @@
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
       "RecentChanges": [
+        {
+          "date": "2026-12-19",
+          "Disease": "中東呼吸症候群冠狀病毒感染症",
+          "Area": "新疆維吾爾自治區",
+          "kind": "new",
+          "from": null,
+          "to": 1
+        },
         {
           "date": "2026-12-04",
           "Disease": "瘧疾",

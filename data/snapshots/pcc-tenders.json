@@ -4,19 +4,16 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-18T04:58:45.440Z",
+    "fetchedAt": "2026-12-19T04:50:10.890Z",
     "count": 8,
-    "listed": 8,
+    "listed": 6,
     "lastLiveAttempt": {
-      "at": "2026-12-18T04:58:45.440Z",
+      "at": "2026-12-19T04:50:10.890Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
-      "added": [
-        "YJ115090",
-        "YJ115084"
-      ],
+      "added": [],
       "updated": [],
       "pruned": []
     },

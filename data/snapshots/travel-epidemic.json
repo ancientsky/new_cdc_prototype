@@ -1,19 +1,223 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-18T04:58:57.117Z",
-    "dataDate": "2026-12-17",
+    "fetchedAt": "2026-12-19T04:50:19.103Z",
+    "dataDate": "2026-12-18",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
     "count": 75,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-18T04:58:57.117Z",
+    "importedAt": "2026-12-19T04:50:19.103Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-18T08:23:21+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-18T08:23:21+08:00",
+      "expires": "2027-03-18T08:23:21+08:00",
+      "senderName": "疾病管制署",
+      "headline": "新加坡-M痘",
+      "description": " \r\r新加坡近期疫情升溫，第48週(11/29‒12/5)新增14例確定病例，創單週新⾼，其中10例本⼟病例。今年截⾄12/5累計76例，為⾃2022年以來最⾼，亦較去年同期(21例)增加261.9%，其中42例為本⼟病例(55.3%)、34例為境外移⼊病例(44.7%)；病毒分型以Clade Ib為主(49例，64.5%)，餘為Clade IIb(27例，35.5%)。該國於今年4⽉⾸次報告Clade Ib本⼟傳播事件。當局表⽰⽬前仍屬零星發⽣病例，尚無證據顯⽰廣泛社區傳播，評估⼀般⺠眾感染⾵險為低。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=7QQHMJADiICHQxyl6pQn3Q",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "M痘",
+      "areaDesc": "新加坡",
+      "areaDesc_EN": "Singapore",
+      "circle": "1.27,103.89",
+      "ISO3166": "SG",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "M痘",
+      "Country": "新加坡",
+      "CountryEn": "Singapore",
+      "ISO2": "SG",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-18",
+      "Summary": " \r\r新加坡近期疫情升溫，第48週(11/29‒12/5)新增14例確定病例，創單週新⾼，其中10例本⼟病例。今年截⾄12/5累計76例，為⾃2022年以來最⾼，亦較去年同期(21例)增加261.9%，其中42例為本⼟病例(55.3%)、34例為境外移⼊病例(44.7%)；病毒分型以Clade Ib為主(49例，64.5%)，餘為Clade IIb(27例，35.5%)。該國於今年4⽉⾸次報告Clade Ib本⼟傳播事件。當局表⽰⽬前仍屬零星發⽣病例，尚無證據顯⽰廣泛社區傳播，評估⼀般⺠眾感染⾵險為低。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=7QQHMJADiICHQxyl6pQn3Q",
+      "id": "7QQHMJADiICHQxyl6pQn3Q",
+      "status": "published",
+      "areas": [
+        {
+          "country": "新加坡",
+          "countryEn": "Singapore",
+          "iso2": "SG"
+        }
+      ],
+      "iso2s": [
+        "SG"
+      ],
+      "body": "新加坡近期疫情升溫，第48週(11/29‒12/5)新增14例確定病例，創單週新⾼，其中10例本⼟病例。今年截⾄12/5累計76例，為⾃2022年以來最⾼，亦較去年同期(21例)增加261.9%，其中42例為本⼟病例(55.3%)、34例為境外移⼊病例(44.7%)；病毒分型以Clade Ib為主(49例，64.5%)，餘為Clade IIb(27例，35.5%)。該國於今年4⽉⾸次報告Clade Ib本⼟傳播事件。當局表⽰⽬前仍屬零星發⽣病例，尚無證據顯⽰廣泛社區傳播，評估⼀般⺠眾感染⾵險為低。",
+      "diseaseId": "disease.mpox",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-19T04:50:19.103Z",
+        "by": "ci",
+        "hash": "1jef87f9sf1"
+      }
+    },
+    {
+      "sent": "2026-12-18T08:22:08+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-18T08:22:08+08:00",
+      "expires": "2027-03-18T08:22:08+08:00",
+      "senderName": "疾病管制署",
+      "headline": "剛果⺠主共和國-伊波拉病毒感染",
+      "description": " \r\r剛果⺠主共和國(DRC)持續新增病例，12/14新增68例確定病例，其中43例死亡，發⽣於伊圖⾥省(27例)、北基伍省(38例)、上⾱萊省(3例)。 ⽬前累計13,346例確定病例(6,678例死亡、3,760例康復)，致死率50.0%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.7%；惟北基伍省已連續4週新增病例數⾼於伊圖⾥省，為近期主要疫情熱區，且致死率57.1%，⾼於全國平均50.0%。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=CiIsu22U3KXRHuTUUG-cEQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "伊波拉病毒感染",
+      "areaDesc": "剛果民主共和國",
+      "areaDesc_EN": "Congo,Democratic Republic of the",
+      "circle": "-3.07,24.52",
+      "ISO3166": "CD",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "伊波拉病毒感染",
+      "Country": "剛果民主共和國",
+      "CountryEn": "Congo,Democratic Republic of the",
+      "ISO2": "CD",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-18",
+      "Summary": " \r\r剛果⺠主共和國(DRC)持續新增病例，12/14新增68例確定病例，其中43例死亡，發⽣於伊圖⾥省(27例)、北基伍省(38例)、上⾱萊省(3例)。 ⽬前累計13,346例確定病例(6,678例死亡、3,760例康復)，致死率50.0%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.7%；惟北基伍省已連續4週新增病例數⾼於伊圖⾥省，為近期主要疫情熱區，且致死率57.1%，⾼於全國平均50.0%。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=CiIsu22U3KXRHuTUUG-cEQ",
+      "id": "CiIsu22U3KXRHuTUUG-cEQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "剛果民主共和國",
+          "countryEn": "Congo",
+          "iso2": "CD"
+        }
+      ],
+      "iso2s": [
+        "CD"
+      ],
+      "body": "剛果⺠主共和國(DRC)持續新增病例，12/14新增68例確定病例，其中43例死亡，發⽣於伊圖⾥省(27例)、北基伍省(38例)、上⾱萊省(3例)。 ⽬前累計13,346例確定病例(6,678例死亡、3,760例康復)，致死率50.0%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.7%；惟北基伍省已連續4週新增病例數⾼於伊圖⾥省，為近期主要疫情熱區，且致死率57.1%，⾼於全國平均50.0%。",
+      "diseaseId": "disease.ebola",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-19T04:50:19.103Z",
+        "by": "ci",
+        "hash": "1fp4ei2fvcw"
+      }
+    },
+    {
+      "sent": "2026-12-18T08:11:14+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-18T08:11:14+08:00",
+      "expires": "2027-03-18T08:11:14+08:00",
+      "senderName": "疾病管制署",
+      "headline": "肯亞-炭疽病",
+      "description": "  \r肯亞東南部沿海基利菲郡(Kiliﬁ)⾺加⾥地區(Magarini)發⽣群聚疫情，與當地居⺠處理及⾷⽤12/1於薩巴基河(Sabaki River) 沿岸發現之河⾺⾁有關。據當局12/15公布，計1,456⼈具感染⾵險，其中156⼈出現相關症狀、23⼈住院治療中及5⼈死亡。⼈體及河⾺檢體均檢出炭疽桿菌，惟確定病例數尚待釐清。⽬前已啟動病例監測措施、提供暴露後預防性投藥，並限制疫區牲畜及相關動物產品移動。 \r肯國為地⽅性流⾏國家，平均每年發⽣約10起由動物傳播⾄⼈類之疫情，⼈類感染以⽪膚型為主。今年4⽉於梅魯郡(Meru)及維希加郡(Vihiga)亦曾發⽣疫情，截⾄5/17累計16例疑⽪膚型病例，其中3例死亡。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=AYLciomcJus515NyWb--Yg",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "炭疽病",
+      "areaDesc": "肯亞",
+      "areaDesc_EN": "Kenya",
+      "circle": "0.43,37.74",
+      "ISO3166": "KE",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "炭疽病",
+      "Country": "肯亞",
+      "CountryEn": "Kenya",
+      "ISO2": "KE",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-18",
+      "Summary": "  \r肯亞東南部沿海基利菲郡(Kiliﬁ)⾺加⾥地區(Magarini)發⽣群聚疫情，與當地居⺠處理及⾷⽤12/1於薩巴基河(Sabaki River) 沿岸發現之河⾺⾁有關。據當局12/15公布，計1,456⼈具感染⾵險，其中156⼈出現相關症狀、23⼈住院治療中及5⼈死亡。⼈體及河⾺檢體均檢出炭疽桿菌，惟確定病例數尚待釐清。⽬前已啟動病例監測措施、提供暴露後預防性投藥，並限制疫區牲畜及相關動物產品移動。 \r肯國為地⽅性流⾏國家，平均每年發⽣約10起由動物傳播⾄⼈類之疫情，⼈類感染以⽪膚型為主。今年4⽉於梅魯郡(Meru)及維希加郡(Vihiga)亦曾發⽣疫情，截⾄5/17累計16例疑⽪膚型病例，其中3例死亡。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=AYLciomcJus515NyWb--Yg",
+      "id": "AYLciomcJus515NyWb--Yg",
+      "status": "published",
+      "areas": [
+        {
+          "country": "肯亞",
+          "countryEn": "Kenya",
+          "iso2": "KE"
+        }
+      ],
+      "iso2s": [
+        "KE"
+      ],
+      "body": "肯亞東南部沿海基利菲郡(Kiliﬁ)⾺加⾥地區(Magarini)發⽣群聚疫情，與當地居⺠處理及⾷⽤12/1於薩巴基河(Sabaki River) 沿岸發現之河⾺⾁有關。據當局12/15公布，計1,456⼈具感染⾵險，其中156⼈出現相關症狀、23⼈住院治療中及5⼈死亡。⼈體及河⾺檢體均檢出炭疽桿菌，惟確定病例數尚待釐清。⽬前已啟動病例監測措施、提供暴露後預防性投藥，並限制疫區牲畜及相關動物產品移動。\n肯國為地⽅性流⾏國家，平均每年發⽣約10起由動物傳播⾄⼈類之疫情，⼈類感染以⽪膚型為主。今年4⽉於梅魯郡(Meru)及維希加郡(Vihiga)亦曾發⽣疫情，截⾄5/17累計16例疑⽪膚型病例，其中3例死亡。",
+      "diseaseId": "disease.anthrax",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-19T04:50:19.103Z",
+        "by": "ci",
+        "hash": "1tv7dq4hvp4"
+      }
+    },
+    {
+      "sent": "2026-12-18T08:09:35+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-18T08:09:35+08:00",
+      "expires": "2027-03-18T08:09:35+08:00",
+      "senderName": "疾病管制署",
+      "headline": "印度-⽴百病毒感染症",
+      "description": " \r\r印度南部泰倫加納州(Telangana)⾃12/12新增1例確定病例後，截⾄12/16⽌，已連續4⽇無新增病例，⽬前累計7例確定病例，其中5例死亡(致死率71.4%)、2例持續治療中，疫情仍侷限於傑蒂亞爾郡及卡⾥姆納加爾郡。當局累計檢驗515件檢體，其中508件為陰性，⽬前共489名接觸者進⾏健康監測。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=XK_sQMG1anRad01idzbk6w",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "立百病毒感染症",
+      "areaDesc": "印度",
+      "areaDesc_EN": "India",
+      "circle": "22.99,79.80",
+      "ISO3166": "IN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "立百病毒感染症",
+      "Country": "印度",
+      "CountryEn": "India",
+      "ISO2": "IN",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-18",
+      "Summary": " \r\r印度南部泰倫加納州(Telangana)⾃12/12新增1例確定病例後，截⾄12/16⽌，已連續4⽇無新增病例，⽬前累計7例確定病例，其中5例死亡(致死率71.4%)、2例持續治療中，疫情仍侷限於傑蒂亞爾郡及卡⾥姆納加爾郡。當局累計檢驗515件檢體，其中508件為陰性，⽬前共489名接觸者進⾏健康監測。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=XK_sQMG1anRad01idzbk6w",
+      "id": "XK_sQMG1anRad01idzbk6w",
+      "status": "published",
+      "areas": [
+        {
+          "country": "印度",
+          "countryEn": "India",
+          "iso2": "IN"
+        }
+      ],
+      "iso2s": [
+        "IN"
+      ],
+      "body": "印度南部泰倫加納州(Telangana)⾃12/12新增1例確定病例後，截⾄12/16⽌，已連續4⽇無新增病例，⽬前累計7例確定病例，其中5例死亡(致死率71.4%)、2例持續治療中，疫情仍侷限於傑蒂亞爾郡及卡⾥姆納加爾郡。當局累計檢驗515件檢體，其中508件為陰性，⽬前共489名接觸者進⾏健康監測。",
+      "diseaseId": "disease.nipah",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-19T04:50:19.103Z",
+        "by": "ci",
+        "hash": "1cm597o1ebj"
+      }
+    },
     {
       "sent": "2026-12-17T08:16:55+08:00",
       "Source": "CDC",
@@ -4325,216 +4529,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "1jz81usk3z8"
-      }
-    },
-    {
-      "sent": "2026-11-18T08:33:16+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-18T08:33:16+08:00",
-      "expires": "2027-02-18T08:33:16+08:00",
-      "senderName": "疾病管制署",
-      "headline": "美國-退伍軍⼈病",
-      "description": "美國夏威夷州有2名旅客⼊住某設施後確診，並於該設施之供⽔系統中檢出退伍軍⼈菌，感染源調查中。當局與該設施合作改善⽔質，以因應潛在之健康⾵險；同時，正全⾯回溯調查⾃去年1⽉起是否曾有其他疑感染個案。",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=F8FbY-UruXF5-VyPyMUgzg",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "退伍軍人病",
-      "areaDesc": "美國",
-      "areaDesc_EN": "USA",
-      "circle": "38.82,-100.54",
-      "ISO3166": "US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "退伍軍人病",
-      "Country": "美國",
-      "CountryEn": "USA",
-      "ISO2": "US",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-18",
-      "Summary": "美國夏威夷州有2名旅客⼊住某設施後確診，並於該設施之供⽔系統中檢出退伍軍⼈菌，感染源調查中。當局與該設施合作改善⽔質，以因應潛在之健康⾵險；同時，正全⾯回溯調查⾃去年1⽉起是否曾有其他疑感染個案。",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=F8FbY-UruXF5-VyPyMUgzg",
-      "id": "F8FbY-UruXF5-VyPyMUgzg",
-      "status": "published",
-      "areas": [
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "US"
-      ],
-      "body": "美國夏威夷州有2名旅客⼊住某設施後確診，並於該設施之供⽔系統中檢出退伍軍⼈菌，感染源調查中。當局與該設施合作改善⽔質，以因應潛在之健康⾵險；同時，正全⾯回溯調查⾃去年1⽉起是否曾有其他疑感染個案。",
-      "diseaseId": "disease.legionellosis",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1w01pfqcfkc"
-      }
-    },
-    {
-      "sent": "2026-11-18T08:32:02+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-18T08:32:02+08:00",
-      "expires": "2027-02-18T08:32:02+08:00",
-      "senderName": "疾病管制署",
-      "headline": "越南-流⾏性腦脊髓膜炎",
-      "description": " \r\r越南東南部西寧省於11/9報告2例B型腦膜炎雙球菌確定病例，分別為53歲男性及7歲男童個案，均於11/3發病，成年患者出現休克及呼吸衰竭，兒童患者出現感染性休克等症狀。當局針對兩起事件進⾏調查並進⾏接觸者追蹤，部分接觸者出現疑症狀，惟迄未發現繼發之確診病例。該國南部侵襲性腦膜炎疾病病例增加，其中94%為B型菌株，當局正持續監測，並釐清個案間是否存在流⾏病學關聯。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Fq-HhWDd8-A4ayOCVFbm3w",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "流行性腦脊髓膜炎",
-      "areaDesc": "越南",
-      "areaDesc_EN": "Vietnam",
-      "circle": "14.68,108.10",
-      "ISO3166": "VN",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "流行性腦脊髓膜炎",
-      "Country": "越南",
-      "CountryEn": "Vietnam",
-      "ISO2": "VN",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-18",
-      "Summary": " \r\r越南東南部西寧省於11/9報告2例B型腦膜炎雙球菌確定病例，分別為53歲男性及7歲男童個案，均於11/3發病，成年患者出現休克及呼吸衰竭，兒童患者出現感染性休克等症狀。當局針對兩起事件進⾏調查並進⾏接觸者追蹤，部分接觸者出現疑症狀，惟迄未發現繼發之確診病例。該國南部侵襲性腦膜炎疾病病例增加，其中94%為B型菌株，當局正持續監測，並釐清個案間是否存在流⾏病學關聯。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Fq-HhWDd8-A4ayOCVFbm3w",
-      "id": "Fq-HhWDd8-A4ayOCVFbm3w",
-      "status": "published",
-      "areas": [
-        {
-          "country": "越南",
-          "countryEn": "Vietnam",
-          "iso2": "VN"
-        }
-      ],
-      "iso2s": [
-        "VN"
-      ],
-      "body": "越南東南部西寧省於11/9報告2例B型腦膜炎雙球菌確定病例，分別為53歲男性及7歲男童個案，均於11/3發病，成年患者出現休克及呼吸衰竭，兒童患者出現感染性休克等症狀。當局針對兩起事件進⾏調查並進⾏接觸者追蹤，部分接觸者出現疑症狀，惟迄未發現繼發之確診病例。該國南部侵襲性腦膜炎疾病病例增加，其中94%為B型菌株，當局正持續監測，並釐清個案間是否存在流⾏病學關聯。",
-      "diseaseId": "disease.meningococcal-meningitis",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1kzrgpxwe0a"
-      }
-    },
-    {
-      "sent": "2026-11-18T08:30:53+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-18T08:30:53+08:00",
-      "expires": "2027-02-18T08:30:53+08:00",
-      "senderName": "疾病管制署",
-      "headline": "泰國-⽩喉",
-      "description": "泰國於11/11公布今年截⾄11/9，全國累計61例疑病例，以4歲以下幼童為主，主要集中於南部，當局表⽰⽬前尚無證據顯⽰疫情在全國引發流⾏，惟疫苗接種不⾜之地區仍可能出現病例，並加強病例發現、接觸者追蹤、確保⽩喉抗毒素供應，以及針對疫情嚴峻地區進⾏主動補接種疫苗措施。",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3TqqTmSzlqJuRc2s_KxW5A",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "白喉",
-      "areaDesc": "泰國",
-      "areaDesc_EN": "Thailand",
-      "circle": "15.02,101.51",
-      "ISO3166": "TH",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "白喉",
-      "Country": "泰國",
-      "CountryEn": "Thailand",
-      "ISO2": "TH",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-18",
-      "Summary": "泰國於11/11公布今年截⾄11/9，全國累計61例疑病例，以4歲以下幼童為主，主要集中於南部，當局表⽰⽬前尚無證據顯⽰疫情在全國引發流⾏，惟疫苗接種不⾜之地區仍可能出現病例，並加強病例發現、接觸者追蹤、確保⽩喉抗毒素供應，以及針對疫情嚴峻地區進⾏主動補接種疫苗措施。",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3TqqTmSzlqJuRc2s_KxW5A",
-      "id": "3TqqTmSzlqJuRc2s_KxW5A",
-      "status": "published",
-      "areas": [
-        {
-          "country": "泰國",
-          "countryEn": "Thailand",
-          "iso2": "TH"
-        }
-      ],
-      "iso2s": [
-        "TH"
-      ],
-      "body": "泰國於11/11公布今年截⾄11/9，全國累計61例疑病例，以4歲以下幼童為主，主要集中於南部，當局表⽰⽬前尚無證據顯⽰疫情在全國引發流⾏，惟疫苗接種不⾜之地區仍可能出現病例，並加強病例發現、接觸者追蹤、確保⽩喉抗毒素供應，以及針對疫情嚴峻地區進⾏主動補接種疫苗措施。",
-      "diseaseId": "disease.diphtheria",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "y2p3z7c9hd"
-      }
-    },
-    {
-      "sent": "2026-11-18T08:28:57+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-18T08:28:57+08:00",
-      "expires": "2027-02-18T08:28:57+08:00",
-      "senderName": "疾病管制署",
-      "headline": "⽇本/美國-流感",
-      "description": "  \r⽇本今年第45週(11/2-8)定醫平均報告11例，⾼於上週10.26例(低於去年同期21.82)，住院1,115例，較上週(918例)增加，其中以70歲以上(582例)佔52.2%為主。主要分佈於北海道(28.32例)、福島縣(21.08例)、青森縣(19.79例)等地，全國47個都道府縣中，有34個都道府縣的病例數較上週增加，其他13個道府縣的病例數較上週減少。 \r美國今年第44週陽性率11.3%、類流感(ILI)⾨診就診率3.2%(⾼於基線2.9%)、住院9,584例，主要以A(H1N1)佔98.9%為多，其中有7個⾏政區ILI活動度⾼，包含路易斯安那州、加州、奧勒岡州、南卡羅萊納州、⽥納西州、德州及華盛頓州。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Y_Hyt0Rgjn5bGl4CtsJa9g",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "流感併發重症",
-      "areaDesc": "日本,美國",
-      "areaDesc_EN": "Japan,USA",
-      "circle": "34.30,138.51",
-      "ISO3166": "JP,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "流感併發重症",
-      "Country": "日本,美國",
-      "CountryEn": "Japan,USA",
-      "ISO2": "JP",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-18",
-      "Summary": "  \r⽇本今年第45週(11/2-8)定醫平均報告11例，⾼於上週10.26例(低於去年同期21.82)，住院1,115例，較上週(918例)增加，其中以70歲以上(582例)佔52.2%為主。主要分佈於北海道(28.32例)、福島縣(21.08例)、青森縣(19.79例)等地，全國47個都道府縣中，有34個都道府縣的病例數較上週增加，其他13個道府縣的病例數較上週減少。 \r美國今年第44週陽性率11.3%、類流感(ILI)⾨診就診率3.2%(⾼於基線2.9%)、住院9,584例，主要以A(H1N1)佔98.9%為多，其中有7個⾏政區ILI活動度⾼，包含路易斯安那州、加州、奧勒岡州、南卡羅萊納州、⽥納西州、德州及華盛頓州。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=Y_Hyt0Rgjn5bGl4CtsJa9g",
-      "id": "Y_Hyt0Rgjn5bGl4CtsJa9g",
-      "status": "published",
-      "areas": [
-        {
-          "country": "日本",
-          "countryEn": "Japan",
-          "iso2": "JP"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "JP",
-        "US"
-      ],
-      "body": "⽇本今年第45週(11/2-8)定醫平均報告11例，⾼於上週10.26例(低於去年同期21.82)，住院1,115例，較上週(918例)增加，其中以70歲以上(582例)佔52.2%為主。主要分佈於北海道(28.32例)、福島縣(21.08例)、青森縣(19.79例)等地，全國47個都道府縣中，有34個都道府縣的病例數較上週增加，其他13個道府縣的病例數較上週減少。\n美國今年第44週陽性率11.3%、類流感(ILI)⾨診就診率3.2%(⾼於基線2.9%)、住院9,584例，主要以A(H1N1)佔98.9%為多，其中有7個⾏政區ILI活動度⾼，包含路易斯安那州、加州、奧勒岡州、南卡羅萊納州、⽥納西州、德州及華盛頓州。",
-      "diseaseId": "disease.influenza",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "ugh70qecti"
       }
     }
   ]
