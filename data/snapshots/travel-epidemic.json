@@ -1,15 +1,15 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-19T04:50:19.103Z",
+    "fetchedAt": "2026-12-20T07:55:46.176Z",
     "dataDate": "2026-12-18",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 75,
+    "count": 72,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-19T04:50:19.103Z",
+    "importedAt": "2026-12-20T07:55:46.176Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
@@ -4334,201 +4334,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "1tih63q343a"
-      }
-    },
-    {
-      "sent": "2026-11-19T08:34:15+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-19T08:34:15+08:00",
-      "expires": "2027-02-19T08:34:15+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-小兒麻痺症",
-      "description": "  \r全球⼩兒⿇痺根除倡議組織(GPEI)公布資料，WPV1新增巴基斯坦1例；cVDPV1新增南蘇丹1例；cVDPV2新增2國共10例，分別為剛果⺠主共和國9例及奈及利亞1例；cVDPV3新增2國共3例，分別為奈及利亞2例及⽇1例。環境樣本部分，WPV1新增巴基斯坦3件，cVDPV2新增中⾮共和國1件。 \rWHO IHR第46次⼩兒⿇痺緊急委員會宣布，⼩兒⿇痺病毒國際傳播⾵險仍構成國際關注公共衛⽣緊急事件(PHEIC)，惟未達全球⼤流⾏層級，並建議將臨時建議措施再延⻑3個⽉，另將澳洲新列⼊第⼆級⾵險（cVDPV2 感染國家）。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=dU1Du9ucZ0pfDPd_8v2_rw",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "小兒麻痺症/急性無力肢體麻痺",
-      "areaDesc": "剛果民主共和國,尼日,奈及利亞,巴基斯坦,南蘇丹共和國",
-      "areaDesc_EN": "Congo,Democratic Republic of the,Niger,Nigeria,Pakistan,South Sudan,Republic of",
-      "circle": "-3.07,24.52",
-      "ISO3166": "CD,NE,NG,PK,SS",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "小兒麻痺症/急性無力肢體麻痺",
-      "Country": "剛果民主共和國,尼日,奈及利亞,巴基斯坦,南蘇丹共和國",
-      "CountryEn": "Congo,Democratic Republic of the,Niger,Nigeria,Pakistan,South Sudan,Republic of",
-      "ISO2": "CD",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-19",
-      "Summary": "  \r全球⼩兒⿇痺根除倡議組織(GPEI)公布資料，WPV1新增巴基斯坦1例；cVDPV1新增南蘇丹1例；cVDPV2新增2國共10例，分別為剛果⺠主共和國9例及奈及利亞1例；cVDPV3新增2國共3例，分別為奈及利亞2例及⽇1例。環境樣本部分，WPV1新增巴基斯坦3件，cVDPV2新增中⾮共和國1件。 \rWHO IHR第46次⼩兒⿇痺緊急委員會宣布，⼩兒⿇痺病毒國際傳播⾵險仍構成國際關注公共衛⽣緊急事件(PHEIC)，惟未達全球⼤流⾏層級，並建議將臨時建議措施再延⻑3個⽉，另將澳洲新列⼊第⼆級⾵險（cVDPV2 感染國家）。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=dU1Du9ucZ0pfDPd_8v2_rw",
-      "id": "dU1Du9ucZ0pfDPd_8v2_rw",
-      "status": "published",
-      "areas": [
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        },
-        {
-          "country": "尼日",
-          "countryEn": "Democratic Republic of the",
-          "iso2": "NE"
-        },
-        {
-          "country": "奈及利亞",
-          "countryEn": "Niger",
-          "iso2": "NG"
-        },
-        {
-          "country": "巴基斯坦",
-          "countryEn": "Nigeria",
-          "iso2": "PK"
-        },
-        {
-          "country": "南蘇丹共和國",
-          "countryEn": "Pakistan",
-          "iso2": "SS"
-        }
-      ],
-      "iso2s": [
-        "CD",
-        "NE",
-        "NG",
-        "PK",
-        "SS"
-      ],
-      "body": "全球⼩兒⿇痺根除倡議組織(GPEI)公布資料，WPV1新增巴基斯坦1例；cVDPV1新增南蘇丹1例；cVDPV2新增2國共10例，分別為剛果⺠主共和國9例及奈及利亞1例；cVDPV3新增2國共3例，分別為奈及利亞2例及⽇1例。環境樣本部分，WPV1新增巴基斯坦3件，cVDPV2新增中⾮共和國1件。\nWHO IHR第46次⼩兒⿇痺緊急委員會宣布，⼩兒⿇痺病毒國際傳播⾵險仍構成國際關注公共衛⽣緊急事件(PHEIC)，惟未達全球⼤流⾏層級，並建議將臨時建議措施再延⻑3個⽉，另將澳洲新列⼊第⼆級⾵險（cVDPV2 感染國家）。",
-      "diseaseId": "disease.polio-afp",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "21mpk81ubum"
-      }
-    },
-    {
-      "sent": "2026-11-19T08:31:53+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-19T08:31:53+08:00",
-      "expires": "2027-02-19T08:31:53+08:00",
-      "senderName": "疾病管制署",
-      "headline": "剛果⺠主共和國/蒲隆地-霍亂",
-      "description": "  \r剛果⺠主共和國⾃今年起累計報告超過60,000例病例、1,800例死亡，多數個案集中於北基伍省(North Kivu)及南基伍省(SouthKivu)，近期蔓延⾄⾸都⾦夏沙(Kinshasa)，隨著⾬季到來，當局擔憂⼈⼝稠密之⾸都引發擴散。無國界醫⽣組織亦呼籲應加強⽔源加氯消毒、保護⽔源，並於⾼⾵險社區持續推動⼝服疫苗等防治措施。 \r蒲隆地(Burundi)疫情持續，今年截⾄11/3，累計報告2,855例確診病例，主要集中於布松布拉(Bujumbura)及魯蒙蓋(Rumonge)等地。部分地區居⺠仰賴湖⽔與河⽔作為⽔源，為主要⾵險因⼦之⼀。當局與WHO進⾏衛教宣導，以及強化醫院感染管制措施。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=I9ATzSC6t94QyHtqFHS5AA",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "霍亂",
-      "areaDesc": "蒲隆地,剛果民主共和國",
-      "areaDesc_EN": "Burundi,Congo,Democratic Republic of the",
-      "circle": "-3.30,29.89",
-      "ISO3166": "BI,CD",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "霍亂",
-      "Country": "蒲隆地,剛果民主共和國",
-      "CountryEn": "Burundi,Congo,Democratic Republic of the",
-      "ISO2": "BI",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-19",
-      "Summary": "  \r剛果⺠主共和國⾃今年起累計報告超過60,000例病例、1,800例死亡，多數個案集中於北基伍省(North Kivu)及南基伍省(SouthKivu)，近期蔓延⾄⾸都⾦夏沙(Kinshasa)，隨著⾬季到來，當局擔憂⼈⼝稠密之⾸都引發擴散。無國界醫⽣組織亦呼籲應加強⽔源加氯消毒、保護⽔源，並於⾼⾵險社區持續推動⼝服疫苗等防治措施。 \r蒲隆地(Burundi)疫情持續，今年截⾄11/3，累計報告2,855例確診病例，主要集中於布松布拉(Bujumbura)及魯蒙蓋(Rumonge)等地。部分地區居⺠仰賴湖⽔與河⽔作為⽔源，為主要⾵險因⼦之⼀。當局與WHO進⾏衛教宣導，以及強化醫院感染管制措施。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=I9ATzSC6t94QyHtqFHS5AA",
-      "id": "I9ATzSC6t94QyHtqFHS5AA",
-      "status": "published",
-      "areas": [
-        {
-          "country": "蒲隆地",
-          "countryEn": "Burundi",
-          "iso2": "BI"
-        },
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        }
-      ],
-      "iso2s": [
-        "BI",
-        "CD"
-      ],
-      "body": "剛果⺠主共和國⾃今年起累計報告超過60,000例病例、1,800例死亡，多數個案集中於北基伍省(North Kivu)及南基伍省(SouthKivu)，近期蔓延⾄⾸都⾦夏沙(Kinshasa)，隨著⾬季到來，當局擔憂⼈⼝稠密之⾸都引發擴散。無國界醫⽣組織亦呼籲應加強⽔源加氯消毒、保護⽔源，並於⾼⾵險社區持續推動⼝服疫苗等防治措施。\n蒲隆地(Burundi)疫情持續，今年截⾄11/3，累計報告2,855例確診病例，主要集中於布松布拉(Bujumbura)及魯蒙蓋(Rumonge)等地。部分地區居⺠仰賴湖⽔與河⽔作為⽔源，為主要⾵險因⼦之⼀。當局與WHO進⾏衛教宣導，以及強化醫院感染管制措施。",
-      "diseaseId": "disease.cholera",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "oaqkxl2ng"
-      }
-    },
-    {
-      "sent": "2026-11-19T08:29:48+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-19T08:29:48+08:00",
-      "expires": "2027-02-19T08:29:48+08:00",
-      "senderName": "疾病管制署",
-      "headline": "美洲-⿇疹",
-      "description": " \r\r泛美衛⽣組織(PAHO)於11/17宣布撤銷玻利維亞、墨西哥及美國「麻疹消除認證」，專家委員會認定此三國之地⽅性傳播已重新建⽴（同⼀基因型及譜系持續傳播逾12個⽉），PAHO表⽰，該些國家須提出改善計畫，包括維持⾄少12個⽉無地⽅性傳播、每個社區之兩劑接種率都要達到並維持⾄少 95%、監測系統與實驗室能⼒等資料，並經委員會審查後，才可能重新取得認證。今年截⾄11/13，美洲區累計報告58,213例確定病例及82例死亡，去年同期為12,806例。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0OtaL7q3_ue037isaedMwA",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "麻疹",
-      "areaDesc": "玻利維亞,墨西哥,美國",
-      "areaDesc_EN": "Bolivia,Mexico,USA",
-      "circle": "-16.72,-64.64",
-      "ISO3166": "BO,MX,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "麻疹",
-      "Country": "玻利維亞,墨西哥,美國",
-      "CountryEn": "Bolivia,Mexico,USA",
-      "ISO2": "BO",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-19",
-      "Summary": " \r\r泛美衛⽣組織(PAHO)於11/17宣布撤銷玻利維亞、墨西哥及美國「麻疹消除認證」，專家委員會認定此三國之地⽅性傳播已重新建⽴（同⼀基因型及譜系持續傳播逾12個⽉），PAHO表⽰，該些國家須提出改善計畫，包括維持⾄少12個⽉無地⽅性傳播、每個社區之兩劑接種率都要達到並維持⾄少 95%、監測系統與實驗室能⼒等資料，並經委員會審查後，才可能重新取得認證。今年截⾄11/13，美洲區累計報告58,213例確定病例及82例死亡，去年同期為12,806例。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0OtaL7q3_ue037isaedMwA",
-      "id": "0OtaL7q3_ue037isaedMwA",
-      "status": "published",
-      "areas": [
-        {
-          "country": "玻利維亞",
-          "countryEn": "Bolivia",
-          "iso2": "BO"
-        },
-        {
-          "country": "墨西哥",
-          "countryEn": "Mexico",
-          "iso2": "MX"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "BO",
-        "MX",
-        "US"
-      ],
-      "body": "泛美衛⽣組織(PAHO)於11/17宣布撤銷玻利維亞、墨西哥及美國「麻疹消除認證」，專家委員會認定此三國之地⽅性傳播已重新建⽴（同⼀基因型及譜系持續傳播逾12個⽉），PAHO表⽰，該些國家須提出改善計畫，包括維持⾄少12個⽉無地⽅性傳播、每個社區之兩劑接種率都要達到並維持⾄少 95%、監測系統與實驗室能⼒等資料，並經委員會審查後，才可能重新取得認證。今年截⾄11/13，美洲區累計報告58,213例確定病例及82例死亡，去年同期為12,806例。",
-      "diseaseId": "disease.measles",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1jz81usk3z8"
       }
     }
   ]

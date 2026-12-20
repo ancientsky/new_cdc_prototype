@@ -4,11 +4,11 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-19T04:50:10.890Z",
+    "fetchedAt": "2026-12-20T07:55:42.328Z",
     "count": 8,
     "listed": 6,
     "lastLiveAttempt": {
-      "at": "2026-12-19T04:50:10.890Z",
+      "at": "2026-12-20T07:55:42.328Z",
       "ok": true,
       "source": "cdc-pdf"
     },

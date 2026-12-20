@@ -2,70 +2,70 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-19T04:50:10.734Z",
+  "fetchedAt": "2026-12-20T07:55:42.061Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-18T18:12:13Z",
-    "latestOnset": "2026-12-14",
+    "generatedAt": "2026-12-20T06:37:22Z",
+    "latestOnset": "2026-12-16",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-18T18:12:13Z"
+        "fetchedAt": "2026-12-20T06:37:22Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-19",
-    "latestOnset": "2026-12-14",
+    "asOf": "2026-12-20",
+    "latestOnset": "2026-12-16",
     "year": 2026,
     "ytd": {
       "local": 32,
-      "imported": 254
+      "imported": 256
     },
     "last7": {
       "local": 0,
-      "imported": 1
+      "imported": 3
     },
     "last14": {
       "local": 0,
-      "imported": 10
+      "imported": 9
     },
     "last30": {
-      "local": 11,
-      "imported": 23
+      "local": 9,
+      "imported": 25
     },
     "prevYtd": {
       "local": 29,
@@ -78,7 +78,7 @@
       },
       "10004": {
         "local": 0,
-        "imported": 6
+        "imported": 7
       },
       "10005": {
         "local": 0,
@@ -114,7 +114,7 @@
       },
       "10018": {
         "local": 0,
-        "imported": 5
+        "imported": 6
       },
       "10020": {
         "local": 0,
@@ -147,9 +147,14 @@
     },
     "topTowns14": [
       [
-        "66000060",
+        "10004050",
         0,
-        2
+        1
+      ],
+      [
+        "10018010",
+        0,
+        1
       ],
       [
         "63000010",
@@ -177,11 +182,6 @@
         1
       ],
       [
-        "66000140",
-        0,
-        1
-      ],
-      [
         "67000290",
         0,
         1
@@ -193,6 +193,20 @@
       ]
     ],
     "townNames": {
+      "10004050": {
+        "county": "10004",
+        "countyZh": "新竹縣",
+        "countyEn": "Hsinchu County",
+        "zh": "湖口鄉",
+        "en": "Hukou Township"
+      },
+      "10018010": {
+        "county": "10018",
+        "countyZh": "新竹市",
+        "countyEn": "Hsinchu City",
+        "zh": "東區",
+        "en": "East District"
+      },
       "63000010": {
         "county": "63000",
         "countyZh": "臺北市",
@@ -227,20 +241,6 @@
         "countyEn": "Taichung City",
         "zh": "北區",
         "en": "North District"
-      },
-      "66000060": {
-        "county": "66000",
-        "countyZh": "臺中市",
-        "countyEn": "Taichung City",
-        "zh": "西屯區",
-        "en": "Xitun District"
-      },
-      "66000140": {
-        "county": "66000",
-        "countyZh": "臺中市",
-        "countyEn": "Taichung City",
-        "zh": "梧棲區",
-        "en": "Wuqi District"
       },
       "67000290": {
         "county": "67000",
