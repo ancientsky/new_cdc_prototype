@@ -2,53 +2,53 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-20T07:55:42.061Z",
+  "fetchedAt": "2026-12-21T05:03:22.061Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-20T06:37:22Z",
+    "generatedAt": "2026-12-20T22:34:17Z",
     "latestOnset": "2026-12-16",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-20T06:37:22Z"
+        "fetchedAt": "2026-12-20T22:34:17Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "latestOnset": "2026-12-16",
     "year": 2026,
     "ytd": {
@@ -57,15 +57,15 @@
     },
     "last7": {
       "local": 0,
-      "imported": 3
+      "imported": 2
     },
     "last14": {
       "local": 0,
-      "imported": 9
+      "imported": 8
     },
     "last30": {
       "local": 9,
-      "imported": 25
+      "imported": 24
     },
     "prevYtd": {
       "local": 29,
@@ -177,11 +177,6 @@
         1
       ],
       [
-        "66000050",
-        0,
-        1
-      ],
-      [
         "67000290",
         0,
         1
@@ -234,13 +229,6 @@
         "countyEn": "Taipei City",
         "zh": "萬華區",
         "en": "Wanhua District"
-      },
-      "66000050": {
-        "county": "66000",
-        "countyZh": "臺中市",
-        "countyEn": "Taichung City",
-        "zh": "北區",
-        "en": "North District"
       },
       "67000290": {
         "county": "67000",

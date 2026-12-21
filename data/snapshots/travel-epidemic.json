@@ -1,15 +1,15 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-20T07:55:46.176Z",
+    "fetchedAt": "2026-12-21T05:03:31.422Z",
     "dataDate": "2026-12-18",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 72,
+    "count": 71,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-20T07:55:46.176Z",
+    "importedAt": "2026-12-21T05:03:31.422Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
@@ -4283,57 +4283,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "1v1930kwnqp"
-      }
-    },
-    {
-      "sent": "2026-11-20T08:15:50+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-20T08:15:50+08:00",
-      "expires": "2027-02-20T08:15:50+08:00",
-      "senderName": "疾病管制署",
-      "headline": "剛果⺠主共和國-伊波拉病毒感染",
-      "description": "  \r剛果⺠主共和國(DRC)持續新增病例，11/16新增72例確定病例，其中39例死亡，發⽣於伊圖⾥省(30例)、北基伍省(36例)、上⾱萊省(6例)。該國迄11/16累計11,504例確定病例(5,630例死亡、3,142例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69%；北基伍省致死率為55.5%，⾼於全國平均。 \rDRC病例數較3個⽉前增加逾1倍，每週仍新增400⾄500例。兒童占確定病例逾25%、死亡病例約33%。另約三分之⼆確定病例死亡發⽣於治療中以外，反映病例發現及治療仍有延遲情形。雖多數流⾏地區疫情已獲控制，布亞地區新增病例數亦減半，惟近期社區發⽣暴⼒襲擊事件，造成逾1,000名接觸者失去追蹤，並影響治療中運作，增加疫情防治難度。另WHO已於11/17召開專家會議，評估該國疫情是否仍構成國際關注公共衛⽣緊急事件(PHEIC)。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=U7lKSCOTvq_xpUbd85NLvA",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "伊波拉病毒感染",
-      "areaDesc": "剛果民主共和國",
-      "areaDesc_EN": "Congo,Democratic Republic of the",
-      "circle": "-3.07,24.52",
-      "ISO3166": "CD",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "伊波拉病毒感染",
-      "Country": "剛果民主共和國",
-      "CountryEn": "Congo,Democratic Republic of the",
-      "ISO2": "CD",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-20",
-      "Summary": "  \r剛果⺠主共和國(DRC)持續新增病例，11/16新增72例確定病例，其中39例死亡，發⽣於伊圖⾥省(30例)、北基伍省(36例)、上⾱萊省(6例)。該國迄11/16累計11,504例確定病例(5,630例死亡、3,142例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69%；北基伍省致死率為55.5%，⾼於全國平均。 \rDRC病例數較3個⽉前增加逾1倍，每週仍新增400⾄500例。兒童占確定病例逾25%、死亡病例約33%。另約三分之⼆確定病例死亡發⽣於治療中以外，反映病例發現及治療仍有延遲情形。雖多數流⾏地區疫情已獲控制，布亞地區新增病例數亦減半，惟近期社區發⽣暴⼒襲擊事件，造成逾1,000名接觸者失去追蹤，並影響治療中運作，增加疫情防治難度。另WHO已於11/17召開專家會議，評估該國疫情是否仍構成國際關注公共衛⽣緊急事件(PHEIC)。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=U7lKSCOTvq_xpUbd85NLvA",
-      "id": "U7lKSCOTvq_xpUbd85NLvA",
-      "status": "published",
-      "areas": [
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        }
-      ],
-      "iso2s": [
-        "CD"
-      ],
-      "body": "剛果⺠主共和國(DRC)持續新增病例，11/16新增72例確定病例，其中39例死亡，發⽣於伊圖⾥省(30例)、北基伍省(36例)、上⾱萊省(6例)。該國迄11/16累計11,504例確定病例(5,630例死亡、3,142例康復)，致死率48.9%，疫情分佈於8個省份(68個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為69%；北基伍省致死率為55.5%，⾼於全國平均。\nDRC病例數較3個⽉前增加逾1倍，每週仍新增400⾄500例。兒童占確定病例逾25%、死亡病例約33%。另約三分之⼆確定病例死亡發⽣於治療中以外，反映病例發現及治療仍有延遲情形。雖多數流⾏地區疫情已獲控制，布亞地區新增病例數亦減半，惟近期社區發⽣暴⼒襲擊事件，造成逾1,000名接觸者失去追蹤，並影響治療中運作，增加疫情防治難度。另WHO已於11/17召開專家會議，評估該國疫情是否仍構成國際關注公共衛⽣緊急事件(PHEIC)。",
-      "diseaseId": "disease.ebola",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1tih63q343a"
       }
     }
   ]

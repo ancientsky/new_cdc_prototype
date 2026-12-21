@@ -4,16 +4,21 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-20T07:55:42.328Z",
-    "count": 8,
-    "listed": 6,
+    "fetchedAt": "2026-12-21T05:03:22.313Z",
+    "count": 12,
+    "listed": 10,
     "lastLiveAttempt": {
-      "at": "2026-12-20T07:55:42.328Z",
+      "at": "2026-12-21T05:03:22.313Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
-      "added": [],
+      "added": [
+        "CY115050",
+        "LA115033",
+        "LA115031",
+        "CK115043"
+      ],
       "updated": [],
       "pruned": []
     },
@@ -21,6 +26,340 @@
     "note": "每日由 scripts/fetch-data.mjs 重抓；建置時與 content/tenders/ 依案號合併（docs/tender-sync.md）。"
   },
   "data": [
+    {
+      "id": "tender.2026-12-21-ck115043",
+      "type": "tender",
+      "title": "「高規格防護衣採購案」",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-21",
+      "reviewedAt": "2026-12-21",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "財物採購，公開招標，預算 276.5 萬元，2026 年 12 月 28 日 17:00 截止投標，12 月 29 日 09:30 開標。",
+      "keywords": [
+        "採購公告",
+        "財物採購",
+        "CK115043"
+      ],
+      "slug": "ck115043",
+      "requestingUnit": "unit.secretariat",
+      "tenderNo": "CK115043",
+      "method": "公開招標",
+      "awardRule": "最低標",
+      "budgetNtd": 2765000,
+      "category": "財物",
+      "announcedAt": "2026-12-21",
+      "deadlineAt": "2026-12-28",
+      "openingAt": "2026-12-29",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzMxNjY%3D",
+      "contractPeriod": "自決標日起至116年6月30日",
+      "contact": "疾管署秘書室：(02)23959825#3330/3703",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/b90e229b-d1ba-409c-96d0-cc85ec8047fa.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-21T05:03:22.313Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/b90e229b-d1ba-409c-96d0-cc85ec8047fa.pdf",
+        "pkPmsMain": "NzE0MzMxNjY=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第二次及以後公開招標",
+        "subject": "財物類 282 - 成衣, 毛皮服裝除外",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "整備組/秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "09:30",
+        "openingPlace": "100臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "是，且提供廠商線上繳納押標金",
+        "depositRequired": true,
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓秘書室採購組",
+        "deliveryPlace": "其他",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-21-cy115050",
+      "type": "tender",
+      "title": "「116年度國家免疫馬匹畜牧場潔淨室純水系統維護保養」採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-21",
+      "reviewedAt": "2026-12-21",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，公開取得報價單或企劃書，預算 26 萬元，2026 年 12 月 28 日 17:00 截止投標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "CY115050"
+      ],
+      "slug": "cy115050",
+      "requestingUnit": "unit.lab",
+      "tenderNo": "CY115050",
+      "method": "公開取得報價或企劃書",
+      "awardRule": "最低標",
+      "budgetNtd": 260000,
+      "category": "勞務",
+      "announcedAt": "2026-12-21",
+      "deadlineAt": "2026-12-28",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzM1Njg%3D",
+      "contractPeriod": "廠商應於116年1月1日至116年12月31日之期間內履行採購標的之供應(如未能於115年12月31日前決標，履約期限為自決標日起至116年12月31日)。",
+      "contact": "疾管署秘書室：(02)23959825#3728",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/779b7264-c5e7-4cc3-9dba-439ecd9e7e53.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-21T05:03:22.313Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/779b7264-c5e7-4cc3-9dba-439ecd9e7e53.pdf",
+        "pkPmsMain": "NzE0MzM1Njg=",
+        "noticeKind": "公開取得報價單或企劃書公告",
+        "tenderWay": "公開取得報價單或企劃書",
+        "awardRuleText": "最低標",
+        "tenderStatus": "第一次公開取得",
+        "subject": "勞務類 886 - 附帶於金屬產品、機械及設備維修之服務",
+        "amountLevel": "未達公告金額",
+        "legalBasis": "採購法第49條",
+        "agencyUnit": "檢驗及疫苗研製中心/秘書室",
+        "deadlineTime": "17:00",
+        "openingPlace": "本案須俟完成投標文件審查，另行通知合格廠商正式開標時間及地點辦理比、議價作業。",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓(秘書室採購組)",
+        "deliveryPlace": "屏東縣(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "notes": "未達公告金額之採購，爭議屬政府採購法第31條規定不予發還或追繳押標金之爭議，始得提出申訴。",
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
+    {
+      "id": "tender.2026-12-21-la115031",
+      "type": "tender",
+      "title": "116年防疫政策溝通暨媒體通路集中採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-21",
+      "reviewedAt": "2026-12-21",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，公開招標，預算 2,826.3 萬元，2027 年 1 月 19 日 17:00 截止投標，1 月 20 日 10:00 開標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "LA115031"
+      ],
+      "slug": "la115031",
+      "requestingUnit": "unit.pr",
+      "tenderNo": "LA115031",
+      "method": "公開招標",
+      "awardRule": "最有利標",
+      "budgetNtd": 28263000,
+      "category": "勞務",
+      "announcedAt": "2026-12-21",
+      "deadlineAt": "2027-01-19",
+      "openingAt": "2027-01-20",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzODQ3Mzk%3D",
+      "contractPeriod": "自決標日起至116年12月31日止。",
+      "contact": "疾管署秘書室：(02)23959825#3953/3711",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/da16db97-e221-4a83-a1cc-336ca19fac84.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-21T05:03:22.313Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/da16db97-e221-4a83-a1cc-336ca19fac84.pdf",
+        "pkPmsMain": "NzEzODQ3Mzk=",
+        "noticeKind": "公開招標公告",
+        "tenderWay": "公開招標",
+        "awardRuleText": "最有利標",
+        "tenderStatus": "第一次公開招標",
+        "subject": "勞務類 871 - 廣告服務",
+        "amountLevel": "巨額",
+        "legalBasis": "採購法第18條、第19條",
+        "agencyUnit": "公關室/秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "10:00",
+        "openingPlace": "100臺北市中正區林森南路六號地下1樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號6樓秘書室",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "multipleAward": true,
+        "englishNotice": true
+      }
+    },
+    {
+      "id": "tender.2026-12-21-la115033",
+      "type": "tender",
+      "title": "116年防疫政策民意調查計畫採購案",
+      "owner": "unit.secretariat",
+      "steward": "秘書室採購承辦人",
+      "publishedAt": "2026-12-21",
+      "reviewedAt": "2026-12-21",
+      "reviewPeriodMonths": 0,
+      "status": "published",
+      "audience": [
+        "public",
+        "professional"
+      ],
+      "sensitivity": "public",
+      "license": "OGDL-1.0",
+      "aiWhitelist": {
+        "requested": true
+      },
+      "languages": {
+        "zh-TW": {
+          "status": "source"
+        }
+      },
+      "summary": "勞務採購，經公開評選或公開徵求之限制性招標，預算 420 萬元，2027 年 1 月 11 日 17:00 截止投標，1 月 12 日 10:00 開標。",
+      "keywords": [
+        "採購公告",
+        "勞務採購",
+        "LA115033"
+      ],
+      "slug": "la115033",
+      "requestingUnit": "unit.pr",
+      "tenderNo": "LA115033",
+      "method": "限制性招標",
+      "awardRule": "準用最有利標",
+      "budgetNtd": 4200000,
+      "category": "勞務",
+      "announcedAt": "2026-12-21",
+      "deadlineAt": "2027-01-11",
+      "openingAt": "2027-01-12",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzM0ODM%3D",
+      "contractPeriod": "決標日至116年12月31日",
+      "contact": "疾管署秘書室：(02)23959825#3017/3711",
+      "attachments": [
+        {
+          "label": "招標公告（政府電子採購網列印版 PDF）",
+          "url": "https://www.cdc.gov.tw/Uploads/files/b7cc6436-0554-41c4-b708-830ce7a149ff.pdf",
+          "format": "PDF",
+          "machineReadable": false
+        }
+      ],
+      "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
+      "pcc": {
+        "syncedFrom": "cdc-pdf",
+        "syncedAt": "2026-12-21T05:03:22.313Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/b7cc6436-0554-41c4-b708-830ce7a149ff.pdf",
+        "pkPmsMain": "NzE0MzM0ODM=",
+        "noticeKind": "經公開評選或公開徵求之限制性招標公告",
+        "tenderWay": "經公開評選或公開徵求之限制性招標",
+        "awardRuleText": "準用最有利標",
+        "tenderStatus": "第一次限制性招標",
+        "subject": "勞務類 911 - 政府行政服務",
+        "amountLevel": "公告金額以上未達查核金額",
+        "legalBasis": "採購法第22條第1項第9款",
+        "agencyUnit": "公關室/秘書室",
+        "deadlineTime": "17:00",
+        "openingTime": "10:00",
+        "openingPlace": "100臺北市中正區林森南路六號地下一樓開標室",
+        "eBid": false,
+        "eDocs": true,
+        "docFeeNtd": 20,
+        "deposit": "否",
+        "depositRequired": false,
+        "performanceBond": "否",
+        "bidLanguage": "中文(正體字)，但特殊技術或材料之圖文資料得使用英文",
+        "bidDeliveryPlace": "100臺北市中正區林森南路六號六樓秘書室",
+        "deliveryPlace": "臺北市(非原住民地區)",
+        "qualifications": [
+          "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；廠商納稅之證明。如營業稅或所得稅"
+        ],
+        "multipleAward": false,
+        "englishNotice": false
+      }
+    },
     {
       "id": "tender.2026-12-18-yj115084",
       "type": "tender",
