@@ -1,19 +1,286 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-21T05:03:31.422Z",
-    "dataDate": "2026-12-18",
+    "fetchedAt": "2026-12-22T06:22:34.900Z",
+    "dataDate": "2026-12-21",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 71,
+    "count": 76,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-21T05:03:31.422Z",
+    "importedAt": "2026-12-22T06:22:34.900Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-21T08:20:45+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-21T08:20:45+08:00",
+      "expires": "2027-03-21T08:20:45+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-新型A型流感(每週更新)",
+      "description": "  \r⼈類疫情：本週新增2例。全球今年截⾄12/17，累計報告63例，分別為44例H9N2、10例H5N1、7例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄12/20，累計75國家/地區通報5,256起⾼/低病原性禽流感疫情。  \r\r○ 共3國於2026/12/14-18期間報告4起H5 (N untyped)疫情，義⼤利2起、孟加拉/拉脫維亞各1起。 \r\r○ 共19國於2026/12/12-19期間報告102起H5N1疫情，英國36起、義⼤利23起、美國11起、德國5起、加拿⼤/波蘭各4起、瑞典/葡萄⽛各3起、芬蘭/荷蘭各2起、匈⽛利/奧地利/拉脫維亞/捷克/⽇本/⽐利時/瑞⼠/紐西蘭/阿根廷各1 起。 \r\r○ 共2國於2026/12/14-17期間報告3起H5N5疫情，英國2 起、挪威1起。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=_Q7tYzRGBeO7vpmGgDsBKw",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "新型A型流感",
+      "areaDesc": "中國大陸",
+      "areaDesc_EN": "China",
+      "circle": "34.307144,103.974609",
+      "ISO3166": "CN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "新型A型流感",
+      "Country": "中國大陸",
+      "CountryEn": "China",
+      "ISO2": "CN",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-21",
+      "Summary": "  \r⼈類疫情：本週新增2例。全球今年截⾄12/17，累計報告63例，分別為44例H9N2、10例H5N1、7例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄12/20，累計75國家/地區通報5,256起⾼/低病原性禽流感疫情。  \r\r○ 共3國於2026/12/14-18期間報告4起H5 (N untyped)疫情，義⼤利2起、孟加拉/拉脫維亞各1起。 \r\r○ 共19國於2026/12/12-19期間報告102起H5N1疫情，英國36起、義⼤利23起、美國11起、德國5起、加拿⼤/波蘭各4起、瑞典/葡萄⽛各3起、芬蘭/荷蘭各2起、匈⽛利/奧地利/拉脫維亞/捷克/⽇本/⽐利時/瑞⼠/紐西蘭/阿根廷各1 起。 \r\r○ 共2國於2026/12/14-17期間報告3起H5N5疫情，英國2 起、挪威1起。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=_Q7tYzRGBeO7vpmGgDsBKw",
+      "id": "_Q7tYzRGBeO7vpmGgDsBKw",
+      "status": "published",
+      "areas": [
+        {
+          "country": "中國大陸",
+          "countryEn": "China",
+          "iso2": "CN"
+        }
+      ],
+      "iso2s": [
+        "CN"
+      ],
+      "body": "⼈類疫情：本週新增2例。全球今年截⾄12/17，累計報告63例，分別為44例H9N2、10例H5N1、7例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。\n禽/動物疫情(WAHIS)：今年截⾄12/20，累計75國家/地區通報5,256起⾼/低病原性禽流感疫情。\n\n○ 共3國於2026/12/14-18期間報告4起H5 (N untyped)疫情，義⼤利2起、孟加拉/拉脫維亞各1起。\n\n○ 共19國於2026/12/12-19期間報告102起H5N1疫情，英國36起、義⼤利23起、美國11起、德國5起、加拿⼤/波蘭各4起、瑞典/葡萄⽛各3起、芬蘭/荷蘭各2起、匈⽛利/奧地利/拉脫維亞/捷克/⽇本/⽐利時/瑞⼠/紐西蘭/阿根廷各1 起。\n\n○ 共2國於2026/12/14-17期間報告3起H5N5疫情，英國2 起、挪威1起。",
+      "diseaseId": "disease.novel-influenza-a",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-22T06:22:34.900Z",
+        "by": "ci",
+        "hash": "237fb0t98bq"
+      }
+    },
+    {
+      "sent": "2026-12-21T08:18:37+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-21T08:18:37+08:00",
+      "expires": "2027-03-21T08:18:37+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-新冠併發重症(每週更新)",
+      "description": "  \r全球陽性率於今年第47週(11/23-29)為8.89%，⾮、美、歐洲及東地中海區呈上升趨勢；全球近期流⾏變異株占⽐以XFG、PJ.2.1、JN.1為主。 \r中國疫情處低點，第50週(12/7-13)⾨急診陽性率為0.4%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第50週陽性率0.07%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(55.8%)為主，其次為PJ.2.1(43.9%)。 \r韓國疫情波動，第50週陽性率為4.4%，新增171例住院，變異株占⽐以PQ.16.1.1(75.1%)為主，其次為NB.1.8.1(18.5%)、BA.3.2(1.6%)及PJ.2.1(0.5%)。  ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3ANq1mDR5Besg5ZUs1WX3A",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "新冠併發重症",
+      "areaDesc": "中國大陸,香港特別行政區,韓國",
+      "areaDesc_EN": "China,Hong Kong SAR,Korea(South Korea)",
+      "circle": "34.307144,103.974609",
+      "ISO3166": "CN,HK,KR",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "新冠併發重症",
+      "Country": "中國大陸,香港特別行政區,韓國",
+      "CountryEn": "China,Hong Kong SAR,Korea(South Korea)",
+      "ISO2": "CN",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-21",
+      "Summary": "  \r全球陽性率於今年第47週(11/23-29)為8.89%，⾮、美、歐洲及東地中海區呈上升趨勢；全球近期流⾏變異株占⽐以XFG、PJ.2.1、JN.1為主。 \r中國疫情處低點，第50週(12/7-13)⾨急診陽性率為0.4%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第50週陽性率0.07%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(55.8%)為主，其次為PJ.2.1(43.9%)。 \r韓國疫情波動，第50週陽性率為4.4%，新增171例住院，變異株占⽐以PQ.16.1.1(75.1%)為主，其次為NB.1.8.1(18.5%)、BA.3.2(1.6%)及PJ.2.1(0.5%)。  ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3ANq1mDR5Besg5ZUs1WX3A",
+      "id": "3ANq1mDR5Besg5ZUs1WX3A",
+      "status": "published",
+      "areas": [
+        {
+          "country": "中國大陸",
+          "countryEn": "China",
+          "iso2": "CN"
+        },
+        {
+          "country": "香港特別行政區",
+          "countryEn": "Hong Kong SAR",
+          "iso2": "HK"
+        },
+        {
+          "country": "韓國",
+          "countryEn": "Korea(South Korea)",
+          "iso2": "KR"
+        }
+      ],
+      "iso2s": [
+        "CN",
+        "HK",
+        "KR"
+      ],
+      "body": "全球陽性率於今年第47週(11/23-29)為8.89%，⾮、美、歐洲及東地中海區呈上升趨勢；全球近期流⾏變異株占⽐以XFG、PJ.2.1、JN.1為主。\n中國疫情處低點，第50週(12/7-13)⾨急診陽性率為0.4%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。\n香港疫情處低點，第50週陽性率0.07%，汙⽔監測顯⽰變異株占⽐以NB.1.8.1(55.8%)為主，其次為PJ.2.1(43.9%)。\n韓國疫情波動，第50週陽性率為4.4%，新增171例住院，變異株占⽐以PQ.16.1.1(75.1%)為主，其次為NB.1.8.1(18.5%)、BA.3.2(1.6%)及PJ.2.1(0.5%)。",
+      "diseaseId": "disease.covid-19",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-22T06:22:34.900Z",
+        "by": "ci",
+        "hash": "1pew7juyyd1"
+      }
+    },
+    {
+      "sent": "2026-12-21T08:17:21+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-21T08:17:21+08:00",
+      "expires": "2027-03-21T08:17:21+08:00",
+      "senderName": "疾病管制署",
+      "headline": "剛果⺠主共和國-伊波拉病毒感染",
+      "description": "剛果⺠主共和國(DRC)持續新增病例，12/15新增46例確定病例，其中32例死亡，發⽣於發⽣於伊圖⾥省(15例)、北基伍省(30例)、上⾱萊省(1例)。 ⽬前累計13,392例確定病例(6,710例死亡、3,782 例康復)，致死率50.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.6%。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=6_aq6WZ543Kp9cNcjEGAmw",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "伊波拉病毒感染",
+      "areaDesc": "剛果民主共和國",
+      "areaDesc_EN": "Congo,Democratic Republic of the",
+      "circle": "-3.07,24.52",
+      "ISO3166": "CD",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "伊波拉病毒感染",
+      "Country": "剛果民主共和國",
+      "CountryEn": "Congo,Democratic Republic of the",
+      "ISO2": "CD",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-21",
+      "Summary": "剛果⺠主共和國(DRC)持續新增病例，12/15新增46例確定病例，其中32例死亡，發⽣於發⽣於伊圖⾥省(15例)、北基伍省(30例)、上⾱萊省(1例)。 ⽬前累計13,392例確定病例(6,710例死亡、3,782 例康復)，致死率50.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.6%。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=6_aq6WZ543Kp9cNcjEGAmw",
+      "id": "6_aq6WZ543Kp9cNcjEGAmw",
+      "status": "published",
+      "areas": [
+        {
+          "country": "剛果民主共和國",
+          "countryEn": "Congo",
+          "iso2": "CD"
+        }
+      ],
+      "iso2s": [
+        "CD"
+      ],
+      "body": "剛果⺠主共和國(DRC)持續新增病例，12/15新增46例確定病例，其中32例死亡，發⽣於發⽣於伊圖⾥省(15例)、北基伍省(30例)、上⾱萊省(1例)。 ⽬前累計13,392例確定病例(6,710例死亡、3,782 例康復)，致死率50.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為64.6%。",
+      "diseaseId": "disease.ebola",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-22T06:22:34.900Z",
+        "by": "ci",
+        "hash": "51hkcmju5c"
+      }
+    },
+    {
+      "sent": "2026-12-21T08:15:41+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-21T08:15:41+08:00",
+      "expires": "2027-03-21T08:15:41+08:00",
+      "senderName": "疾病管制署",
+      "headline": "印度-⽴百病毒感染症",
+      "description": " \r\rWHO於12/11公布，印度於12/7通報12/2-6期間，泰倫加納州(Telangana State)的賈蒂亞爾郡(Jagtial district)及鄰近地區，報告4例經檢驗確診之確定病例(前已掌握)，其中2例死亡。截⾄12/16，累計報告7例確定病例(包含5例死亡)，個案均為25-52歲成⼈，皆曾飲⽤產⾃當地以椰棗樹汁發酵製成之棕櫚酒(palm toddy)，可能存在共同暴露源，進⼀步調查仍在進⾏中；⽬前約579名接觸者接受追蹤。WHO建議應加強社區⺠眾對於⾷⽤遭蝙蝠啃咬⽔果或⾷物之⾵險認知，以及落實⼿部衛⽣的重要性。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3-kbIl8yRPaWXoeZlVP-Iw",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "立百病毒感染症",
+      "areaDesc": "印度",
+      "areaDesc_EN": "India",
+      "circle": "22.99,79.80",
+      "ISO3166": "IN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "立百病毒感染症",
+      "Country": "印度",
+      "CountryEn": "India",
+      "ISO2": "IN",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-21",
+      "Summary": " \r\rWHO於12/11公布，印度於12/7通報12/2-6期間，泰倫加納州(Telangana State)的賈蒂亞爾郡(Jagtial district)及鄰近地區，報告4例經檢驗確診之確定病例(前已掌握)，其中2例死亡。截⾄12/16，累計報告7例確定病例(包含5例死亡)，個案均為25-52歲成⼈，皆曾飲⽤產⾃當地以椰棗樹汁發酵製成之棕櫚酒(palm toddy)，可能存在共同暴露源，進⼀步調查仍在進⾏中；⽬前約579名接觸者接受追蹤。WHO建議應加強社區⺠眾對於⾷⽤遭蝙蝠啃咬⽔果或⾷物之⾵險認知，以及落實⼿部衛⽣的重要性。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=3-kbIl8yRPaWXoeZlVP-Iw",
+      "id": "3-kbIl8yRPaWXoeZlVP-Iw",
+      "status": "published",
+      "areas": [
+        {
+          "country": "印度",
+          "countryEn": "India",
+          "iso2": "IN"
+        }
+      ],
+      "iso2s": [
+        "IN"
+      ],
+      "body": "WHO於12/11公布，印度於12/7通報12/2-6期間，泰倫加納州(Telangana State)的賈蒂亞爾郡(Jagtial district)及鄰近地區，報告4例經檢驗確診之確定病例(前已掌握)，其中2例死亡。截⾄12/16，累計報告7例確定病例(包含5例死亡)，個案均為25-52歲成⼈，皆曾飲⽤產⾃當地以椰棗樹汁發酵製成之棕櫚酒(palm toddy)，可能存在共同暴露源，進⼀步調查仍在進⾏中；⽬前約579名接觸者接受追蹤。WHO建議應加強社區⺠眾對於⾷⽤遭蝙蝠啃咬⽔果或⾷物之⾵險認知，以及落實⼿部衛⽣的重要性。",
+      "diseaseId": "disease.nipah",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-22T06:22:34.900Z",
+        "by": "ci",
+        "hash": "1l8nwd714ie"
+      }
+    },
+    {
+      "sent": "2026-12-21T08:13:29+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-21T08:13:29+08:00",
+      "expires": "2027-03-21T08:13:29+08:00",
+      "senderName": "疾病管制署",
+      "headline": "中國-中東呼吸症候群冠狀病毒感染症（MERS）",
+      "description": " \r\rWHO於12/19公布，中國新疆維吾爾⾃治區烏魯⽊⿑市⾃11/30起陸續發現3例不明原因肺炎個案，於12/17確診為MERS，其中1例死亡，為中國⾃2015年以來⾸度報告MERS病例，亦為西太平洋地區⾸度出現無法找出旅遊相關感染源之病例。個案均具潛在疾病，於11⽉中旬發病住院，分別為54歲男性(已康復)、79歲⼥性(具⾃體免疫性肝病、冠病及慢性阻塞性肺病等嚴重潛在疾病，併發多重併發衰竭後死亡)及83歲⼥性(病情已好轉)。3例個案⽬前經查尚無流病關聯(其中2例住同⼀家醫院，但位於不同樓層病房，無共⽤醫護或清潔⼈員，活動軌跡亦無重疊)，當局共匡列367位接觸者，已完成281位接觸者醫學觀察，其餘接觸者觀察中，⽬前皆無症狀。據報這三例個案皆未曾接觸過已知的 MERS 個案、駱駝或駱駝製品，感染源待釐清中。死亡個案病毒分離株的基因組定序，屬 B 演化⽀第 5 譜系(clade B, lineage 5)，與2025年12⽉於哈薩克⼀隻單峰駱駝⾝上取得之 MERS-CoV 序列具有99.87%基因相度。當局已啟動⾵險篩查、強化監測、疫調及預檢分診等措施，並表⽰社區尚未發現持續性⼈傳⼈。WHO評估依現有資訊，無法排除出現更多病例或存在未被偵測到的傳播鏈之可能性；另不建議採取任何國際交通限制措施。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=OKiMquV7EMrk_U4jZ8rGAg",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "中東呼吸症候群冠狀病毒感染症",
+      "areaDesc": "中國大陸",
+      "areaDesc_EN": "China",
+      "circle": "34.307144,103.974609",
+      "ISO3166": "CN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "中東呼吸症候群冠狀病毒感染症",
+      "Country": "中國大陸",
+      "CountryEn": "China",
+      "ISO2": "CN",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-21",
+      "Summary": " \r\rWHO於12/19公布，中國新疆維吾爾⾃治區烏魯⽊⿑市⾃11/30起陸續發現3例不明原因肺炎個案，於12/17確診為MERS，其中1例死亡，為中國⾃2015年以來⾸度報告MERS病例，亦為西太平洋地區⾸度出現無法找出旅遊相關感染源之病例。個案均具潛在疾病，於11⽉中旬發病住院，分別為54歲男性(已康復)、79歲⼥性(具⾃體免疫性肝病、冠病及慢性阻塞性肺病等嚴重潛在疾病，併發多重併發衰竭後死亡)及83歲⼥性(病情已好轉)。3例個案⽬前經查尚無流病關聯(其中2例住同⼀家醫院，但位於不同樓層病房，無共⽤醫護或清潔⼈員，活動軌跡亦無重疊)，當局共匡列367位接觸者，已完成281位接觸者醫學觀察，其餘接觸者觀察中，⽬前皆無症狀。據報這三例個案皆未曾接觸過已知的 MERS 個案、駱駝或駱駝製品，感染源待釐清中。死亡個案病毒分離株的基因組定序，屬 B 演化⽀第 5 譜系(clade B, lineage 5)，與2025年12⽉於哈薩克⼀隻單峰駱駝⾝上取得之 MERS-CoV 序列具有99.87%基因相度。當局已啟動⾵險篩查、強化監測、疫調及預檢分診等措施，並表⽰社區尚未發現持續性⼈傳⼈。WHO評估依現有資訊，無法排除出現更多病例或存在未被偵測到的傳播鏈之可能性；另不建議採取任何國際交通限制措施。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=OKiMquV7EMrk_U4jZ8rGAg",
+      "id": "OKiMquV7EMrk_U4jZ8rGAg",
+      "status": "published",
+      "areas": [
+        {
+          "country": "中國大陸",
+          "countryEn": "China",
+          "iso2": "CN"
+        }
+      ],
+      "iso2s": [
+        "CN"
+      ],
+      "body": "WHO於12/19公布，中國新疆維吾爾⾃治區烏魯⽊⿑市⾃11/30起陸續發現3例不明原因肺炎個案，於12/17確診為MERS，其中1例死亡，為中國⾃2015年以來⾸度報告MERS病例，亦為西太平洋地區⾸度出現無法找出旅遊相關感染源之病例。個案均具潛在疾病，於11⽉中旬發病住院，分別為54歲男性(已康復)、79歲⼥性(具⾃體免疫性肝病、冠病及慢性阻塞性肺病等嚴重潛在疾病，併發多重併發衰竭後死亡)及83歲⼥性(病情已好轉)。3例個案⽬前經查尚無流病關聯(其中2例住同⼀家醫院，但位於不同樓層病房，無共⽤醫護或清潔⼈員，活動軌跡亦無重疊)，當局共匡列367位接觸者，已完成281位接觸者醫學觀察，其餘接觸者觀察中，⽬前皆無症狀。據報這三例個案皆未曾接觸過已知的 MERS 個案、駱駝或駱駝製品，感染源待釐清中。死亡個案病毒分離株的基因組定序，屬 B 演化⽀第 5 譜系(clade B, lineage 5)，與2025年12⽉於哈薩克⼀隻單峰駱駝⾝上取得之 MERS-CoV 序列具有99.87%基因相度。當局已啟動⾵險篩查、強化監測、疫調及預檢分診等措施，並表⽰社區尚未發現持續性⼈傳⼈。WHO評估依現有資訊，無法排除出現更多病例或存在未被偵測到的傳播鏈之可能性；另不建議採取任何國際交通限制措施。",
+      "diseaseId": "disease.mers",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-22T06:22:34.900Z",
+        "by": "ci",
+        "hash": "pj92s312pq"
+      }
+    },
     {
       "sent": "2026-12-18T08:23:21+08:00",
       "Source": "CDC",

@@ -4,22 +4,19 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-21T05:03:22.313Z",
+    "fetchedAt": "2026-12-22T06:22:30.888Z",
     "count": 12,
-    "listed": 10,
+    "listed": 7,
     "lastLiveAttempt": {
-      "at": "2026-12-21T05:03:22.313Z",
+      "at": "2026-12-22T06:22:30.888Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
-      "added": [
-        "CY115050",
-        "LA115033",
-        "LA115031",
-        "CK115043"
+      "added": [],
+      "updated": [
+        "LA115033"
       ],
-      "updated": [],
       "pruned": []
     },
     "rejected": [],
@@ -283,7 +280,7 @@
       "owner": "unit.secretariat",
       "steward": "秘書室採購承辦人",
       "publishedAt": "2026-12-21",
-      "reviewedAt": "2026-12-21",
+      "reviewedAt": "2026-12-22",
       "reviewPeriodMonths": 0,
       "status": "published",
       "audience": [
@@ -322,7 +319,7 @@
       "attachments": [
         {
           "label": "招標公告（政府電子採購網列印版 PDF）",
-          "url": "https://www.cdc.gov.tw/Uploads/files/b7cc6436-0554-41c4-b708-830ce7a149ff.pdf",
+          "url": "https://www.cdc.gov.tw/Uploads/files/f4731dac-7430-4034-8e01-f6c605442ca3.pdf",
           "format": "PDF",
           "machineReadable": false
         }
@@ -330,10 +327,10 @@
       "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
       "pcc": {
         "syncedFrom": "cdc-pdf",
-        "syncedAt": "2026-12-21T05:03:22.313Z",
-        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/b7cc6436-0554-41c4-b708-830ce7a149ff.pdf",
+        "syncedAt": "2026-12-22T06:22:30.888Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/f4731dac-7430-4034-8e01-f6c605442ca3.pdf",
         "pkPmsMain": "NzE0MzM0ODM=",
-        "noticeKind": "經公開評選或公開徵求之限制性招標公告",
+        "noticeKind": "經公開評選或公開徵求之限制性招標更正公告",
         "tenderWay": "經公開評選或公開徵求之限制性招標",
         "awardRuleText": "準用最有利標",
         "tenderStatus": "第一次限制性招標",
@@ -356,6 +353,7 @@
         "qualifications": [
           "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；廠商納稅之證明。如營業稅或所得稅"
         ],
+        "notes": "115/12/21修正檔案04.投標廠商資格規格審查表之招標方式",
         "multipleAward": false,
         "englishNotice": false
       }
