@@ -4,18 +4,18 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-22T06:22:30.888Z",
+    "fetchedAt": "2026-12-23T02:07:45.844Z",
     "count": 12,
-    "listed": 7,
+    "listed": 6,
     "lastLiveAttempt": {
-      "at": "2026-12-22T06:22:30.888Z",
+      "at": "2026-12-23T02:07:45.844Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
       "added": [],
       "updated": [
-        "LA115033"
+        "LA115031"
       ],
       "pruned": []
     },
@@ -196,7 +196,7 @@
       "owner": "unit.secretariat",
       "steward": "秘書室採購承辦人",
       "publishedAt": "2026-12-21",
-      "reviewedAt": "2026-12-21",
+      "reviewedAt": "2026-12-23",
       "reviewPeriodMonths": 0,
       "status": "published",
       "audience": [
@@ -235,7 +235,7 @@
       "attachments": [
         {
           "label": "招標公告（政府電子採購網列印版 PDF）",
-          "url": "https://www.cdc.gov.tw/Uploads/files/da16db97-e221-4a83-a1cc-336ca19fac84.pdf",
+          "url": "https://www.cdc.gov.tw/Uploads/files/8de5f844-3113-4d95-aadb-640a5f75df07.pdf",
           "format": "PDF",
           "machineReadable": false
         }
@@ -243,10 +243,10 @@
       "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
       "pcc": {
         "syncedFrom": "cdc-pdf",
-        "syncedAt": "2026-12-21T05:03:22.313Z",
-        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/da16db97-e221-4a83-a1cc-336ca19fac84.pdf",
+        "syncedAt": "2026-12-23T02:07:45.844Z",
+        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/8de5f844-3113-4d95-aadb-640a5f75df07.pdf",
         "pkPmsMain": "NzEzODQ3Mzk=",
-        "noticeKind": "公開招標公告",
+        "noticeKind": "公開招標更正公告",
         "tenderWay": "公開招標",
         "awardRuleText": "最有利標",
         "tenderStatus": "第一次公開招標",
@@ -269,6 +269,7 @@
         "qualifications": [
           "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
         ],
+        "notes": "115/12/21更正採購監辦規定、更正投標須知第五十五點",
         "multipleAward": true,
         "englishNotice": true
       }
