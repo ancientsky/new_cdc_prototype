@@ -1,22 +1,22 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-23T02:07:57.456Z",
-    "dataDate": "2026-12-23",
+    "fetchedAt": "2026-12-24T08:39:58.881Z",
+    "dataDate": "2026-12-24",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際旅遊疫情建議等級表",
     "count": 246,
     "stats": {
       "level3": 1,
-      "level2": 31,
-      "level1": 213,
+      "level2": 33,
+      "level1": 211,
       "none": 1,
       "entries": 496,
       "targeted": {
         "level3": 1,
-        "level2": 31,
-        "level1": 93,
+        "level2": 33,
+        "level1": 91,
         "none": 121
       }
     },
@@ -90,15 +90,15 @@
         "source": "CDC",
         "effective": "2026-12-04T00:00:00+08:00",
         "senderName": "疾病管制署",
-        "instruction": "對當地採取加強防護",
+        "instruction": "提醒遵守當地的一般預防措施",
         "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
         "alert_title": "國際間旅遊疫情建議",
-        "severity_level": "第二級:警示(Alert)",
-        "alert_disease": "登革熱",
-        "areaDesc": "柬埔寨",
-        "areaDesc_EN": "Cambodia",
-        "circle": "105.07,12.74",
-        "ISO3166": "KH",
+        "severity_level": "第一級:注意(Watch)",
+        "alert_disease": "M痘",
+        "areaDesc": "安哥拉",
+        "areaDesc_EN": "Angola",
+        "circle": "17.49,-12.38",
+        "ISO3166": "AO",
         "areaDetail": "",
         "ISO3166_2": ""
       },
@@ -106,15 +106,15 @@
         "source": "CDC",
         "effective": "2026-12-04T00:00:00+08:00",
         "senderName": "疾病管制署",
-        "instruction": "對當地採取加強防護",
+        "instruction": "提醒遵守當地的一般預防措施",
         "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
         "alert_title": "國際間旅遊疫情建議",
-        "severity_level": "第二級:警示(Alert)",
-        "alert_disease": "登革熱",
-        "areaDesc": "馬來西亞",
-        "areaDesc_EN": "Malaysia",
-        "circle": "102.06,3.71",
-        "ISO3166": "MY",
+        "severity_level": "第一級:注意(Watch)",
+        "alert_disease": "M痘",
+        "areaDesc": "香港特別行政區",
+        "areaDesc_EN": "Hong Kong SAR",
+        "circle": "114.12,22.39",
+        "ISO3166": "HK",
         "areaDetail": "",
         "ISO3166_2": ""
       }
@@ -144,10 +144,10 @@
       "lifted": 39,
       "renewed": 0
     },
-    "changeSummaryAsOf": "2026-12-23",
+    "changeSummaryAsOf": "2026-12-24",
     "changeSummaryMode": "live",
     "lastLiveAttempt": {
-      "at": "2026-12-23T02:07:57.456Z",
+      "at": "2026-12-24T08:39:58.881Z",
       "ok": true
     }
   },
@@ -295,6 +295,14 @@
         },
         {
           "date": "2026-12-04",
+          "Disease": "新型A型流感",
+          "Area": "內蒙古自治區",
+          "kind": "raised",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "date": "2026-12-04",
           "Disease": "瘧疾",
           "kind": "lifted",
           "from": 1,
@@ -306,14 +314,6 @@
           "kind": "lifted",
           "from": 1,
           "to": 0
-        },
-        {
-          "date": "2026-12-04",
-          "Disease": "新型A型流感",
-          "Area": "內蒙古自治區",
-          "kind": "raised",
-          "from": 1,
-          "to": 2
         },
         {
           "date": "2026-12-01",
@@ -794,17 +794,17 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
-          "kind": "new",
-          "from": 0,
-          "to": 1
-        },
-        {
-          "date": "2026-12-04",
           "Disease": "登革熱",
           "kind": "raised",
           "from": 1,
           "to": 2
+        },
+        {
+          "date": "2026-12-04",
+          "Disease": "麻疹",
+          "kind": "new",
+          "from": 0,
+          "to": 1
         }
       ]
     },
@@ -815,19 +815,27 @@
       "Region": "東南亞",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "登革熱、新冠併發重症、茲卡病毒感染症",
+      "Disease": "登革熱、茲卡病毒感染症、新冠併發重症",
       "StartDate": "2026-08-11",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
       "TargetedDisease": "登革熱、茲卡病毒感染症",
       "TargetedStartDate": "2026-08-11",
-      "Summary": "登革熱、新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "登革熱、茲卡病毒感染症、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
           "Disease": "登革熱",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-08-11",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+        },
+        {
+          "Disease": "茲卡病毒感染症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
@@ -839,14 +847,6 @@
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
           "Background": true
-        },
-        {
-          "Disease": "茲卡病毒感染症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         }
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
@@ -912,17 +912,17 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
-          "kind": "lifted",
-          "from": 1,
-          "to": 0
-        },
-        {
-          "date": "2026-12-04",
           "Disease": "登革熱",
           "kind": "raised",
           "from": 1,
           "to": 2
+        },
+        {
+          "date": "2026-12-04",
+          "Disease": "麻疹",
+          "kind": "lifted",
+          "from": 1,
+          "to": 0
         }
       ]
     },
@@ -1268,16 +1268,16 @@
       "Region": "南亞",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "登革熱、麻疹、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症",
+      "Disease": "麻疹、登革熱、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症",
       "StartDate": "2026-12-04",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
-      "TargetedDisease": "登革熱、麻疹、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂",
+      "TargetedDisease": "麻疹、登革熱、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂",
       "TargetedStartDate": "2026-12-04",
-      "Summary": "登革熱、麻疹、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "麻疹、登革熱、茲卡病毒感染症、瘧疾、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
-          "Disease": "登革熱",
+          "Disease": "麻疹",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -1285,7 +1285,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "麻疹",
+          "Disease": "登革熱",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -1338,14 +1338,14 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
+          "Disease": "登革熱",
           "kind": "lowered",
           "from": 2,
           "to": 1
         },
         {
           "date": "2026-12-04",
-          "Disease": "登革熱",
+          "Disease": "麻疹",
           "kind": "lowered",
           "from": 2,
           "to": 1
@@ -1402,19 +1402,27 @@
       "Region": "南亞",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "登革熱、新冠併發重症、茲卡病毒感染症",
+      "Disease": "登革熱、茲卡病毒感染症、新冠併發重症",
       "StartDate": "2026-08-18",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
       "TargetedDisease": "登革熱、茲卡病毒感染症",
       "TargetedStartDate": "2026-08-18",
-      "Summary": "登革熱、新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "登革熱、茲卡病毒感染症、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
           "Disease": "登革熱",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-08-18",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+        },
+        {
+          "Disease": "茲卡病毒感染症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
@@ -1426,14 +1434,6 @@
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
           "Background": true
-        },
-        {
-          "Disease": "茲卡病毒感染症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         }
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
@@ -1720,7 +1720,8 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "茲卡病毒感染症",
+          "Disease": "新型A型流感",
+          "Area": "德克薩斯州",
           "kind": "lifted",
           "from": 1,
           "to": 0
@@ -1743,8 +1744,7 @@
         },
         {
           "date": "2026-12-04",
-          "Disease": "新型A型流感",
-          "Area": "德克薩斯州",
+          "Disease": "茲卡病毒感染症",
           "kind": "lifted",
           "from": 1,
           "to": 0
@@ -1855,17 +1855,17 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
-          "kind": "lowered",
-          "from": 2,
-          "to": 1
-        },
-        {
-          "date": "2026-12-04",
           "Disease": "茲卡病毒感染症",
           "kind": "lifted",
           "from": 1,
           "to": 0
+        },
+        {
+          "date": "2026-12-04",
+          "Disease": "麻疹",
+          "kind": "lowered",
+          "from": 2,
+          "to": 1
         }
       ]
     },
@@ -1930,17 +1930,17 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "新型A型流感",
-          "kind": "new",
-          "from": null,
-          "to": 1
-        },
-        {
-          "date": "2026-12-04",
           "Disease": "M痘",
           "kind": "lifted",
           "from": 1,
           "to": 0
+        },
+        {
+          "date": "2026-12-04",
+          "Disease": "新型A型流感",
+          "kind": "new",
+          "from": null,
+          "to": 1
         }
       ]
     },
@@ -2199,22 +2199,22 @@
       "Country": "德國",
       "CountryEn": "Germany",
       "Region": "歐洲",
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
+      "Level": "第二級：警示(Alert)",
+      "LevelCode": 2,
       "Disease": "M痘、新冠併發重症",
       "StartDate": "2025-03-05",
-      "TargetedLevelCode": 1,
-      "TargetedLevel": "第一級：注意(Watch)",
+      "TargetedLevelCode": 2,
+      "TargetedLevel": "第二級：警示(Alert)",
       "TargetedDisease": "M痘",
       "TargetedStartDate": "2025-03-05",
-      "Summary": "M痘、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "M痘為第二級：警示；新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "M痘",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
+          "Level": "第二級：警示(Alert)",
+          "LevelCode": 2,
           "StartDate": "2025-03-05",
-          "Summary": "提醒遵守當地的一般預防措施",
+          "Summary": "對當地採取加強防護",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
@@ -2261,22 +2261,22 @@
       "Country": "西班牙",
       "CountryEn": "Spain",
       "Region": "歐洲",
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
+      "Level": "第二級：警示(Alert)",
+      "LevelCode": 2,
       "Disease": "M痘、新冠併發重症",
       "StartDate": "2025-03-05",
-      "TargetedLevelCode": 1,
-      "TargetedLevel": "第一級：注意(Watch)",
+      "TargetedLevelCode": 2,
+      "TargetedLevel": "第二級：警示(Alert)",
       "TargetedDisease": "M痘",
       "TargetedStartDate": "2025-03-05",
-      "Summary": "M痘、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "M痘為第二級：警示；新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "M痘",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
+          "Level": "第二級：警示(Alert)",
+          "LevelCode": 2,
           "StartDate": "2025-03-05",
-          "Summary": "提醒遵守當地的一般預防措施",
+          "Summary": "對當地採取加強防護",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
@@ -3277,13 +3277,13 @@
       "Region": "非洲",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "M痘、麻疹、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症、茲卡病毒感染症",
+      "Disease": "M痘、小兒麻痺症/急性無力肢體麻痺、麻疹、霍亂、新冠併發重症、茲卡病毒感染症",
       "StartDate": "2026-12-04",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
-      "TargetedDisease": "M痘、麻疹、小兒麻痺症/急性無力肢體麻痺、霍亂、茲卡病毒感染症",
+      "TargetedDisease": "M痘、小兒麻痺症/急性無力肢體麻痺、麻疹、霍亂、茲卡病毒感染症",
       "TargetedStartDate": "2026-12-04",
-      "Summary": "M痘、麻疹、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "M痘、小兒麻痺症/急性無力肢體麻痺、麻疹、霍亂、新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
           "Disease": "M痘",
@@ -3294,7 +3294,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "麻疹",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-08-11",
@@ -3302,7 +3302,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "麻疹",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-08-11",
@@ -4277,17 +4277,17 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
-          "kind": "lowered",
-          "from": 2,
-          "to": 1
-        },
-        {
-          "date": "2026-12-04",
           "Disease": "瘧疾",
           "kind": "raised",
           "from": 1,
           "to": 2
+        },
+        {
+          "date": "2026-12-04",
+          "Disease": "麻疹",
+          "kind": "lowered",
+          "from": 2,
+          "to": 1
         }
       ]
     },
@@ -6397,13 +6397,13 @@
       "Region": "非洲",
       "Level": "第二級：警示(Alert)",
       "LevelCode": 2,
-      "Disease": "M痘、麻疹、小兒麻痺症/急性無力肢體麻痺、茲卡病毒感染症、瘧疾、新冠併發重症",
+      "Disease": "M痘、小兒麻痺症/急性無力肢體麻痺、麻疹、茲卡病毒感染症、瘧疾、新冠併發重症",
       "StartDate": "2026-12-04",
       "TargetedLevelCode": 2,
       "TargetedLevel": "第二級：警示(Alert)",
-      "TargetedDisease": "M痘、麻疹、小兒麻痺症/急性無力肢體麻痺、茲卡病毒感染症、瘧疾",
+      "TargetedDisease": "M痘、小兒麻痺症/急性無力肢體麻痺、麻疹、茲卡病毒感染症、瘧疾",
       "TargetedStartDate": "2026-12-04",
-      "Summary": "M痘為第二級：警示；麻疹、小兒麻痺症/急性無力肢體麻痺、茲卡病毒感染症、瘧疾、新冠併發重症為第一級：注意。對當地採取加強防護",
+      "Summary": "M痘為第二級：警示；小兒麻痺症/急性無力肢體麻痺、麻疹、茲卡病毒感染症、瘧疾、新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "M痘",
@@ -6414,7 +6414,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "麻疹",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -6422,7 +6422,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "麻疹",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -6459,16 +6459,16 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
-          "kind": "new",
-          "from": 0,
+          "Disease": "麻疹",
+          "kind": "lowered",
+          "from": 2,
           "to": 1
         },
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
-          "kind": "lowered",
-          "from": 2,
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "kind": "new",
+          "from": 0,
           "to": 1
         }
       ]
@@ -6929,16 +6929,16 @@
       "Region": "非洲",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "麻疹、小兒麻痺症/急性無力肢體麻痺、新冠併發重症",
+      "Disease": "小兒麻痺症/急性無力肢體麻痺、麻疹、新冠併發重症",
       "StartDate": "2025-07-08",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
-      "TargetedDisease": "麻疹、小兒麻痺症/急性無力肢體麻痺",
+      "TargetedDisease": "小兒麻痺症/急性無力肢體麻痺、麻疹",
       "TargetedStartDate": "2025-07-08",
-      "Summary": "麻疹、小兒麻痺症/急性無力肢體麻痺、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "小兒麻痺症/急性無力肢體麻痺、麻疹、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
-          "Disease": "麻疹",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2025-07-08",
@@ -6946,7 +6946,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "麻疹",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2025-07-08",
@@ -7363,14 +7363,22 @@
       "Region": "大洋洲",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "新冠併發重症、茲卡病毒感染症",
+      "Disease": "茲卡病毒感染症、新冠併發重症",
       "StartDate": "2023-11-01",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
       "TargetedDisease": "茲卡病毒感染症",
       "TargetedStartDate": "2023-11-01",
-      "Summary": "新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "茲卡病毒感染症、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
+        {
+          "Disease": "茲卡病毒感染症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+        },
         {
           "Disease": "新冠併發重症",
           "Level": "第一級：注意(Watch)",
@@ -7379,14 +7387,6 @@
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
           "Background": true
-        },
-        {
-          "Disease": "茲卡病毒感染症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         }
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
@@ -7596,14 +7596,14 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "茲卡病毒感染症",
+          "Disease": "瘧疾",
           "kind": "lifted",
           "from": 1,
           "to": 0
         },
         {
           "date": "2026-12-04",
-          "Disease": "瘧疾",
+          "Disease": "茲卡病毒感染症",
           "kind": "lifted",
           "from": 1,
           "to": 0
@@ -8102,16 +8102,16 @@
       "Region": "中東",
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "麻疹、小兒麻痺症/急性無力肢體麻痺、新冠併發重症",
+      "Disease": "小兒麻痺症/急性無力肢體麻痺、麻疹、新冠併發重症",
       "StartDate": "2026-12-04",
       "TargetedLevelCode": 1,
       "TargetedLevel": "第一級：注意(Watch)",
-      "TargetedDisease": "麻疹、小兒麻痺症/急性無力肢體麻痺",
+      "TargetedDisease": "小兒麻痺症/急性無力肢體麻痺、麻疹",
       "TargetedStartDate": "2026-12-04",
-      "Summary": "麻疹、小兒麻痺症/急性無力肢體麻痺、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Summary": "小兒麻痺症/急性無力肢體麻痺、麻疹、新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
-          "Disease": "麻疹",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -8119,7 +8119,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "麻疹",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-12-04",
@@ -8140,16 +8140,16 @@
       "RecentChanges": [
         {
           "date": "2026-12-04",
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "麻疹",
           "kind": "new",
-          "from": null,
+          "from": 0,
           "to": 1
         },
         {
           "date": "2026-12-04",
-          "Disease": "麻疹",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "kind": "new",
-          "from": 0,
+          "from": null,
           "to": 1
         }
       ]
@@ -8942,13 +8942,13 @@
       "Region": "中東",
       "Level": "第二級：警示(Alert)",
       "LevelCode": 2,
-      "Disease": "瘧疾、麻疹、茲卡病毒感染症、霍亂、小兒麻痺症/急性無力肢體麻痺、新冠併發重症",
+      "Disease": "瘧疾、麻疹、茲卡病毒感染症、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症",
       "StartDate": "2026-12-04",
       "TargetedLevelCode": 2,
       "TargetedLevel": "第二級：警示(Alert)",
-      "TargetedDisease": "瘧疾、麻疹、茲卡病毒感染症、霍亂、小兒麻痺症/急性無力肢體麻痺",
+      "TargetedDisease": "瘧疾、麻疹、茲卡病毒感染症、小兒麻痺症/急性無力肢體麻痺、霍亂",
       "TargetedStartDate": "2026-12-04",
-      "Summary": "瘧疾為第二級：警示；麻疹、茲卡病毒感染症、霍亂、小兒麻痺症/急性無力肢體麻痺、新冠併發重症為第一級：注意。對當地採取加強防護",
+      "Summary": "瘧疾為第二級：警示；麻疹、茲卡病毒感染症、小兒麻痺症/急性無力肢體麻痺、霍亂、新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "瘧疾",
@@ -8975,7 +8975,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "霍亂",
+          "Disease": "小兒麻痺症/急性無力肢體麻痺",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-04-28",
@@ -8983,7 +8983,7 @@
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
         {
-          "Disease": "小兒麻痺症/急性無力肢體麻痺",
+          "Disease": "霍亂",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
           "StartDate": "2026-04-28",
@@ -9155,6 +9155,60 @@
     },
     {
       "ISO2": null,
+      "Country": "加那利群島",
+      "CountryEn": "Canary Islands",
+      "Region": null,
+      "Level": "第一級：注意(Watch)",
+      "LevelCode": 1,
+      "Disease": "新冠併發重症",
+      "StartDate": "2023-11-01",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Diseases": [
+        {
+          "Disease": "新冠併發重症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+          "Background": true
+        }
+      ],
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+      "ISO2": null,
+      "Country": "西撒哈拉",
+      "CountryEn": "Western Sahara",
+      "Region": null,
+      "Level": "第一級：注意(Watch)",
+      "LevelCode": 1,
+      "Disease": "新冠併發重症",
+      "StartDate": "2023-11-01",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Diseases": [
+        {
+          "Disease": "新冠併發重症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+          "Background": true
+        }
+      ],
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+      "ISO2": null,
       "Country": "法屬大溪地",
       "CountryEn": "Tahiti",
       "Region": null,
@@ -9182,18 +9236,18 @@
     },
     {
       "ISO2": null,
-      "Country": "荷屬波奈",
-      "CountryEn": "Bonaire",
+      "Country": "美屬威克島",
+      "CountryEn": "Wake Island",
       "Region": null,
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "新冠併發重症、茲卡病毒感染症",
+      "Disease": "新冠併發重症",
       "StartDate": "2023-11-01",
-      "TargetedLevelCode": 1,
-      "TargetedLevel": "第一級：注意(Watch)",
-      "TargetedDisease": "茲卡病毒感染症",
-      "TargetedStartDate": "2020-11-06",
-      "Summary": "新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
           "Disease": "新冠併發重症",
@@ -9203,14 +9257,87 @@
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
           "Background": true
-        },
+        }
+      ],
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+      "ISO2": null,
+      "Country": "索馬利蘭共和國",
+      "CountryEn": "Republic of Somaliland",
+      "Region": null,
+      "Level": "第一級：注意(Watch)",
+      "LevelCode": 1,
+      "Disease": "新冠併發重症",
+      "StartDate": "2023-11-01",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Diseases": [
         {
-          "Disease": "茲卡病毒感染症",
+          "Disease": "新冠併發重症",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
-          "StartDate": "2020-11-06",
+          "StartDate": "2023-11-01",
           "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+          "Background": true
+        }
+      ],
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+      "ISO2": null,
+      "Country": "馬爾他騎士團",
+      "CountryEn": "Sovereign Military Order of Malta",
+      "Region": null,
+      "Level": "第一級：注意(Watch)",
+      "LevelCode": 1,
+      "Disease": "新冠併發重症",
+      "StartDate": "2023-11-01",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Diseases": [
+        {
+          "Disease": "新冠併發重症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+          "Background": true
+        }
+      ],
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+      "ISO2": null,
+      "Country": "馬德拉群島",
+      "CountryEn": "Madeira Islands",
+      "Region": null,
+      "Level": "第一級：注意(Watch)",
+      "LevelCode": 1,
+      "Disease": "新冠併發重症",
+      "StartDate": "2023-11-01",
+      "TargetedLevelCode": 0,
+      "TargetedLevel": "無針對性旅遊疫情建議",
+      "TargetedDisease": null,
+      "TargetedStartDate": null,
+      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "Diseases": [
+        {
+          "Disease": "新冠併發重症",
+          "Level": "第一級：注意(Watch)",
+          "LevelCode": 1,
+          "StartDate": "2023-11-01",
+          "Summary": "提醒遵守當地的一般預防措施",
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+          "Background": true
         }
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
@@ -9287,8 +9414,8 @@
     },
     {
       "ISO2": null,
-      "Country": "荷屬聖馬丁",
-      "CountryEn": "St.Maarten",
+      "Country": "荷屬波奈",
+      "CountryEn": "Bonaire",
       "Region": null,
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
@@ -9357,18 +9484,18 @@
     },
     {
       "ISO2": null,
-      "Country": "加那利群島",
-      "CountryEn": "Canary Islands",
+      "Country": "荷屬聖馬丁",
+      "CountryEn": "St.Maarten",
       "Region": null,
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,
-      "Disease": "新冠併發重症",
+      "Disease": "新冠併發重症、茲卡病毒感染症",
       "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
+      "TargetedLevelCode": 1,
+      "TargetedLevel": "第一級：注意(Watch)",
+      "TargetedDisease": "茲卡病毒感染症",
+      "TargetedStartDate": "2020-11-06",
+      "Summary": "新冠併發重症、茲卡病毒感染症為第一級：注意。提醒遵守當地的一般預防措施",
       "Diseases": [
         {
           "Disease": "新冠併發重症",
@@ -9378,87 +9505,14 @@
           "Summary": "提醒遵守當地的一般預防措施",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
           "Background": true
-        }
-      ],
-      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-      "ISO2": null,
-      "Country": "馬德拉群島",
-      "CountryEn": "Madeira Islands",
-      "Region": null,
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
-      "Disease": "新冠併發重症",
-      "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
-      "Diseases": [
+        },
         {
-          "Disease": "新冠併發重症",
+          "Disease": "茲卡病毒感染症",
           "Level": "第一級：注意(Watch)",
           "LevelCode": 1,
-          "StartDate": "2023-11-01",
+          "StartDate": "2020-11-06",
           "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-          "Background": true
-        }
-      ],
-      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-      "ISO2": null,
-      "Country": "馬爾他騎士團",
-      "CountryEn": "Sovereign Military Order of Malta",
-      "Region": null,
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
-      "Disease": "新冠併發重症",
-      "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
-      "Diseases": [
-        {
-          "Disease": "新冠併發重症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-          "Background": true
-        }
-      ],
-      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-      "ISO2": null,
-      "Country": "美屬威克島",
-      "CountryEn": "Wake Island",
-      "Region": null,
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
-      "Disease": "新冠併發重症",
-      "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
-      "Diseases": [
-        {
-          "Disease": "新冠併發重症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-          "Background": true
+          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         }
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
@@ -9467,60 +9521,6 @@
       "ISO2": null,
       "Country": "葡屬亞速群島",
       "CountryEn": "Azores",
-      "Region": null,
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
-      "Disease": "新冠併發重症",
-      "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
-      "Diseases": [
-        {
-          "Disease": "新冠併發重症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-          "Background": true
-        }
-      ],
-      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-      "ISO2": null,
-      "Country": "索馬利蘭共和國",
-      "CountryEn": "Republic of Somaliland",
-      "Region": null,
-      "Level": "第一級：注意(Watch)",
-      "LevelCode": 1,
-      "Disease": "新冠併發重症",
-      "StartDate": "2023-11-01",
-      "TargetedLevelCode": 0,
-      "TargetedLevel": "無針對性旅遊疫情建議",
-      "TargetedDisease": null,
-      "TargetedStartDate": null,
-      "Summary": "新冠併發重症為第一級：注意。提醒遵守當地的一般預防措施",
-      "Diseases": [
-        {
-          "Disease": "新冠併發重症",
-          "Level": "第一級：注意(Watch)",
-          "LevelCode": 1,
-          "StartDate": "2023-11-01",
-          "Summary": "提醒遵守當地的一般預防措施",
-          "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-          "Background": true
-        }
-      ],
-      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-      "ISO2": null,
-      "Country": "西撒哈拉",
-      "CountryEn": "Western Sahara",
       "Region": null,
       "Level": "第一級：注意(Watch)",
       "LevelCode": 1,

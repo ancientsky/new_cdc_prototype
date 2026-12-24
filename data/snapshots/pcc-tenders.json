@@ -8,9 +8,10 @@
     "count": 12,
     "listed": 6,
     "lastLiveAttempt": {
-      "at": "2026-12-23T02:07:45.844Z",
-      "ok": true,
-      "source": "cdc-pdf"
+      "at": "2026-12-24T08:39:46.987Z",
+      "ok": false,
+      "source": "cdc-pdf",
+      "reason": "cdc-pdf：官網採購公告列表解析到 0 則（版面可能改了）"
     },
     "lastChanges": {
       "added": [],
