@@ -2,74 +2,74 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-24T08:39:46.604Z",
+  "fetchedAt": "2026-12-25T05:35:31.527Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-24T03:28:22Z",
-    "latestOnset": "2026-12-21",
+    "generatedAt": "2026-12-24T23:36:22Z",
+    "latestOnset": "2026-12-23",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-24T03:28:22Z"
+        "fetchedAt": "2026-12-24T23:36:22Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-24",
-    "latestOnset": "2026-12-21",
+    "asOf": "2026-12-25",
+    "latestOnset": "2026-12-23",
     "year": 2026,
     "ytd": {
-      "local": 35,
-      "imported": 261
+      "local": 36,
+      "imported": 262
     },
     "last7": {
       "local": 1,
       "imported": 3
     },
     "last14": {
-      "local": 3,
-      "imported": 9
+      "local": 4,
+      "imported": 10
     },
     "last30": {
-      "local": 8,
-      "imported": 25
+      "local": 7,
+      "imported": 26
     },
     "prevYtd": {
       "local": 29,
-      "imported": 252
+      "imported": 253
     },
     "byCounty": {
       "10002": {
@@ -122,10 +122,10 @@
       },
       "63000": {
         "local": 0,
-        "imported": 42
+        "imported": 43
       },
       "64000": {
-        "local": 30,
+        "local": 31,
         "imported": 43
       },
       "65000": {
@@ -148,7 +148,7 @@
     "topTowns14": [
       [
         "64000050",
-        1,
+        2,
         0
       ],
       [
@@ -160,6 +160,11 @@
         "64000080",
         1,
         0
+      ],
+      [
+        "63000040",
+        0,
+        2
       ],
       [
         "10004050",
@@ -193,11 +198,6 @@
       ],
       [
         "63000010",
-        0,
-        1
-      ],
-      [
-        "63000040",
         0,
         1
       ],

@@ -1,15 +1,15 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-24T08:39:48.493Z",
+    "fetchedAt": "2026-12-25T05:35:33.301Z",
     "dataDate": "2026-12-23",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 80,
+    "count": 77,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-24T08:39:48.493Z",
+    "importedAt": "2026-12-25T05:35:33.301Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
@@ -4625,195 +4625,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "1d176guv76n"
-      }
-    },
-    {
-      "sent": "2026-11-24T08:21:16+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-24T08:21:16+08:00",
-      "expires": "2027-02-24T08:21:16+08:00",
-      "senderName": "疾病管制署",
-      "headline": "歐洲/美國-西尼羅熱",
-      "description": "  \r歐洲今年截⾄11/18共20國累計報告2,057例本⼟⼈類感染病例，以義⼤利783例、希臘463例及法國205例最多，⽐利時則⾸度報告⼈類感染病例。 \r美國密西西⽐州今年迄今累計24例確診病例，並出現⾸例相關死亡病例，該病例發⽣於⿆迪遜郡。該國迄今共47個州報告1,848例病例，其中1,434例被歸類為神經侵襲性病例。感染發⽣在蚊⼦活躍季節，通常在6-10⽉，⼈類病例⾼峰期則在8⽉下旬或9⽉初 。 \r荷蘭今年截⾄11/19累計報告81例確定病例及13例死亡(CFR:16.0%)，較9/17增加53例病例及9例死亡，病例主要分布於南荷蘭省(South Holland)。另累計檢出⾺匹感染175例、⿃類293例。當局評估隨蚊蟲活動季節結束，疫情將逐漸趨緩，近兩週亦未再檢出陽性蚊蟲樣本或⾺匹感染案例。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NwxKr-_2G7Q-UpS8VAMEmw",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "西尼羅熱",
-      "areaDesc": "比利時,法國,希臘,義大利,荷蘭,美國",
-      "areaDesc_EN": "Belgium,France,Greece,Italy,Netherlands,USA",
-      "circle": "50.20,4.68",
-      "ISO3166": "BE,FR,GR,IT,NL,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "西尼羅熱",
-      "Country": "比利時,法國,希臘,義大利,荷蘭,美國",
-      "CountryEn": "Belgium,France,Greece,Italy,Netherlands,USA",
-      "ISO2": "BE",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-24",
-      "Summary": "  \r歐洲今年截⾄11/18共20國累計報告2,057例本⼟⼈類感染病例，以義⼤利783例、希臘463例及法國205例最多，⽐利時則⾸度報告⼈類感染病例。 \r美國密西西⽐州今年迄今累計24例確診病例，並出現⾸例相關死亡病例，該病例發⽣於⿆迪遜郡。該國迄今共47個州報告1,848例病例，其中1,434例被歸類為神經侵襲性病例。感染發⽣在蚊⼦活躍季節，通常在6-10⽉，⼈類病例⾼峰期則在8⽉下旬或9⽉初 。 \r荷蘭今年截⾄11/19累計報告81例確定病例及13例死亡(CFR:16.0%)，較9/17增加53例病例及9例死亡，病例主要分布於南荷蘭省(South Holland)。另累計檢出⾺匹感染175例、⿃類293例。當局評估隨蚊蟲活動季節結束，疫情將逐漸趨緩，近兩週亦未再檢出陽性蚊蟲樣本或⾺匹感染案例。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NwxKr-_2G7Q-UpS8VAMEmw",
-      "id": "NwxKr-_2G7Q-UpS8VAMEmw",
-      "status": "published",
-      "areas": [
-        {
-          "country": "比利時",
-          "countryEn": "Belgium",
-          "iso2": "BE"
-        },
-        {
-          "country": "法國",
-          "countryEn": "France",
-          "iso2": "FR"
-        },
-        {
-          "country": "希臘",
-          "countryEn": "Greece",
-          "iso2": "GR"
-        },
-        {
-          "country": "義大利",
-          "countryEn": "Italy",
-          "iso2": "IT"
-        },
-        {
-          "country": "荷蘭",
-          "countryEn": "Netherlands",
-          "iso2": "NL"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "BE",
-        "FR",
-        "GR",
-        "IT",
-        "NL",
-        "US"
-      ],
-      "body": "歐洲今年截⾄11/18共20國累計報告2,057例本⼟⼈類感染病例，以義⼤利783例、希臘463例及法國205例最多，⽐利時則⾸度報告⼈類感染病例。\n美國密西西⽐州今年迄今累計24例確診病例，並出現⾸例相關死亡病例，該病例發⽣於⿆迪遜郡。該國迄今共47個州報告1,848例病例，其中1,434例被歸類為神經侵襲性病例。感染發⽣在蚊⼦活躍季節，通常在6-10⽉，⼈類病例⾼峰期則在8⽉下旬或9⽉初 。\n荷蘭今年截⾄11/19累計報告81例確定病例及13例死亡(CFR:16.0%)，較9/17增加53例病例及9例死亡，病例主要分布於南荷蘭省(South Holland)。另累計檢出⾺匹感染175例、⿃類293例。當局評估隨蚊蟲活動季節結束，疫情將逐漸趨緩，近兩週亦未再檢出陽性蚊蟲樣本或⾺匹感染案例。",
-      "diseaseId": "disease.west-nile-fever",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "yacz57i5j8"
-      }
-    },
-    {
-      "sent": "2026-11-24T08:19:07+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-24T08:19:07+08:00",
-      "expires": "2027-02-24T08:19:07+08:00",
-      "senderName": "疾病管制署",
-      "headline": "巴拿⾺-瘧疾",
-      "description": " \r\r巴拿⾺今年截⾄11/16累計報告逾6,000例，其中⾸都巴拿⾺城(Panama City)安恐區(Ancón)原⾮疫情流⾏地區，⾃今年10⽉起出現群聚，已累計報告161例，美國CDC已於11/17將該國旅遊疫情建議等級列為第⼆級。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=M0vjVo3YtRY2Cp1vGjx4oA",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "瘧疾",
-      "areaDesc": "巴拿馬共和國",
-      "areaDesc_EN": "Panama",
-      "circle": "8.88,-79.34",
-      "ISO3166": "PA",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "瘧疾",
-      "Country": "巴拿馬共和國",
-      "CountryEn": "Panama",
-      "ISO2": "PA",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-24",
-      "Summary": " \r\r巴拿⾺今年截⾄11/16累計報告逾6,000例，其中⾸都巴拿⾺城(Panama City)安恐區(Ancón)原⾮疫情流⾏地區，⾃今年10⽉起出現群聚，已累計報告161例，美國CDC已於11/17將該國旅遊疫情建議等級列為第⼆級。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=M0vjVo3YtRY2Cp1vGjx4oA",
-      "id": "M0vjVo3YtRY2Cp1vGjx4oA",
-      "status": "published",
-      "areas": [
-        {
-          "country": "巴拿馬共和國",
-          "countryEn": "Panama",
-          "iso2": "PA"
-        }
-      ],
-      "iso2s": [
-        "PA"
-      ],
-      "body": "巴拿⾺今年截⾄11/16累計報告逾6,000例，其中⾸都巴拿⾺城(Panama City)安恐區(Ancón)原⾮疫情流⾏地區，⾃今年10⽉起出現群聚，已累計報告161例，美國CDC已於11/17將該國旅遊疫情建議等級列為第⼆級。",
-      "diseaseId": "disease.malaria",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "1ztkxvmqx1x"
-      }
-    },
-    {
-      "sent": "2026-11-24T08:17:03+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-24T08:17:03+08:00",
-      "expires": "2027-02-24T08:17:03+08:00",
-      "senderName": "疾病管制署",
-      "headline": "厄⽠多/阿富汗-登⾰熱",
-      "description": "  \r厄⽠多疫情持續，今年截⾄11/7累計報告4萬6,441例確定病例及48例死亡，病例數較去年同期(35,842例)增加29.6%，死亡數則較去年同期(64例)減少25.0%。發⽣率以加拉巴哥群島(Galapagos Islands)最⾼，每10萬⼈⼝有2,253例。病例以20歲⾄49歲成⼈為多，死亡則集中在年輕族群，48例死亡中有31例未滿20歲(含6名嬰兒)。 \r阿富汗疫情上升，今年截⾄10/31累計報告3,969例疑病例及1 例死亡，今年10⽉(10/4-31)新增1,675例疑病例及1例死亡，較9⽉(364例)增加360.2%，該死亡病例亦為今年⾸例死亡病例。今年疫情低於去年全年6,168例及3例死亡，當局評估隨氣溫及病媒蚊活動下降，預期疫情將趨緩。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=jgHJurAX2JWjkKNF5THa5g",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "登革熱",
-      "areaDesc": "阿富汗,厄瓜多",
-      "areaDesc_EN": "Afghanistan,Ecuador",
-      "circle": "33.90,66.04",
-      "ISO3166": "AF,EC",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "登革熱",
-      "Country": "阿富汗,厄瓜多",
-      "CountryEn": "Afghanistan,Ecuador",
-      "ISO2": "AF",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-24",
-      "Summary": "  \r厄⽠多疫情持續，今年截⾄11/7累計報告4萬6,441例確定病例及48例死亡，病例數較去年同期(35,842例)增加29.6%，死亡數則較去年同期(64例)減少25.0%。發⽣率以加拉巴哥群島(Galapagos Islands)最⾼，每10萬⼈⼝有2,253例。病例以20歲⾄49歲成⼈為多，死亡則集中在年輕族群，48例死亡中有31例未滿20歲(含6名嬰兒)。 \r阿富汗疫情上升，今年截⾄10/31累計報告3,969例疑病例及1 例死亡，今年10⽉(10/4-31)新增1,675例疑病例及1例死亡，較9⽉(364例)增加360.2%，該死亡病例亦為今年⾸例死亡病例。今年疫情低於去年全年6,168例及3例死亡，當局評估隨氣溫及病媒蚊活動下降，預期疫情將趨緩。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=jgHJurAX2JWjkKNF5THa5g",
-      "id": "jgHJurAX2JWjkKNF5THa5g",
-      "status": "published",
-      "areas": [
-        {
-          "country": "阿富汗",
-          "countryEn": "Afghanistan",
-          "iso2": "AF"
-        },
-        {
-          "country": "厄瓜多",
-          "countryEn": "Ecuador",
-          "iso2": "EC"
-        }
-      ],
-      "iso2s": [
-        "AF",
-        "EC"
-      ],
-      "body": "厄⽠多疫情持續，今年截⾄11/7累計報告4萬6,441例確定病例及48例死亡，病例數較去年同期(35,842例)增加29.6%，死亡數則較去年同期(64例)減少25.0%。發⽣率以加拉巴哥群島(Galapagos Islands)最⾼，每10萬⼈⼝有2,253例。病例以20歲⾄49歲成⼈為多，死亡則集中在年輕族群，48例死亡中有31例未滿20歲(含6名嬰兒)。\n阿富汗疫情上升，今年截⾄10/31累計報告3,969例疑病例及1 例死亡，今年10⽉(10/4-31)新增1,675例疑病例及1例死亡，較9⽉(364例)增加360.2%，該死亡病例亦為今年⾸例死亡病例。今年疫情低於去年全年6,168例及3例死亡，當局評估隨氣溫及病媒蚊活動下降，預期疫情將趨緩。",
-      "diseaseId": "disease.dengue",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "14efhnm7no9"
       }
     }
   ]
