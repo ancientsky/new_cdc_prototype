@@ -8,7 +8,7 @@
     "count": 12,
     "listed": 6,
     "lastLiveAttempt": {
-      "at": "2026-12-25T05:35:32.008Z",
+      "at": "2026-12-26T05:32:10.859Z",
       "ok": false,
       "source": "cdc-pdf",
       "reason": "cdc-pdf：官網採購公告列表解析到 0 則（版面可能改了）"

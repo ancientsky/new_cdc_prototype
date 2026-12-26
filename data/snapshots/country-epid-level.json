@@ -1,8 +1,8 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-25T05:35:37.695Z",
-    "dataDate": "2026-12-25",
+    "fetchedAt": "2026-12-26T05:32:16.793Z",
+    "dataDate": "2026-12-26",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際旅遊疫情建議等級表",
@@ -144,10 +144,10 @@
       "lifted": 39,
       "renewed": 0
     },
-    "changeSummaryAsOf": "2026-12-25",
+    "changeSummaryAsOf": "2026-12-26",
     "changeSummaryMode": "live",
     "lastLiveAttempt": {
-      "at": "2026-12-25T05:35:37.695Z",
+      "at": "2026-12-26T05:32:16.793Z",
       "ok": true
     }
   },
