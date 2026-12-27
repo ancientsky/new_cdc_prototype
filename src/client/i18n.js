@@ -2582,6 +2582,11 @@ const ROWS_R102 = {
   'tsync.src.pcc': ['本頁重點由政府電子採購網招標公告自動整理（{date} 同步），內容如有出入以政府電子採購網為準。', 'Key facts are compiled automatically from the e-Procurement tender notice (synced {date}); the e-Procurement System is authoritative.'],
   'tsync.src.pdf': ['本頁重點由政府電子採購網招標公告（現行官網公告 PDF）自動整理（{date} 同步），內容如有出入以政府電子採購網為準。', 'Key facts are compiled automatically from the e-Procurement tender notice (PDF on the current site, synced {date}); the e-Procurement System is authoritative.'],
   'tsync.deadline.changed': ['採購網公告已更正截止投標日：由 {from} 改為 {to}。', 'The deadline was amended on the e-Procurement System from {from} to {to}.'],
+  // 第一百一十五輪（issue #277）：同步狀態
+  'tsync.synced': ['採購公告最後同步：{success}。', 'Procurement notices last synced: {success}.'],
+  'tsync.stale': ['採購公告自動同步失敗，本頁資料停在 {success}，可能缺少之後的新公告或更正（最近一次嘗試 {attempt}）。請以下列官方來源為準：', 'Automatic sync of procurement notices failed. This page reflects data as of {success} and may be missing later notices or amendments (last attempt {attempt}). Please check the official sources:'],
+  'tsync.stale.cdc': ['疾管署現行網站採購公告', 'CDC procurement notices (current site)'],
+  'tsync.stale.pcc': ['政府電子採購網', 'Government e-Procurement System'],
 };
 for (const [key, vals] of Object.entries(ROWS_R102)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 

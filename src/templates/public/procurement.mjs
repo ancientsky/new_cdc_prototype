@@ -57,6 +57,23 @@ function openingText(ctx, x) {
   if (x.openingAt) return html`<time datetime="${x.openingAt}${x.pcc?.openingTime ? `T${x.pcc.openingTime}` : ''}">${ctx.fmtDate(x.openingAt)}${timeOf(x.pcc?.openingTime)}</time>`;
   return ctx.t('tsync.opening.tba');
 }
+// 第一百一十五輪（issue #277）：同步狀態。時間以台灣時間顯示；最近一次嘗試失敗 ⇒ 醒目提示資料可能過期並給官方來源（不拿建置時間當資料時間）
+const twTime = (iso) => { const d = new Date(Date.parse(iso) + 8 * 3600e3); return Number.isNaN(d.getTime()) ? null : { date: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16) }; };
+// t() 只做字串替換（會被 html`` 再跳脫一次），所以傳純文字，不傳 <time>
+function syncWhen(ctx, iso) {
+  const w = iso && twTime(iso);
+  return w ? `${ctx.fmtDate(w.date)} ${w.hm}` : '—';
+}
+export function syncStatusNote(ctx, { always = false } = {}) {
+  const s = ctx.site.snapshots?.tenderSync;
+  if (!s) return '';
+  const { t } = ctx;
+  if (!s.stale) return always ? html`<p class="muted c-tsync-status" data-tender-sync="ok">${t('tsync.synced', { success: syncWhen(ctx, s.lastSuccessAt) })}</p>` : '';
+  return html`<div class="c-alert c-alert--overdue c-tsync-status" role="status" data-tender-sync="stale">
+  <p>${t('tsync.stale', { success: syncWhen(ctx, s.lastSuccessAt), attempt: syncWhen(ctx, s.lastAttemptAt) })}</p>
+  <p><a href="https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw" rel="noopener">${t('tsync.stale.cdc')} ↗</a> · <a href="https://web.pcc.gov.tw/" rel="noopener">${t('tsync.stale.pcc')} ↗</a></p>
+</div>`;
+}
 function syncKeyFacts(ctx, x, stage) {
   const p = x.pcc;
   if (!p) return '';
@@ -140,6 +157,7 @@ function listPage(ctx) {
     trail: [{ label: t('proc.title') }], h1: t('proc.title'), lead: t('proc.lead'),
     actions: html`<a class="c-btn c-btn--ghost c-btn--sm" href="${url('/feeds/procurement.xml', { noLang: true })}">RSS</a> <a class="c-btn c-btn--ghost c-btn--sm" href="${url('/v1/tenders.json', { noLang: true })}">JSON API</a>`,
   })}
+${syncStatusNote(ctx, { always: true })}
 <div class="c-tabs" data-tabs>
   <div class="c-tabs__list" role="tablist" aria-label="${t('proc.title')}">${tabs.map((tb, i) => html`<button type="button" role="tab" id="tab-p-${tb.id}" aria-controls="panel-p-${tb.id}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}">${t(`proc.tab.${tb.id}`)} <span class="c-tabs__n">${tb.list.length}</span></button>`)}</div>
   <div>${tabs.map((tb, i) => html`<div class="c-tabs__panel" role="tabpanel" id="panel-p-${tb.id}" aria-labelledby="tab-p-${tb.id}" ${i ? raw('data-initial-hidden') : ''}>
@@ -188,7 +206,7 @@ function detail(ctx, x) {
     <h1>${L(ctx, x, 'title')}</h1>
     ${leadOf(ctx, x)}
     ${langStatus && lang !== 'zh-TW' ? html`<p>${translationBadge(ctx, langStatus === 'reviewed' ? 'reviewed' : 'machine')}</p>` : ''}
-    ${alerts(ctx, x)}${amendRecent(ctx, x)}${provenance(ctx, x)}
+    ${alerts(ctx, x)}${x.pcc ? syncStatusNote(ctx) : ''}${amendRecent(ctx, x)}${provenance(ctx, x)}
   </div>${x.pccUrl ? html`<div class="c-pagehead__actions">${extLink(ctx, x.pccUrl, t('proc.pcc'), { cls: 'c-btn c-btn--ghost' })}</div>` : ''}</header>
   <div class="c-cols c-cols--2">
     <div class="c-cols__main">

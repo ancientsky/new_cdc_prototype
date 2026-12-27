@@ -99,7 +99,9 @@
         "notes": { "type": "string", "description": "附加說明（承辦人姓名已遮、電子郵件已刪）" },
         "multipleAward": { "type": "boolean" },
         "englishNotice": { "type": "boolean" },
-        "previousDeadlineAt": { "type": "string", "format": "date", "description": "採購網更正公告改了截止日時，上一次同步到的截止日" }
+        "previousDeadlineAt": { "type": "string", "format": "date", "description": "採購網更正公告改了截止日時，上一次同步到的截止日" },
+        "correctionNo": { "type": "integer", "minimum": 1, "description": "採購網更正公告的「更正序號」（第幾次更正）" },
+        "transmissionNo": { "type": "integer", "minimum": 1, "description": "採購網「新增公告傳輸次數」（同一份公告重新傳輸的次數）" }
       }
     }
   }

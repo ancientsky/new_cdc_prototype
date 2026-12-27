@@ -1,6 +1,6 @@
 // 讀取 content/ 與 data/snapshots/ → site.collections（第七輪加 jobs、tenders；＋ site.migrationLists：content/migration/*.json；
 // 底線開頭的 content/migration/_*.json 是模板 → site.migrationTemplates，ARCHITECTURE 14.1；第七十八輪＋ site.shortlinks：content/shortlinks/*.json）
-import { mergeSyncedTenders } from './pcc-tenders.mjs';
+import { mergeSyncedTenders, tenderSyncStatus } from './pcc-tenders.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -57,6 +57,7 @@ export function loadSite(config) {
     // 第四十九輪：檢驗檢體用語對照（受控詞彙，機器初稿）；/lab/ 的外語頁用，沒有檔就整頁維持中文
     labTerms: readJSON(path.join(CONTENT, 'master/lab-terms.json'), { terms: {} }),
   };
+  const tenderSnap = readJSON(path.join(SNAPSHOTS, 'pcc-tenders.json'), { data: [] });
   const collections = {
     diseases: readDirJSON(path.join(CONTENT, 'diseases')),
     faq: readDirJSON(path.join(CONTENT, 'faq')),
@@ -80,7 +81,7 @@ export function loadSite(config) {
     // 第一百零二輪：＋ 政府電子採購網同步快照（data/snapshots/pcc-tenders.json），依案號與手動檔合併（scripts/lib/pcc-tenders.mjs、docs/tender-sync.md）
     // 第一百零三輪：示意標案移出 content/（只剩真實同步資料）；測試以 CDC_TEST_TENDERS_DIR（tests/pin-env.mjs 設定）載入 tests/fixtures/tenders-demo/，
     // 保留決標、流標、異動、決標逾期等情境的測試覆蓋。正式建置不設這個變數。
-    tenders: mergeSyncedTenders([...readDirJSON(path.join(CONTENT, 'tenders')), ...(process.env.CDC_TEST_TENDERS_DIR ? readDirJSON(path.resolve(ROOT, process.env.CDC_TEST_TENDERS_DIR)) : [])], readJSON(path.join(SNAPSHOTS, 'pcc-tenders.json'), { data: [] }).data ?? []),
+    tenders: mergeSyncedTenders([...readDirJSON(path.join(CONTENT, 'tenders')), ...(process.env.CDC_TEST_TENDERS_DIR ? readDirJSON(path.resolve(ROOT, process.env.CDC_TEST_TENDERS_DIR)) : [])], tenderSnap.data ?? []),
     // 第六十輪（Issue #127）：節慶主題（公關室；有生效區間的頁首裝飾，不是頁面：不進索引、sitemap、目錄。scripts/lib/theme.mjs）
     themes: readDirJSON(path.join(CONTENT, 'themes')),
     // 第六十二輪：互動模組（彩蛋、歷史上的今天、兒童測驗、決策模擬；有 enabled 開關與選填檔期。scripts/lib/interactives.mjs）
@@ -103,6 +104,8 @@ export function loadSite(config) {
     diseaseCoverage: readJSON(path.join(CONTENT, 'governance/disease-coverage.json'), null),
   };
   const snapshots = {
+    // 第一百一十五輪（issue #277）：採購公告同步狀態（最後成功、最近嘗試、是否過期），頁面／API／RSS 共用
+    tenderSync: tenderSyncStatus(tenderSnap.meta),
     travelAlerts: readJSON(path.join(SNAPSHOTS, 'travel-epidemic.json'), { meta: { mode: 'missing' }, data: [] }),
     countryLevels: readJSON(path.join(SNAPSHOTS, 'country-epid-level.json'), { meta: { mode: 'missing' }, data: [] }),
     // 旅遊疫情建議事件流（ARCHITECTURE 12.1；kind：new／raised／lowered／lifted／renewed）

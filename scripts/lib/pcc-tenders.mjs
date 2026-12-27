@@ -170,6 +170,10 @@ export function toTenderItem(parsed, { units = [], syncedFrom, syncedAt, pdfUrl 
     qualifications: qualificationsOf(g('廠商資格摘要')),
     notes: g('附加說明') ? maskPersonal(g('附加說明')).split('\n').join('') : null,
     multipleAward: yes(g('是否複數決標')), englishNotice: yes(g('是否刊登英文公告')),
+    // 第一百一十五輪：更正公告帶「[更正序號]」（第幾次更正）；「[新增公告傳輸次數]」是同一份公告重新傳輸的次數，更正時不一定變（LA115031 實例兩者都是 01）。
+    // 同案原公告與更正公告同一天出現時，依公告日 → 更正序號 → 傳輸次數分新舊
+    correctionNo: Number(g('更正序號')) || null,
+    transmissionNo: Number(g('新增公告傳輸次數')) || null,
   };
   for (const k of Object.keys(facts)) if (facts[k] == null || (Array.isArray(facts[k]) && !facts[k].length)) delete facts[k];
   const item = {
@@ -217,22 +221,51 @@ function summaryOf({ title, method, category, budget, deadline, opening }) {
 
 /* ───────── 列表頁 ───────── */
 
+/** HTML 開始標籤的屬性 → Map（名稱小寫；值可用雙引號、單引號或不加引號；順序不限；值做 HTML entity 解碼） */
+export function tagAttrs(tag) {
+  const out = new Map();
+  for (const m of String(tag).replace(/^<\s*[a-z0-9]+/i, '').matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+    out.set(m[1].toLowerCase(), decodeEntities(m[2] ?? m[3] ?? m[4] ?? ''));
+  }
+  return out;
+}
+
+export const CDC_ORIGIN = 'https://www.cdc.gov.tw';
+// 現行官網附件路徑：2026-12-17 是 /Uploads/files/，2026-12-24 起改成 /uploads/files/（issue #277）。只認這個目錄、只認 .pdf，大小寫都接受
+const CDC_PDF_PATH = /^\/uploads\/files\/[^/?#]+\.pdf$/i;
+const CORRECTION_RE = /^[（(]\s*更正公告\s*[）)]\s*/;
+
 /**
- * 現行官網「採購公告」列表（/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw）→ [{ pdfUrl, fileName, tenderNo, title, listedAt }]
- * 每則是 <a href="/Uploads/files/{uuid}.pdf" title="{案號}_{案名}.pdf(另開新視窗)"> 內含 2026 - 12 / 17 日期與案名。
+ * 現行官網採購公告列表 → [{ pdfUrl, fileName, tenderNo, title, listedAt, correction }]
+ * 第一百一十五輪（issue #277）：原本的固定 regex 寫死 `href="/Uploads/files/…" title="…"`（大小寫與屬性順序都寫死），官網把路徑改成小寫後
+ * 一連四天解析 0 筆。改成逐個 `<a>` 讀屬性：不依屬性順序與大小寫、title 先解碼 HTML entity；網址保留官網實際的 href（不自行改寫），
+ * 但必須是同源（www.cdc.gov.tw）`/uploads/files/*.pdf`，其他連結一律不收。
+ * 檔名前綴「（更正公告）」⇒ correction:true、案號照樣取得；同案原公告與更正公告都會列出，由 latestPerTender 依公告日留新的。
  */
-export function parseCdcBulletinList(html, base = 'https://www.cdc.gov.tw') {
+export function parseCdcBulletinList(html, base = CDC_ORIGIN) {
   const out = [];
-  const re = /<a\s+href="(\/Uploads\/files\/[^"]+\.pdf)"\s+title="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g;
-  for (const m of String(html).matchAll(re)) {
-    const fileName = m[2].replace(/\(另開新視窗\)\s*$/, '').trim();
+  const seen = new Set();
+  const src = String(html);
+  for (const m of src.matchAll(/<a\b[^>]*>/gi)) {
+    const attrs = tagAttrs(m[0]);
+    const href = attrs.get('href');
+    if (!href) continue;
+    let url;
+    try { url = new URL(href, base); } catch { continue; }
+    if (url.origin !== CDC_ORIGIN || !CDC_PDF_PATH.test(url.pathname) || url.search || url.hash) continue;
+    if (seen.has(url.href)) continue;
+    seen.add(url.href);
+    const end = src.indexOf('</a>', m.index + m[0].length);
+    const body = end === -1 ? '' : src.slice(m.index + m[0].length, end);
+    const raw = (attrs.get('title') ?? '').replace(/\(另開新視窗\)\s*$/, '').trim();
+    const correction = CORRECTION_RE.test(raw);
+    const fileName = raw.replace(CORRECTION_RE, '');
     const no = fileName.match(/^([A-Za-z0-9-]+)_/)?.[1] ?? null;
-    const body = m[3];
-    const ym = body.match(/icon-year">\s*(\d{4})\s*-\s*(\d{1,2})\s*</);
-    const dd = body.match(/icon-date">\s*(\d{1,2})\s*</);
-    const title = (body.match(/JQdotdotdot">([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const ym = body.match(/icon-year["'][^>]*>\s*(\d{4})\s*-\s*(\d{1,2})\s*</);
+    const dd = body.match(/icon-date["'][^>]*>\s*(\d{1,2})\s*</);
+    const title = decodeEntities((body.match(/JQdotdotdot["'][^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
     const pad = (n) => String(n).padStart(2, '0');
-    out.push({ pdfUrl: new URL(m[1], base).href, fileName, tenderNo: no, title: decodeEntities(title), listedAt: ym && dd ? `${ym[1]}-${pad(ym[2])}-${pad(dd[1])}` : null });
+    out.push({ pdfUrl: url.href, fileName: raw, tenderNo: no, title, listedAt: ym && dd ? `${ym[1]}-${pad(ym[2])}-${pad(dd[1])}` : null, correction });
   }
   return out;
 }
@@ -305,10 +338,12 @@ const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400e
  * 公告日相同時留後面那筆（列表較後出現者）。不去重的話 mergeSnapshot 會讓「列表排在後面的那筆」蓋掉前面的，順序一反就變成舊公告蓋新公告。
  */
 export function latestPerTender(items = []) {
+  const key = (x) => [String(x.announcedAt ?? ''), Number(x.pcc?.correctionNo ?? 0), Number(x.pcc?.transmissionNo ?? 0)];
+  const newer = (a, b) => { const ka = key(a); const kb = key(b); for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i]; return false; };
   const byNo = new Map();
   for (const x of items) {
     const old = byNo.get(x.tenderNo);
-    if (!old || String(x.announcedAt ?? '') >= String(old.announcedAt ?? '')) byNo.set(x.tenderNo, x);
+    if (!old || newer(x, old)) byNo.set(x.tenderNo, x);
   }
   return [...byNo.values()];
 }
@@ -366,4 +401,24 @@ export function mergeSyncedTenders(contentItems = [], synced = []) {
     out.push(merged);
   }
   return [...contentItems.filter((x) => !used.has(x)), ...out];
+}
+
+/**
+ * 第一百一十五輪（issue #277）：同步狀態給頁面、API、RSS。只看快照自己記的時間（不看建置時間、不看示範時鐘）：
+ * 最近一次嘗試失敗 ⇒ stale（資料可能缺新公告）。建置成功不代表資料新鮮，所以「建置時間」不拿來當資料時間。
+ * @returns {null | { source, lastSuccessAt, lastAttemptAt, lastAttemptOk, reason, consecutiveFailures, stale }}
+ */
+export function tenderSyncStatus(meta) {
+  if (!meta || !meta.source) return null;
+  const a = meta.lastLiveAttempt ?? {};
+  const ok = a.ok !== false;
+  return {
+    source: meta.source,
+    lastSuccessAt: meta.lastSuccessAt ?? meta.fetchedAt ?? null,
+    lastAttemptAt: a.at ?? meta.fetchedAt ?? null,
+    lastAttemptOk: ok,
+    reason: ok ? null : a.reason ?? null,
+    consecutiveFailures: ok ? 0 : Math.max(1, meta.consecutiveFailures ?? 1),
+    stale: !ok,
+  };
 }

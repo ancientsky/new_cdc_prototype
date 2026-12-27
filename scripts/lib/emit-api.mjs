@@ -596,7 +596,9 @@ export function emitApi(fullSite, write) {
     .map((x) => ({ ...strip(x), stage: x.gov.tenderStage, stageLabel: x.gov.tenderStageLabel, tab: x.gov.tenderTab, tabLabel: x.gov.tenderTabLabel,
       requestingUnitName: site.unitById.get(x.requestingUnit)?.name ?? x.requestingUnit, daysToDeadline: x.gov.daysToDeadline, closingSoon: x.gov.closingSoon, awardOverdue: x.gov.awardOverdue, timeline: x.gov.timeline }));
   put('v1/tenders.json', tenders, { stageLabels: TENDER_STAGE_LABELS, tabLabels: TENDER_TAB_LABELS, byStage: site.gov.tenders?.byStage ?? {}, byTab: site.gov.tenders?.byTab ?? {}, owner: 'unit.secretariat',
-    note: '正式招標文件、投標與決標公告以政府電子採購網為準' }, {},
+    note: '正式招標文件、投標與決標公告以政府電子採購網為準',
+    // 第一百一十五輪（issue #277）：同步狀態。sync.stale＝最近一次同步失敗，資料停在 sync.lastSuccessAt（不是 generatedAt：建置時間不代表資料時間）
+    sync: site.snapshots?.tenderSync ?? null }, {},
     '採購公告（stage：open／closed／opened／awarded／failed／cancelled）');
   const nt = site.gov.notifyTable ?? [];
   put('v1/notify-table.json', nt, { lastModified: site.today, diseases: nt.reduce((n, g) => n + g.diseases.length, 0), source: `${siteOrigin()}/report/` }, {}, '法定傳染病通報時限表（由傳染病主檔自動產生）');

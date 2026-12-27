@@ -3464,3 +3464,10 @@ Grokbot 驗收 PR #214：15 則確實修好、4 則部分修好（#199、#202、
 - **問題**：#271 合併後 main 的「Build and deploy」在 `tests/round98-sec-apply.test.mjs` 失敗（第 4、5 碼對調沒被抓到），與 #271 的變更無關。該測試用亂數案號驗「相鄰兩碼對調都會被檢查碼抓到」，但 Luhn mod 32 抓不到 `0`↔`Z` 對調（Luhn mod N 的已知盲點），亂數案號約 1.4% 會碰到。
 - **做法**：亂數測試略過 0、Z 相鄰；另加一條固定測資的窮舉測試，確認 32×31 種字對中只有 0↔Z 抓不到；docs/online-apply.md §7.1 改正原本「相鄰對調都會被抓到」的說法。檢查碼演算法不換：盲點只影響「打錯能否先在瀏覽器提示」，安全靠亂數案號＋查詢密碼＋限流，換演算法會讓既有示範案號全部失效。
 - **為什麼這樣比較好**：用亂數產生測資的性質測試，必須先窮舉確認性質真的成立；否則它就是一顆「偶爾擋住部署」的地雷，而且每次重跑都會過，很容易被當成 CI 不穩而忽略。
+
+## 115. 第一百一十五輪：採購公告同步不再被官網網址大小寫打斷，失敗時標示資料過期（2026-12-27）
+
+- **問題**（issue #277）：官網把附件路徑改成小寫 `/uploads/files/`，固定 regex 從 12/24 起解析 0 則；快照把關沒清空資料，但公開頁、API、RSS 都沒有提示，3 個新案缺漏。
+- **決定**：`parseCdcBulletinList` 改成逐個 `<a>` 讀屬性（`tagAttrs`），只認同源 `/uploads/files/*.pdf`（不分大小寫），保留實際 href；更正公告標 `correction`，`latestPerTender` 依公告日 → `pcc.correctionNo` → `pcc.transmissionNo` 留新的（schema 新增這兩欄）。快照 meta 新增 `lastSuccessAt`、`consecutiveFailures`；`tenderSyncStatus(meta)` 給 `site.snapshots.tenderSync`，最近一次嘗試失敗 ⇒ `stale`，採購頁、同步標案頁、`/v1/tenders.json`（`meta.sync`）、`feeds/procurement.xml` 都標示。判斷不用建置時間。
+- 詳見 docs/tender-sync.md §4、§7.1。
+

@@ -132,7 +132,12 @@ export async function syncTenders({ root, snapshotsDir = path.join(root, 'data/s
   try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
   const fail = (error) => {
     logger(`✗ 採購公告同步（${mode}）：${error} → 沿用既有快照`);
-    if (prev && !dry) { prev.meta = { ...prev.meta, lastLiveAttempt: { at: syncedAt, ok: false, source: mode, reason: error } }; fs.writeFileSync(file, JSON.stringify(prev, null, 2) + '\n'); }
+    // 第一百一十五輪（issue #277）：失敗也要看得出「資料停在哪一天」——lastSuccessAt 保留上次成功時間，consecutiveFailures 累計；頁面、API、RSS 依此標示過期
+    if (prev && !dry) {
+      const m = prev.meta ?? {};
+      prev.meta = { ...m, lastSuccessAt: m.lastSuccessAt ?? m.fetchedAt ?? null, consecutiveFailures: (m.consecutiveFailures ?? 0) + 1, lastLiveAttempt: { at: syncedAt, ok: false, source: mode, reason: error } };
+      fs.writeFileSync(file, JSON.stringify(prev, null, 2) + '\n');
+    }
     return { ok: false, wrote: false, error };
   };
   // 第一百零六輪：快照最近一次是採購網直連（本機排程）而且還新鮮 ⇒ 這次 cdc-pdf 不覆寫，避免 GitHub 上每次建置把直連資料換回 PDF 版本
@@ -160,7 +165,7 @@ export async function syncTenders({ root, snapshotsDir = path.join(root, 'data/s
   const { data, changes } = mergeSnapshot(prev?.data ?? [], latestPerTender(got.items), { today });
   const out = {
     meta: { label: '採購公告（政府電子採購網招標公告）', mode: 'live', source: got.source, sourceUrl: got.sourceUrl, fetchedAt: syncedAt, count: data.length, listed: got.listed,
-      lastLiveAttempt: { at: syncedAt, ok: true, source: got.source }, lastChanges: { added: changes.added, updated: changes.updated, pruned: changes.pruned }, rejected: got.rejected,
+      lastSuccessAt: syncedAt, consecutiveFailures: 0, lastLiveAttempt: { at: syncedAt, ok: true, source: got.source }, lastChanges: { added: changes.added, updated: changes.updated, pruned: changes.pruned }, rejected: got.rejected,
       note: '每日由 scripts/fetch-data.mjs 重抓；建置時與 content/tenders/ 依案號合併（docs/tender-sync.md）。' },
     data,
   };
