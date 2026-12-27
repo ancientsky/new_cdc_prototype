@@ -2,53 +2,53 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-26T05:32:10.618Z",
+  "fetchedAt": "2026-12-27T05:21:54.000Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-25T20:39:51Z",
+    "generatedAt": "2026-12-26T23:46:45Z",
     "latestOnset": "2026-12-19",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-25T20:39:51Z"
+        "fetchedAt": "2026-12-26T23:46:45Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "latestOnset": "2026-12-19",
     "year": 2026,
     "ytd": {
@@ -64,8 +64,8 @@
       "imported": 8
     },
     "last30": {
-      "local": 7,
-      "imported": 24
+      "local": 6,
+      "imported": 22
     },
     "prevYtd": {
       "local": 29,
