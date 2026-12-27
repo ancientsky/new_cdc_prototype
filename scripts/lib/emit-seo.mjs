@@ -400,7 +400,7 @@ export function buildFeeds(fullSite) {
   }
   procItems.sort((a, b) => b.date.localeCompare(a.date) || a.guid.localeCompare(b.guid));
   const procXml = rss({
-    title: `${config.name} 採購公告`, link: absUrl('/procurement/'), self: apiUrl('/feeds/procurement.xml'), description: '秘書室發布的招標公告與決標／流標（guid：標案 id；決標為 id#award）。正式公告以政府電子採購網為準。',
+    title: `${config.name} 採購公告`, link: absUrl('/procurement/'), self: apiUrl('/feeds/procurement.xml'), description: `秘書室發布的招標公告與決標／流標（guid：標案 id；決標為 id#award）。正式公告以政府電子採購網為準。${site.snapshots?.tenderSync?.stale ? `【注意】自動同步失敗，資料停在 ${site.snapshots.tenderSync.lastSuccessAt ?? '不明'}（UTC），可能缺少之後的新公告；請查政府電子採購網或疾管署現行網站採購公告。` : ''}`,
     lastBuild: maxDate(procItems.map((x) => x.date)) ?? site.today, items: procItems.slice(0, 50),
   });
   // 國際重要疫情資訊：近 30 天、有站內頁的則（guid＝疫情中心資料庫的穩定 id；快照尚無 id 時頻道為空，但檔案照出，訂閱網址不變）
