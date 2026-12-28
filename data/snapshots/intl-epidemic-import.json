@@ -1,24 +1,24 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2026-12-27T05:21:55.497Z",
+    "at": "2026-12-28T05:51:00.467Z",
     "source": "official-export",
     "by": "ci",
     "shape": "legacy",
     "mode": "full",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "generatedAt": null,
-    "received": 69,
-    "accepted": 69,
+    "received": 70,
+    "accepted": 70,
     "counts": {
-      "new": 0,
+      "new": 3,
       "updated": 0,
-      "withdrawn": 5,
-      "unchanged": 69,
+      "withdrawn": 2,
+      "unchanged": 67,
       "rejected": 0,
       "upgraded": 0
     },
-    "total": 69,
+    "total": 70,
     "held": null,
     "rejected": [],
     "unmapped": [
@@ -26,6 +26,7 @@
         "kind": "disease",
         "value": "沙門氏菌感染症",
         "ids": [
+          "-rJDvHfuabgEL5E3qjhYdw",
           "85f1khcpivI1E-LhJlUVMA",
           "gKoLrmqaiQmJ6bvRkjxQbQ"
         ]
@@ -54,23 +55,11 @@
     ],
     "withdrawn": [
       {
-        "id": "Wqokf5s3fSBnZkvCcS5YBQ",
+        "id": "xCNLcG3s9QpsqZrRl1XybQ",
         "reason": "missing"
       },
       {
-        "id": "osWPwp7ET3k39Zm5k-BspA",
-        "reason": "missing"
-      },
-      {
-        "id": "GZoL5L0QpEFUTGOXofWzmA",
-        "reason": "missing"
-      },
-      {
-        "id": "GxLYKfU2MilkndJ1ZKy9Qw",
-        "reason": "missing"
-      },
-      {
-        "id": "eRWtWN5mI0mcgQ3iie-S6w",
+        "id": "KrjfJJA3dkdxdUkot-TL-g",
         "reason": "missing"
       }
     ],
@@ -78,6 +67,27 @@
     "wroteSnapshot": true
   },
   "history": [
+    {
+      "at": "2026-12-28T05:51:00.467Z",
+      "source": "official-export",
+      "producer": "現行官網 TravelEpidemic/ExportJSON",
+      "by": "ci",
+      "mode": "full",
+      "received": 70,
+      "accepted": 70,
+      "total": 70,
+      "counts": {
+        "new": 3,
+        "updated": 0,
+        "withdrawn": 2,
+        "unchanged": 67,
+        "rejected": 0,
+        "upgraded": 0
+      },
+      "unmapped": 4,
+      "held": null,
+      "wroteSnapshot": true
+    },
     {
       "at": "2026-12-27T05:21:55.497Z",
       "source": "official-export",

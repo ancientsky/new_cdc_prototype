@@ -4,28 +4,19 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-27T13:44:36.159Z",
+    "fetchedAt": "2026-12-28T05:50:51.590Z",
     "count": 15,
     "listed": 9,
-    "lastSuccessAt": "2026-12-27T13:44:36.159Z",
+    "lastSuccessAt": "2026-12-28T05:50:51.590Z",
     "consecutiveFailures": 0,
     "lastLiveAttempt": {
-      "at": "2026-12-27T13:44:36.159Z",
+      "at": "2026-12-28T05:50:51.590Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
-      "added": [
-        "CY115034",
-        "HP115054",
-        "KA115127"
-      ],
-      "updated": [
-        "LA115031",
-        "LA115033",
-        "CY115050",
-        "CK115043"
-      ],
+      "added": [],
+      "updated": [],
       "pruned": []
     },
     "rejected": [],

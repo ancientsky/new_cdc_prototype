@@ -1,19 +1,226 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-27T05:21:55.497Z",
-    "dataDate": "2026-12-23",
+    "fetchedAt": "2026-12-28T05:51:00.467Z",
+    "dataDate": "2026-12-24",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 69,
+    "count": 70,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-27T05:21:55.497Z",
+    "importedAt": "2026-12-28T05:51:00.467Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-24T14:07:01+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-24T14:07:01+08:00",
+      "expires": "2027-03-24T14:07:01+08:00",
+      "senderName": "疾病管制署",
+      "headline": "奧地利-沙門氏菌感染症",
+      "description": "\r\r奧地利自今年6月起累計30例(Salmonella Haifa)血清型感染個案，包括22例確定及8例可能病例，6例住院，集中於下奧地利(Lower Austria)，年齡介於2-77歲(中位數18歲)。感染源可能與餐飲業受污染之雞肉有關，該血清型在該國極為罕見，2025年4例，2022年及2024年無病例。另歐盟食品及飼料快速警示系統(RASFF)於今年11月通報德國烤雞肉串(chicken rotisserie skewer)檢出同一血清型，有4例食用後發病，該警示亦涉及波蘭，惟與奧地利疫情之關聯尚未確定。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=-rJDvHfuabgEL5E3qjhYdw",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "沙門氏菌感染症",
+      "areaDesc": "奧地利,德國,波蘭",
+      "areaDesc_EN": "Austria,Germany,Poland",
+      "circle": "47.32,14.17",
+      "ISO3166": "AT,DE,PL",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "沙門氏菌感染症",
+      "Country": "奧地利,德國,波蘭",
+      "CountryEn": "Austria,Germany,Poland",
+      "ISO2": "AT",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-24",
+      "Summary": "\r\r奧地利自今年6月起累計30例(Salmonella Haifa)血清型感染個案，包括22例確定及8例可能病例，6例住院，集中於下奧地利(Lower Austria)，年齡介於2-77歲(中位數18歲)。感染源可能與餐飲業受污染之雞肉有關，該血清型在該國極為罕見，2025年4例，2022年及2024年無病例。另歐盟食品及飼料快速警示系統(RASFF)於今年11月通報德國烤雞肉串(chicken rotisserie skewer)檢出同一血清型，有4例食用後發病，該警示亦涉及波蘭，惟與奧地利疫情之關聯尚未確定。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=-rJDvHfuabgEL5E3qjhYdw",
+      "id": "-rJDvHfuabgEL5E3qjhYdw",
+      "status": "published",
+      "areas": [
+        {
+          "country": "奧地利",
+          "countryEn": "Austria",
+          "iso2": "AT"
+        },
+        {
+          "country": "德國",
+          "countryEn": "Germany",
+          "iso2": "DE"
+        },
+        {
+          "country": "波蘭",
+          "countryEn": "Poland",
+          "iso2": "PL"
+        }
+      ],
+      "iso2s": [
+        "AT",
+        "DE",
+        "PL"
+      ],
+      "body": "奧地利自今年6月起累計30例(Salmonella Haifa)血清型感染個案，包括22例確定及8例可能病例，6例住院，集中於下奧地利(Lower Austria)，年齡介於2-77歲(中位數18歲)。感染源可能與餐飲業受污染之雞肉有關，該血清型在該國極為罕見，2025年4例，2022年及2024年無病例。另歐盟食品及飼料快速警示系統(RASFF)於今年11月通報德國烤雞肉串(chicken rotisserie skewer)檢出同一血清型，有4例食用後發病，該警示亦涉及波蘭，惟與奧地利疫情之關聯尚未確定。",
+      "diseaseId": null,
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-28T05:51:00.467Z",
+        "by": "ci",
+        "hash": "6rzrs6n4ua"
+      }
+    },
+    {
+      "sent": "2026-12-24T14:00:41+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-24T14:00:41+08:00",
+      "expires": "2027-03-24T14:00:41+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-傷寒",
+      "description": "\r\r比利時今年9/11通報13例傷寒沙門氏菌(Salmonella Typhi)感染個案，個案與西非旅遊史有關。另有6國(奧地利、法國、德國、拉脫維亞、盧森堡及荷蘭)陸續通報同一基因型(2.3.1)菌株，自2022年起截至今年12/9累計報告311例個案，其中今年累計142例，多數個案由法國通報，個案多有西非旅遊史，尤以塞內加爾為主 ，感染來源尚待釐清。歐洲疾管中心(ECDC)評估對歐盟/歐洲經濟區民眾風險為低，惟預期仍將持續出現相關旅遊史之個案，建議前往西非之民眾接種疫苗、注意飲食及手部衛生。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=vZSxk6s1ImP0ZnxBK0G_Ng",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "傷寒",
+      "areaDesc": "奧地利,比利時,法國,德國,拉脫維亞,盧森堡,荷蘭,塞內加爾",
+      "areaDesc_EN": "Austria,Belgium,France,Germany,Latvia,Luxembourg,Netherlands,Senegal",
+      "circle": "47.32,14.17",
+      "ISO3166": "AT,BE,FR,DE,LV,LU,NL,SN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "傷寒",
+      "Country": "奧地利,比利時,法國,德國,拉脫維亞,盧森堡,荷蘭,塞內加爾",
+      "CountryEn": "Austria,Belgium,France,Germany,Latvia,Luxembourg,Netherlands,Senegal",
+      "ISO2": "AT",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-24",
+      "Summary": "\r\r比利時今年9/11通報13例傷寒沙門氏菌(Salmonella Typhi)感染個案，個案與西非旅遊史有關。另有6國(奧地利、法國、德國、拉脫維亞、盧森堡及荷蘭)陸續通報同一基因型(2.3.1)菌株，自2022年起截至今年12/9累計報告311例個案，其中今年累計142例，多數個案由法國通報，個案多有西非旅遊史，尤以塞內加爾為主 ，感染來源尚待釐清。歐洲疾管中心(ECDC)評估對歐盟/歐洲經濟區民眾風險為低，惟預期仍將持續出現相關旅遊史之個案，建議前往西非之民眾接種疫苗、注意飲食及手部衛生。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=vZSxk6s1ImP0ZnxBK0G_Ng",
+      "id": "vZSxk6s1ImP0ZnxBK0G_Ng",
+      "status": "published",
+      "areas": [
+        {
+          "country": "奧地利",
+          "countryEn": "Austria",
+          "iso2": "AT"
+        },
+        {
+          "country": "比利時",
+          "countryEn": "Belgium",
+          "iso2": "BE"
+        },
+        {
+          "country": "法國",
+          "countryEn": "France",
+          "iso2": "FR"
+        },
+        {
+          "country": "德國",
+          "countryEn": "Germany",
+          "iso2": "DE"
+        },
+        {
+          "country": "拉脫維亞",
+          "countryEn": "Latvia",
+          "iso2": "LV"
+        },
+        {
+          "country": "盧森堡",
+          "countryEn": "Luxembourg",
+          "iso2": "LU"
+        },
+        {
+          "country": "荷蘭",
+          "countryEn": "Netherlands",
+          "iso2": "NL"
+        },
+        {
+          "country": "塞內加爾",
+          "countryEn": "Senegal",
+          "iso2": "SN"
+        }
+      ],
+      "iso2s": [
+        "AT",
+        "BE",
+        "FR",
+        "DE",
+        "LV",
+        "LU",
+        "NL",
+        "SN"
+      ],
+      "body": "比利時今年9/11通報13例傷寒沙門氏菌(Salmonella Typhi)感染個案，個案與西非旅遊史有關。另有6國(奧地利、法國、德國、拉脫維亞、盧森堡及荷蘭)陸續通報同一基因型(2.3.1)菌株，自2022年起截至今年12/9累計報告311例個案，其中今年累計142例，多數個案由法國通報，個案多有西非旅遊史，尤以塞內加爾為主 ，感染來源尚待釐清。歐洲疾管中心(ECDC)評估對歐盟/歐洲經濟區民眾風險為低，惟預期仍將持續出現相關旅遊史之個案，建議前往西非之民眾接種疫苗、注意飲食及手部衛生。",
+      "diseaseId": "disease.typhoid-fever",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-28T05:51:00.467Z",
+        "by": "ci",
+        "hash": "up4khspgtz"
+      }
+    },
+    {
+      "sent": "2026-12-24T13:58:53+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-24T13:58:53+08:00",
+      "expires": "2027-03-24T13:58:53+08:00",
+      "senderName": "疾病管制署",
+      "headline": "挪威-病毒性腸胃炎(諾羅病毒)",
+      "description": "\r\r挪威今年11-12月累計約200例個案，感染源可能為進口冷凍越橘(lingonberries)，主要供應大型餐飲業者，如飯店及餐廳等，由於餐前未經加熱處理，多數個案為參加聚餐或會議後出現症狀，已將疑似受污染批次產品下架，自12/6起未再出現新增個案。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NB6cOdwvSJYpAgl33TqIBA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "病毒性腸胃炎",
+      "areaDesc": "挪威",
+      "areaDesc_EN": "Norway",
+      "circle": "59.80,8.61",
+      "ISO3166": "NO",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "病毒性腸胃炎",
+      "Country": "挪威",
+      "CountryEn": "Norway",
+      "ISO2": "NO",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-24",
+      "Summary": "\r\r挪威今年11-12月累計約200例個案，感染源可能為進口冷凍越橘(lingonberries)，主要供應大型餐飲業者，如飯店及餐廳等，由於餐前未經加熱處理，多數個案為參加聚餐或會議後出現症狀，已將疑似受污染批次產品下架，自12/6起未再出現新增個案。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=NB6cOdwvSJYpAgl33TqIBA",
+      "id": "NB6cOdwvSJYpAgl33TqIBA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "挪威",
+          "countryEn": "Norway",
+          "iso2": "NO"
+        }
+      ],
+      "iso2s": [
+        "NO"
+      ],
+      "body": "挪威今年11-12月累計約200例個案，感染源可能為進口冷凍越橘(lingonberries)，主要供應大型餐飲業者，如飯店及餐廳等，由於餐前未經加熱處理，多數個案為參加聚餐或會議後出現症狀，已將疑似受污染批次產品下架，自12/6起未再出現新增個案。",
+      "diseaseId": "disease.norovirus",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-28T05:51:00.467Z",
+        "by": "ci",
+        "hash": "1la1u39nx81"
+      }
+    },
     {
       "sent": "2026-12-23T09:46:36+08:00",
       "Source": "CDC",
@@ -3929,216 +4136,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "224gkc9co0k"
-      }
-    },
-    {
-      "sent": "2026-11-27T07:45:21+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-27T07:45:21+08:00",
-      "expires": "2027-02-27T07:45:21+08:00",
-      "senderName": "疾病管制署",
-      "headline": "幾內亞/美國/巴西-M痘",
-      "description": "  \r幾內亞於11/17宣布疫情結束，⾃2024年9⽉於東南部⾺森塔地區發現⾸例確定病例以來，累計2,395例確定病例，其中6例死亡、2,389例康復(致死率0.25%)，疫情擴及18個衛⽣區，累計17,660⼈接種疫苗。最後1例患者康復後，已完成42天疫情監測觀察期。 \r美國⾃2024年11⽉起迄⾄今年10⽉，累計逾250例Clade I確診病例，分布於⾄少31州及波多黎各。今年3⽉起病例數增加，多數無國際旅遊史，顯⽰該國已出現Clade Ib持續性傳播。病例以男男性⾏為者(MSM)為主，多數症狀較輕微，迄今無死亡病例。美國CDC評估⼀般⺠眾感染⾵險為低，男男性⾏為者為低⾄中等，預期仍將持續出現境外移⼊及本⼟感染病例。 \r巴西今年迄今累計1,055例確診病例(含1例死亡)，其中⾸例死亡病例於10⽉發⽣在⾥約熱內盧市。今年病例數較2022年全年疫情⾼峰(10,591例)減少約90%，病例主要集中於聖保羅州(398 例)及⾥約熱內盧州(391例)，兩州合計占全國病例數74.8%。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=xCNLcG3s9QpsqZrRl1XybQ",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "M痘",
-      "areaDesc": "巴西,幾內亞,美國",
-      "areaDesc_EN": "Brazil,Guinea,USA",
-      "circle": "-15.75,-47.95",
-      "ISO3166": "BR,GN,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "M痘",
-      "Country": "巴西,幾內亞,美國",
-      "CountryEn": "Brazil,Guinea,USA",
-      "ISO2": "BR",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-27",
-      "Summary": "  \r幾內亞於11/17宣布疫情結束，⾃2024年9⽉於東南部⾺森塔地區發現⾸例確定病例以來，累計2,395例確定病例，其中6例死亡、2,389例康復(致死率0.25%)，疫情擴及18個衛⽣區，累計17,660⼈接種疫苗。最後1例患者康復後，已完成42天疫情監測觀察期。 \r美國⾃2024年11⽉起迄⾄今年10⽉，累計逾250例Clade I確診病例，分布於⾄少31州及波多黎各。今年3⽉起病例數增加，多數無國際旅遊史，顯⽰該國已出現Clade Ib持續性傳播。病例以男男性⾏為者(MSM)為主，多數症狀較輕微，迄今無死亡病例。美國CDC評估⼀般⺠眾感染⾵險為低，男男性⾏為者為低⾄中等，預期仍將持續出現境外移⼊及本⼟感染病例。 \r巴西今年迄今累計1,055例確診病例(含1例死亡)，其中⾸例死亡病例於10⽉發⽣在⾥約熱內盧市。今年病例數較2022年全年疫情⾼峰(10,591例)減少約90%，病例主要集中於聖保羅州(398 例)及⾥約熱內盧州(391例)，兩州合計占全國病例數74.8%。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=xCNLcG3s9QpsqZrRl1XybQ",
-      "id": "xCNLcG3s9QpsqZrRl1XybQ",
-      "status": "published",
-      "areas": [
-        {
-          "country": "巴西",
-          "countryEn": "Brazil",
-          "iso2": "BR"
-        },
-        {
-          "country": "幾內亞",
-          "countryEn": "Guinea",
-          "iso2": "GN"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "BR",
-        "GN",
-        "US"
-      ],
-      "body": "幾內亞於11/17宣布疫情結束，⾃2024年9⽉於東南部⾺森塔地區發現⾸例確定病例以來，累計2,395例確定病例，其中6例死亡、2,389例康復(致死率0.25%)，疫情擴及18個衛⽣區，累計17,660⼈接種疫苗。最後1例患者康復後，已完成42天疫情監測觀察期。\n美國⾃2024年11⽉起迄⾄今年10⽉，累計逾250例Clade I確診病例，分布於⾄少31州及波多黎各。今年3⽉起病例數增加，多數無國際旅遊史，顯⽰該國已出現Clade Ib持續性傳播。病例以男男性⾏為者(MSM)為主，多數症狀較輕微，迄今無死亡病例。美國CDC評估⼀般⺠眾感染⾵險為低，男男性⾏為者為低⾄中等，預期仍將持續出現境外移⼊及本⼟感染病例。\n巴西今年迄今累計1,055例確診病例(含1例死亡)，其中⾸例死亡病例於10⽉發⽣在⾥約熱內盧市。今年病例數較2022年全年疫情⾼峰(10,591例)減少約90%，病例主要集中於聖保羅州(398 例)及⾥約熱內盧州(391例)，兩州合計占全國病例數74.8%。",
-      "diseaseId": "disease.mpox",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "28r8nm4rfkw"
-      }
-    },
-    {
-      "sent": "2026-11-27T07:38:11+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-27T07:38:11+08:00",
-      "expires": "2027-02-27T07:38:11+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-伊波拉病毒感染",
-      "description": "  \rWHO於11/17召開伊波拉病毒病疫情之IHR第3次委員會議，決議維持「國際關注公共衛⽣緊急事件(PHEIC)」並依各國疫情狀態、跨境連結程度及應變能⼒，提出分級防疫措施。 ⽬前肯亞累計9例確定病例、2例死亡，⾃10/19起未再新增病例；奈及利亞累計1例境外移⼊個案，返回瑞⼠治療，現已康復出院。兩國監測觀察期分別⾄12/23及12/7。英國於11/18通報1例⾃DRC醫療後送之醫護⼈員已康復出院。 \rWHO於11/17更新⾵險評估，剛果⺠主共和國(DRC)因持續發⽣社區傳播，列為極⾼⾵險；肯亞、奈及利亞等已通報確定病例但未發⽣社區傳播之國家，以及安哥拉、蒲隆地、中⾮共和國、⾐索⽐亞、剛果共和國、盧安達、南蘇丹、烏⼲達、坦尚亞、尚⽐亞、吉布地、索⾺利亞、蘇丹等13國，因與疫區⼈⼝往來密切，或具中度⼈⼝往來，但疫情應變能⼒不⾜者，列為⾼⾵險；其餘國家則依⼈⼝流動關聯及疫情應變能⼒評估為低⾵險。 \r剛果⺠主共和國(DRC)持續新增病例，11/24新增66例確定病例，其中37例死亡，發⽣於伊圖⾥省(26例)、北基伍省(31例)、上⾱萊省(7例)及喬波省(2例)。⽬前累計12,021例確定病例(含5,904例死亡、3,332例康復)，致死率49.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為67.7%；北基伍省致死率為55.9%，⾼於全國平均。  ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=KrjfJJA3dkdxdUkot-TL-g",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "伊波拉病毒感染",
-      "areaDesc": "安哥拉,蒲隆地,中非共和國,剛果民主共和國,剛果共和國,吉布地共和國,衣索比亞,肯亞,奈及利亞,盧安達,索馬利亞,南蘇丹共和國,蘇丹,坦尚尼亞,烏干達,英國,尚比亞",
-      "areaDesc_EN": "Angola,Burundi,Central African Republic,Congo,Democratic Republic of the,Congo,Republic of the,Djibouti,Republic of,Ethiopia,Kenya,Nigeria,Rwanda,Somalia,South Sudan,Republic of,Sudan,Tanzania,Uganda,United Kingdom of Great Britain and Northern Ireland,Zambia",
-      "circle": "-12.38,17.49",
-      "ISO3166": "AO,BI,CF,CD,CG,DJ,ET,KE,NG,RW,SO,SS,SD,TZ,UG,GB,ZM",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "伊波拉病毒感染",
-      "Country": "安哥拉,蒲隆地,中非共和國,剛果民主共和國,剛果共和國,吉布地共和國,衣索比亞,肯亞,奈及利亞,盧安達,索馬利亞,南蘇丹共和國,蘇丹,坦尚尼亞,烏干達,英國,尚比亞",
-      "CountryEn": "Angola,Burundi,Central African Republic,Congo,Democratic Republic of the,Congo,Republic of the,Djibouti,Republic of,Ethiopia,Kenya,Nigeria,Rwanda,Somalia,South Sudan,Republic of,Sudan,Tanzania,Uganda,United Kingdom of Great Britain and Northern Ireland,Zambia",
-      "ISO2": "AO",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-27",
-      "Summary": "  \rWHO於11/17召開伊波拉病毒病疫情之IHR第3次委員會議，決議維持「國際關注公共衛⽣緊急事件(PHEIC)」並依各國疫情狀態、跨境連結程度及應變能⼒，提出分級防疫措施。 ⽬前肯亞累計9例確定病例、2例死亡，⾃10/19起未再新增病例；奈及利亞累計1例境外移⼊個案，返回瑞⼠治療，現已康復出院。兩國監測觀察期分別⾄12/23及12/7。英國於11/18通報1例⾃DRC醫療後送之醫護⼈員已康復出院。 \rWHO於11/17更新⾵險評估，剛果⺠主共和國(DRC)因持續發⽣社區傳播，列為極⾼⾵險；肯亞、奈及利亞等已通報確定病例但未發⽣社區傳播之國家，以及安哥拉、蒲隆地、中⾮共和國、⾐索⽐亞、剛果共和國、盧安達、南蘇丹、烏⼲達、坦尚亞、尚⽐亞、吉布地、索⾺利亞、蘇丹等13國，因與疫區⼈⼝往來密切，或具中度⼈⼝往來，但疫情應變能⼒不⾜者，列為⾼⾵險；其餘國家則依⼈⼝流動關聯及疫情應變能⼒評估為低⾵險。 \r剛果⺠主共和國(DRC)持續新增病例，11/24新增66例確定病例，其中37例死亡，發⽣於伊圖⾥省(26例)、北基伍省(31例)、上⾱萊省(7例)及喬波省(2例)。⽬前累計12,021例確定病例(含5,904例死亡、3,332例康復)，致死率49.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為67.7%；北基伍省致死率為55.9%，⾼於全國平均。  ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=KrjfJJA3dkdxdUkot-TL-g",
-      "id": "KrjfJJA3dkdxdUkot-TL-g",
-      "status": "published",
-      "areas": [
-        {
-          "country": "安哥拉",
-          "countryEn": "Angola",
-          "iso2": "AO"
-        },
-        {
-          "country": "蒲隆地",
-          "countryEn": "Burundi",
-          "iso2": "BI"
-        },
-        {
-          "country": "中非共和國",
-          "countryEn": "Central African Republic",
-          "iso2": "CF"
-        },
-        {
-          "country": "剛果民主共和國",
-          "countryEn": "Congo",
-          "iso2": "CD"
-        },
-        {
-          "country": "剛果共和國",
-          "countryEn": "Democratic Republic of the",
-          "iso2": "CG"
-        },
-        {
-          "country": "吉布地共和國",
-          "countryEn": "Congo",
-          "iso2": "DJ"
-        },
-        {
-          "country": "衣索比亞",
-          "countryEn": "Republic of the",
-          "iso2": "ET"
-        },
-        {
-          "country": "肯亞",
-          "countryEn": "Djibouti",
-          "iso2": "KE"
-        },
-        {
-          "country": "奈及利亞",
-          "countryEn": "Republic of",
-          "iso2": "NG"
-        },
-        {
-          "country": "盧安達",
-          "countryEn": "Ethiopia",
-          "iso2": "RW"
-        },
-        {
-          "country": "索馬利亞",
-          "countryEn": "Kenya",
-          "iso2": "SO"
-        },
-        {
-          "country": "南蘇丹共和國",
-          "countryEn": "Nigeria",
-          "iso2": "SS"
-        },
-        {
-          "country": "蘇丹",
-          "countryEn": "Rwanda",
-          "iso2": "SD"
-        },
-        {
-          "country": "坦尚尼亞",
-          "countryEn": "Somalia",
-          "iso2": "TZ"
-        },
-        {
-          "country": "烏干達",
-          "countryEn": "South Sudan",
-          "iso2": "UG"
-        },
-        {
-          "country": "英國",
-          "countryEn": "Republic of",
-          "iso2": "GB"
-        },
-        {
-          "country": "尚比亞",
-          "countryEn": "Sudan",
-          "iso2": "ZM"
-        }
-      ],
-      "iso2s": [
-        "AO",
-        "BI",
-        "CF",
-        "CD",
-        "CG",
-        "DJ",
-        "ET",
-        "KE",
-        "NG",
-        "RW",
-        "SO",
-        "SS",
-        "SD",
-        "TZ",
-        "UG",
-        "GB",
-        "ZM"
-      ],
-      "body": "WHO於11/17召開伊波拉病毒病疫情之IHR第3次委員會議，決議維持「國際關注公共衛⽣緊急事件(PHEIC)」並依各國疫情狀態、跨境連結程度及應變能⼒，提出分級防疫措施。 ⽬前肯亞累計9例確定病例、2例死亡，⾃10/19起未再新增病例；奈及利亞累計1例境外移⼊個案，返回瑞⼠治療，現已康復出院。兩國監測觀察期分別⾄12/23及12/7。英國於11/18通報1例⾃DRC醫療後送之醫護⼈員已康復出院。\nWHO於11/17更新⾵險評估，剛果⺠主共和國(DRC)因持續發⽣社區傳播，列為極⾼⾵險；肯亞、奈及利亞等已通報確定病例但未發⽣社區傳播之國家，以及安哥拉、蒲隆地、中⾮共和國、⾐索⽐亞、剛果共和國、盧安達、南蘇丹、烏⼲達、坦尚亞、尚⽐亞、吉布地、索⾺利亞、蘇丹等13國，因與疫區⼈⼝往來密切，或具中度⼈⼝往來，但疫情應變能⼒不⾜者，列為⾼⾵險；其餘國家則依⼈⼝流動關聯及疫情應變能⼒評估為低⾵險。\n剛果⺠主共和國(DRC)持續新增病例，11/24新增66例確定病例，其中37例死亡，發⽣於伊圖⾥省(26例)、北基伍省(31例)、上⾱萊省(7例)及喬波省(2例)。⽬前累計12,021例確定病例(含5,904例死亡、3,332例康復)，致死率49.1%，疫情分佈於8個省份(69個衛⽣區)，其中以伊圖⾥省最為嚴峻，佔全國病例數為67.7%；北基伍省致死率為55.9%，⾼於全國平均。",
-      "diseaseId": "disease.ebola",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "204z42ywgmo"
       }
     }
   ]
