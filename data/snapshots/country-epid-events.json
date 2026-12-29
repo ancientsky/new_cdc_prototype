@@ -1,13 +1,28 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-28T05:51:04.376Z",
+    "fetchedAt": "2026-12-29T09:26:08.679Z",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "windowDays": 400,
     "note": "官方 CountryEpidLevel/ExportJSON 每列為一則警示事件（第一／二／三級或「解除」）；kind 由同（ISO2, Disease, Area）前一則等級推得（new／raised／lowered／lifted／renewed），只留近 windowDays 天。",
-    "count": 380
+    "count": 381
   },
   "data": [
+    {
+      "date": "2026-12-29",
+      "ISO2": "CN",
+      "Country": "中國大陸",
+      "CountryEn": "China",
+      "Disease": "新型A型流感",
+      "Area": "福建省",
+      "LevelCode": 2,
+      "Level": "第二級：警示(Alert)",
+      "Summary": "對當地採取加強防護",
+      "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+      "kind": "raised",
+      "from": 1,
+      "to": 2
+    },
     {
       "date": "2026-12-19",
       "ISO2": "CN",

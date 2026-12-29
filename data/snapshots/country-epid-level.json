@@ -1,8 +1,8 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-28T05:51:04.374Z",
-    "dataDate": "2026-12-28",
+    "fetchedAt": "2026-12-29T09:26:08.677Z",
+    "dataDate": "2026-12-29",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際旅遊疫情建議等級表",
@@ -52,7 +52,7 @@
         "color": "warning"
       }
     ],
-    "rawCount": 2592,
+    "rawCount": 2593,
     "rawFields": [
       "source",
       "effective",
@@ -70,6 +70,22 @@
       "ISO3166_2"
     ],
     "rawSample": [
+      {
+        "source": "CDC",
+        "effective": "2026-12-29T14:45:00+08:00",
+        "senderName": "疾病管制署",
+        "instruction": "對當地採取加強防護",
+        "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
+        "alert_title": "國際間旅遊疫情建議",
+        "severity_level": "第二級:警示(Alert)",
+        "alert_disease": "新型A型流感",
+        "areaDesc": "中國大陸",
+        "areaDesc_EN": "China",
+        "circle": "103.974609,34.307144",
+        "ISO3166": "CN",
+        "areaDetail": "福建省",
+        "ISO3166_2": "CN-35"
+      },
       {
         "source": "CDC",
         "effective": "2026-12-19T10:00:00+08:00",
@@ -101,22 +117,6 @@
         "ISO3166": "AO",
         "areaDetail": "",
         "ISO3166_2": ""
-      },
-      {
-        "source": "CDC",
-        "effective": "2026-12-04T00:00:00+08:00",
-        "senderName": "疾病管制署",
-        "instruction": "提醒遵守當地的一般預防措施",
-        "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
-        "alert_title": "國際間旅遊疫情建議",
-        "severity_level": "第一級:注意(Watch)",
-        "alert_disease": "M痘",
-        "areaDesc": "香港特別行政區",
-        "areaDesc_EN": "Hong Kong SAR",
-        "circle": "114.12,22.39",
-        "ISO3166": "HK",
-        "areaDetail": "",
-        "ISO3166_2": ""
       }
     ],
     "filterNote": "已排除歷史紀錄：有結束日／已解除者、2023-05-01 前的 COVID-19 建議、第三級逾 365 天未更新者",
@@ -139,15 +139,15 @@
     },
     "changeSummary30": {
       "new": 23,
-      "raised": 12,
+      "raised": 13,
       "lowered": 12,
       "lifted": 39,
       "renewed": 0
     },
-    "changeSummaryAsOf": "2026-12-28",
+    "changeSummaryAsOf": "2026-12-29",
     "changeSummaryMode": "live",
     "lastLiveAttempt": {
-      "at": "2026-12-28T05:51:04.374Z",
+      "at": "2026-12-29T09:26:08.677Z",
       "ok": true
     }
   },
@@ -240,19 +240,19 @@
       "Level": "第二級：警示(Alert)",
       "LevelCode": 2,
       "Disease": "新型A型流感、中東呼吸症候群冠狀病毒感染症、M痘、新冠併發重症",
-      "StartDate": "2026-12-19",
+      "StartDate": "2026-12-29",
       "TargetedLevelCode": 2,
       "TargetedLevel": "第二級：警示(Alert)",
       "TargetedDisease": "新型A型流感、中東呼吸症候群冠狀病毒感染症、M痘",
-      "TargetedStartDate": "2026-12-19",
+      "TargetedStartDate": "2026-12-29",
       "Summary": "新型A型流感為第二級：警示；中東呼吸症候群冠狀病毒感染症、M痘、新冠併發重症為第一級：注意。對當地採取加強防護",
       "Diseases": [
         {
           "Disease": "新型A型流感",
           "Level": "第二級：警示(Alert)",
           "LevelCode": 2,
-          "StartDate": "2026-12-04",
-          "Area": "內蒙古自治區",
+          "StartDate": "2026-12-29",
+          "Area": "福建省",
           "Summary": "對當地採取加強防護",
           "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
         },
@@ -285,6 +285,14 @@
       ],
       "Url": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
       "RecentChanges": [
+        {
+          "date": "2026-12-29",
+          "Disease": "新型A型流感",
+          "Area": "福建省",
+          "kind": "raised",
+          "from": 1,
+          "to": 2
+        },
         {
           "date": "2026-12-19",
           "Disease": "中東呼吸症候群冠狀病毒感染症",
