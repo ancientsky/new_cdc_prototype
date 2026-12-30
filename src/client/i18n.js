@@ -1767,6 +1767,17 @@ const ROWS_VXS = {
   "vaccines.hub.law.d": ["傳染病防治法、受害救濟辦法；誰決定公費疫苗。", "The Communicable Disease Control Act, compensation regulations and who decides public funding."],
   "vaccines.hub.stats": ["接種統計與開放資料", "Statistics and open data"],
   "vaccines.hub.stats.d": ["接種率、疫苗採購與時程表資料。", "Coverage, procurement and schedule datasets."],
+  // #279：季節性接種官方公告（個人查詢結果上方的固定區塊；不依月齡篩選、不判定個人資格）
+  "vxs.seasonal.t": ["季節性接種官方公告", "Seasonal vaccination official announcements"],
+  "vxs.seasonal.soon": ["即將開始", "Starting soon"],
+  "vxs.seasonal.started": ["已開始", "Now in effect"],
+  "vxs.seasonal.effective": ["生效日", "Effective date"],
+  "vxs.seasonal.a1": ["2027 年 1 月 1 日起，1977 年（民國 66 年）出生者納入公費流感及新冠疫苗接種對象。", "From January 1, 2027, people born in 1977 are included among those eligible for publicly funded influenza and COVID-19 vaccines."],
+  "vxs.seasonal.a2": ["2027 年 1 月 5 日起，公費加強型流感疫苗擴大至 1962 年 12 月 31 日（民國 51 年 12 月 31 日）以前出生、本季尚未接種流感疫苗的長者。", "From January 5, 2027, the publicly funded enhanced influenza vaccine is extended to older adults born on or before December 31, 1962, who have not yet received an influenza vaccine this season."],
+  "vxs.seasonal.a1.src": ["疾管署新聞稿（2026-12-22）", "Taiwan CDC press release (2026-12-22)"],
+  "vxs.seasonal.a2.src": ["疾管署新聞稿（2026-12-15）", "Taiwan CDC press release (2026-12-15)"],
+  "vxs.seasonal.source": ["來源", "Source"],
+  "vxs.seasonal.note": ["依官方公告，請洽醫療人員確認", "Based on official announcements; please check with a healthcare professional."],
 };
 for (const [key, vals] of Object.entries(ROWS_VXS)) vals.forEach((v, i) => { if (v != null && v !== '') STRINGS[ORDER[i]][key] = v; });
 

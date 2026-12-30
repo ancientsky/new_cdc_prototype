@@ -237,6 +237,34 @@ const minOf = (i) => i.ageMinMonths ?? i.min ?? 0;
 export const byFunded = (a, b, months = null) => (FUNDED_ORDER[a.funded] - FUNDED_ORDER[b.funded])
   || (months == null ? 0 : Math.abs(minOf(a) - months) - Math.abs(minOf(b) - months)) || (minOf(a) - minOf(b));
 
+/* ───────── #279：季節性接種官方公告 ─────────
+ * 個人結果依實足月齡判斷，出生年界線的官方公告（例：1977 年出生者 2027-01-01 起、1962-12-31 以前出生者 2027-01-05 起）可能因此不出現在結果裡。
+ * 這個區塊固定列在個人結果上方，不依月齡篩選，也不判斷個人是否符合資格；只附生效日、來源與「依官方公告，請洽醫療人員確認」。
+ * 不改 statusFor 的月齡判斷，也不新增出生年判斷。hideIfFluDone：本季已勾任一流感疫苗「已接種」時不顯示（#220 同季只打 1 劑）。
+ */
+export const SEASONAL_NOTICES = [
+  { id: 'flu-covid-1977', effective: '2027-01-01', text: 'vxs.seasonal.a1', source: 'vxs.seasonal.a1.src', url: 'https://www.cdc.gov.tw/Bulletin/Detail/Eh-eMo-_KXyj2EcEUY_kwA?typeid=9', hideIfFluDone: false },
+  { id: 'enhanced-flu-1962', effective: '2027-01-05', text: 'vxs.seasonal.a2', source: 'vxs.seasonal.a2.src', url: 'https://www.cdc.gov.tw/Bulletin/Detail/7t54VluuhAlJqFJ-da9PUQ?typeid=9', hideIfFluDone: true },
+];
+const TAIPEI_OFFSET_MS = 8 * 3600 * 1000;
+/** 台灣時間的「今天」YYYY-MM-DD（與 countdown.js 同一算法）；now 可傳毫秒或 Date */
+export function taipeiToday(now = Date.now()) {
+  return new Date(Number(now) + TAIPEI_OFFSET_MS).toISOString().slice(0, 10);
+}
+/** 生效日當天（台灣時間）起為 started，之前為 soon */
+export function seasonalNoticeStatus(notice, today) {
+  return String(today) >= notice.effective ? 'started' : 'soon';
+}
+/** 本季是否已勾選任一流感疫苗「已接種」：done 須先經 doneFromTokens 依季別過濾（#220），這裡只看互斥群組 influenza-season */
+export function fluDoneThisSeason(items, done) {
+  return (items ?? []).some((i) => (i.exclusiveGroup ?? i.ex) === 'influenza-season' && hasId(done, i.id));
+}
+/** 目前要顯示的公告（已接種流感者拿掉 hideIfFluDone 的那則） */
+export function visibleSeasonalNotices(items, done) {
+  const fluDone = fluDoneThisSeason(items, done);
+  return SEASONAL_NOTICES.filter((n) => !(n.hideIfFluDone && fluDone));
+}
+
 /* ───────── 共用渲染（建置端與後台預覽同一份；回傳字串，文字一律 esc） ───────── */
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 export const LABEL_W = 150;
@@ -462,6 +490,7 @@ function init() {
     if (m == null) cursor.setAttribute('hidden', ''); else { cursor.removeAttribute('hidden'); const x = xOf(m); cursor.querySelector('line').setAttribute('x1', x); cursor.querySelector('line').setAttribute('x2', x); const tx = cursor.querySelector('text'); tx.setAttribute('x', x); tx.textContent = formatAge(m, T); }
     svg.classList.toggle('has-age', m != null);
     const box = $('[data-vxs-result]');
+    paintSeasonal();
     // 重畫前記住焦點在哪一組的第幾個勾選框；重畫後聚焦同一組同位置的勾選框（勾掉的那筆已移到「已接種」，焦點留在原組的下一筆，
     // 鍵盤使用者可以一路往下勾，也不會每勾一次就把收起來的「已接種」撐開）
     const act = document.activeElement;
@@ -512,6 +541,19 @@ function init() {
       if (el === box.querySelector('.vxs-result__age')) el.tabIndex = -1;
       el?.focus({ preventScroll: true });
     }
+  }
+  /* #279：季節性接種官方公告。狀態依台灣時間的今天重算；本季已勾任一流感疫苗「已接種」時隱藏加強型那則（#220 同季只打 1 劑）。不讀生日、不寫網址 */
+  function paintSeasonal() {
+    const box = $('[data-vxs-seasonal]');
+    if (!box) return;
+    const today = taipeiToday();
+    $$('[data-vxs-seasonal-status]', box).forEach((el) => {
+      const started = today >= el.dataset.effective;
+      el.textContent = T(started ? 'vxs.seasonal.started' : 'vxs.seasonal.soon');
+      el.classList.toggle('c-pill--ok', started); el.classList.toggle('c-pill--info', !started);
+    });
+    const shown = new Set(visibleSeasonalNotices(items, state.done).map((n) => n.id));
+    $$('[data-vxs-seasonal-item]', box).forEach((li) => { li.hidden = !shown.has(li.dataset.vxsSeasonalItem); li.style.display = li.hidden ? 'none' : ''; }); // li 有 display:flex，會蓋掉 [hidden] 的預設樣式
   }
   const label = (i) => (document.documentElement.lang === 'zh-TW' || !i.labelEn ? i.label : i.labelEn);
   const fundedPill = (f) => mk('span', `c-pill c-pill--${f === 'public' ? 'ok' : f === 'conditional' ? 'info' : 'neutral'}`, T(`vxs.funded.${f}`));
