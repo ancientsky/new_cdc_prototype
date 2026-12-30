@@ -1,19 +1,247 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-29T09:26:04.713Z",
-    "dataDate": "2026-12-28",
+    "fetchedAt": "2026-12-30T05:54:08.227Z",
+    "dataDate": "2026-12-29",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 74,
+    "count": 78,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-29T09:26:04.713Z",
+    "importedAt": "2026-12-30T05:54:08.227Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-29T09:45:02+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-29T09:45:02+08:00",
+      "expires": "2027-03-29T09:45:02+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-黃熱病",
+      "description": "\r\r非洲10國今年截至12/14累計報告164例，其中至少43例死亡，多數病例發生在近幾個月，象牙海岸、布吉納法索、迦納及南蘇丹目前疫情仍在蔓延。WHO於10/27評估全球風險為低，非洲區域風險為中，其中南蘇丹今年截至12/21累計50例疑似病例，其中13例確診 及9例死亡(致死率69.2%)，另有3例疑似病例死亡，確診病例多為未接種疫苗之男性農民，集中於鄰近剛果民主共和國邊境地區。國際協調小組(ICG)已於12/14核准該國75萬8,900劑疫苗，預計明年1月中旬接種約68.4萬人。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=HIxaj4y26MmwguUW08Fd6g",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "黃熱病",
+      "areaDesc": "布吉納法索,剛果民主共和國,象牙海岸,迦納共和國,南蘇丹共和國",
+      "areaDesc_EN": "Burkina Faso,Congo,Democratic Republic of the,Cote d'Ivoire,Ghana,South Sudan,Republic of",
+      "circle": "12.40,-1.75",
+      "ISO3166": "BF,CD,CI,GH,SS",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "黃熱病",
+      "Country": "布吉納法索,剛果民主共和國,象牙海岸,迦納共和國,南蘇丹共和國",
+      "CountryEn": "Burkina Faso,Congo,Democratic Republic of the,Cote d'Ivoire,Ghana,South Sudan,Republic of",
+      "ISO2": "BF",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-29",
+      "Summary": "\r\r非洲10國今年截至12/14累計報告164例，其中至少43例死亡，多數病例發生在近幾個月，象牙海岸、布吉納法索、迦納及南蘇丹目前疫情仍在蔓延。WHO於10/27評估全球風險為低，非洲區域風險為中，其中南蘇丹今年截至12/21累計50例疑似病例，其中13例確診 及9例死亡(致死率69.2%)，另有3例疑似病例死亡，確診病例多為未接種疫苗之男性農民，集中於鄰近剛果民主共和國邊境地區。國際協調小組(ICG)已於12/14核准該國75萬8,900劑疫苗，預計明年1月中旬接種約68.4萬人。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=HIxaj4y26MmwguUW08Fd6g",
+      "id": "HIxaj4y26MmwguUW08Fd6g",
+      "status": "published",
+      "areas": [
+        {
+          "country": "布吉納法索",
+          "countryEn": "Burkina Faso",
+          "iso2": "BF"
+        },
+        {
+          "country": "剛果民主共和國",
+          "countryEn": "Congo",
+          "iso2": "CD"
+        },
+        {
+          "country": "象牙海岸",
+          "countryEn": "Democratic Republic of the",
+          "iso2": "CI"
+        },
+        {
+          "country": "迦納共和國",
+          "countryEn": "Cote d'Ivoire",
+          "iso2": "GH"
+        },
+        {
+          "country": "南蘇丹共和國",
+          "countryEn": "Ghana",
+          "iso2": "SS"
+        }
+      ],
+      "iso2s": [
+        "BF",
+        "CD",
+        "CI",
+        "GH",
+        "SS"
+      ],
+      "body": "非洲10國今年截至12/14累計報告164例，其中至少43例死亡，多數病例發生在近幾個月，象牙海岸、布吉納法索、迦納及南蘇丹目前疫情仍在蔓延。WHO於10/27評估全球風險為低，非洲區域風險為中，其中南蘇丹今年截至12/21累計50例疑似病例，其中13例確診 及9例死亡(致死率69.2%)，另有3例疑似病例死亡，確診病例多為未接種疫苗之男性農民，集中於鄰近剛果民主共和國邊境地區。國際協調小組(ICG)已於12/14核准該國75萬8,900劑疫苗，預計明年1月中旬接種約68.4萬人。",
+      "diseaseId": "disease.yellow-fever",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-30T05:54:08.227Z",
+        "by": "ci",
+        "hash": "1j84ta2ifij"
+      }
+    },
+    {
+      "sent": "2026-12-29T09:43:28+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-29T09:43:28+08:00",
+      "expires": "2027-03-29T09:43:28+08:00",
+      "senderName": "疾病管制署",
+      "headline": "泰國-瘧疾",
+      "description": "\r\r泰國今年截至12/18累計報告13,298例及4例死亡，年齡層以25-44歲(32%)最多，其次為15-24歲(24%)及45歲以上(23%)。當局呼籲民眾前往森林、山區、邊境、橡膠園及果園等高風險地區應做好防蚊措施，離開後自我監測2週，如有發燒、畏寒等症狀，應儘速就醫，並告知旅遊史。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=PQ9nyddqOq-q78eE02Mhfg",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "瘧疾",
+      "areaDesc": "泰國",
+      "areaDesc_EN": "Thailand",
+      "circle": "15.02,101.51",
+      "ISO3166": "TH",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "瘧疾",
+      "Country": "泰國",
+      "CountryEn": "Thailand",
+      "ISO2": "TH",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-29",
+      "Summary": "\r\r泰國今年截至12/18累計報告13,298例及4例死亡，年齡層以25-44歲(32%)最多，其次為15-24歲(24%)及45歲以上(23%)。當局呼籲民眾前往森林、山區、邊境、橡膠園及果園等高風險地區應做好防蚊措施，離開後自我監測2週，如有發燒、畏寒等症狀，應儘速就醫，並告知旅遊史。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=PQ9nyddqOq-q78eE02Mhfg",
+      "id": "PQ9nyddqOq-q78eE02Mhfg",
+      "status": "published",
+      "areas": [
+        {
+          "country": "泰國",
+          "countryEn": "Thailand",
+          "iso2": "TH"
+        }
+      ],
+      "iso2s": [
+        "TH"
+      ],
+      "body": "泰國今年截至12/18累計報告13,298例及4例死亡，年齡層以25-44歲(32%)最多，其次為15-24歲(24%)及45歲以上(23%)。當局呼籲民眾前往森林、山區、邊境、橡膠園及果園等高風險地區應做好防蚊措施，離開後自我監測2週，如有發燒、畏寒等症狀，應儘速就醫，並告知旅遊史。",
+      "diseaseId": "disease.malaria",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-30T05:54:08.227Z",
+        "by": "ci",
+        "hash": "1ckhy43cdeg"
+      }
+    },
+    {
+      "sent": "2026-12-29T09:41:29+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-29T09:41:29+08:00",
+      "expires": "2027-03-29T09:41:29+08:00",
+      "senderName": "疾病管制署",
+      "headline": "巴西-屈公病",
+      "description": "\r\r巴西今年截至12/12累計報告77,579例及62例死亡，病例數較去年同期下降37.8%，惟第27-49週較去年同期增加19%。疫情以南馬托格羅索州疫情最為嚴峻(15,649例及33例死亡)，自今年11月起出現第二波疫情，聖嬰現象帶來的降雨恐使疫情延續至明年初。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=D-Vdn3zPMEPrTA-7VT7UFg",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "屈公病",
+      "areaDesc": "巴西",
+      "areaDesc_EN": "Brazil",
+      "circle": "-15.75,-47.95",
+      "ISO3166": "BR",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "屈公病",
+      "Country": "巴西",
+      "CountryEn": "Brazil",
+      "ISO2": "BR",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-29",
+      "Summary": "\r\r巴西今年截至12/12累計報告77,579例及62例死亡，病例數較去年同期下降37.8%，惟第27-49週較去年同期增加19%。疫情以南馬托格羅索州疫情最為嚴峻(15,649例及33例死亡)，自今年11月起出現第二波疫情，聖嬰現象帶來的降雨恐使疫情延續至明年初。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=D-Vdn3zPMEPrTA-7VT7UFg",
+      "id": "D-Vdn3zPMEPrTA-7VT7UFg",
+      "status": "published",
+      "areas": [
+        {
+          "country": "巴西",
+          "countryEn": "Brazil",
+          "iso2": "BR"
+        }
+      ],
+      "iso2s": [
+        "BR"
+      ],
+      "body": "巴西今年截至12/12累計報告77,579例及62例死亡，病例數較去年同期下降37.8%，惟第27-49週較去年同期增加19%。疫情以南馬托格羅索州疫情最為嚴峻(15,649例及33例死亡)，自今年11月起出現第二波疫情，聖嬰現象帶來的降雨恐使疫情延續至明年初。",
+      "diseaseId": "disease.chikungunya",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-30T05:54:08.227Z",
+        "by": "ci",
+        "hash": "2f25g9zx8f5"
+      }
+    },
+    {
+      "sent": "2026-12-29T09:35:38+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-29T09:35:38+08:00",
+      "expires": "2027-03-29T09:35:38+08:00",
+      "senderName": "疾病管制署",
+      "headline": "多明尼加-登革熱",
+      "description": "\r\r多明尼加今年截至12/5累計疑似病例達2,589例，其中925例確診(2例死亡)，近4週(第45-48週)新增269例確定病例， 遠高於去年近4週同期(40例)。病例高峰出現於11月下旬，病例數以拉阿爾塔格拉西亞省(La Altagracia)397例最多，並以10-19歲(42.1%)及男性(55.5%)為多。當局表示登革熱專用病床占用率已逾7成，當局正準備增設病床，並預期明年恐出現流行。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=WzOmyxxWA20WVjVdLjs66A",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "登革熱",
+      "areaDesc": "多明尼加",
+      "areaDesc_EN": "Dominican Rep.",
+      "circle": "18.89,-70.53",
+      "ISO3166": "DO",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "登革熱",
+      "Country": "多明尼加",
+      "CountryEn": "Dominican Rep.",
+      "ISO2": "DO",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-29",
+      "Summary": "\r\r多明尼加今年截至12/5累計疑似病例達2,589例，其中925例確診(2例死亡)，近4週(第45-48週)新增269例確定病例， 遠高於去年近4週同期(40例)。病例高峰出現於11月下旬，病例數以拉阿爾塔格拉西亞省(La Altagracia)397例最多，並以10-19歲(42.1%)及男性(55.5%)為多。當局表示登革熱專用病床占用率已逾7成，當局正準備增設病床，並預期明年恐出現流行。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=WzOmyxxWA20WVjVdLjs66A",
+      "id": "WzOmyxxWA20WVjVdLjs66A",
+      "status": "published",
+      "areas": [
+        {
+          "country": "多明尼加",
+          "countryEn": "Dominican Rep.",
+          "iso2": "DO"
+        }
+      ],
+      "iso2s": [
+        "DO"
+      ],
+      "body": "多明尼加今年截至12/5累計疑似病例達2,589例，其中925例確診(2例死亡)，近4週(第45-48週)新增269例確定病例， 遠高於去年近4週同期(40例)。病例高峰出現於11月下旬，病例數以拉阿爾塔格拉西亞省(La Altagracia)397例最多，並以10-19歲(42.1%)及男性(55.5%)為多。當局表示登革熱專用病床占用率已逾7成，當局正準備增設病床，並預期明年恐出現流行。",
+      "diseaseId": "disease.dengue",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-30T05:54:08.227Z",
+        "by": "ci",
+        "hash": "1acb0yus6va"
+      }
+    },
     {
       "sent": "2026-12-28T09:40:33+08:00",
       "Source": "CDC",
@@ -134,7 +362,7 @@
       "effective": "2026-12-28T09:35:34+08:00",
       "expires": "2027-03-28T09:35:34+08:00",
       "senderName": "疾病管制署",
-      "headline": "全球-新冠併發重症",
+      "headline": "全球-新冠併發重症(每週更新)",
       "description": " \r全球陽性率於今年第48週(11/30-12/6)為9.04%，非、美及歐洲區呈上升趨勢；全球近期流行變異株占比以PJ.2.1為主，其次為JN.1、XFG。 \r韓國疫情上升，第51週陽性率為5.6%，新增154例住院，變異株占比以PQ.16.1.1(75.1%)為主，其次為NB.1.8.1(18.5%)、BA.3.2(1.6%)及PJ.2.1(0.5%)。\r\r ",
       "instruction": null,
       "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=zxLA0IgbfCFHVHtW4b6gtA",
@@ -174,9 +402,9 @@
       "provenance": {
         "source": "official-export",
         "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-29T09:26:04.713Z",
+        "importedAt": "2026-12-30T05:54:08.227Z",
         "by": "ci",
-        "hash": "u3fqrqsbni"
+        "hash": "208c5xssgna"
       }
     },
     {

@@ -4,21 +4,21 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-29T09:25:56.161Z",
+    "fetchedAt": "2026-12-30T05:53:57.234Z",
     "count": 16,
     "listed": 8,
-    "lastSuccessAt": "2026-12-29T09:25:56.161Z",
+    "lastSuccessAt": "2026-12-30T05:53:57.234Z",
     "consecutiveFailures": 0,
     "lastLiveAttempt": {
-      "at": "2026-12-29T09:25:56.161Z",
+      "at": "2026-12-30T05:53:57.234Z",
       "ok": true,
       "source": "cdc-pdf"
     },
     "lastChanges": {
-      "added": [
-        "CL115015"
+      "added": [],
+      "updated": [
+        "CY115046"
       ],
-      "updated": [],
       "pruned": []
     },
     "rejected": [],
@@ -1211,7 +1211,7 @@
       "owner": "unit.secretariat",
       "steward": "秘書室採購承辦人",
       "publishedAt": "2026-12-11",
-      "reviewedAt": "2026-12-11",
+      "reviewedAt": "2026-12-30",
       "reviewPeriodMonths": 0,
       "status": "published",
       "audience": [
@@ -1228,7 +1228,7 @@
           "status": "source"
         }
       },
-      "summary": "財物採購，公開招標，預算 173.4 萬元，2026 年 12 月 21 日 17:00 截止投標，12 月 22 日 09:00 開標。",
+      "summary": "財物採購，公開招標，預算 173.4 萬元，2027 年 1 月 4 日 17:00 截止投標，1 月 4 日 17:10 開標。",
       "keywords": [
         "採購公告",
         "財物採購",
@@ -1242,15 +1242,15 @@
       "budgetNtd": 1734100,
       "category": "財物",
       "announcedAt": "2026-12-11",
-      "deadlineAt": "2026-12-21",
-      "openingAt": "2026-12-22",
-      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjIzMjI%3D",
+      "deadlineAt": "2027-01-04",
+      "openingAt": "2027-01-04",
+      "pccUrl": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0NDI1MDk%3D",
       "contractPeriod": "116年1月1日起至116年12月31日止。(若決標日逾116年1月1日則自決標日起算)。",
       "contact": "疾管署秘書室：(02)23959825#3728",
       "attachments": [
         {
           "label": "招標公告（政府電子採購網列印版 PDF）",
-          "url": "https://www.cdc.gov.tw/Uploads/files/ba5c2750-ddaa-4f78-9e57-b79d0bd33867.pdf",
+          "url": "https://www.cdc.gov.tw/uploads/files/52c7851d-6f04-4bbf-b15c-0c9f5212294e.pdf",
           "format": "PDF",
           "machineReadable": false
         }
@@ -1258,19 +1258,19 @@
       "note": "本筆由同步程式自政府電子採購網招標公告產生（docs/tender-sync.md）；正式招標文件、投標與決標以政府電子採購網為準。",
       "pcc": {
         "syncedFrom": "cdc-pdf",
-        "syncedAt": "2026-12-17T12:10:09.901Z",
-        "pdfUrl": "https://www.cdc.gov.tw/Uploads/files/ba5c2750-ddaa-4f78-9e57-b79d0bd33867.pdf",
-        "pkPmsMain": "NzE0MjIzMjI=",
+        "syncedAt": "2026-12-30T05:53:57.234Z",
+        "pdfUrl": "https://www.cdc.gov.tw/uploads/files/52c7851d-6f04-4bbf-b15c-0c9f5212294e.pdf",
+        "pkPmsMain": "NzE0NDI1MDk=",
         "noticeKind": "公開招標公告",
         "tenderWay": "公開招標",
         "awardRuleText": "最低標",
-        "tenderStatus": "第一次公開招標",
+        "tenderStatus": "第二次及以後公開招標",
         "subject": "財物類 02 - 活的動物及動物產品",
         "amountLevel": "公告金額以上未達查核金額",
         "legalBasis": "採購法第18條、第19條",
         "agencyUnit": "檢驗及疫苗研製中心/秘書室",
         "deadlineTime": "17:00",
-        "openingTime": "09:00",
+        "openingTime": "17:10",
         "openingPlace": "100臺北市中正區林森南路六號6樓地下1樓開標室",
         "eBid": false,
         "eDocs": true,
@@ -1284,7 +1284,9 @@
           "廠商登記或設立之證明；投標廠商之基本資格須符合以下任一資格：具公司登記；具商業登記；廠商納稅之證明。如營業稅或所得稅"
         ],
         "multipleAward": false,
-        "englishNotice": false
+        "englishNotice": false,
+        "transmissionNo": 2,
+        "previousDeadlineAt": "2026-12-21"
       }
     },
     {
