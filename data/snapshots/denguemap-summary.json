@@ -2,53 +2,53 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-30T05:53:56.971Z",
+  "fetchedAt": "2026-12-31T02:25:43.525Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-29T21:20:49Z",
+    "generatedAt": "2026-12-30T23:47:22Z",
     "latestOnset": "2026-12-23",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-29T21:20:49Z"
+        "fetchedAt": "2026-12-30T23:47:22Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "latestOnset": "2026-12-23",
     "year": 2026,
     "ytd": {
@@ -60,8 +60,8 @@
       "imported": 0
     },
     "last14": {
-      "local": 4,
-      "imported": 6
+      "local": 2,
+      "imported": 5
     },
     "last30": {
       "local": 5,
@@ -69,7 +69,7 @@
     },
     "prevYtd": {
       "local": 29,
-      "imported": 259
+      "imported": 260
     },
     "byCounty": {
       "10002": {
@@ -148,11 +148,6 @@
     "topTowns14": [
       [
         "64000050",
-        2,
-        0
-      ],
-      [
-        "64000060",
         1,
         0
       ],
@@ -160,11 +155,6 @@
         "64000080",
         1,
         0
-      ],
-      [
-        "10007030",
-        0,
-        1
       ],
       [
         "10007230",
@@ -193,13 +183,6 @@
       ]
     ],
     "townNames": {
-      "10007030": {
-        "county": "10007",
-        "countyZh": "彰化縣",
-        "countyEn": "Changhua County",
-        "zh": "和美鎮",
-        "en": "Hemei Township"
-      },
       "10007230": {
         "county": "10007",
         "countyZh": "彰化縣",
@@ -241,13 +224,6 @@
         "countyEn": "Kaohsiung City",
         "zh": "三民區",
         "en": "Sanmin District"
-      },
-      "64000060": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "新興區",
-        "en": "Xinxing District"
       },
       "64000080": {
         "county": "64000",

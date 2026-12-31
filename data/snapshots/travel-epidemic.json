@@ -1,19 +1,227 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-30T05:54:08.227Z",
-    "dataDate": "2026-12-29",
+    "fetchedAt": "2026-12-31T02:25:52.679Z",
+    "dataDate": "2026-12-30",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 78,
+    "count": 82,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-30T05:54:08.227Z",
+    "importedAt": "2026-12-31T02:25:52.679Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-30T09:42:13+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-30T09:42:13+08:00",
+      "expires": "2027-03-30T09:42:13+08:00",
+      "senderName": "疾病管制署",
+      "headline": "美國-退伍軍人病",
+      "description": "\r\r美國紐約州奧爾巴尼郡(Albany County)出現3例檢驗陽性個案，當局刻正調查中，感染源尚未確定。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=O8INqEkuL2cB32EogZBHPQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "退伍軍人病",
+      "areaDesc": "美國",
+      "areaDesc_EN": "USA",
+      "circle": "38.82,-100.54",
+      "ISO3166": "US",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "退伍軍人病",
+      "Country": "美國",
+      "CountryEn": "USA",
+      "ISO2": "US",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-30",
+      "Summary": "\r\r美國紐約州奧爾巴尼郡(Albany County)出現3例檢驗陽性個案，當局刻正調查中，感染源尚未確定。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=O8INqEkuL2cB32EogZBHPQ",
+      "id": "O8INqEkuL2cB32EogZBHPQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "美國",
+          "countryEn": "USA",
+          "iso2": "US"
+        }
+      ],
+      "iso2s": [
+        "US"
+      ],
+      "body": "美國紐約州奧爾巴尼郡(Albany County)出現3例檢驗陽性個案，當局刻正調查中，感染源尚未確定。",
+      "diseaseId": "disease.legionellosis",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-31T02:25:52.679Z",
+        "by": "ci",
+        "hash": "23781rc4iv7"
+      }
+    },
+    {
+      "sent": "2026-12-30T09:40:27+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-30T09:40:27+08:00",
+      "expires": "2027-03-30T09:40:27+08:00",
+      "senderName": "疾病管制署",
+      "headline": "塞內加爾/奈及利亞-白喉",
+      "description": " \r塞內加爾今年自8/1以來截至12/20，累計報告716例確定病例、18例死亡(CFR:2.5%)，其中以中西部考拉克疫情最為嚴重，當局提醒家長協助兒童完成疫苗接種，並建議倘出現症狀者應立即就醫。 \r奈及利亞今年迄今累計27個(/36)行政區報告41,252例(約含31,000例確定病例)，自10月初至12月中旬即新增19,147例(含14,483例確定病例)、626例死亡。今年已為歷來最大規模疫情，北部卡諾州是主要疫情中心 ，除疫苗接種覆蓋率低之外，白喉抗毒素（DAT）亦出現短缺。 ",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=vivAXGBJp79PGkA-z5VLFA",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "白喉",
+      "areaDesc": "奈及利亞,塞內加爾",
+      "areaDesc_EN": "Nigeria,Senegal",
+      "circle": "9.49,7.91",
+      "ISO3166": "NG,SN",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "白喉",
+      "Country": "奈及利亞,塞內加爾",
+      "CountryEn": "Nigeria,Senegal",
+      "ISO2": "NG",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-30",
+      "Summary": " \r塞內加爾今年自8/1以來截至12/20，累計報告716例確定病例、18例死亡(CFR:2.5%)，其中以中西部考拉克疫情最為嚴重，當局提醒家長協助兒童完成疫苗接種，並建議倘出現症狀者應立即就醫。 \r奈及利亞今年迄今累計27個(/36)行政區報告41,252例(約含31,000例確定病例)，自10月初至12月中旬即新增19,147例(含14,483例確定病例)、626例死亡。今年已為歷來最大規模疫情，北部卡諾州是主要疫情中心 ，除疫苗接種覆蓋率低之外，白喉抗毒素（DAT）亦出現短缺。 ",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=vivAXGBJp79PGkA-z5VLFA",
+      "id": "vivAXGBJp79PGkA-z5VLFA",
+      "status": "published",
+      "areas": [
+        {
+          "country": "奈及利亞",
+          "countryEn": "Nigeria",
+          "iso2": "NG"
+        },
+        {
+          "country": "塞內加爾",
+          "countryEn": "Senegal",
+          "iso2": "SN"
+        }
+      ],
+      "iso2s": [
+        "NG",
+        "SN"
+      ],
+      "body": "塞內加爾今年自8/1以來截至12/20，累計報告716例確定病例、18例死亡(CFR:2.5%)，其中以中西部考拉克疫情最為嚴重，當局提醒家長協助兒童完成疫苗接種，並建議倘出現症狀者應立即就醫。\n奈及利亞今年迄今累計27個(/36)行政區報告41,252例(約含31,000例確定病例)，自10月初至12月中旬即新增19,147例(含14,483例確定病例)、626例死亡。今年已為歷來最大規模疫情，北部卡諾州是主要疫情中心 ，除疫苗接種覆蓋率低之外，白喉抗毒素（DAT）亦出現短缺。",
+      "diseaseId": "disease.diphtheria",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-31T02:25:52.679Z",
+        "by": "ci",
+        "hash": "270gnns2cnr"
+      }
+    },
+    {
+      "sent": "2026-12-30T09:38:36+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-30T09:38:36+08:00",
+      "expires": "2027-03-30T09:38:36+08:00",
+      "senderName": "疾病管制署",
+      "headline": "瑞士-麻疹",
+      "description": "\r\r瑞士西北部巴塞爾地區(Basel region)今年12/15，報告3例確定病例，其中1例病例分別於3家醫院就診，73名被隔離的密切接觸者包括9名6個月以下嬰兒，截至12/22未通報新增病例，此為該地區3年來首次爆發疫情。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0HxULCY3LxZ_s3jp4WOtmQ",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "麻疹",
+      "areaDesc": null,
+      "areaDesc_EN": null,
+      "circle": null,
+      "ISO3166": null,
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "麻疹",
+      "Country": null,
+      "CountryEn": null,
+      "ISO2": null,
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-30",
+      "Summary": "\r\r瑞士西北部巴塞爾地區(Basel region)今年12/15，報告3例確定病例，其中1例病例分別於3家醫院就診，73名被隔離的密切接觸者包括9名6個月以下嬰兒，截至12/22未通報新增病例，此為該地區3年來首次爆發疫情。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=0HxULCY3LxZ_s3jp4WOtmQ",
+      "id": "0HxULCY3LxZ_s3jp4WOtmQ",
+      "status": "published",
+      "areas": [
+        {
+          "country": "瑞士"
+        }
+      ],
+      "iso2s": [
+        "CH"
+      ],
+      "body": "瑞士西北部巴塞爾地區(Basel region)今年12/15，報告3例確定病例，其中1例病例分別於3家醫院就診，73名被隔離的密切接觸者包括9名6個月以下嬰兒，截至12/22未通報新增病例，此為該地區3年來首次爆發疫情。",
+      "diseaseId": "disease.measles",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-31T02:25:52.679Z",
+        "by": "ci",
+        "hash": "23dem9xr78l"
+      }
+    },
+    {
+      "sent": "2026-12-30T09:37:17+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-30T09:37:17+08:00",
+      "expires": "2027-03-30T09:37:17+08:00",
+      "senderName": "疾病管制署",
+      "headline": "日本-流感",
+      "description": "\r\r日本今年第51週(12/14-20)定醫平均報告19.81例，低於上週22.41例，低於去年同期(32.73例)，病例數最高之前三個行政區為宮城縣(34.11例)、岩手縣(31.86例)及長野縣(29.92例)，全國有8(/47)個行政區之病例數較上週增加。另定醫於今年第51週報告住院2,237例，較上週(2,574例)減少，其中以70歲以上長者(1,293例)佔57.8%為主。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=h3zIo2Efw-_a7fwRJZfX-w",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "流感併發重症",
+      "areaDesc": "日本",
+      "areaDesc_EN": "Japan",
+      "circle": "34.30,138.51",
+      "ISO3166": "JP",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "流感併發重症",
+      "Country": "日本",
+      "CountryEn": "Japan",
+      "ISO2": "JP",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-30",
+      "Summary": "\r\r日本今年第51週(12/14-20)定醫平均報告19.81例，低於上週22.41例，低於去年同期(32.73例)，病例數最高之前三個行政區為宮城縣(34.11例)、岩手縣(31.86例)及長野縣(29.92例)，全國有8(/47)個行政區之病例數較上週增加。另定醫於今年第51週報告住院2,237例，較上週(2,574例)減少，其中以70歲以上長者(1,293例)佔57.8%為主。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=h3zIo2Efw-_a7fwRJZfX-w",
+      "id": "h3zIo2Efw-_a7fwRJZfX-w",
+      "status": "published",
+      "areas": [
+        {
+          "country": "日本",
+          "countryEn": "Japan",
+          "iso2": "JP"
+        }
+      ],
+      "iso2s": [
+        "JP"
+      ],
+      "body": "日本今年第51週(12/14-20)定醫平均報告19.81例，低於上週22.41例，低於去年同期(32.73例)，病例數最高之前三個行政區為宮城縣(34.11例)、岩手縣(31.86例)及長野縣(29.92例)，全國有8(/47)個行政區之病例數較上週增加。另定醫於今年第51週報告住院2,237例，較上週(2,574例)減少，其中以70歲以上長者(1,293例)佔57.8%為主。",
+      "diseaseId": "disease.influenza",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2026-12-31T02:25:52.679Z",
+        "by": "ci",
+        "hash": "28c721emib9"
+      }
+    },
     {
       "sent": "2026-12-29T09:45:02+08:00",
       "Source": "CDC",

@@ -58,12 +58,12 @@
     "manifest.json"
   ],
   "provenance": {
-    "fetchedAt": "2026-12-30",
+    "fetchedAt": "2026-12-31",
     "mode": "snapshot",
     "sourceUrl": "https://cdcdengue.azurewebsites.net/"
   },
   "updateFrequency": "daily",
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "formats": [
     "JSON"
   ],
