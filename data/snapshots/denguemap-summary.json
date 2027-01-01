@@ -2,155 +2,118 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2026-12-31T02:25:43.525Z",
+  "fetchedAt": "2027-01-01T02:39:10.164Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-30T23:47:22Z",
+    "generatedAt": "2026-12-31T21:58:13Z",
     "latestOnset": "2026-12-23",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-30T23:47:22Z"
+        "fetchedAt": "2026-12-31T21:58:13Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "latestOnset": "2026-12-23",
-    "year": 2026,
+    "year": 2027,
     "ytd": {
-      "local": 36,
-      "imported": 263
+      "local": 0,
+      "imported": 0
     },
     "last7": {
       "local": 0,
       "imported": 0
     },
     "last14": {
-      "local": 2,
-      "imported": 5
+      "local": 1,
+      "imported": 3
     },
     "last30": {
       "local": 5,
       "imported": 21
     },
     "prevYtd": {
-      "local": 29,
-      "imported": 260
+      "local": 0,
+      "imported": 0
     },
     "byCounty": {
       "10002": {
         "local": 0,
-        "imported": 5
+        "imported": 0
       },
       "10004": {
         "local": 0,
-        "imported": 7
-      },
-      "10005": {
-        "local": 0,
-        "imported": 1
+        "imported": 0
       },
       "10007": {
-        "local": 2,
-        "imported": 18
-      },
-      "10008": {
         "local": 0,
-        "imported": 2
-      },
-      "10009": {
-        "local": 0,
-        "imported": 3
+        "imported": 0
       },
       "10013": {
-        "local": 2,
-        "imported": 7
-      },
-      "10014": {
         "local": 0,
-        "imported": 1
-      },
-      "10015": {
-        "local": 0,
-        "imported": 1
-      },
-      "10017": {
-        "local": 0,
-        "imported": 1
+        "imported": 0
       },
       "10018": {
         "local": 0,
-        "imported": 6
-      },
-      "10020": {
-        "local": 0,
-        "imported": 2
+        "imported": 0
       },
       "63000": {
         "local": 0,
-        "imported": 44
+        "imported": 0
       },
       "64000": {
-        "local": 31,
-        "imported": 43
-      },
-      "65000": {
-        "local": 1,
-        "imported": 42
+        "local": 0,
+        "imported": 0
       },
       "66000": {
         "local": 0,
-        "imported": 30
+        "imported": 0
       },
       "67000": {
         "local": 0,
-        "imported": 20
+        "imported": 0
       },
       "68000": {
         "local": 0,
-        "imported": 30
+        "imported": 0
       }
     },
     "topTowns14": [
-      [
-        "64000050",
-        1,
-        0
-      ],
       [
         "64000080",
         1,
@@ -158,16 +121,6 @@
       ],
       [
         "10007230",
-        0,
-        1
-      ],
-      [
-        "10013020",
-        0,
-        1
-      ],
-      [
-        "63000020",
         0,
         1
       ],
@@ -190,20 +143,6 @@
         "zh": "芳苑鄉",
         "en": "Fangyuan Township"
       },
-      "10013020": {
-        "county": "10013",
-        "countyZh": "屏東縣",
-        "countyEn": "Pingtung County",
-        "zh": "潮州鎮",
-        "en": "Chaozhou Township"
-      },
-      "63000020": {
-        "county": "63000",
-        "countyZh": "臺北市",
-        "countyEn": "Taipei City",
-        "zh": "信義區",
-        "en": "Xinyi District"
-      },
       "63000040": {
         "county": "63000",
         "countyZh": "臺北市",
@@ -217,13 +156,6 @@
         "countyEn": "Taipei City",
         "zh": "南港區",
         "en": "Nangang District"
-      },
-      "64000050": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "三民區",
-        "en": "Sanmin District"
       },
       "64000080": {
         "county": "64000",

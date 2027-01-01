@@ -1,19 +1,214 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-31T02:25:52.679Z",
-    "dataDate": "2026-12-30",
+    "fetchedAt": "2027-01-01T02:39:20.049Z",
+    "dataDate": "2026-12-31",
     "sourceUrl": "https://www.cdc.gov.tw/TravelEpidemic/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際重要疫情資訊（近 30 天）",
-    "count": 82,
+    "count": 83,
     "windowDays": 30,
     "source": "official-export",
-    "importedAt": "2026-12-31T02:25:52.679Z",
+    "importedAt": "2027-01-01T02:39:20.049Z",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "importMode": "full"
   },
   "data": [
+    {
+      "sent": "2026-12-31T10:43:23+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-31T10:43:23+08:00",
+      "expires": "2027-03-31T10:43:23+08:00",
+      "senderName": "疾病管制署",
+      "headline": "全球-小兒麻痺症",
+      "description": "\r\r全球小兒麻痺根除倡議組織(GPEI)公布於12/16-22期間，cVDPV1新增2國共2例，分別為南蘇丹/敘利亞各1例；cVDPV2新增2國共14例，分別為南蘇丹9例、剛果民主共和國5例；cVDPV3新增奈及利亞2例；環境樣本部分，WPV1新增巴基斯坦2件，cVDPV2新增2國共6件，分別為肯亞/烏干達各3件。\r敘利亞代爾祖爾省邁亞丁區截至今年12/21，累計報告4例cVDPV1病例，均未接種疫苗，當局已展開3次緊急疫苗接種措施，為5歲以下兒童接種疫苗。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=xlPJREEfPCIxkZmpEQHkAg",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "小兒麻痺症/急性無力肢體麻痺",
+      "areaDesc": "剛果民主共和國,肯亞,奈及利亞,巴基斯坦,南蘇丹共和國,敘利亞,烏干達",
+      "areaDesc_EN": "Congo,Democratic Republic of the,Kenya,Nigeria,Pakistan,South Sudan,Republic of,Syria,Uganda",
+      "circle": "-3.07,24.52",
+      "ISO3166": "CD,KE,NG,PK,SS,SY,UG",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "小兒麻痺症/急性無力肢體麻痺",
+      "Country": "剛果民主共和國,肯亞,奈及利亞,巴基斯坦,南蘇丹共和國,敘利亞,烏干達",
+      "CountryEn": "Congo,Democratic Republic of the,Kenya,Nigeria,Pakistan,South Sudan,Republic of,Syria,Uganda",
+      "ISO2": "CD",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-31",
+      "Summary": "\r\r全球小兒麻痺根除倡議組織(GPEI)公布於12/16-22期間，cVDPV1新增2國共2例，分別為南蘇丹/敘利亞各1例；cVDPV2新增2國共14例，分別為南蘇丹9例、剛果民主共和國5例；cVDPV3新增奈及利亞2例；環境樣本部分，WPV1新增巴基斯坦2件，cVDPV2新增2國共6件，分別為肯亞/烏干達各3件。\r敘利亞代爾祖爾省邁亞丁區截至今年12/21，累計報告4例cVDPV1病例，均未接種疫苗，當局已展開3次緊急疫苗接種措施，為5歲以下兒童接種疫苗。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=xlPJREEfPCIxkZmpEQHkAg",
+      "id": "xlPJREEfPCIxkZmpEQHkAg",
+      "status": "published",
+      "areas": [
+        {
+          "country": "剛果民主共和國",
+          "countryEn": "Congo",
+          "iso2": "CD"
+        },
+        {
+          "country": "肯亞",
+          "countryEn": "Democratic Republic of the",
+          "iso2": "KE"
+        },
+        {
+          "country": "奈及利亞",
+          "countryEn": "Kenya",
+          "iso2": "NG"
+        },
+        {
+          "country": "巴基斯坦",
+          "countryEn": "Nigeria",
+          "iso2": "PK"
+        },
+        {
+          "country": "南蘇丹共和國",
+          "countryEn": "Pakistan",
+          "iso2": "SS"
+        },
+        {
+          "country": "敘利亞",
+          "countryEn": "South Sudan",
+          "iso2": "SY"
+        },
+        {
+          "country": "烏干達",
+          "countryEn": "Republic of",
+          "iso2": "UG"
+        }
+      ],
+      "iso2s": [
+        "CD",
+        "KE",
+        "NG",
+        "PK",
+        "SS",
+        "SY",
+        "UG"
+      ],
+      "body": "全球小兒麻痺根除倡議組織(GPEI)公布於12/16-22期間，cVDPV1新增2國共2例，分別為南蘇丹/敘利亞各1例；cVDPV2新增2國共14例，分別為南蘇丹9例、剛果民主共和國5例；cVDPV3新增奈及利亞2例；環境樣本部分，WPV1新增巴基斯坦2件，cVDPV2新增2國共6件，分別為肯亞/烏干達各3件。\n敘利亞代爾祖爾省邁亞丁區截至今年12/21，累計報告4例cVDPV1病例，均未接種疫苗，當局已展開3次緊急疫苗接種措施，為5歲以下兒童接種疫苗。",
+      "diseaseId": "disease.polio-afp",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2027-01-01T02:39:20.049Z",
+        "by": "ci",
+        "hash": "1olju8nfrky"
+      }
+    },
+    {
+      "sent": "2026-12-31T10:31:50+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-31T10:31:50+08:00",
+      "expires": "2027-03-31T10:31:50+08:00",
+      "senderName": "疾病管制署",
+      "headline": "尚比亞/奈及利亞-霍亂",
+      "description": "\r\r尚比亞疫情持續，今年截至12/23，累計報告5,211例病例(含560例確定病例)，其中94例死亡(致死率:2.3%)，病例主要集中在中南部盧薩卡區。\r奈及利亞東北部博爾諾州(Borno)，今年截至9月底累計報告68,152例疑似病例、394例死亡，27個行政區中有23個受影響。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=a_BP3wuD70hZJUxysr0p4g",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "霍亂",
+      "areaDesc": "尚比亞,奈及利亞",
+      "areaDesc_EN": "Zambia,Nigeria",
+      "circle": "-13.49,27.77",
+      "ISO3166": "ZM,NG",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "霍亂",
+      "Country": "尚比亞,奈及利亞",
+      "CountryEn": "Zambia,Nigeria",
+      "ISO2": "ZM",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-31",
+      "Summary": "\r\r尚比亞疫情持續，今年截至12/23，累計報告5,211例病例(含560例確定病例)，其中94例死亡(致死率:2.3%)，病例主要集中在中南部盧薩卡區。\r奈及利亞東北部博爾諾州(Borno)，今年截至9月底累計報告68,152例疑似病例、394例死亡，27個行政區中有23個受影響。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=a_BP3wuD70hZJUxysr0p4g",
+      "id": "a_BP3wuD70hZJUxysr0p4g",
+      "status": "published",
+      "areas": [
+        {
+          "country": "尚比亞",
+          "countryEn": "Zambia",
+          "iso2": "ZM"
+        },
+        {
+          "country": "奈及利亞",
+          "countryEn": "Nigeria",
+          "iso2": "NG"
+        }
+      ],
+      "iso2s": [
+        "ZM",
+        "NG"
+      ],
+      "body": "尚比亞疫情持續，今年截至12/23，累計報告5,211例病例(含560例確定病例)，其中94例死亡(致死率:2.3%)，病例主要集中在中南部盧薩卡區。\n奈及利亞東北部博爾諾州(Borno)，今年截至9月底累計報告68,152例疑似病例、394例死亡，27個行政區中有23個受影響。",
+      "diseaseId": "disease.cholera",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2027-01-01T02:39:20.049Z",
+        "by": "ci",
+        "hash": "bhit2cyt35"
+      }
+    },
+    {
+      "sent": "2026-12-31T10:25:53+08:00",
+      "Source": "CDC",
+      "effective": "2026-12-31T10:25:53+08:00",
+      "expires": "2027-03-31T10:25:53+08:00",
+      "senderName": "疾病管制署",
+      "headline": "韓國-病毒性腸胃炎(諾羅病毒)",
+      "description": "\r\r韓國疫情持續，今年第51週(12/13-19)定點監視報告289例病例，較第50週(286例)增加1.0%，亦高於去年同期(240例)20.4%，為自第44週(82例)以來連續7週上升。",
+      "instruction": null,
+      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=jDeNJmCi1xy3mDkM5nc9Ag",
+      "alert_title": "國際重要疫情資訊",
+      "severity_level": null,
+      "alert_disease": "病毒性腸胃炎",
+      "areaDesc": "韓國",
+      "areaDesc_EN": "Korea(South Korea)",
+      "circle": "36.49,127.88",
+      "ISO3166": "KR",
+      "areaDetail": null,
+      "ISO3166_2": null,
+      "Disease": "病毒性腸胃炎",
+      "Country": "韓國",
+      "CountryEn": "Korea(South Korea)",
+      "ISO2": "KR",
+      "Region": null,
+      "Level": null,
+      "LevelCode": null,
+      "StartDate": "2026-12-31",
+      "Summary": "\r\r韓國疫情持續，今年第51週(12/13-19)定點監視報告289例病例，較第50週(286例)增加1.0%，亦高於去年同期(240例)20.4%，為自第44週(82例)以來連續7週上升。",
+      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=jDeNJmCi1xy3mDkM5nc9Ag",
+      "id": "jDeNJmCi1xy3mDkM5nc9Ag",
+      "status": "published",
+      "areas": [
+        {
+          "country": "韓國",
+          "countryEn": "Korea(South Korea)",
+          "iso2": "KR"
+        }
+      ],
+      "iso2s": [
+        "KR"
+      ],
+      "body": "韓國疫情持續，今年第51週(12/13-19)定點監視報告289例病例，較第50週(286例)增加1.0%，亦高於去年同期(240例)20.4%，為自第44週(82例)以來連續7週上升。",
+      "diseaseId": "disease.norovirus",
+      "provenance": {
+        "source": "official-export",
+        "producer": "現行官網 TravelEpidemic/ExportJSON",
+        "importedAt": "2027-01-01T02:39:20.049Z",
+        "by": "ci",
+        "hash": "1gr7p3xijv3"
+      }
+    },
     {
       "sent": "2026-12-30T09:42:13+08:00",
       "Source": "CDC",
@@ -4672,128 +4867,6 @@
         "importedAt": "2026-12-14T22:15:17.285Z",
         "by": null,
         "hash": "9oo8z7so7x"
-      }
-    },
-    {
-      "sent": "2026-11-30T08:10:25+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-30T08:10:25+08:00",
-      "expires": "2027-02-28T08:10:25+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-新型A型流感(每週更新)",
-      "description": "  \r⼈類疫情：本週新增2例。全球今年截⾄11/26，累計報告59例，分別為41例H9N2、10例H5N1、6例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄11/29，累計73國家/地區通報4,893起⾼/低病原性禽流感疫情。  \r\r○ 共19國於2026/11/20-27期間報告176起H5N1疫情，智利51起、荷蘭34起、英國28起、⽇本10起、加拿⼤/⽐利時各9起、奧地利/義⼤利各8起、愛沙亞/法國/波蘭各3 起、南⾮/南韓各2起、以⾊列/冰島/墨西哥/愛爾蘭/挪威/斯洛維亞各1起。 \r\r○ 南韓於2026/11/24報告7起H5N9疫情。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=RYXIEDYYhd1HIrkgJHyzfQ",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "新型A型流感",
-      "areaDesc": null,
-      "areaDesc_EN": null,
-      "circle": null,
-      "ISO3166": null,
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "新型A型流感",
-      "Country": null,
-      "CountryEn": null,
-      "ISO2": null,
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-30",
-      "Summary": "  \r⼈類疫情：本週新增2例。全球今年截⾄11/26，累計報告59例，分別為41例H9N2、10例H5N1、6例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。 \r禽/動物疫情(WAHIS)：今年截⾄11/29，累計73國家/地區通報4,893起⾼/低病原性禽流感疫情。  \r\r○ 共19國於2026/11/20-27期間報告176起H5N1疫情，智利51起、荷蘭34起、英國28起、⽇本10起、加拿⼤/⽐利時各9起、奧地利/義⼤利各8起、愛沙亞/法國/波蘭各3 起、南⾮/南韓各2起、以⾊列/冰島/墨西哥/愛爾蘭/挪威/斯洛維亞各1起。 \r\r○ 南韓於2026/11/24報告7起H5N9疫情。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=RYXIEDYYhd1HIrkgJHyzfQ",
-      "id": "RYXIEDYYhd1HIrkgJHyzfQ",
-      "status": "published",
-      "areas": [
-        {
-          "country": "全球"
-        }
-      ],
-      "iso2s": [],
-      "body": "⼈類疫情：本週新增2例。全球今年截⾄11/26，累計報告59例，分別為41例H9N2、10例H5N1、6例H5、1例H5N6及1例H10N3，個案發病前多有易感動物相關暴露史。\n禽/動物疫情(WAHIS)：今年截⾄11/29，累計73國家/地區通報4,893起⾼/低病原性禽流感疫情。\n\n○ 共19國於2026/11/20-27期間報告176起H5N1疫情，智利51起、荷蘭34起、英國28起、⽇本10起、加拿⼤/⽐利時各9起、奧地利/義⼤利各8起、愛沙亞/法國/波蘭各3 起、南⾮/南韓各2起、以⾊列/冰島/墨西哥/愛爾蘭/挪威/斯洛維亞各1起。\n\n○ 南韓於2026/11/24報告7起H5N9疫情。",
-      "diseaseId": "disease.novel-influenza-a",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "ok5kax0cwb"
-      }
-    },
-    {
-      "sent": "2026-11-30T08:05:53+08:00",
-      "Source": "CDC",
-      "effective": "2026-11-30T08:05:53+08:00",
-      "expires": "2027-02-28T08:05:53+08:00",
-      "senderName": "疾病管制署",
-      "headline": "全球-新冠併發重症(每週更新) ",
-      "description": "  \r全球陽性率於今年第44週(11/2-11/8)為5.47%，美、⾮及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以JN.1、XFG、PJ.2.1、NB.1.8.1、BA.3.2及PQ.16.1.1為主。 \r中國疫情處低點，第47週(11/16-22)⾨急診陽性率為0.9%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第47週陽性率0.11%，汙⽔監測顯⽰變異株占⽐以PJ.2.1(71.4%)為主，其次為JN.1(26.7%)及NB.1.8.1(1.7%)為主。 \r韓國疫情下降，第47週陽性率為5.7%，新增215例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。 \rWHO於11/19發布PJ.2.1變異株⾵險評估，該變異株為JN.1⼦代，列為「監視中變異株(variant under monitoring, VUM)」，最早為加拿⼤於今年5⽉檢測出該變異株，隨後擴散⾄其他省分及美國，全球占⽐於今年第33週1.0%上升⾄第41週11.6%。  \r\rWHO評估⽬前對全球造成之額外公衛⾵險為低(信程度亦為低)，⽬前尚無增加重症或死亡之證據，亦未發現抗病毒藥物對此變異株失效報告，WHO依據實驗室資料，推定⽬前之的XFG 疫苗仍為有效、也能有效預防重症。 ",
-      "instruction": null,
-      "web": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=4g0rT8W5UntK9ko457nWvg",
-      "alert_title": "國際重要疫情資訊",
-      "severity_level": null,
-      "alert_disease": "新冠併發重症",
-      "areaDesc": "加拿大,中國大陸,香港特別行政區,韓國,美國",
-      "areaDesc_EN": "Canada,China,Hong Kong SAR,Korea(South Korea),USA",
-      "circle": "54.77,-104.76",
-      "ISO3166": "CA,CN,HK,KR,US",
-      "areaDetail": null,
-      "ISO3166_2": null,
-      "Disease": "新冠併發重症",
-      "Country": "加拿大,中國大陸,香港特別行政區,韓國,美國",
-      "CountryEn": "Canada,China,Hong Kong SAR,Korea(South Korea),USA",
-      "ISO2": "CA",
-      "Region": null,
-      "Level": null,
-      "LevelCode": null,
-      "StartDate": "2026-11-30",
-      "Summary": "  \r全球陽性率於今年第44週(11/2-11/8)為5.47%，美、⾮及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以JN.1、XFG、PJ.2.1、NB.1.8.1、BA.3.2及PQ.16.1.1為主。 \r中國疫情處低點，第47週(11/16-22)⾨急診陽性率為0.9%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。 \r香港疫情處低點，第47週陽性率0.11%，汙⽔監測顯⽰變異株占⽐以PJ.2.1(71.4%)為主，其次為JN.1(26.7%)及NB.1.8.1(1.7%)為主。 \r韓國疫情下降，第47週陽性率為5.7%，新增215例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。 \rWHO於11/19發布PJ.2.1變異株⾵險評估，該變異株為JN.1⼦代，列為「監視中變異株(variant under monitoring, VUM)」，最早為加拿⼤於今年5⽉檢測出該變異株，隨後擴散⾄其他省分及美國，全球占⽐於今年第33週1.0%上升⾄第41週11.6%。  \r\rWHO評估⽬前對全球造成之額外公衛⾵險為低(信程度亦為低)，⽬前尚無增加重症或死亡之證據，亦未發現抗病毒藥物對此變異株失效報告，WHO依據實驗室資料，推定⽬前之的XFG 疫苗仍為有效、也能有效預防重症。 ",
-      "Url": "https://www.cdc.gov.tw/TravelEpidemic/Detail/G3PSay_dafdAwjsYNm3CCA?epidemicId=4g0rT8W5UntK9ko457nWvg",
-      "id": "4g0rT8W5UntK9ko457nWvg",
-      "status": "published",
-      "areas": [
-        {
-          "country": "加拿大",
-          "countryEn": "Canada",
-          "iso2": "CA"
-        },
-        {
-          "country": "中國大陸",
-          "countryEn": "China",
-          "iso2": "CN"
-        },
-        {
-          "country": "香港特別行政區",
-          "countryEn": "Hong Kong SAR",
-          "iso2": "HK"
-        },
-        {
-          "country": "韓國",
-          "countryEn": "Korea(South Korea)",
-          "iso2": "KR"
-        },
-        {
-          "country": "美國",
-          "countryEn": "USA",
-          "iso2": "US"
-        }
-      ],
-      "iso2s": [
-        "CA",
-        "CN",
-        "HK",
-        "KR",
-        "US"
-      ],
-      "body": "全球陽性率於今年第44週(11/2-11/8)為5.47%，美、⾮及歐洲區亦呈上升趨勢；全球近期流⾏變異株占⽐以JN.1、XFG、PJ.2.1、NB.1.8.1、BA.3.2及PQ.16.1.1為主。\n中國疫情處低點，第47週(11/16-22)⾨急診陽性率為0.9%，變異株占⽐以PQ.16.1.1及其亞分⽀為主。\n香港疫情處低點，第47週陽性率0.11%，汙⽔監測顯⽰變異株占⽐以PJ.2.1(71.4%)為主，其次為JN.1(26.7%)及NB.1.8.1(1.7%)為主。\n韓國疫情下降，第47週陽性率為5.7%，新增215例住院，變異株占⽐以PQ.16.1.1(65.1%)為主，其次為NB.1.8.1(29.7%)及BA.3.2(1.2%)。\nWHO於11/19發布PJ.2.1變異株⾵險評估，該變異株為JN.1⼦代，列為「監視中變異株(variant under monitoring, VUM)」，最早為加拿⼤於今年5⽉檢測出該變異株，隨後擴散⾄其他省分及美國，全球占⽐於今年第33週1.0%上升⾄第41週11.6%。\n\nWHO評估⽬前對全球造成之額外公衛⾵險為低(信程度亦為低)，⽬前尚無增加重症或死亡之證據，亦未發現抗病毒藥物對此變異株失效報告，WHO依據實驗室資料，推定⽬前之的XFG 疫苗仍為有效、也能有效預防重症。",
-      "diseaseId": "disease.covid-19",
-      "provenance": {
-        "source": "official-export",
-        "producer": "現行官網 TravelEpidemic/ExportJSON",
-        "importedAt": "2026-12-14T22:15:17.285Z",
-        "by": null,
-        "hash": "224gkc9co0k"
       }
     }
   ]

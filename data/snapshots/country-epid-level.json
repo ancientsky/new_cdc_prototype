@@ -1,8 +1,8 @@
 {
   "meta": {
     "mode": "live",
-    "fetchedAt": "2026-12-31T02:25:58.300Z",
-    "dataDate": "2026-12-31",
+    "fetchedAt": "2027-01-01T02:39:25.171Z",
+    "dataDate": "2027-01-01",
     "sourceUrl": "https://www.cdc.gov.tw/CountryEpidLevel/ExportJSON",
     "sourcePage": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
     "label": "國際旅遊疫情建議等級表",
@@ -138,16 +138,16 @@
       "note": "同一疾病同一等級涵蓋 50% 以上國家／地區者視為全球背景提醒（遵守一般預防措施），不逐國列出；各國排序、卡片、地圖與等級表改用排除背景提醒後的針對性等級（Targeted*）。"
     },
     "changeSummary30": {
-      "new": 23,
-      "raised": 13,
+      "new": 22,
+      "raised": 12,
       "lowered": 12,
       "lifted": 39,
       "renewed": 0
     },
-    "changeSummaryAsOf": "2026-12-31",
+    "changeSummaryAsOf": "2027-01-01",
     "changeSummaryMode": "live",
     "lastLiveAttempt": {
-      "at": "2026-12-31T02:25:58.300Z",
+      "at": "2027-01-01T02:39:25.171Z",
       "ok": true
     }
   },

@@ -4,13 +4,13 @@
     "mode": "live",
     "source": "cdc-pdf",
     "sourceUrl": "https://www.cdc.gov.tw/Bulletin/List/VlzFKm-2NMec6nl5vg0qrw",
-    "fetchedAt": "2026-12-31T02:25:43.758Z",
+    "fetchedAt": "2027-01-01T02:39:10.338Z",
     "count": 16,
     "listed": 6,
-    "lastSuccessAt": "2026-12-31T02:25:43.758Z",
+    "lastSuccessAt": "2027-01-01T02:39:10.338Z",
     "consecutiveFailures": 0,
     "lastLiveAttempt": {
-      "at": "2026-12-31T02:25:43.758Z",
+      "at": "2027-01-01T02:39:10.338Z",
       "ok": true,
       "source": "cdc-pdf"
     },

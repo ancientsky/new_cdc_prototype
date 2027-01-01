@@ -1,24 +1,24 @@
 {
   "version": 1,
   "lastRun": {
-    "at": "2026-12-31T02:25:52.679Z",
+    "at": "2027-01-01T02:39:20.049Z",
     "source": "official-export",
     "by": "ci",
     "shape": "legacy",
     "mode": "full",
     "producer": "現行官網 TravelEpidemic/ExportJSON",
     "generatedAt": null,
-    "received": 82,
-    "accepted": 82,
+    "received": 83,
+    "accepted": 83,
     "counts": {
-      "new": 4,
+      "new": 3,
       "updated": 0,
-      "withdrawn": 0,
-      "unchanged": 78,
+      "withdrawn": 2,
+      "unchanged": 80,
       "rejected": 0,
       "upgraded": 0
     },
-    "total": 82,
+    "total": 83,
     "held": null,
     "rejected": [],
     "unmapped": [
@@ -53,11 +53,41 @@
         ]
       }
     ],
-    "withdrawn": [],
+    "withdrawn": [
+      {
+        "id": "RYXIEDYYhd1HIrkgJHyzfQ",
+        "reason": "missing"
+      },
+      {
+        "id": "4g0rT8W5UntK9ko457nWvg",
+        "reason": "missing"
+      }
+    ],
     "warnings": [],
     "wroteSnapshot": true
   },
   "history": [
+    {
+      "at": "2027-01-01T02:39:20.049Z",
+      "source": "official-export",
+      "producer": "現行官網 TravelEpidemic/ExportJSON",
+      "by": "ci",
+      "mode": "full",
+      "received": 83,
+      "accepted": 83,
+      "total": 83,
+      "counts": {
+        "new": 3,
+        "updated": 0,
+        "withdrawn": 2,
+        "unchanged": 80,
+        "rejected": 0,
+        "upgraded": 0
+      },
+      "unmapped": 4,
+      "held": null,
+      "wroteSnapshot": true
+    },
     {
       "at": "2026-12-31T02:25:52.679Z",
       "source": "official-export",
