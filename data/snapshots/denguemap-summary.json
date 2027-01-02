@@ -2,53 +2,53 @@
   "schema": 1,
   "label": "登革熱地圖疫情摘要（summary.json＋manifest.json）",
   "mode": "live",
-  "fetchedAt": "2027-01-01T02:39:10.164Z",
+  "fetchedAt": "2027-01-02T02:36:23.801Z",
   "sourceUrl": "https://ancientsky.github.io/denguemap/data/summary.json",
   "manifest": {
     "schema": 1,
-    "generatedAt": "2026-12-31T21:58:13Z",
+    "generatedAt": "2027-01-02T01:19:31Z",
     "latestOnset": "2026-12-23",
     "sources": {
       "cases": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "imported": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "notices": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "clusters": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "vector": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "ns1": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       },
       "travel": {
         "ok": true,
         "stale": false,
-        "fetchedAt": "2026-12-31T21:58:13Z"
+        "fetchedAt": "2027-01-02T01:19:31Z"
       }
     },
     "warnings": []
   },
   "summary": {
-    "asOf": "2027-01-01",
+    "asOf": "2027-01-02",
     "latestOnset": "2026-12-23",
     "year": 2027,
     "ytd": {
@@ -60,22 +60,18 @@
       "imported": 0
     },
     "last14": {
-      "local": 1,
-      "imported": 3
+      "local": 0,
+      "imported": 1
     },
     "last30": {
       "local": 5,
-      "imported": 21
+      "imported": 20
     },
     "prevYtd": {
       "local": 0,
       "imported": 0
     },
     "byCounty": {
-      "10002": {
-        "local": 0,
-        "imported": 0
-      },
       "10004": {
         "local": 0,
         "imported": 0
@@ -115,54 +111,18 @@
     },
     "topTowns14": [
       [
-        "64000080",
-        1,
-        0
-      ],
-      [
-        "10007230",
-        0,
-        1
-      ],
-      [
-        "63000040",
-        0,
-        1
-      ],
-      [
         "63000090",
         0,
         1
       ]
     ],
     "townNames": {
-      "10007230": {
-        "county": "10007",
-        "countyZh": "彰化縣",
-        "countyEn": "Changhua County",
-        "zh": "芳苑鄉",
-        "en": "Fangyuan Township"
-      },
-      "63000040": {
-        "county": "63000",
-        "countyZh": "臺北市",
-        "countyEn": "Taipei City",
-        "zh": "中山區",
-        "en": "Zhongshan District"
-      },
       "63000090": {
         "county": "63000",
         "countyZh": "臺北市",
         "countyEn": "Taipei City",
         "zh": "南港區",
         "en": "Nangang District"
-      },
-      "64000080": {
-        "county": "64000",
-        "countyZh": "高雄市",
-        "countyEn": "Kaohsiung City",
-        "zh": "苓雅區",
-        "en": "Lingya District"
       }
     }
   }
